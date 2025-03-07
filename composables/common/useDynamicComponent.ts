@@ -1,0 +1,54 @@
+// composables/useDynamicPageComponent.js
+import { computed, defineAsyncComponent } from 'vue';
+import { appStore } from '@/store/index';
+import type { Pages, TemplateName, AsyncComponent } from '@/types/pages';
+
+// 定义所有页面类型和模板的组件映射
+const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
+  index: {
+    template1: defineAsyncComponent(() => import('@/pages/index/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/index/template/template2.vue')),
+  },
+  server: {
+    template1: defineAsyncComponent(() => import('@/pages/server/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/server/template/template2.vue')),
+  },
+  products: {
+    template1: defineAsyncComponent(() => import('@/pages/products/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/products/template/template2.vue')),
+  },
+  solutions: {
+    template1: defineAsyncComponent(() => import('@/pages/solutions/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/solutions/template/template2.vue')),
+  },
+  services: {
+    template1: defineAsyncComponent(() => import('@/pages/services/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/services/template/template2.vue')),
+  },
+  partnerships: {
+    template1: defineAsyncComponent(() => import('@/pages/partnerships/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/partnerships/template/template2.vue')),
+  },
+  about: {
+    template1: defineAsyncComponent(() => import('@/pages/about/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/about/template/template2.vue')),
+  },
+  login: {
+    template1: defineAsyncComponent(() => import('@/pages/login/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/login/template/template2.vue')),
+  },
+};
+
+export function useDynamicPageComponent(pageType: Pages) {
+  const app = appStore();
+  // 确保 template 是 TemplateName 类型
+  const template = computed(() => app.template as TemplateName);
+
+  // 根据 pageType 和 templateName 动态选择组件
+  const component = computed(() => {
+    // 类型保护：确保 pageType 和 template.value 有效
+    return componentMap[pageType]?.[template.value];
+  });
+
+  return { component };
+}
