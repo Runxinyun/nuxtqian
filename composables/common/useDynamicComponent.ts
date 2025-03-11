@@ -37,6 +37,18 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
     template1: defineAsyncComponent(() => import('@/pages/login/template/template1.vue')),
     template2: defineAsyncComponent(() => import('@/pages/login/template/template2.vue')),
   },
+  console: {
+    template1: defineAsyncComponent(() => import('@/pages/console/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/template/template2.vue')),
+  },
+  cloudConsole: {
+    template1: defineAsyncComponent(() => import('@/pages/console/cloudConsole-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/cloudConsole-template/template2.vue')),
+  },
+  wxloginbackup: {
+    template1: defineAsyncComponent(() => import('@/pages/wxloginbackup/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/wxloginbackup/template/template2.vue')),
+  },
 };
 
 export function useDynamicPageComponent(pageType: Pages) {

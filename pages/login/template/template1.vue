@@ -49,4 +49,23 @@ useHead({
 });
 </script>
 
-<style lang="css" scoped></style>
+<style lang="css" scoped>
+/* 漂浮动画 */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-50px); /* 向上漂浮的幅度，可以调整 */
+  }
+  100% {
+    transform: translateY(0); /* 回到原位，形成循环 */
+  }
+}
+
+.animate-float {
+  animation-name: float;
+  animation-timing-function: ease-in-out; /* 平滑的动画曲线 */
+  animation-iteration-count: infinite; /* 无限循环 */
+}
+</style>

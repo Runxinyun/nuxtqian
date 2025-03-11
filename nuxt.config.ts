@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/device',
   ],
+
   i18n: {
     // 移除 lazy，因为语言包已内嵌
     locales: [
@@ -24,13 +25,12 @@ export default defineNuxtConfig({
     },
     vueI18n: './i18n.config.ts', // 添加此行以明确指定配置文件
   },
+
   devServer: {
     port: 3006,
   },
+
   css: ['./style/reset.css', './style/global.css'],
-  runtimeConfig: {
-    public: {
-      baseUrl: 'https://template.reckonkvm.com/member-api',
-    },
-  },
+
+  compatibilityDate: '2025-03-07',
 });

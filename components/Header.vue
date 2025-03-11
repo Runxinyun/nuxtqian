@@ -62,6 +62,8 @@
       <!-- 登录和注册按钮 -->
       <div class="login-register-buttons p-4 flex justify-center gap-3">
         <button
+          @click="router.push('/login')"
+          v-if="useCookie('token').value === ''"
           class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium text-sm py-2 px-4 rounded shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2"
         >
           <el-icon>
@@ -70,12 +72,24 @@
           <span>{{ $t('login') }}</span>
         </button>
         <button
+          v-if="useCookie('token').value === ''"
           class="bg-white hover:bg-gray-100 text-gray-700 font-medium text-sm py-2 px-4 rounded border border-gray-300 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2"
         >
           <el-icon>
             <Icon name="mdi:account-plus" />
           </el-icon>
           <span>{{ $t('register') }}</span>
+        </button>
+
+        <button
+          v-if="useCookie('token').value !== ''"
+          @click="logout"
+          class="bg-white hover:bg-red-50 text-red-600 font-semibold text-sm py-2.5 px-5 rounded-lg border border-red-200 shadow-sm hover:shadow-md hover:scale-105 transform transition-all duration-300 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-opacity-50"
+        >
+          <el-icon class="text-red-500">
+            <Icon name="mdi:logout" size="18" />
+          </el-icon>
+          <span>{{ $t('logout') }}</span>
         </button>
       </div>
     </div>
@@ -92,16 +106,27 @@ import { ref } from 'vue';
 import { useScroll } from '@/composables/common/useScroll';
 import { useI18n } from 'vue-i18n';
 import Sidebar from './Sidebar.vue';
+import { loginStore } from '@/store/modules/login/index';
+import { useRouter, useRoute } from 'vue-router';
+
+const router = useRouter();
+const route = useRoute();
 
 const { scrollLock, scrollUnlock } = useScroll();
 let active = ref(false);
 const { locale, setLocale } = useI18n();
+const login = loginStore();
 
 function switchLocale(newLocale: any) {
   setLocale(newLocale);
   console.log('当前语言:', locale.value);
 }
 
+// 退出登录
+const logout = () => {
+  active.value = false;
+  login.logout();
+};
 // 防止页面滚动
 watch(
   () => active.value,
@@ -113,13 +138,6 @@ watch(
     }
   }
 );
-
-const handleOpen = (key: string, keyPath: string[]) => {
-  console.log(key, keyPath);
-};
-const handleClose = (key: string, keyPath: string[]) => {
-  console.log(key, keyPath);
-};
 </script>
 
 <style lang="scss" scoped>

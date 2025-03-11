@@ -10,14 +10,17 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@iconify/utils": "^2.3.0",
     "@nuxt/icon": "^1.10.3",
     "@nuxtjs/device": "^3.2.4",
     "@nuxtjs/i18n": "^9.2.1",
+    "@vueuse/core": "^13.0.0",
     "@vueuse/nuxt": "^12.7.0",
     "dayjs": "^1.11.13",
     "dayjs-nuxt": "2.1.11",
     "nuxt": "^3.13.2",
     "pinia": "^2.2.4",
+    "sm-crypto": "^0.3.13",
     "vue": "latest",
     "vue-router": "latest"
   },

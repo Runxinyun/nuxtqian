@@ -1,5 +1,5 @@
 import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { getRequestDependencies, getPreloadLinks, getPrefetchLinks, createRenderer } from 'vue-bundle-renderer/runtime';
-import { u as useRuntimeConfig, k as eventHandler, l as setResponseHeader, m as send, n as getResponseStatus, o as setResponseStatus, q as setResponseHeaders, r as useNitroApp, v as joinRelativeURL, w as getQuery, a as createError, x as getRouteRules, y as getResponseStatusText } from './api/index.mjs';
+import { u as useRuntimeConfig, k as eventHandler, l as setResponseHeader, m as send, n as getResponseStatus, o as setResponseStatus, q as setResponseHeaders, r as useNitroApp, v as joinRelativeURL, w as getQuery, h as createError, x as getRouteRules, y as getResponseStatusText } from './api/index.mjs';
 import { stringify, uneval } from 'devalue';
 import { renderToString } from 'vue/server-renderer';
 import { propsToString, renderSSRHead } from '@unhead/ssr';

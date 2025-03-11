@@ -1,6 +1,6 @@
 <template>
   <div
-    class="brand-section hidden lg:flex flex-[0.6] relative overflow-hidden p-6 animate-slideInLeft"
+    class="brand-section hidden lg:flex flex-[0.6] relative overflow-hidden pt-10 animate-slideInLeft"
     data-aos="slide-left"
     data-aos-duration="1000"
   >

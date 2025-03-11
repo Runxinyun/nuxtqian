@@ -194,8 +194,6 @@ declare module 'nuxt/schema' {
    },
   }
   interface PublicRuntimeConfig {
-   baseUrl: string,
-
    i18n: {
       baseUrl: string,
 

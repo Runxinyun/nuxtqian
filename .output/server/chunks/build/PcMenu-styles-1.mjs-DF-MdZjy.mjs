@@ -1,0 +1,4 @@
+const PcMenu_vue_vue_type_style_index_0_scoped_f84ee284_lang = '.menu-item[data-v-f84ee284]{padding:8px 0;position:relative}.menu-link[data-v-f84ee284]{display:inline-block;position:relative;transition:color .3s ease}.menu-link[data-v-f84ee284]:after{background-color:#409eff;bottom:-2px;content:"";height:2px;left:0;position:absolute;transform:scaleX(0);transform-origin:bottom left;transition:transform .3s ease;width:100%}.menu-link[data-v-f84ee284]:hover:after{transform:scaleX(1)}.dropdown-box[data-v-f84ee284]{opacity:0;top:calc(100% + 4px);transform:scaleY(0);transform-origin:top;transition:transform .5s ease-in-out,opacity .3s ease-in-out;width:100vw}.group:hover .dropdown-box[data-v-f84ee284]{opacity:1;transform:scaleY(1)}';
+
+export { PcMenu_vue_vue_type_style_index_0_scoped_f84ee284_lang as P };
+//# sourceMappingURL=PcMenu-styles-1.mjs-DF-MdZjy.mjs.map

@@ -1,4 +1,15 @@
-export type Pages = 'index' | 'server' | 'products' | 'solutions' | 'services' | 'partnerships' | 'about' | 'login';
+export type Pages =
+  | 'index'
+  | 'server'
+  | 'products'
+  | 'solutions'
+  | 'services'
+  | 'partnerships'
+  | 'about'
+  | 'login'
+  | 'console'
+  | 'cloudConsole'
+  | 'wxloginbackup';
 
 // 定义支持的模板名称
 export type TemplateName = 'template1' | 'template2'; // 可以根据需要扩展

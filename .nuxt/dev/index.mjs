@@ -298,7 +298,6 @@ const _inlineRuntimeConfig = {
     }
   },
   "public": {
-    "baseUrl": "https://template.reckonkvm.com/member-api",
     "i18n": {
       "baseUrl": "",
       "defaultLocale": "zh",
@@ -1408,11 +1407,13 @@ const _5CHzxQ = defineCachedEventHandler(async (event) => {
   // 1 week
 });
 
-const _lazy_DK6SKF = () => Promise.resolve().then(function () { return index; });
+const _lazy_DK6SKF = () => Promise.resolve().then(function () { return index$1; });
+const _lazy_3V7y3o = () => Promise.resolve().then(function () { return index; });
 const _lazy_ew8ioS = () => Promise.resolve().then(function () { return renderer$1; });
 
 const handlers = [
   { route: '/api/app', handler: _lazy_DK6SKF, lazy: true, middleware: false, method: undefined },
+  { route: '/api/login', handler: _lazy_3V7y3o, lazy: true, middleware: false, method: undefined },
   { route: '/__nuxt_error', handler: _lazy_ew8ioS, lazy: true, middleware: false, method: undefined },
   { route: '/api/_nuxt_icon/:collection', handler: _5CHzxQ, lazy: false, middleware: false, method: undefined },
   { route: '/**', handler: _lazy_ew8ioS, lazy: true, middleware: false, method: undefined }
@@ -1608,6 +1609,10 @@ const template$1 = (messages) => {
 const errorDev = /*#__PURE__*/Object.freeze({
   __proto__: null,
   template: template$1
+});
+
+const index$1 = /*#__PURE__*/Object.freeze({
+  __proto__: null
 });
 
 const index = /*#__PURE__*/Object.freeze({

@@ -28,6 +28,7 @@ type NuxtAppInjections =
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/plugins/check-if-layout-used.js").default> &
   InjectionType<typeof import("../../plugins/elementplus.client").default> &
   InjectionType<typeof import("../../plugins/initConfig.server").default> &
+  InjectionType<typeof import("../../plugins/initUserInfo.server").default> &
   InjectionType<typeof import("../../plugins/pinia").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_c379d2069c2ae1bff06ca337733c4f5f/node_modules/@nuxtjs/i18n/dist/runtime/plugins/ssg-detect.js").default>
 

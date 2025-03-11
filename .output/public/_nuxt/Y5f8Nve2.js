@@ -1,0 +1,1 @@
+import{u as o}from"./DopJhduf.js";import{e as n,o as t,f as a,r,g as s}from"./oiiVmSTk.js";const f=n({__name:"index",setup(c){const{component:e}=o("products");return(m,p)=>(t(),a(r(s(e))))}});export{f as default};

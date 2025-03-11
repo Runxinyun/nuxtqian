@@ -57,11 +57,57 @@
       </el-dropdown>
 
       <!-- 现有按钮 -->
-      <ElButton link class="!text-[16px] font-bold !text-[#000]">{{ $t('console') }}</ElButton>
-      <ElButton @click="router.push('/login')" link class="!text-[16px] font-bold !text-[#000]">{{
-        $t('login')
+      <ElButton @click="toConsole" link class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500">{{
+        $t('console')
       }}</ElButton>
-      <ElButton type="primary" class="min-h-[36px]">
+      <!-- 个人中心下拉菜单 -->
+      <el-dropdown v-if="useCookie('token').value !== ''" class="relative" trigger="click">
+        <!-- 触发器：头像和用户名 -->
+        <div class="flex items-center gap-2 cursor-pointer p-2 hover:bg-gray-100 rounded">
+          <el-avatar :size="36" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" />
+          <span class="text-sm font-medium text-gray-700">{{ userInfo?.account }}</span>
+          <Icon name="mdi:chevron-down" class="text-gray-500" />
+        </div>
+
+        <!-- 下拉菜单 -->
+        <template #dropdown>
+          <el-dropdown-menu class="w-64 p-2 bg-white shadow-lg rounded-md">
+            <!-- 用户信息 -->
+            <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50">
+              <el-avatar :size="40" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" />
+              <div class="flex flex-col">
+                <span class="text-sm font-semibold text-gray-800">{{ userInfo?.name }}</span>
+                <span class="text-xs text-gray-500">电话号码：{{ userInfo?.phone || '未绑定' }}</span>
+              </div>
+            </el-dropdown-item>
+
+            <!-- 分割线 -->
+            <el-divider class="!my-3" />
+
+            <!-- 账户信息 -->
+            <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50">
+              <Icon name="mdi:account" class="text-gray-600" />
+              <span class="text-sm text-gray-700">
+                账户信息：{{ userInfo?.realNameVerified === '1' ? '已实名' : '未实名' }}</span
+              >
+            </el-dropdown-item>
+
+            <!-- 退出登录 -->
+            <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50" @click="login.logout">
+              <Icon name="mdi:logout" class="text-red-500" />
+              <span class="text-sm text-red-500">{{ $t('logout') }}</span>
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+      <ElButton
+        v-if="useCookie('token').value === ''"
+        @click="router.push('/login')"
+        link
+        class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500"
+        >{{ $t('login') }}</ElButton
+      >
+      <ElButton v-if="useCookie('token').value === ''" type="primary" class="min-h-[36px]">
         <span class="!text-[16px] font-bold">{{ $t('register') }}</span>
       </ElButton>
     </div>
@@ -76,7 +122,13 @@ import Services from './PcMenuModule/services.vue';
 import Partnerships from './PcMenuModule/partnerships.vue';
 import About from './PcMenuModule/about.vue';
 import { useRouter, useRoute } from 'vue-router';
+import { loginStore } from '@/store/modules/login/index';
 
+const login = loginStore();
+onMounted(() => {
+  console.log(useState('userInfo'));
+});
+const userInfo: any = computed(() => useState('userInfo').value);
 const router = useRouter();
 const route = useRoute();
 const { locale, setLocale } = useI18n();
@@ -85,6 +137,14 @@ function switchLocale(newLocale: any) {
   console.log('当前语言:', locale.value);
 }
 
+const toConsole = () => {
+  if (useCookie('token').value === '') {
+    window.$message?.warning('请先登录');
+    router.push('/login');
+  } else {
+    router.push('/console');
+  }
+};
 // 根据当前菜单名获取子菜单的组件
 const getDom = (item: any) => {
   console.log(item);

@@ -1,4 +1,4 @@
-import { version, ref, watchEffect, watch, getCurrentInstance, defineAsyncComponent, shallowRef, toRef, onServerPrefetch, defineComponent, h, inject, computed, unref, provide, shallowReactive, Suspense, nextTick, Fragment, Transition, useSSRContext, hasInjectionContext, isRef as isRef$1, createApp, effectScope, reactive, getCurrentScope, onErrorCaptured, createVNode, resolveDynamicComponent, mergeProps, isReadonly, Text, isShallow, isReactive, toRaw, toValue } from 'vue';
+import { version, ref, watchEffect, watch, getCurrentInstance, shallowRef, toRef, onServerPrefetch, isRef as isRef$1, defineAsyncComponent, defineComponent, h, inject, computed, unref, provide, shallowReactive, Suspense, nextTick, Fragment, Transition, useSSRContext, hasInjectionContext, toValue, reactive, mergeProps, withCtx, createVNode, createApp, effectScope, getCurrentScope, onErrorCaptured, resolveDynamicComponent, isReadonly, Text, isShallow, isReactive, toRaw } from 'vue';
 import vt from 'node:http';
 import Bs from 'node:https';
 import st from 'node:zlib';
@@ -10,9 +10,9 @@ import { isIP } from 'node:net';
 import { statSync, promises, createReadStream } from 'node:fs';
 import { basename } from 'node:path';
 import { b as baseURL } from '../routes/renderer.mjs';
-import { s as sanitizeStatusCode, c as createHooks, a as createError$1, t as toRouteMatcher, b as createRouter$1, e as getRequestHeaders, f as getRequestHeader, h as setCookie, i as getCookie, j as deleteCookie } from '../routes/api/index.mjs';
+import { a as getRequestHeader, s as sanitizeStatusCode, b as setCookie, c as getCookie, e as deleteCookie, f as createHooks, h as createError$1, i as getRequestHeaders, t as toRouteMatcher, j as createRouter$1 } from '../routes/api/index.mjs';
 import { CapoPlugin, getActiveHead } from 'unhead';
-import { RouterView, createMemoryHistory, createRouter, START_LOCATION, isNavigationFailure } from 'vue-router';
+import { useRoute as useRoute$1, RouterView, createMemoryHistory, createRouter, START_LOCATION, isNavigationFailure } from 'vue-router';
 import dayjs from 'dayjs';
 import updateLocale from 'dayjs/plugin/updateLocale.js';
 import relativeTime from 'dayjs/plugin/relativeTime.js';
@@ -2804,7 +2804,7 @@ const mr = Symbol.toStringTag, yi = n((i) => typeof i == "object" && typeof i.ap
       for (const [p, h2] of l2) u.append(p, h2);
       return u;
     }
-    const { toFormData: a2 } = await import('./multipart-parser-CVxbDHd0.mjs');
+    const { toFormData: a2 } = await import('./multipart-parser-CVQuD2TU.mjs');
     return a2(this.body, o2);
   }
   async blob() {
@@ -4296,6 +4296,7 @@ if (!globalThis.$fetch) {
     baseURL: baseURL()
   });
 }
+const appLayoutTransition = false;
 const appPageTransition = false;
 const appKeepalive = false;
 const nuxtLinkDefaults = { "componentName": "NuxtLink", "prefetch": true, "prefetchOn": { "visibility": true } };
@@ -4933,21 +4934,29 @@ async function getRouteRules(url) {
     return defu({}, ..._routeRulesMatcher.matchAll(url).reverse());
   }
 }
+const __nuxt_page_meta$1 = {
+  layout: "console"
+  // 使用 console 布局
+};
+const __nuxt_page_meta = {
+  layout: "console"
+  // 使用 console 布局
+};
 const _routes = [
   {
     name: "about___zh",
     path: "/about",
-    component: () => import('./index-DTtkKqd9.mjs')
+    component: () => import('./index-Dva1rD6T.mjs')
   },
   {
     name: "about___zh-TW",
     path: "/zh-TW/about",
-    component: () => import('./index-DTtkKqd9.mjs')
+    component: () => import('./index-Dva1rD6T.mjs')
   },
   {
     name: "about___en",
     path: "/en/about",
-    component: () => import('./index-DTtkKqd9.mjs')
+    component: () => import('./index-Dva1rD6T.mjs')
   },
   {
     name: "about-template-template1___zh",
@@ -4980,70 +4989,160 @@ const _routes = [
     component: () => import('./template2-BzSSkAJt.mjs')
   },
   {
+    name: "console-cloud-console___zh",
+    path: "/console/cloud-console",
+    meta: __nuxt_page_meta$1 || {},
+    component: () => import('./cloud-console-BGn08VN9.mjs')
+  },
+  {
+    name: "console-cloud-console___zh-TW",
+    path: "/zh-TW/console/cloud-console",
+    meta: __nuxt_page_meta$1 || {},
+    component: () => import('./cloud-console-BGn08VN9.mjs')
+  },
+  {
+    name: "console-cloud-console___en",
+    path: "/en/console/cloud-console",
+    meta: __nuxt_page_meta$1 || {},
+    component: () => import('./cloud-console-BGn08VN9.mjs')
+  },
+  {
+    name: "console-cloudConsole-template-template1___zh",
+    path: "/console/cloudConsole-template/template1",
+    component: () => import('./template1-BQwiWwq4.mjs')
+  },
+  {
+    name: "console-cloudConsole-template-template1___zh-TW",
+    path: "/zh-TW/console/cloudConsole-template/template1",
+    component: () => import('./template1-BQwiWwq4.mjs')
+  },
+  {
+    name: "console-cloudConsole-template-template1___en",
+    path: "/en/console/cloudConsole-template/template1",
+    component: () => import('./template1-BQwiWwq4.mjs')
+  },
+  {
+    name: "console-cloudConsole-template-template2___zh",
+    path: "/console/cloudConsole-template/template2",
+    component: () => import('./template2-DHQup2UE.mjs')
+  },
+  {
+    name: "console-cloudConsole-template-template2___zh-TW",
+    path: "/zh-TW/console/cloudConsole-template/template2",
+    component: () => import('./template2-DHQup2UE.mjs')
+  },
+  {
+    name: "console-cloudConsole-template-template2___en",
+    path: "/en/console/cloudConsole-template/template2",
+    component: () => import('./template2-DHQup2UE.mjs')
+  },
+  {
+    name: "console___zh",
+    path: "/console",
+    meta: __nuxt_page_meta || {},
+    component: () => import('./index-epAjHePA.mjs')
+  },
+  {
+    name: "console___zh-TW",
+    path: "/zh-TW/console",
+    meta: __nuxt_page_meta || {},
+    component: () => import('./index-epAjHePA.mjs')
+  },
+  {
+    name: "console___en",
+    path: "/en/console",
+    meta: __nuxt_page_meta || {},
+    component: () => import('./index-epAjHePA.mjs')
+  },
+  {
+    name: "console-template-template1___zh",
+    path: "/console/template/template1",
+    component: () => import('./template1-D3bZ994x.mjs')
+  },
+  {
+    name: "console-template-template1___zh-TW",
+    path: "/zh-TW/console/template/template1",
+    component: () => import('./template1-D3bZ994x.mjs')
+  },
+  {
+    name: "console-template-template1___en",
+    path: "/en/console/template/template1",
+    component: () => import('./template1-D3bZ994x.mjs')
+  },
+  {
+    name: "console-template-template2___zh",
+    path: "/console/template/template2",
+    component: () => import('./template2-C7nsE9lT.mjs')
+  },
+  {
+    name: "console-template-template2___zh-TW",
+    path: "/zh-TW/console/template/template2",
+    component: () => import('./template2-C7nsE9lT.mjs')
+  },
+  {
+    name: "console-template-template2___en",
+    path: "/en/console/template/template2",
+    component: () => import('./template2-C7nsE9lT.mjs')
+  },
+  {
     name: "index___zh",
     path: "/",
-    component: () => import('./index-CMQu1iZr.mjs')
+    component: () => import('./index--3mrCG8l.mjs')
   },
   {
     name: "index___zh-TW",
     path: "/zh-TW",
-    component: () => import('./index-CMQu1iZr.mjs')
+    component: () => import('./index--3mrCG8l.mjs')
   },
   {
     name: "index___en",
     path: "/en",
-    component: () => import('./index-CMQu1iZr.mjs')
+    component: () => import('./index--3mrCG8l.mjs')
   },
   {
     name: "index-template-template1-module-banner___zh",
     path: "//template/template1-module/banner",
-    component: () => import('./banner-BBgks3BC.mjs').then(function(n2) {
-      return n2.c;
-    })
+    component: () => import('./banner-F2nc5ME9.mjs')
   },
   {
     name: "index-template-template1-module-banner___zh-TW",
     path: "/zh-TW//template/template1-module/banner",
-    component: () => import('./banner-BBgks3BC.mjs').then(function(n2) {
-      return n2.c;
-    })
+    component: () => import('./banner-F2nc5ME9.mjs')
   },
   {
     name: "index-template-template1-module-banner___en",
     path: "/en//template/template1-module/banner",
-    component: () => import('./banner-BBgks3BC.mjs').then(function(n2) {
-      return n2.c;
-    })
+    component: () => import('./banner-F2nc5ME9.mjs')
   },
   {
     name: "index-template-template1-module-content___zh",
     path: "//template/template1-module/content",
-    component: () => import('./content-Cy_ByIXc.mjs')
+    component: () => import('./content-CIlEMaNY.mjs')
   },
   {
     name: "index-template-template1-module-content___zh-TW",
     path: "/zh-TW//template/template1-module/content",
-    component: () => import('./content-Cy_ByIXc.mjs')
+    component: () => import('./content-CIlEMaNY.mjs')
   },
   {
     name: "index-template-template1-module-content___en",
     path: "/en//template/template1-module/content",
-    component: () => import('./content-Cy_ByIXc.mjs')
+    component: () => import('./content-CIlEMaNY.mjs')
   },
   {
     name: "index-template-template1___zh",
     path: "//template/template1",
-    component: () => import('./template1-62Rdxx1f.mjs')
+    component: () => import('./template1-DMRps2uq.mjs')
   },
   {
     name: "index-template-template1___zh-TW",
     path: "/zh-TW//template/template1",
-    component: () => import('./template1-62Rdxx1f.mjs')
+    component: () => import('./template1-DMRps2uq.mjs')
   },
   {
     name: "index-template-template1___en",
     path: "/en//template/template1",
-    component: () => import('./template1-62Rdxx1f.mjs')
+    component: () => import('./template1-DMRps2uq.mjs')
   },
   {
     name: "index-template-template2___zh",
@@ -5061,19 +5160,154 @@ const _routes = [
     component: () => import('./template2-Cp0t47JX.mjs')
   },
   {
+    name: "login___zh",
+    path: "/login",
+    component: () => import('./index-vTDJu_SL.mjs')
+  },
+  {
+    name: "login___zh-TW",
+    path: "/zh-TW/login",
+    component: () => import('./index-vTDJu_SL.mjs')
+  },
+  {
+    name: "login___en",
+    path: "/en/login",
+    component: () => import('./index-vTDJu_SL.mjs')
+  },
+  {
+    name: "login-template-template1-module-left-brand___zh",
+    path: "/login/template/template1-module/left-brand",
+    component: () => import('./left-brand-D7S1_l_m.mjs')
+  },
+  {
+    name: "login-template-template1-module-left-brand___zh-TW",
+    path: "/zh-TW/login/template/template1-module/left-brand",
+    component: () => import('./left-brand-D7S1_l_m.mjs')
+  },
+  {
+    name: "login-template-template1-module-left-brand___en",
+    path: "/en/login/template/template1-module/left-brand",
+    component: () => import('./left-brand-D7S1_l_m.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-get-pnone-code-dialog___zh",
+    path: "/login/template/template1-module/login-form-module/get-pnone-code-dialog",
+    component: () => import('./get-pnone-code-dialog-w01PaStY.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-get-pnone-code-dialog___zh-TW",
+    path: "/zh-TW/login/template/template1-module/login-form-module/get-pnone-code-dialog",
+    component: () => import('./get-pnone-code-dialog-w01PaStY.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-get-pnone-code-dialog___en",
+    path: "/en/login/template/template1-module/login-form-module/get-pnone-code-dialog",
+    component: () => import('./get-pnone-code-dialog-w01PaStY.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-login-by-phone___zh",
+    path: "/login/template/template1-module/login-form-module/login-by-phone",
+    component: () => import('./login-by-phone-CoIHjV6Z.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-login-by-phone___zh-TW",
+    path: "/zh-TW/login/template/template1-module/login-form-module/login-by-phone",
+    component: () => import('./login-by-phone-CoIHjV6Z.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-login-by-phone___en",
+    path: "/en/login/template/template1-module/login-form-module/login-by-phone",
+    component: () => import('./login-by-phone-CoIHjV6Z.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-login-by-pwd___zh",
+    path: "/login/template/template1-module/login-form-module/login-by-pwd",
+    component: () => import('./login-by-pwd-BaBhHq4G.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-login-by-pwd___zh-TW",
+    path: "/zh-TW/login/template/template1-module/login-form-module/login-by-pwd",
+    component: () => import('./login-by-pwd-BaBhHq4G.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-login-by-pwd___en",
+    path: "/en/login/template/template1-module/login-form-module/login-by-pwd",
+    component: () => import('./login-by-pwd-BaBhHq4G.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-login-by-wx___zh",
+    path: "/login/template/template1-module/login-form-module/login-by-wx",
+    component: () => import('./login-by-wx-B9XDWM-e.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-login-by-wx___zh-TW",
+    path: "/zh-TW/login/template/template1-module/login-form-module/login-by-wx",
+    component: () => import('./login-by-wx-B9XDWM-e.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form-module-login-by-wx___en",
+    path: "/en/login/template/template1-module/login-form-module/login-by-wx",
+    component: () => import('./login-by-wx-B9XDWM-e.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form___zh",
+    path: "/login/template/template1-module/login-form",
+    component: () => import('./login-form-CHqUj7Op.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form___zh-TW",
+    path: "/zh-TW/login/template/template1-module/login-form",
+    component: () => import('./login-form-CHqUj7Op.mjs')
+  },
+  {
+    name: "login-template-template1-module-login-form___en",
+    path: "/en/login/template/template1-module/login-form",
+    component: () => import('./login-form-CHqUj7Op.mjs')
+  },
+  {
+    name: "login-template-template1___zh",
+    path: "/login/template/template1",
+    component: () => import('./template1-DwjFg0aH.mjs')
+  },
+  {
+    name: "login-template-template1___zh-TW",
+    path: "/zh-TW/login/template/template1",
+    component: () => import('./template1-DwjFg0aH.mjs')
+  },
+  {
+    name: "login-template-template1___en",
+    path: "/en/login/template/template1",
+    component: () => import('./template1-DwjFg0aH.mjs')
+  },
+  {
+    name: "login-template-template2___zh",
+    path: "/login/template/template2",
+    component: () => import('./template2-CGihejBA.mjs')
+  },
+  {
+    name: "login-template-template2___zh-TW",
+    path: "/zh-TW/login/template/template2",
+    component: () => import('./template2-CGihejBA.mjs')
+  },
+  {
+    name: "login-template-template2___en",
+    path: "/en/login/template/template2",
+    component: () => import('./template2-CGihejBA.mjs')
+  },
+  {
     name: "partnerships___zh",
     path: "/partnerships",
-    component: () => import('./index-C1YkLNg8.mjs')
+    component: () => import('./index-C90Afwoh.mjs')
   },
   {
     name: "partnerships___zh-TW",
     path: "/zh-TW/partnerships",
-    component: () => import('./index-C1YkLNg8.mjs')
+    component: () => import('./index-C90Afwoh.mjs')
   },
   {
     name: "partnerships___en",
     path: "/en/partnerships",
-    component: () => import('./index-C1YkLNg8.mjs')
+    component: () => import('./index-C90Afwoh.mjs')
   },
   {
     name: "partnerships-template-template1___zh",
@@ -5108,32 +5342,32 @@ const _routes = [
   {
     name: "products-index copy___zh",
     path: "/products/index%20copy",
-    component: () => import('./index copy-BP8ubGgo.mjs')
+    component: () => import('./index copy-kfZG79J_.mjs')
   },
   {
     name: "products-index copy___zh-TW",
     path: "/zh-TW/products/index%20copy",
-    component: () => import('./index copy-BP8ubGgo.mjs')
+    component: () => import('./index copy-kfZG79J_.mjs')
   },
   {
     name: "products-index copy___en",
     path: "/en/products/index%20copy",
-    component: () => import('./index copy-BP8ubGgo.mjs')
+    component: () => import('./index copy-kfZG79J_.mjs')
   },
   {
     name: "products___zh",
     path: "/products",
-    component: () => import('./index-DUADp5N3.mjs')
+    component: () => import('./index-cTEF0q8y.mjs')
   },
   {
     name: "products___zh-TW",
     path: "/zh-TW/products",
-    component: () => import('./index-DUADp5N3.mjs')
+    component: () => import('./index-cTEF0q8y.mjs')
   },
   {
     name: "products___en",
     path: "/en/products",
-    component: () => import('./index-DUADp5N3.mjs')
+    component: () => import('./index-cTEF0q8y.mjs')
   },
   {
     name: "products-template-template1___zh",
@@ -5168,17 +5402,17 @@ const _routes = [
   {
     name: "server___zh",
     path: "/server",
-    component: () => import('./index-DgiZAxca.mjs')
+    component: () => import('./index-BwzM2RKU.mjs')
   },
   {
     name: "server___zh-TW",
     path: "/zh-TW/server",
-    component: () => import('./index-DgiZAxca.mjs')
+    component: () => import('./index-BwzM2RKU.mjs')
   },
   {
     name: "server___en",
     path: "/en/server",
-    component: () => import('./index-DgiZAxca.mjs')
+    component: () => import('./index-BwzM2RKU.mjs')
   },
   {
     name: "server-template-template1___zh",
@@ -5213,17 +5447,17 @@ const _routes = [
   {
     name: "services___zh",
     path: "/services",
-    component: () => import('./index-EtV9Pl2R.mjs')
+    component: () => import('./index-BxAYOvwq.mjs')
   },
   {
     name: "services___zh-TW",
     path: "/zh-TW/services",
-    component: () => import('./index-EtV9Pl2R.mjs')
+    component: () => import('./index-BxAYOvwq.mjs')
   },
   {
     name: "services___en",
     path: "/en/services",
-    component: () => import('./index-EtV9Pl2R.mjs')
+    component: () => import('./index-BxAYOvwq.mjs')
   },
   {
     name: "services-template-template1___zh",
@@ -5258,17 +5492,17 @@ const _routes = [
   {
     name: "solutions___zh",
     path: "/solutions",
-    component: () => import('./index-DSTgHrR-.mjs')
+    component: () => import('./index-C5ixfyd9.mjs')
   },
   {
     name: "solutions___zh-TW",
     path: "/zh-TW/solutions",
-    component: () => import('./index-DSTgHrR-.mjs')
+    component: () => import('./index-C5ixfyd9.mjs')
   },
   {
     name: "solutions___en",
     path: "/en/solutions",
-    component: () => import('./index-DSTgHrR-.mjs')
+    component: () => import('./index-C5ixfyd9.mjs')
   },
   {
     name: "solutions-template-template1___zh",
@@ -5994,518 +6228,6 @@ const validate = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
     }
   });
 });
-const auth_45global = /* @__PURE__ */ defineNuxtRouteMiddleware((to, from) => {
-});
-const manifest_45route_45rule = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
-  {
-    return;
-  }
-});
-const globalMiddleware = [
-  validate,
-  auth_45global,
-  manifest_45route_45rule
-];
-const namedMiddleware = {
-  i18n: () => import('./i18n-BsRai_Np.mjs')
-};
-const plugin = /* @__PURE__ */ defineNuxtPlugin({
-  name: "nuxt:router",
-  enforce: "pre",
-  async setup(nuxtApp) {
-    var _a2, _b2, _c;
-    let __temp, __restore;
-    let routerBase = (/* @__PURE__ */ useRuntimeConfig()).app.baseURL;
-    if (routerOptions.hashMode && !routerBase.includes("#")) {
-      routerBase += "#";
-    }
-    const history = ((_a2 = routerOptions.history) == null ? void 0 : _a2.call(routerOptions, routerBase)) ?? createMemoryHistory(routerBase);
-    const routes = routerOptions.routes ? ([__temp, __restore] = executeAsync(() => routerOptions.routes(_routes)), __temp = await __temp, __restore(), __temp) ?? _routes : _routes;
-    let startPosition;
-    const router = createRouter({
-      ...routerOptions,
-      scrollBehavior: (to, from, savedPosition) => {
-        if (from === START_LOCATION) {
-          startPosition = savedPosition;
-          return;
-        }
-        if (routerOptions.scrollBehavior) {
-          router.options.scrollBehavior = routerOptions.scrollBehavior;
-          if ("scrollRestoration" in (void 0).history) {
-            const unsub = router.beforeEach(() => {
-              unsub();
-              (void 0).history.scrollRestoration = "manual";
-            });
-          }
-          return routerOptions.scrollBehavior(to, START_LOCATION, startPosition || savedPosition);
-        }
-      },
-      history,
-      routes
-    });
-    nuxtApp.vueApp.use(router);
-    const previousRoute = shallowRef(router.currentRoute.value);
-    router.afterEach((_to, from) => {
-      previousRoute.value = from;
-    });
-    Object.defineProperty(nuxtApp.vueApp.config.globalProperties, "previousRoute", {
-      get: () => previousRoute.value
-    });
-    const initialURL = nuxtApp.ssrContext.url;
-    const _route = shallowRef(router.currentRoute.value);
-    const syncCurrentRoute = () => {
-      _route.value = router.currentRoute.value;
-    };
-    nuxtApp.hook("page:finish", syncCurrentRoute);
-    router.afterEach((to, from) => {
-      var _a3, _b3, _c2, _d;
-      if (((_b3 = (_a3 = to.matched[0]) == null ? void 0 : _a3.components) == null ? void 0 : _b3.default) === ((_d = (_c2 = from.matched[0]) == null ? void 0 : _c2.components) == null ? void 0 : _d.default)) {
-        syncCurrentRoute();
-      }
-    });
-    const route = {};
-    for (const key in _route.value) {
-      Object.defineProperty(route, key, {
-        get: () => _route.value[key],
-        enumerable: true
-      });
-    }
-    nuxtApp._route = shallowReactive(route);
-    nuxtApp._middleware = nuxtApp._middleware || {
-      global: [],
-      named: {}
-    };
-    useError();
-    if (!((_b2 = nuxtApp.ssrContext) == null ? void 0 : _b2.islandContext)) {
-      router.afterEach(async (to, _from, failure) => {
-        delete nuxtApp._processingMiddleware;
-        if (failure) {
-          await nuxtApp.callHook("page:loading:end");
-        }
-        if ((failure == null ? void 0 : failure.type) === 4) {
-          return;
-        }
-        if (to.matched.length === 0) {
-          await nuxtApp.runWithContext(() => showError(createError$1({
-            statusCode: 404,
-            fatal: false,
-            statusMessage: `Page not found: ${to.fullPath}`,
-            data: {
-              path: to.fullPath
-            }
-          })));
-        } else if (to.redirectedFrom && to.fullPath !== initialURL) {
-          await nuxtApp.runWithContext(() => navigateTo(to.fullPath || "/"));
-        }
-      });
-    }
-    try {
-      if (true) {
-        ;
-        [__temp, __restore] = executeAsync(() => router.push(initialURL)), await __temp, __restore();
-        ;
-      }
-      ;
-      [__temp, __restore] = executeAsync(() => router.isReady()), await __temp, __restore();
-      ;
-    } catch (error2) {
-      [__temp, __restore] = executeAsync(() => nuxtApp.runWithContext(() => showError(error2))), await __temp, __restore();
-    }
-    const resolvedInitialRoute = router.currentRoute.value;
-    syncCurrentRoute();
-    if ((_c = nuxtApp.ssrContext) == null ? void 0 : _c.islandContext) {
-      return { provide: { router } };
-    }
-    const initialLayout = nuxtApp.payload.state._layout;
-    router.beforeEach(async (to, from) => {
-      var _a3, _b3;
-      await nuxtApp.callHook("page:loading:start");
-      to.meta = reactive(to.meta);
-      if (nuxtApp.isHydrating && initialLayout && !isReadonly(to.meta.layout)) {
-        to.meta.layout = initialLayout;
-      }
-      nuxtApp._processingMiddleware = true;
-      if (!((_a3 = nuxtApp.ssrContext) == null ? void 0 : _a3.islandContext)) {
-        const middlewareEntries = /* @__PURE__ */ new Set([...globalMiddleware, ...nuxtApp._middleware.global]);
-        for (const component of to.matched) {
-          const componentMiddleware = component.meta.middleware;
-          if (!componentMiddleware) {
-            continue;
-          }
-          for (const entry2 of toArray(componentMiddleware)) {
-            middlewareEntries.add(entry2);
-          }
-        }
-        {
-          const routeRules = await nuxtApp.runWithContext(() => getRouteRules(to.path));
-          if (routeRules.appMiddleware) {
-            for (const key in routeRules.appMiddleware) {
-              if (routeRules.appMiddleware[key]) {
-                middlewareEntries.add(key);
-              } else {
-                middlewareEntries.delete(key);
-              }
-            }
-          }
-        }
-        for (const entry2 of middlewareEntries) {
-          const middleware = typeof entry2 === "string" ? nuxtApp._middleware.named[entry2] || await ((_b3 = namedMiddleware[entry2]) == null ? void 0 : _b3.call(namedMiddleware).then((r) => r.default || r)) : entry2;
-          if (!middleware) {
-            throw new Error(`Unknown route middleware: '${entry2}'.`);
-          }
-          const result = await nuxtApp.runWithContext(() => middleware(to, from));
-          {
-            if (result === false || result instanceof Error) {
-              const error2 = result || createError$1({
-                statusCode: 404,
-                statusMessage: `Page Not Found: ${initialURL}`
-              });
-              await nuxtApp.runWithContext(() => showError(error2));
-              return false;
-            }
-          }
-          if (result === true) {
-            continue;
-          }
-          if (result || result === false) {
-            return result;
-          }
-        }
-      }
-    });
-    router.onError(async () => {
-      delete nuxtApp._processingMiddleware;
-      await nuxtApp.callHook("page:loading:end");
-    });
-    nuxtApp.hooks.hookOnce("app:created", async () => {
-      try {
-        if ("name" in resolvedInitialRoute) {
-          resolvedInitialRoute.name = void 0;
-        }
-        await router.replace({
-          ...resolvedInitialRoute,
-          force: true
-        });
-        router.options.scrollBehavior = routerOptions.scrollBehavior;
-      } catch (error2) {
-        await nuxtApp.runWithContext(() => showError(error2));
-      }
-    });
-    return { provide: { router } };
-  }
-});
-function definePayloadReducer(name, reduce) {
-  {
-    useNuxtApp().ssrContext._payloadReducers[name] = reduce;
-  }
-}
-const reducers = [
-  ["NuxtError", (data) => isNuxtError(data) && data.toJSON()],
-  ["EmptyShallowRef", (data) => isRef$1(data) && isShallow(data) && !data.value && (typeof data.value === "bigint" ? "0n" : JSON.stringify(data.value) || "_")],
-  ["EmptyRef", (data) => isRef$1(data) && !data.value && (typeof data.value === "bigint" ? "0n" : JSON.stringify(data.value) || "_")],
-  ["ShallowRef", (data) => isRef$1(data) && isShallow(data) && data.value],
-  ["ShallowReactive", (data) => isReactive(data) && isShallow(data) && toRaw(data)],
-  ["Ref", (data) => isRef$1(data) && data.value],
-  ["Reactive", (data) => isReactive(data) && toRaw(data)]
-];
-const revive_payload_server_9f7SSENMhM = /* @__PURE__ */ defineNuxtPlugin({
-  name: "nuxt:revive-payload:server",
-  setup() {
-    for (const [reducer, fn] of reducers) {
-      definePayloadReducer(reducer, fn);
-    }
-  }
-});
-const LazyIcon = defineAsyncComponent(() => import('./index-zfeT4PDb.mjs').then((r) => r["default"] || r.default || r));
-const lazyGlobalComponents = [
-  ["Icon", LazyIcon]
-];
-const components_plugin_KR1HBZs4kY = /* @__PURE__ */ defineNuxtPlugin({
-  name: "nuxt:global-components",
-  setup(nuxtApp) {
-    for (const [name, component] of lazyGlobalComponents) {
-      nuxtApp.vueApp.component(name, component);
-      nuxtApp.vueApp.component("Lazy" + name, component);
-    }
-  }
-});
-const REGEX_CRAWLER = new RegExp(/Googlebot\/|Googlebot-Mobile|Googlebot-Image|Googlebot-News|Googlebot-Video|AdsBot-Google([^-]|$)|AdsBot-Google-Mobile|Feedfetcher-Google|Mediapartners-Google|Mediapartners \(Googlebot\)|APIs-Google|Google-InspectionTool|Storebot-Google|GoogleOther|bingbot|Slurp|[wW]get|LinkedInBot|Python-urllib|python-requests|aiohttp|httpx|libwww-perl|httpunit|Nutch|Go-http-client|phpcrawl|msnbot|jyxobot|FAST-WebCrawler|FAST Enterprise Crawler|BIGLOTRON|Teoma|convera|seekbot|Gigabot|Gigablast|exabot|ia_archiver|GingerCrawler|webmon |HTTrack|grub\.org|UsineNouvelleCrawler|antibot|netresearchserver|speedy|fluffy|findlink|msrbot|panscient|yacybot|AISearchBot|ips-agent|tagoobot|MJ12bot|woriobot|yanga|buzzbot|mlbot|yandex\.com\/bots|purebot|Linguee Bot|CyberPatrol|voilabot|Baiduspider|citeseerxbot|spbot|twengabot|postrank|Turnitin|scribdbot|page2rss|sitebot|linkdex|Adidxbot|ezooms|dotbot|Mail\.RU_Bot|discobot|heritrix|findthatfile|europarchive\.org|NerdByNature\.Bot|(sistrix|SISTRIX) [cC]rawler|Ahrefs(Bot|SiteAudit)|fuelbot|CrunchBot|IndeedBot|mappydata|woobot|ZoominfoBot|PrivacyAwareBot|Multiviewbot|SWIMGBot|Grobbot|eright|Apercite|semanticbot|Aboundex|domaincrawler|wbsearchbot|summify|CCBot|edisterbot|SeznamBot|ec2linkfinder|gslfbot|aiHitBot|intelium_bot|facebookexternalhit|Yeti|RetrevoPageAnalyzer|lb-spider|Sogou|lssbot|careerbot|wotbox|wocbot|ichiro|DuckDuckBot|lssrocketcrawler|drupact|webcompanycrawler|acoonbot|openindexspider|gnam gnam spider|web-archive-net\.com\.bot|backlinkcrawler|coccoc|integromedb|content crawler spider|toplistbot|it2media-domain-crawler|ip-web-crawler\.com|siteexplorer\.info|elisabot|proximic|changedetection|arabot|WeSEE:Search|niki-bot|CrystalSemanticsBot|rogerbot|360Spider|psbot|InterfaxScanBot|CC Metadata Scaper|g00g1e\.net|GrapeshotCrawler|urlappendbot|brainobot|fr-crawler|binlar|SimpleCrawler|Twitterbot|cXensebot|smtbot|bnf\.fr_bot|A6-Indexer|ADmantX|Facebot|OrangeBot\/|memorybot|AdvBot|MegaIndex|SemanticScholarBot|ltx71|nerdybot|xovibot|BUbiNG|Qwantify|archive\.org_bot|Applebot|TweetmemeBot|crawler4j|findxbot|S[eE][mM]rushBot|yoozBot|lipperhey|Y!J|Domain Re-Animator Bot|AddThis|Screaming Frog SEO Spider|MetaURI|Scrapy|Livelap[bB]ot|OpenHoseBot|CapsuleChecker|collection@infegy\.com|IstellaBot|DeuSu\/|betaBot|Cliqzbot\/|MojeekBot\/|netEstate NE Crawler|SafeSearch microdata crawler|Gluten Free Crawler\/|Sonic|Sysomos|Trove|deadlinkchecker|Slack-ImgProxy|Embedly|RankActiveLinkBot|iskanie|SafeDNSBot|SkypeUriPreview|Veoozbot|Slackbot|redditbot|datagnionbot|Google-Adwords-Instant|adbeat_bot|WhatsApp|contxbot|pinterest\.com\/bot|electricmonk|GarlikCrawler|BingPreview\/|vebidoobot|FemtosearchBot|Yahoo Link Preview|MetaJobBot|DomainStatsBot|mindUpBot|Daum\/|Jugendschutzprogramm-Crawler|Xenu Link Sleuth|Pcore-HTTP|moatbot|KosmioBot|[pP]ingdom|AppInsights|PhantomJS|Gowikibot|PiplBot|Discordbot|TelegramBot|Jetslide|newsharecounts|James BOT|Bark[rR]owler|TinEye|SocialRankIOBot|trendictionbot|Ocarinabot|epicbot|Primalbot|DuckDuckGo-Favicons-Bot|GnowitNewsbot|Leikibot|LinkArchiver|YaK\/|PaperLiBot|Digg Deeper|dcrawl|Snacktory|AndersPinkBot|Fyrebot|EveryoneSocialBot|Mediatoolkitbot|Luminator-robots|ExtLinksBot|SurveyBot|NING\/|okhttp|Nuzzel|omgili|PocketParser|YisouSpider|um-LN|ToutiaoSpider|MuckRack|Jamie's Spider|AHC\/|NetcraftSurveyAgent|Laserlikebot|^Apache-HttpClient|AppEngine-Google|Jetty|Upflow|Thinklab|Traackr\.com|Twurly|Mastodon|http_get|DnyzBot|botify|007ac9 Crawler|BehloolBot|BrandVerity|check_http|BDCbot|ZumBot|EZID|ICC-Crawler|ArchiveBot|^LCC |filterdb\.iss\.net\/crawler|BLP_bbot|BomboraBot|Buck\/|Companybook-Crawler|Genieo|magpie-crawler|MeltwaterNews|Moreover|newspaper\/|ScoutJet|(^| )sentry\/|StorygizeBot|UptimeRobot|OutclicksBot|seoscanners|Hatena|Google Web Preview|MauiBot|AlphaBot|SBL-BOT|IAS crawler|adscanner|Netvibes|acapbot|Baidu-YunGuanCe|bitlybot|blogmuraBot|Bot\.AraTurka\.com|bot-pge\.chlooe\.com|BoxcarBot|BTWebClient|ContextAd Bot|Digincore bot|Disqus|Feedly|Fetch\/|Fever|Flamingo_SearchEngine|FlipboardProxy|g2reader-bot|G2 Web Services|imrbot|K7MLWCBot|Kemvibot|Landau-Media-Spider|linkapediabot|vkShare|Siteimprove\.com|BLEXBot\/|DareBoost|ZuperlistBot\/|Miniflux\/|Feedspot|Diffbot\/|SEOkicks|tracemyfile|Nimbostratus-Bot|zgrab|PR-CY\.RU|AdsTxtCrawler|Datafeedwatch|Zabbix|TangibleeBot|google-xrawler|axios|Amazon CloudFront|Pulsepoint|CloudFlare-AlwaysOnline|Google-Structured-Data-Testing-Tool|WordupInfoSearch|WebDataStats|HttpUrlConnection|ZoomBot|VelenPublicWebCrawler|MoodleBot|jpg-newsbot|outbrain|W3C_Validator|Validator\.nu|W3C-checklink|W3C-mobileOK|W3C_I18n-Checker|FeedValidator|W3C_CSS_Validator|W3C_Unicorn|Google-PhysicalWeb|Blackboard|ICBot\/|BazQux|Twingly|Rivva|Experibot|awesomecrawler|Dataprovider\.com|GroupHigh\/|theoldreader\.com|AnyEvent|Uptimebot\.org|Nmap Scripting Engine|2ip\.ru|Clickagy|Caliperbot|MBCrawler|online-webceo-bot|B2B Bot|AddSearchBot|Google Favicon|HubSpot|Chrome-Lighthouse|HeadlessChrome|CheckMarkNetwork\/|www\.uptime\.com|Streamline3Bot\/|serpstatbot\/|MixnodeCache\/|^curl|SimpleScraper|RSSingBot|Jooblebot|fedoraplanet|Friendica|NextCloud|Tiny Tiny RSS|RegionStuttgartBot|Bytespider|Datanyze|Google-Site-Verification|TrendsmapResolver|tweetedtimes|NTENTbot|Gwene|SimplePie|SearchAtlas|Superfeedr|feedbot|UT-Dorkbot|Amazonbot|SerendeputyBot|Eyeotabot|officestorebot|Neticle Crawler|SurdotlyBot|LinkisBot|AwarioSmartBot|AwarioRssBot|RyteBot|FreeWebMonitoring SiteChecker|AspiegelBot|NAVER Blog Rssbot|zenback bot|SentiBot|Domains Project\/|Pandalytics|VKRobot|bidswitchbot|tigerbot|NIXStatsbot|Atom Feed Robot|[Cc]urebot|PagePeeker\/|Vigil\/|rssbot\/|startmebot\/|JobboerseBot|seewithkids|NINJA bot|Cutbot|BublupBot|BrandONbot|RidderBot|Taboolabot|Dubbotbot|FindITAnswersbot|infoobot|Refindbot|BlogTraffic\/\d\.\d+ Feed-Fetcher|SeobilityBot|Cincraw|Dragonbot|VoluumDSP-content-bot|FreshRSS|BitBot|^PHP-Curl-Class|Google-Certificates-Bridge|centurybot|Viber|e\.ventures Investment Crawler|evc-batch|PetalBot|virustotal|(^| )PTST\/|minicrawler|Cookiebot|trovitBot|seostar\.co|IonCrawl|Uptime-Kuma|Seekport|FreshpingBot|Feedbin|CriteoBot|Snap URL Preview Service|Better Uptime Bot|RuxitSynthetic|Google-Read-Aloud|Valve\/Steam|OdklBot\/|GPTBot|ChatGPT-User|YandexRenderResourcesBot\/|LightspeedSystemsCrawler|ev-crawler\/|BitSightBot\/|woorankreview\/|Google-Safety|AwarioBot|DataForSeoBot|Linespider|WellKnownBot|A Patent Crawler|StractBot|search\.marginalia\.nu|YouBot|Nicecrawler|Neevabot|BrightEdge Crawler|SiteCheckerBotCrawler|TombaPublicWebCrawler|CrawlyProjectCrawler|KomodiaBot|KStandBot|CISPA Webcrawler|MTRobot|hyscore\.io|AlexandriaOrgBot|2ip bot|Yellowbrandprotectionbot|SEOlizer|vuhuvBot|INETDEX-BOT|Synapse|t3versionsBot|deepnoc|Cocolyzebot|hypestat|ReverseEngineeringBot|sempi\.tech|Iframely|MetaInspector|node-fetch|lkxscan|python-opengraph|OpenGraphCheck|developers\.google\.com\/\+\/web\/snippet|SenutoBot|MaCoCu|NewsBlur|inoreader|NetSystemsResearch|PageThing|WordPress\/|PhxBot|ImagesiftBot|Expanse|InternetMeasurement|^BW\/|GeedoBot|Audisto Crawler|PerplexityBot\/|[cC]laude[bB]ot|Monsidobot|GroupMeBot|Vercelbot|vercel-screenshot/);
-const REGEX_MOBILE1 = /(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|FBAN|FBAV|fennec|hiptop|iemobile|ip(hone|od)|Instagram|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino/i;
-const REGEX_MOBILE2 = /1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i;
-const REGEX_MOBILE_OR_TABLET1 = /(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|FBAN|FBAV|fennec|hiptop|iemobile|ip(hone|od)|Instagram|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino|android|ipad|playbook|silk/i;
-const REGEX_MOBILE_OR_TABLET2 = /1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i;
-function isMobile(userAgent) {
-  return REGEX_MOBILE1.test(userAgent) || REGEX_MOBILE2.test(userAgent.slice(0, 4));
-}
-function isMobileOrTablet(userAgent) {
-  return REGEX_MOBILE_OR_TABLET1.test(userAgent) || REGEX_MOBILE_OR_TABLET2.test(userAgent.slice(0, 4));
-}
-function isIos(userAgent) {
-  return /iPad|iPhone|iPod/.test(userAgent);
-}
-function isAndroid(userAgent) {
-  return /android/i.test(userAgent);
-}
-function isWindows(userAgent) {
-  return /Windows/.test(userAgent);
-}
-function isMacOS(userAgent) {
-  return /Mac OS X/.test(userAgent);
-}
-const browsers = [
-  { name: "Samsung", regex: /SamsungBrowser/i },
-  { name: "Edge", regex: /edg(?:[ea]|ios)?\//i },
-  { name: "Firefox", regex: /firefox|iceweasel|fxios/i },
-  { name: "Chrome", regex: /chrome|crios|crmo/i },
-  { name: "Safari", regex: /safari|applewebkit/i }
-];
-function getBrowserName(userAgent) {
-  for (const browser of browsers) {
-    if (browser.regex.test(userAgent)) {
-      return browser.name;
-    }
-  }
-  return "";
-}
-function generateFlags(userAgent, headers = {}) {
-  let mobile = false;
-  let mobileOrTablet = false;
-  let ios = false;
-  let android = false;
-  if (userAgent === "Amazon CloudFront") {
-    if (headers["cloudfront-is-mobile-viewer"] === "true") {
-      mobile = true;
-      mobileOrTablet = true;
-    }
-    if (headers["cloudfront-is-tablet-viewer"] === "true") {
-      mobile = false;
-      mobileOrTablet = true;
-    }
-    if (headers["cloudfront-is-desktop-viewer"] === "true") {
-      mobile = false;
-      mobileOrTablet = false;
-    }
-    if (headers["cloudfront-is-ios-viewer"] === "true") {
-      ios = true;
-    }
-    if (headers["cloudfront-is-android-viewer"] === "true") {
-      android = true;
-    }
-  } else if (headers && headers["cf-device-type"]) {
-    switch (headers["cf-device-type"]) {
-      case "mobile":
-        mobile = true;
-        mobileOrTablet = true;
-        break;
-      case "tablet":
-        mobile = false;
-        mobileOrTablet = true;
-        break;
-      case "desktop":
-        mobile = false;
-        mobileOrTablet = false;
-        break;
-    }
-  } else {
-    mobile = isMobile(userAgent);
-    mobileOrTablet = isMobileOrTablet(userAgent);
-    ios = isIos(userAgent);
-    android = isAndroid(userAgent);
-  }
-  const windows = isWindows(userAgent);
-  const macOS = isMacOS(userAgent);
-  const browserName = getBrowserName(userAgent);
-  const isSafari = browserName === "Safari";
-  const isFirefox = browserName === "Firefox";
-  const isEdge = browserName === "Edge";
-  const isChrome = browserName === "Chrome";
-  const isSamsung = browserName === "Samsung";
-  const isCrawler = REGEX_CRAWLER.test(userAgent);
-  return {
-    userAgent,
-    isMobile: mobile,
-    isMobileOrTablet: mobileOrTablet,
-    isTablet: !mobile && mobileOrTablet,
-    isDesktop: !mobileOrTablet,
-    isIos: ios,
-    isAndroid: android,
-    isWindows: windows,
-    isMacOS: macOS,
-    isApple: macOS || ios,
-    isDesktopOrTablet: !mobile,
-    isSafari,
-    isFirefox,
-    isEdge,
-    isChrome,
-    isSamsung,
-    isCrawler
-  };
-}
-function useRequestEvent(nuxtApp = useNuxtApp()) {
-  var _a2;
-  return (_a2 = nuxtApp.ssrContext) == null ? void 0 : _a2.event;
-}
-function useRequestHeaders(include) {
-  const event = useRequestEvent();
-  const _headers = event ? getRequestHeaders(event) : {};
-  if (!include || !event) {
-    return _headers;
-  }
-  const headers = /* @__PURE__ */ Object.create(null);
-  for (const _key of include) {
-    const key = _key.toLowerCase();
-    const header = _headers[key];
-    if (header) {
-      headers[key] = header;
-    }
-  }
-  return headers;
-}
-function useRequestFetch() {
-  var _a2;
-  return ((_a2 = useRequestEvent()) == null ? void 0 : _a2.$fetch) || globalThis.$fetch;
-}
-const plugin_wy0B721ODc = /* @__PURE__ */ defineNuxtPlugin(() => {
-  const runtimeConfig = /* @__PURE__ */ useRuntimeConfig();
-  const defaultUserAgent = runtimeConfig.public.device.defaultUserAgent;
-  let flags;
-  {
-    const headers = useRequestHeaders();
-    const userAgent = headers["user-agent"] || defaultUserAgent;
-    flags = reactive(generateFlags(userAgent, headers));
-  }
-  return {
-    provide: {
-      device: flags
-    }
-  };
-});
-/*!
-  * shared v10.0.5
-  * (c) 2024 kazuya kawaguchi
-  * Released under the MIT License.
-  */
-const inBrowser = false;
-const makeSymbol = (name, shareable = false) => !shareable ? Symbol(name) : Symbol.for(name);
-const generateFormatCacheKey = (locale, key, source) => friendlyJSONstringify({ l: locale, k: key, s: source });
-const friendlyJSONstringify = (json) => JSON.stringify(json).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029").replace(/\u0027/g, "\\u0027");
-const isNumber$1 = (val) => typeof val === "number" && isFinite(val);
-const isDate = (val) => toTypeString(val) === "[object Date]";
-const isRegExp = (val) => toTypeString(val) === "[object RegExp]";
-const isEmptyObject = (val) => isPlainObject(val) && Object.keys(val).length === 0;
-const assign = Object.assign;
-const _create = Object.create;
-const create = (obj = null) => _create(obj);
-function escapeHtml(rawText) {
-  return rawText.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
-}
-const hasOwnProperty = Object.prototype.hasOwnProperty;
-function hasOwn(obj, key) {
-  return hasOwnProperty.call(obj, key);
-}
-const isArray = Array.isArray;
-const isFunction = (val) => typeof val === "function";
-const isString = (val) => typeof val === "string";
-const isBoolean$1 = (val) => typeof val === "boolean";
-const isObject = (val) => val !== null && typeof val === "object";
-const isPromise = (val) => {
-  return isObject(val) && isFunction(val.then) && isFunction(val.catch);
-};
-const objectToString = Object.prototype.toString;
-const toTypeString = (value) => objectToString.call(value);
-const isPlainObject = (val) => toTypeString(val) === "[object Object]";
-const toDisplayString = (val) => {
-  return val == null ? "" : isArray(val) || isPlainObject(val) && val.toString === objectToString ? JSON.stringify(val, null, 2) : String(val);
-};
-function join(items, separator2 = "") {
-  return items.reduce((str, item, index) => index === 0 ? str + item : str + separator2 + item, "");
-}
-function warn(msg, err) {
-  if (typeof console !== "undefined") {
-    console.warn(`[intlify] ` + msg);
-    if (err) {
-      console.warn(err.stack);
-    }
-  }
-}
-const isNotObjectOrIsArray = (val) => !isObject(val) || isArray(val);
-function deepCopy(src, des) {
-  if (isNotObjectOrIsArray(src) || isNotObjectOrIsArray(des)) {
-    throw new Error("Invalid value");
-  }
-  const stack = [{ src, des }];
-  while (stack.length) {
-    const { src: src2, des: des2 } = stack.pop();
-    Object.keys(src2).forEach((key) => {
-      if (key === "__proto__") {
-        return;
-      }
-      if (isObject(src2[key]) && !isObject(des2[key])) {
-        des2[key] = Array.isArray(src2[key]) ? [] : create();
-      }
-      if (isNotObjectOrIsArray(des2[key]) || isNotObjectOrIsArray(src2[key])) {
-        des2[key] = src2[key];
-      } else {
-        stack.push({ src: src2[key], des: des2[key] });
-      }
-    });
-  }
-}
-function isHTTPS(req, trustProxy = true) {
-  const _xForwardedProto = trustProxy && req.headers ? req.headers["x-forwarded-proto"] : void 0;
-  const protoCheck = typeof _xForwardedProto === "string" ? _xForwardedProto.includes("https") : void 0;
-  if (protoCheck) {
-    return true;
-  }
-  const _encrypted = req.connection ? req.connection.encrypted : void 0;
-  const encryptedCheck = _encrypted !== void 0 ? _encrypted === true : void 0;
-  if (encryptedCheck) {
-    return true;
-  }
-  if (protoCheck === void 0 && encryptedCheck === void 0) {
-    return void 0;
-  }
-  return false;
-}
-const localeCodes = [
-  "zh",
-  "zh-TW",
-  "en"
-];
-const localeLoaders = {
-  "zh": [],
-  "zh-TW": [],
-  "en": []
-};
-const vueI18nConfigs = [
-  () => import(
-    './i18n.config-LlKjDHBe.mjs'
-    /* webpackChunkName: "__i18n_config_ts_bffaebcb" */
-  )
-];
-const normalizedLocales = [
-  {
-    "code": "zh",
-    "iso": "zh-CN",
-    "files": []
-  },
-  {
-    "code": "zh-TW",
-    "iso": "zh-TW",
-    "files": []
-  },
-  {
-    "code": "en",
-    "iso": "en-US",
-    "files": []
-  }
-];
-const NUXT_I18N_MODULE_ID = "@nuxtjs/i18n";
-const parallelPlugin = false;
-const hasPages = true;
-const DEFAULT_DYNAMIC_PARAMS_KEY = "nuxtI18nInternal";
-const DEFAULT_COOKIE_KEY = "i18n_redirected";
-const SWITCH_LOCALE_PATH_LINK_IDENTIFIER = "nuxt-i18n-slp";
 const isDefer = (dedupe) => dedupe === "defer" || dedupe === false;
 function useAsyncData(...args) {
   var _b2;
@@ -7302,6 +7024,30 @@ function isEqual(object1, object2, hashOptions = {}) {
   }
   return false;
 }
+function useRequestEvent(nuxtApp = useNuxtApp()) {
+  var _a2;
+  return (_a2 = nuxtApp.ssrContext) == null ? void 0 : _a2.event;
+}
+function useRequestHeaders(include) {
+  const event = useRequestEvent();
+  const _headers = event ? getRequestHeaders(event) : {};
+  if (!include || !event) {
+    return _headers;
+  }
+  const headers = /* @__PURE__ */ Object.create(null);
+  for (const _key of include) {
+    const key = _key.toLowerCase();
+    const header = _headers[key];
+    if (header) {
+      headers[key] = header;
+    }
+  }
+  return headers;
+}
+function useRequestFetch() {
+  var _a2;
+  return ((_a2 = useRequestEvent()) == null ? void 0 : _a2.$fetch) || globalThis.$fetch;
+}
 function useFetch(request, arg1, arg2) {
   const [opts = {}, autoKey] = typeof arg1 === "string" ? [{}, arg1] : [arg1, arg2];
   const _request = computed(() => toValue(request));
@@ -7561,6 +7307,11 @@ function writeServerCookie(event, name, value, opts = {}) {
     }
   }
 }
+function definePayloadReducer(name, reduce) {
+  {
+    useNuxtApp().ssrContext._payloadReducers[name] = reduce;
+  }
+}
 const inlineConfig = {
   "nuxt": {},
   "icon": {
@@ -7766,6 +7517,495 @@ function useAppConfig() {
   }
   return nuxtApp._appConfig;
 }
+const auth_45global = /* @__PURE__ */ defineNuxtRouteMiddleware((to, from) => {
+  const token = useCookie("token");
+  const isLoggedIn = !!token.value;
+  const requiresAuth = to.path.includes("console");
+  if (requiresAuth && !isLoggedIn) {
+    return navigateTo("/login");
+  }
+});
+const manifest_45route_45rule = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
+  {
+    return;
+  }
+});
+const globalMiddleware = [
+  validate,
+  auth_45global,
+  manifest_45route_45rule
+];
+const namedMiddleware = {
+  i18n: () => import('./i18n-BsRai_Np.mjs')
+};
+const plugin = /* @__PURE__ */ defineNuxtPlugin({
+  name: "nuxt:router",
+  enforce: "pre",
+  async setup(nuxtApp) {
+    var _a2, _b2, _c;
+    let __temp, __restore;
+    let routerBase = (/* @__PURE__ */ useRuntimeConfig()).app.baseURL;
+    if (routerOptions.hashMode && !routerBase.includes("#")) {
+      routerBase += "#";
+    }
+    const history = ((_a2 = routerOptions.history) == null ? void 0 : _a2.call(routerOptions, routerBase)) ?? createMemoryHistory(routerBase);
+    const routes = routerOptions.routes ? ([__temp, __restore] = executeAsync(() => routerOptions.routes(_routes)), __temp = await __temp, __restore(), __temp) ?? _routes : _routes;
+    let startPosition;
+    const router = createRouter({
+      ...routerOptions,
+      scrollBehavior: (to, from, savedPosition) => {
+        if (from === START_LOCATION) {
+          startPosition = savedPosition;
+          return;
+        }
+        if (routerOptions.scrollBehavior) {
+          router.options.scrollBehavior = routerOptions.scrollBehavior;
+          if ("scrollRestoration" in (void 0).history) {
+            const unsub = router.beforeEach(() => {
+              unsub();
+              (void 0).history.scrollRestoration = "manual";
+            });
+          }
+          return routerOptions.scrollBehavior(to, START_LOCATION, startPosition || savedPosition);
+        }
+      },
+      history,
+      routes
+    });
+    nuxtApp.vueApp.use(router);
+    const previousRoute = shallowRef(router.currentRoute.value);
+    router.afterEach((_to, from) => {
+      previousRoute.value = from;
+    });
+    Object.defineProperty(nuxtApp.vueApp.config.globalProperties, "previousRoute", {
+      get: () => previousRoute.value
+    });
+    const initialURL = nuxtApp.ssrContext.url;
+    const _route = shallowRef(router.currentRoute.value);
+    const syncCurrentRoute = () => {
+      _route.value = router.currentRoute.value;
+    };
+    nuxtApp.hook("page:finish", syncCurrentRoute);
+    router.afterEach((to, from) => {
+      var _a3, _b3, _c2, _d;
+      if (((_b3 = (_a3 = to.matched[0]) == null ? void 0 : _a3.components) == null ? void 0 : _b3.default) === ((_d = (_c2 = from.matched[0]) == null ? void 0 : _c2.components) == null ? void 0 : _d.default)) {
+        syncCurrentRoute();
+      }
+    });
+    const route = {};
+    for (const key in _route.value) {
+      Object.defineProperty(route, key, {
+        get: () => _route.value[key],
+        enumerable: true
+      });
+    }
+    nuxtApp._route = shallowReactive(route);
+    nuxtApp._middleware = nuxtApp._middleware || {
+      global: [],
+      named: {}
+    };
+    useError();
+    if (!((_b2 = nuxtApp.ssrContext) == null ? void 0 : _b2.islandContext)) {
+      router.afterEach(async (to, _from, failure) => {
+        delete nuxtApp._processingMiddleware;
+        if (failure) {
+          await nuxtApp.callHook("page:loading:end");
+        }
+        if ((failure == null ? void 0 : failure.type) === 4) {
+          return;
+        }
+        if (to.matched.length === 0) {
+          await nuxtApp.runWithContext(() => showError(createError$1({
+            statusCode: 404,
+            fatal: false,
+            statusMessage: `Page not found: ${to.fullPath}`,
+            data: {
+              path: to.fullPath
+            }
+          })));
+        } else if (to.redirectedFrom && to.fullPath !== initialURL) {
+          await nuxtApp.runWithContext(() => navigateTo(to.fullPath || "/"));
+        }
+      });
+    }
+    try {
+      if (true) {
+        ;
+        [__temp, __restore] = executeAsync(() => router.push(initialURL)), await __temp, __restore();
+        ;
+      }
+      ;
+      [__temp, __restore] = executeAsync(() => router.isReady()), await __temp, __restore();
+      ;
+    } catch (error2) {
+      [__temp, __restore] = executeAsync(() => nuxtApp.runWithContext(() => showError(error2))), await __temp, __restore();
+    }
+    const resolvedInitialRoute = router.currentRoute.value;
+    syncCurrentRoute();
+    if ((_c = nuxtApp.ssrContext) == null ? void 0 : _c.islandContext) {
+      return { provide: { router } };
+    }
+    const initialLayout = nuxtApp.payload.state._layout;
+    router.beforeEach(async (to, from) => {
+      var _a3, _b3;
+      await nuxtApp.callHook("page:loading:start");
+      to.meta = reactive(to.meta);
+      if (nuxtApp.isHydrating && initialLayout && !isReadonly(to.meta.layout)) {
+        to.meta.layout = initialLayout;
+      }
+      nuxtApp._processingMiddleware = true;
+      if (!((_a3 = nuxtApp.ssrContext) == null ? void 0 : _a3.islandContext)) {
+        const middlewareEntries = /* @__PURE__ */ new Set([...globalMiddleware, ...nuxtApp._middleware.global]);
+        for (const component of to.matched) {
+          const componentMiddleware = component.meta.middleware;
+          if (!componentMiddleware) {
+            continue;
+          }
+          for (const entry2 of toArray(componentMiddleware)) {
+            middlewareEntries.add(entry2);
+          }
+        }
+        {
+          const routeRules = await nuxtApp.runWithContext(() => getRouteRules(to.path));
+          if (routeRules.appMiddleware) {
+            for (const key in routeRules.appMiddleware) {
+              if (routeRules.appMiddleware[key]) {
+                middlewareEntries.add(key);
+              } else {
+                middlewareEntries.delete(key);
+              }
+            }
+          }
+        }
+        for (const entry2 of middlewareEntries) {
+          const middleware = typeof entry2 === "string" ? nuxtApp._middleware.named[entry2] || await ((_b3 = namedMiddleware[entry2]) == null ? void 0 : _b3.call(namedMiddleware).then((r) => r.default || r)) : entry2;
+          if (!middleware) {
+            throw new Error(`Unknown route middleware: '${entry2}'.`);
+          }
+          const result = await nuxtApp.runWithContext(() => middleware(to, from));
+          {
+            if (result === false || result instanceof Error) {
+              const error2 = result || createError$1({
+                statusCode: 404,
+                statusMessage: `Page Not Found: ${initialURL}`
+              });
+              await nuxtApp.runWithContext(() => showError(error2));
+              return false;
+            }
+          }
+          if (result === true) {
+            continue;
+          }
+          if (result || result === false) {
+            return result;
+          }
+        }
+      }
+    });
+    router.onError(async () => {
+      delete nuxtApp._processingMiddleware;
+      await nuxtApp.callHook("page:loading:end");
+    });
+    nuxtApp.hooks.hookOnce("app:created", async () => {
+      try {
+        if ("name" in resolvedInitialRoute) {
+          resolvedInitialRoute.name = void 0;
+        }
+        await router.replace({
+          ...resolvedInitialRoute,
+          force: true
+        });
+        router.options.scrollBehavior = routerOptions.scrollBehavior;
+      } catch (error2) {
+        await nuxtApp.runWithContext(() => showError(error2));
+      }
+    });
+    return { provide: { router } };
+  }
+});
+const reducers = [
+  ["NuxtError", (data) => isNuxtError(data) && data.toJSON()],
+  ["EmptyShallowRef", (data) => isRef$1(data) && isShallow(data) && !data.value && (typeof data.value === "bigint" ? "0n" : JSON.stringify(data.value) || "_")],
+  ["EmptyRef", (data) => isRef$1(data) && !data.value && (typeof data.value === "bigint" ? "0n" : JSON.stringify(data.value) || "_")],
+  ["ShallowRef", (data) => isRef$1(data) && isShallow(data) && data.value],
+  ["ShallowReactive", (data) => isReactive(data) && isShallow(data) && toRaw(data)],
+  ["Ref", (data) => isRef$1(data) && data.value],
+  ["Reactive", (data) => isReactive(data) && toRaw(data)]
+];
+const revive_payload_server_9f7SSENMhM = /* @__PURE__ */ defineNuxtPlugin({
+  name: "nuxt:revive-payload:server",
+  setup() {
+    for (const [reducer, fn] of reducers) {
+      definePayloadReducer(reducer, fn);
+    }
+  }
+});
+const LazyIcon = defineAsyncComponent(() => import('./index-2P7hw2Uk.mjs').then((r) => r["default"] || r.default || r));
+const lazyGlobalComponents = [
+  ["Icon", LazyIcon]
+];
+const components_plugin_KR1HBZs4kY = /* @__PURE__ */ defineNuxtPlugin({
+  name: "nuxt:global-components",
+  setup(nuxtApp) {
+    for (const [name, component] of lazyGlobalComponents) {
+      nuxtApp.vueApp.component(name, component);
+      nuxtApp.vueApp.component("Lazy" + name, component);
+    }
+  }
+});
+const REGEX_CRAWLER = new RegExp(/Googlebot\/|Googlebot-Mobile|Googlebot-Image|Googlebot-News|Googlebot-Video|AdsBot-Google([^-]|$)|AdsBot-Google-Mobile|Feedfetcher-Google|Mediapartners-Google|Mediapartners \(Googlebot\)|APIs-Google|Google-InspectionTool|Storebot-Google|GoogleOther|bingbot|Slurp|[wW]get|LinkedInBot|Python-urllib|python-requests|aiohttp|httpx|libwww-perl|httpunit|Nutch|Go-http-client|phpcrawl|msnbot|jyxobot|FAST-WebCrawler|FAST Enterprise Crawler|BIGLOTRON|Teoma|convera|seekbot|Gigabot|Gigablast|exabot|ia_archiver|GingerCrawler|webmon |HTTrack|grub\.org|UsineNouvelleCrawler|antibot|netresearchserver|speedy|fluffy|findlink|msrbot|panscient|yacybot|AISearchBot|ips-agent|tagoobot|MJ12bot|woriobot|yanga|buzzbot|mlbot|yandex\.com\/bots|purebot|Linguee Bot|CyberPatrol|voilabot|Baiduspider|citeseerxbot|spbot|twengabot|postrank|Turnitin|scribdbot|page2rss|sitebot|linkdex|Adidxbot|ezooms|dotbot|Mail\.RU_Bot|discobot|heritrix|findthatfile|europarchive\.org|NerdByNature\.Bot|(sistrix|SISTRIX) [cC]rawler|Ahrefs(Bot|SiteAudit)|fuelbot|CrunchBot|IndeedBot|mappydata|woobot|ZoominfoBot|PrivacyAwareBot|Multiviewbot|SWIMGBot|Grobbot|eright|Apercite|semanticbot|Aboundex|domaincrawler|wbsearchbot|summify|CCBot|edisterbot|SeznamBot|ec2linkfinder|gslfbot|aiHitBot|intelium_bot|facebookexternalhit|Yeti|RetrevoPageAnalyzer|lb-spider|Sogou|lssbot|careerbot|wotbox|wocbot|ichiro|DuckDuckBot|lssrocketcrawler|drupact|webcompanycrawler|acoonbot|openindexspider|gnam gnam spider|web-archive-net\.com\.bot|backlinkcrawler|coccoc|integromedb|content crawler spider|toplistbot|it2media-domain-crawler|ip-web-crawler\.com|siteexplorer\.info|elisabot|proximic|changedetection|arabot|WeSEE:Search|niki-bot|CrystalSemanticsBot|rogerbot|360Spider|psbot|InterfaxScanBot|CC Metadata Scaper|g00g1e\.net|GrapeshotCrawler|urlappendbot|brainobot|fr-crawler|binlar|SimpleCrawler|Twitterbot|cXensebot|smtbot|bnf\.fr_bot|A6-Indexer|ADmantX|Facebot|OrangeBot\/|memorybot|AdvBot|MegaIndex|SemanticScholarBot|ltx71|nerdybot|xovibot|BUbiNG|Qwantify|archive\.org_bot|Applebot|TweetmemeBot|crawler4j|findxbot|S[eE][mM]rushBot|yoozBot|lipperhey|Y!J|Domain Re-Animator Bot|AddThis|Screaming Frog SEO Spider|MetaURI|Scrapy|Livelap[bB]ot|OpenHoseBot|CapsuleChecker|collection@infegy\.com|IstellaBot|DeuSu\/|betaBot|Cliqzbot\/|MojeekBot\/|netEstate NE Crawler|SafeSearch microdata crawler|Gluten Free Crawler\/|Sonic|Sysomos|Trove|deadlinkchecker|Slack-ImgProxy|Embedly|RankActiveLinkBot|iskanie|SafeDNSBot|SkypeUriPreview|Veoozbot|Slackbot|redditbot|datagnionbot|Google-Adwords-Instant|adbeat_bot|WhatsApp|contxbot|pinterest\.com\/bot|electricmonk|GarlikCrawler|BingPreview\/|vebidoobot|FemtosearchBot|Yahoo Link Preview|MetaJobBot|DomainStatsBot|mindUpBot|Daum\/|Jugendschutzprogramm-Crawler|Xenu Link Sleuth|Pcore-HTTP|moatbot|KosmioBot|[pP]ingdom|AppInsights|PhantomJS|Gowikibot|PiplBot|Discordbot|TelegramBot|Jetslide|newsharecounts|James BOT|Bark[rR]owler|TinEye|SocialRankIOBot|trendictionbot|Ocarinabot|epicbot|Primalbot|DuckDuckGo-Favicons-Bot|GnowitNewsbot|Leikibot|LinkArchiver|YaK\/|PaperLiBot|Digg Deeper|dcrawl|Snacktory|AndersPinkBot|Fyrebot|EveryoneSocialBot|Mediatoolkitbot|Luminator-robots|ExtLinksBot|SurveyBot|NING\/|okhttp|Nuzzel|omgili|PocketParser|YisouSpider|um-LN|ToutiaoSpider|MuckRack|Jamie's Spider|AHC\/|NetcraftSurveyAgent|Laserlikebot|^Apache-HttpClient|AppEngine-Google|Jetty|Upflow|Thinklab|Traackr\.com|Twurly|Mastodon|http_get|DnyzBot|botify|007ac9 Crawler|BehloolBot|BrandVerity|check_http|BDCbot|ZumBot|EZID|ICC-Crawler|ArchiveBot|^LCC |filterdb\.iss\.net\/crawler|BLP_bbot|BomboraBot|Buck\/|Companybook-Crawler|Genieo|magpie-crawler|MeltwaterNews|Moreover|newspaper\/|ScoutJet|(^| )sentry\/|StorygizeBot|UptimeRobot|OutclicksBot|seoscanners|Hatena|Google Web Preview|MauiBot|AlphaBot|SBL-BOT|IAS crawler|adscanner|Netvibes|acapbot|Baidu-YunGuanCe|bitlybot|blogmuraBot|Bot\.AraTurka\.com|bot-pge\.chlooe\.com|BoxcarBot|BTWebClient|ContextAd Bot|Digincore bot|Disqus|Feedly|Fetch\/|Fever|Flamingo_SearchEngine|FlipboardProxy|g2reader-bot|G2 Web Services|imrbot|K7MLWCBot|Kemvibot|Landau-Media-Spider|linkapediabot|vkShare|Siteimprove\.com|BLEXBot\/|DareBoost|ZuperlistBot\/|Miniflux\/|Feedspot|Diffbot\/|SEOkicks|tracemyfile|Nimbostratus-Bot|zgrab|PR-CY\.RU|AdsTxtCrawler|Datafeedwatch|Zabbix|TangibleeBot|google-xrawler|axios|Amazon CloudFront|Pulsepoint|CloudFlare-AlwaysOnline|Google-Structured-Data-Testing-Tool|WordupInfoSearch|WebDataStats|HttpUrlConnection|ZoomBot|VelenPublicWebCrawler|MoodleBot|jpg-newsbot|outbrain|W3C_Validator|Validator\.nu|W3C-checklink|W3C-mobileOK|W3C_I18n-Checker|FeedValidator|W3C_CSS_Validator|W3C_Unicorn|Google-PhysicalWeb|Blackboard|ICBot\/|BazQux|Twingly|Rivva|Experibot|awesomecrawler|Dataprovider\.com|GroupHigh\/|theoldreader\.com|AnyEvent|Uptimebot\.org|Nmap Scripting Engine|2ip\.ru|Clickagy|Caliperbot|MBCrawler|online-webceo-bot|B2B Bot|AddSearchBot|Google Favicon|HubSpot|Chrome-Lighthouse|HeadlessChrome|CheckMarkNetwork\/|www\.uptime\.com|Streamline3Bot\/|serpstatbot\/|MixnodeCache\/|^curl|SimpleScraper|RSSingBot|Jooblebot|fedoraplanet|Friendica|NextCloud|Tiny Tiny RSS|RegionStuttgartBot|Bytespider|Datanyze|Google-Site-Verification|TrendsmapResolver|tweetedtimes|NTENTbot|Gwene|SimplePie|SearchAtlas|Superfeedr|feedbot|UT-Dorkbot|Amazonbot|SerendeputyBot|Eyeotabot|officestorebot|Neticle Crawler|SurdotlyBot|LinkisBot|AwarioSmartBot|AwarioRssBot|RyteBot|FreeWebMonitoring SiteChecker|AspiegelBot|NAVER Blog Rssbot|zenback bot|SentiBot|Domains Project\/|Pandalytics|VKRobot|bidswitchbot|tigerbot|NIXStatsbot|Atom Feed Robot|[Cc]urebot|PagePeeker\/|Vigil\/|rssbot\/|startmebot\/|JobboerseBot|seewithkids|NINJA bot|Cutbot|BublupBot|BrandONbot|RidderBot|Taboolabot|Dubbotbot|FindITAnswersbot|infoobot|Refindbot|BlogTraffic\/\d\.\d+ Feed-Fetcher|SeobilityBot|Cincraw|Dragonbot|VoluumDSP-content-bot|FreshRSS|BitBot|^PHP-Curl-Class|Google-Certificates-Bridge|centurybot|Viber|e\.ventures Investment Crawler|evc-batch|PetalBot|virustotal|(^| )PTST\/|minicrawler|Cookiebot|trovitBot|seostar\.co|IonCrawl|Uptime-Kuma|Seekport|FreshpingBot|Feedbin|CriteoBot|Snap URL Preview Service|Better Uptime Bot|RuxitSynthetic|Google-Read-Aloud|Valve\/Steam|OdklBot\/|GPTBot|ChatGPT-User|YandexRenderResourcesBot\/|LightspeedSystemsCrawler|ev-crawler\/|BitSightBot\/|woorankreview\/|Google-Safety|AwarioBot|DataForSeoBot|Linespider|WellKnownBot|A Patent Crawler|StractBot|search\.marginalia\.nu|YouBot|Nicecrawler|Neevabot|BrightEdge Crawler|SiteCheckerBotCrawler|TombaPublicWebCrawler|CrawlyProjectCrawler|KomodiaBot|KStandBot|CISPA Webcrawler|MTRobot|hyscore\.io|AlexandriaOrgBot|2ip bot|Yellowbrandprotectionbot|SEOlizer|vuhuvBot|INETDEX-BOT|Synapse|t3versionsBot|deepnoc|Cocolyzebot|hypestat|ReverseEngineeringBot|sempi\.tech|Iframely|MetaInspector|node-fetch|lkxscan|python-opengraph|OpenGraphCheck|developers\.google\.com\/\+\/web\/snippet|SenutoBot|MaCoCu|NewsBlur|inoreader|NetSystemsResearch|PageThing|WordPress\/|PhxBot|ImagesiftBot|Expanse|InternetMeasurement|^BW\/|GeedoBot|Audisto Crawler|PerplexityBot\/|[cC]laude[bB]ot|Monsidobot|GroupMeBot|Vercelbot|vercel-screenshot/);
+const REGEX_MOBILE1 = /(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|FBAN|FBAV|fennec|hiptop|iemobile|ip(hone|od)|Instagram|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino/i;
+const REGEX_MOBILE2 = /1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i;
+const REGEX_MOBILE_OR_TABLET1 = /(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|FBAN|FBAV|fennec|hiptop|iemobile|ip(hone|od)|Instagram|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino|android|ipad|playbook|silk/i;
+const REGEX_MOBILE_OR_TABLET2 = /1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i;
+function isMobile(userAgent) {
+  return REGEX_MOBILE1.test(userAgent) || REGEX_MOBILE2.test(userAgent.slice(0, 4));
+}
+function isMobileOrTablet(userAgent) {
+  return REGEX_MOBILE_OR_TABLET1.test(userAgent) || REGEX_MOBILE_OR_TABLET2.test(userAgent.slice(0, 4));
+}
+function isIos(userAgent) {
+  return /iPad|iPhone|iPod/.test(userAgent);
+}
+function isAndroid(userAgent) {
+  return /android/i.test(userAgent);
+}
+function isWindows(userAgent) {
+  return /Windows/.test(userAgent);
+}
+function isMacOS(userAgent) {
+  return /Mac OS X/.test(userAgent);
+}
+const browsers = [
+  { name: "Samsung", regex: /SamsungBrowser/i },
+  { name: "Edge", regex: /edg(?:[ea]|ios)?\//i },
+  { name: "Firefox", regex: /firefox|iceweasel|fxios/i },
+  { name: "Chrome", regex: /chrome|crios|crmo/i },
+  { name: "Safari", regex: /safari|applewebkit/i }
+];
+function getBrowserName(userAgent) {
+  for (const browser of browsers) {
+    if (browser.regex.test(userAgent)) {
+      return browser.name;
+    }
+  }
+  return "";
+}
+function generateFlags(userAgent, headers = {}) {
+  let mobile = false;
+  let mobileOrTablet = false;
+  let ios = false;
+  let android = false;
+  if (userAgent === "Amazon CloudFront") {
+    if (headers["cloudfront-is-mobile-viewer"] === "true") {
+      mobile = true;
+      mobileOrTablet = true;
+    }
+    if (headers["cloudfront-is-tablet-viewer"] === "true") {
+      mobile = false;
+      mobileOrTablet = true;
+    }
+    if (headers["cloudfront-is-desktop-viewer"] === "true") {
+      mobile = false;
+      mobileOrTablet = false;
+    }
+    if (headers["cloudfront-is-ios-viewer"] === "true") {
+      ios = true;
+    }
+    if (headers["cloudfront-is-android-viewer"] === "true") {
+      android = true;
+    }
+  } else if (headers && headers["cf-device-type"]) {
+    switch (headers["cf-device-type"]) {
+      case "mobile":
+        mobile = true;
+        mobileOrTablet = true;
+        break;
+      case "tablet":
+        mobile = false;
+        mobileOrTablet = true;
+        break;
+      case "desktop":
+        mobile = false;
+        mobileOrTablet = false;
+        break;
+    }
+  } else {
+    mobile = isMobile(userAgent);
+    mobileOrTablet = isMobileOrTablet(userAgent);
+    ios = isIos(userAgent);
+    android = isAndroid(userAgent);
+  }
+  const windows = isWindows(userAgent);
+  const macOS = isMacOS(userAgent);
+  const browserName = getBrowserName(userAgent);
+  const isSafari = browserName === "Safari";
+  const isFirefox = browserName === "Firefox";
+  const isEdge = browserName === "Edge";
+  const isChrome = browserName === "Chrome";
+  const isSamsung = browserName === "Samsung";
+  const isCrawler = REGEX_CRAWLER.test(userAgent);
+  return {
+    userAgent,
+    isMobile: mobile,
+    isMobileOrTablet: mobileOrTablet,
+    isTablet: !mobile && mobileOrTablet,
+    isDesktop: !mobileOrTablet,
+    isIos: ios,
+    isAndroid: android,
+    isWindows: windows,
+    isMacOS: macOS,
+    isApple: macOS || ios,
+    isDesktopOrTablet: !mobile,
+    isSafari,
+    isFirefox,
+    isEdge,
+    isChrome,
+    isSamsung,
+    isCrawler
+  };
+}
+const plugin_wy0B721ODc = /* @__PURE__ */ defineNuxtPlugin(() => {
+  const runtimeConfig = /* @__PURE__ */ useRuntimeConfig();
+  const defaultUserAgent = runtimeConfig.public.device.defaultUserAgent;
+  let flags;
+  {
+    const headers = useRequestHeaders();
+    const userAgent = headers["user-agent"] || defaultUserAgent;
+    flags = reactive(generateFlags(userAgent, headers));
+  }
+  return {
+    provide: {
+      device: flags
+    }
+  };
+});
+/*!
+  * shared v10.0.5
+  * (c) 2024 kazuya kawaguchi
+  * Released under the MIT License.
+  */
+const inBrowser = false;
+const makeSymbol = (name, shareable = false) => !shareable ? Symbol(name) : Symbol.for(name);
+const generateFormatCacheKey = (locale, key, source) => friendlyJSONstringify({ l: locale, k: key, s: source });
+const friendlyJSONstringify = (json) => JSON.stringify(json).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029").replace(/\u0027/g, "\\u0027");
+const isNumber$1 = (val) => typeof val === "number" && isFinite(val);
+const isDate = (val) => toTypeString(val) === "[object Date]";
+const isRegExp = (val) => toTypeString(val) === "[object RegExp]";
+const isEmptyObject = (val) => isPlainObject(val) && Object.keys(val).length === 0;
+const assign = Object.assign;
+const _create = Object.create;
+const create = (obj = null) => _create(obj);
+function escapeHtml(rawText) {
+  return rawText.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+const hasOwnProperty = Object.prototype.hasOwnProperty;
+function hasOwn(obj, key) {
+  return hasOwnProperty.call(obj, key);
+}
+const isArray = Array.isArray;
+const isFunction = (val) => typeof val === "function";
+const isString = (val) => typeof val === "string";
+const isBoolean$1 = (val) => typeof val === "boolean";
+const isObject = (val) => val !== null && typeof val === "object";
+const isPromise = (val) => {
+  return isObject(val) && isFunction(val.then) && isFunction(val.catch);
+};
+const objectToString = Object.prototype.toString;
+const toTypeString = (value) => objectToString.call(value);
+const isPlainObject = (val) => toTypeString(val) === "[object Object]";
+const toDisplayString = (val) => {
+  return val == null ? "" : isArray(val) || isPlainObject(val) && val.toString === objectToString ? JSON.stringify(val, null, 2) : String(val);
+};
+function join(items, separator2 = "") {
+  return items.reduce((str, item, index) => index === 0 ? str + item : str + separator2 + item, "");
+}
+function warn(msg, err) {
+  if (typeof console !== "undefined") {
+    console.warn(`[intlify] ` + msg);
+    if (err) {
+      console.warn(err.stack);
+    }
+  }
+}
+const isNotObjectOrIsArray = (val) => !isObject(val) || isArray(val);
+function deepCopy(src, des) {
+  if (isNotObjectOrIsArray(src) || isNotObjectOrIsArray(des)) {
+    throw new Error("Invalid value");
+  }
+  const stack = [{ src, des }];
+  while (stack.length) {
+    const { src: src2, des: des2 } = stack.pop();
+    Object.keys(src2).forEach((key) => {
+      if (key === "__proto__") {
+        return;
+      }
+      if (isObject(src2[key]) && !isObject(des2[key])) {
+        des2[key] = Array.isArray(src2[key]) ? [] : create();
+      }
+      if (isNotObjectOrIsArray(des2[key]) || isNotObjectOrIsArray(src2[key])) {
+        des2[key] = src2[key];
+      } else {
+        stack.push({ src: src2[key], des: des2[key] });
+      }
+    });
+  }
+}
+function isHTTPS(req, trustProxy = true) {
+  const _xForwardedProto = trustProxy && req.headers ? req.headers["x-forwarded-proto"] : void 0;
+  const protoCheck = typeof _xForwardedProto === "string" ? _xForwardedProto.includes("https") : void 0;
+  if (protoCheck) {
+    return true;
+  }
+  const _encrypted = req.connection ? req.connection.encrypted : void 0;
+  const encryptedCheck = _encrypted !== void 0 ? _encrypted === true : void 0;
+  if (encryptedCheck) {
+    return true;
+  }
+  if (protoCheck === void 0 && encryptedCheck === void 0) {
+    return void 0;
+  }
+  return false;
+}
+const localeCodes = [
+  "zh",
+  "zh-TW",
+  "en"
+];
+const localeLoaders = {
+  "zh": [],
+  "zh-TW": [],
+  "en": []
+};
+const vueI18nConfigs = [
+  () => import(
+    './i18n.config-Bvck3nT6.mjs'
+    /* webpackChunkName: "__i18n_config_ts_bffaebcb" */
+  )
+];
+const normalizedLocales = [
+  {
+    "code": "zh",
+    "iso": "zh-CN",
+    "files": []
+  },
+  {
+    "code": "zh-TW",
+    "iso": "zh-TW",
+    "files": []
+  },
+  {
+    "code": "en",
+    "iso": "en-US",
+    "files": []
+  }
+];
+const NUXT_I18N_MODULE_ID = "@nuxtjs/i18n";
+const parallelPlugin = false;
+const hasPages = true;
+const DEFAULT_DYNAMIC_PARAMS_KEY = "nuxtI18nInternal";
+const DEFAULT_COOKIE_KEY = "i18n_redirected";
+const SWITCH_LOCALE_PATH_LINK_IDENTIFIER = "nuxt-i18n-slp";
 function getNormalizedLocales(locales) {
   return locales.map((x) => typeof x === "string" ? { code: x } : x);
 }
@@ -14407,6 +14647,9 @@ const isElement = (e) => {
     return false;
   return e instanceof Element;
 };
+const isPropAbsent = (prop) => {
+  return isNil(prop);
+};
 const isStringNumber = (val) => {
   if (!isString_1(val)) {
     return false;
@@ -14540,23 +14783,65 @@ const useZIndex = (zIndexOverrides) => {
 const element_plus_injection_plugin_1RNPi6ogby = /* @__PURE__ */ defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.provide(ID_INJECTION_KEY, { "prefix": 1024, "current": 0 }).provide(ZINDEX_INJECTION_KEY, { "current": 0 });
 });
-const useApiFetch = (url, options = {}) => {
-  const config = /* @__PURE__ */ useRuntimeConfig();
-  const baseUrl = config.public.baseUrl;
+const getBaseURL = () => {
+  {
+    const headers = useRequestHeaders(["host"]);
+    console.log(headers, ">>>>");
+    const host = headers.host;
+    console.log(host, ">>>>");
+    return `https://template.reckonkvm.com/member-api`;
+  }
+};
+const useApiFetch = async (url, options = {}) => {
+  const baseUrl = getBaseURL();
   const fullUrl = `${baseUrl}${url}`;
-  return useFetch(fullUrl, options, "$UqgiltlUfE");
+  const token = useCookie("token");
+  if (token.value) {
+    options.headers = {
+      ...options.headers,
+      token: token.value
+    };
+  }
+  const { data, pending, error, refresh } = await useFetch(fullUrl, {
+    ...options,
+    // 简单响应拦截：每次响应都进入
+    onResponse: ({ response }) => {
+      console.log(JSON.stringify(response), "responseresponseresponseresponse");
+    }
+  }, "$UqgiltlUfE");
+  return {
+    data: data.value,
+    // 类型推导为 T 或 null
+    pending: pending.value,
+    // boolean
+    error: error.value,
+    // Error 或 null
+    refresh
+    // 保留刷新方法
+  };
 };
 const initConfig_server_DiUn8ROjto = /* @__PURE__ */ defineNuxtPlugin(async (nuxtApp) => {
   let __temp, __restore;
-  const { data, error } = ([__temp, __restore] = executeAsync(() => useApiFetch(`/member/tools/config/sysBaseList`, {
+  const { data: res, error } = ([__temp, __restore] = executeAsync(() => useApiFetch(`/member/tools/config/sysBaseList`, {
     method: "GET"
   })), __temp = await __temp, __restore(), __temp);
-  console.log(data.value, "////////", error.value);
-  if (data.value.data) {
-    const sysBaseConfig = useState("sysBaseConfig", () => data.value.data);
+  console.log(res, "///////////////////res");
+  if (res.code === 200) {
+    const sysBaseConfig = useState("sysBaseConfig", () => res.data);
     nuxtApp.provide("sysBaseConfig", sysBaseConfig);
   } else {
     nuxtApp.provide("sysBaseConfig", []);
+  }
+});
+const initUserInfo_server_awMrlwv8qX = /* @__PURE__ */ defineNuxtPlugin(async (nuxtApp) => {
+  let __temp, __restore;
+  const { data: res } = ([__temp, __restore] = executeAsync(() => useApiFetch(`/member/auth/c/getLoginUser`)), __temp = await __temp, __restore(), __temp);
+  console.log(res, "///////////////////res");
+  if (res.code === 200) {
+    const userInfoData = useState("userInfo", () => res.data);
+    nuxtApp.provide("userInfo", userInfoData);
+  } else {
+    nuxtApp.provide("userInfo", null);
   }
 });
 const pinia_48xmdi2HHl = /* @__PURE__ */ defineNuxtPlugin((nuxtApp) => {
@@ -14585,9 +14870,114 @@ const plugins = [
   element_plus_teleports_plugin_h4Dmekbj62,
   element_plus_injection_plugin_1RNPi6ogby,
   initConfig_server_DiUn8ROjto,
+  initUserInfo_server_awMrlwv8qX,
   pinia_48xmdi2HHl,
   ssg_detect_xn744cjNBf
 ];
+const layouts = {
+  console: () => import('./console-D6o38ehP.mjs')
+};
+const LayoutLoader = defineComponent({
+  name: "LayoutLoader",
+  inheritAttrs: false,
+  props: {
+    name: String,
+    layoutProps: Object
+  },
+  async setup(props, context) {
+    const LayoutComponent = await layouts[props.name]().then((r) => r.default || r);
+    return () => h(LayoutComponent, props.layoutProps, context.slots);
+  }
+});
+const __nuxt_component_0 = defineComponent({
+  name: "NuxtLayout",
+  inheritAttrs: false,
+  props: {
+    name: {
+      type: [String, Boolean, Object],
+      default: null
+    },
+    fallback: {
+      type: [String, Object],
+      default: null
+    }
+  },
+  setup(props, context) {
+    const nuxtApp = useNuxtApp();
+    const injectedRoute = inject(PageRouteSymbol);
+    const route = injectedRoute === useRoute() ? useRoute$1() : injectedRoute;
+    const layout = computed(() => {
+      let layout2 = unref(props.name) ?? route.meta.layout ?? "default";
+      if (layout2 && !(layout2 in layouts)) {
+        if (props.fallback) {
+          layout2 = unref(props.fallback);
+        }
+      }
+      return layout2;
+    });
+    const layoutRef = ref();
+    context.expose({ layoutRef });
+    const done = nuxtApp.deferHydration();
+    return () => {
+      const hasLayout = layout.value && layout.value in layouts;
+      const transitionProps = route.meta.layoutTransition ?? appLayoutTransition;
+      return _wrapIf(Transition, hasLayout && transitionProps, {
+        default: () => h(Suspense, { suspensible: true, onResolve: () => {
+          nextTick(done);
+        } }, {
+          default: () => h(
+            LayoutProvider,
+            {
+              layoutProps: mergeProps(context.attrs, { ref: layoutRef }),
+              key: layout.value || void 0,
+              name: layout.value,
+              shouldProvide: !props.name,
+              hasTransition: !!transitionProps
+            },
+            context.slots
+          )
+        })
+      }).default();
+    };
+  }
+});
+const LayoutProvider = defineComponent({
+  name: "NuxtLayoutProvider",
+  inheritAttrs: false,
+  props: {
+    name: {
+      type: [String, Boolean]
+    },
+    layoutProps: {
+      type: Object
+    },
+    hasTransition: {
+      type: Boolean
+    },
+    shouldProvide: {
+      type: Boolean
+    }
+  },
+  setup(props, context) {
+    const name = props.name;
+    if (props.shouldProvide) {
+      provide(LayoutMetaSymbol, {
+        isCurrent: (route) => name === (route.meta.layout ?? "default")
+      });
+    }
+    return () => {
+      var _a2, _b2;
+      if (!name || typeof name === "string" && !(name in layouts)) {
+        return (_b2 = (_a2 = context.slots).default) == null ? void 0 : _b2.call(_a2);
+      }
+      return h(
+        LayoutLoader,
+        { key: name, layoutProps: props.layoutProps, name },
+        context.slots
+      );
+    };
+  }
+});
 const RouteProvider = defineComponent({
   props: {
     vnode: {
@@ -14618,7 +15008,7 @@ const RouteProvider = defineComponent({
     };
   }
 });
-const __nuxt_component_0 = defineComponent({
+const __nuxt_component_1 = defineComponent({
   name: "NuxtPage",
   inheritAttrs: false,
   props: {
@@ -14744,8 +15134,20 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       link: [{ rel: "icon", type: "image/x-icon", href: useSysBaseConfig("RUNXIN_WEBSITE_ICON_URL") }]
     });
     return (_ctx, _push, _parent, _attrs) => {
-      const _component_NuxtPage = __nuxt_component_0;
-      _push(ssrRenderComponent(_component_NuxtPage, _attrs, null, _parent));
+      const _component_NuxtLayout = __nuxt_component_0;
+      const _component_NuxtPage = __nuxt_component_1;
+      _push(ssrRenderComponent(_component_NuxtLayout, _attrs, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(ssrRenderComponent(_component_NuxtPage, null, null, _parent2, _scopeId));
+          } else {
+            return [
+              createVNode(_component_NuxtPage)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
     };
   }
 });
@@ -14858,5 +15260,5 @@ let entry;
 }
 const entry$1 = (ssrContext) => entry(ssrContext);
 
-export { useAppConfig as A, getIcon as B, loadIcon as C, useAsyncData as D, isBoolean as E, useGetDerivedNamespace as F, useIdInjection as G, throwError as H, Icon as I, isNil as J, useZIndex as K, useId as L, isElement as M, NOOP_1 as N, useI18n as O, br as P, On as Q, useRouter as a, navigateTo as b, useNuxtApp as c, useRuntimeConfig as d, entry$1 as default, withoutTrailingSlash as e, debugWarn as f, namespaceContextKey as g, hasProtocol as h, isFunction_1 as i, joinURL as j, useNamespace as k, isNumber as l, isStringNumber as m, nuxtLinkDefaults as n, isString_1 as o, parseQuery as p, isObject_1 as q, resolveRouteObject$1 as r, hasOwn_1 as s, isArray_1 as t, useHead as u, camelize_1 as v, withTrailingSlash as w, isUndefined as x, useSysBaseConfig as y, zIndexContextKey as z };
+export { useAppConfig as A, getIcon as B, loadIcon as C, useAsyncData as D, isBoolean as E, useGetDerivedNamespace as F, useIdInjection as G, isNil as H, Icon as I, useZIndex as J, useId as K, isElement as L, throwError as M, NOOP_1 as N, useState as O, useI18n as P, useCookie as Q, useApiFetch as R, isPropAbsent as S, br as T, On as U, __nuxt_component_1 as _, useRouter as a, navigateTo as b, useNuxtApp as c, useRuntimeConfig as d, entry$1 as default, withoutTrailingSlash as e, isString_1 as f, debugWarn as g, hasProtocol as h, isNumber as i, joinURL as j, useNamespace as k, isFunction_1 as l, namespaceContextKey as m, nuxtLinkDefaults as n, isStringNumber as o, parseQuery as p, isObject_1 as q, resolveRouteObject$1 as r, hasOwn_1 as s, isUndefined as t, useHead as u, isArray_1 as v, withTrailingSlash as w, camelize_1 as x, useSysBaseConfig as y, zIndexContextKey as z };
 //# sourceMappingURL=server.mjs.map
