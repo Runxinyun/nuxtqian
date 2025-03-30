@@ -1,10 +1,9 @@
 // plugins/initConfig.server.ts
 export default defineNuxtPlugin(async (nuxtApp) => {
   // 调用 API 获取基础配置
-  const { data: res, error } = await useApiFetch(`/member/tools/config/sysBaseList`, {
+  const { data: res } = await useApiFetch(`/member/tools/config/sysBaseList`, {
     method: 'GET',
   });
-  console.log(res, '///////////////////res');
   if (res.code === 200) {
     // 使用 useState 创建一个全局状态来存储配置
     const sysBaseConfig = useState('sysBaseConfig', () => res.data);

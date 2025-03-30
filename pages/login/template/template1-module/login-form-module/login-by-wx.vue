@@ -1,6 +1,6 @@
 <template>
   <div v-loading="!ready" class="containerx w-full">
-    <div id="wxLoginContainer" ref="wxLoginContainer" style="height: 270px" class="wx-login-container"></div>
+    <div id="wxLoginContainer" ref="wxLoginContainer"></div>
   </div>
 </template>
 
@@ -22,7 +22,7 @@ function parseWechatAuthUrl(url: any) {
   try {
     // 创建 URL 对象解析
     const urlObj = new URL(url);
-    const params = urlObj.searchParams;
+    const params: any = urlObj.searchParams;
 
     // 核心字段提取
     return {
@@ -35,7 +35,7 @@ function parseWechatAuthUrl(url: any) {
       others: Object.fromEntries(
         Array.from(params.entries()).filter(
           ([key]) => !['response_type', 'appid', 'redirect_uri', 'scope', 'state'].includes(key)
-        )
+        ) as any
       ),
     };
   } catch (error) {
@@ -86,16 +86,16 @@ onMounted(async () => {
         console.log(res, 'resres');
         const result: any = parseWechatAuthUrl(res.data.authorizeUrl);
         //
-        console.log(`${useSysBaseConfig('RUNXIN_SYS_HOME_URL')}wxloginbackup`, 222222222222);
+        console.log(`${useSysBaseConfig('RUNXIN_SYS_HOME_URL')}/wxloginbackup`, 222222222222);
         console.log(result, '///////');
         ax = new WxLogin({
           self_redirect: false,
           id: 'wxLoginContainer',
           appid: result.appid,
           scope: 'snsapi_login',
-          redirect_uri: `${useSysBaseConfig('RUNXIN_SYS_HOME_URL')}wxloginbackup`,
+          redirect_uri: `${useSysBaseConfig('RUNXIN_SYS_HOME_URL')}/wxloginbackup`,
           state: result.state,
-          href: 'https://template.runxinyun.com/code.css',
+          href: 'https://154.198.49.172:31307/down/bi62h8GRA1fl.css',
         });
       }
     }

@@ -1,0 +1,4 @@
+const SplashScreen_vue_vue_type_style_index_0_lang = "@keyframes loaderBefore{0%{box-shadow:1em -.5em rgba(225,20,98,.75),-1em .5em rgba(111,202,220,.75);width:.5em}35%{box-shadow:0 -.5em rgba(225,20,98,.75),0 .5em rgba(111,202,220,.75);width:2.5em}70%{box-shadow:-1em -.5em rgba(225,20,98,.75),1em .5em rgba(111,202,220,.75);width:.5em}to{box-shadow:1em -.5em rgba(225,20,98,.75),-1em .5em rgba(111,202,220,.75)}}@keyframes loaderAfter{0%{box-shadow:.5em 1em rgba(61,184,143,.75),-.5em -1em rgba(233,169,32,.75);height:.5em}35%{box-shadow:.5em 0 rgba(61,184,143,.75),-.5em 0 rgba(233,169,32,.75);height:2.5em}70%{box-shadow:.5em -1em rgba(61,184,143,.75),-.5em 1em rgba(233,169,32,.75);height:.5em}to{box-shadow:.5em 1em rgba(61,184,143,.75),-.5em -1em rgba(233,169,32,.75)}}";
+
+export { SplashScreen_vue_vue_type_style_index_0_lang as S };
+//# sourceMappingURL=entry-styles-13.mjs-BupZQ6Dy.mjs.map

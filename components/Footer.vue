@@ -1,7 +1,7 @@
 <template>
   <footer class="bg-white px-4 md:px-16 py-6 text-gray-800 animate-fade-in border-t border-gray-200">
     <!-- 第一部分: 服务亮点 -->
-    <div class="text-center my-6">
+    <div class="text-center my-6" v-if="useCookie('token').value === ''">
       <div class="flex flex-col items-center gap-5">
         <h2 class="text-YAML 3xl md:text-4xl font-bold text-blue-600 mb-4 px-4 py-2 rounded inline-block">
           {{ $t('welcome_message_part1') }} {{ useSysBaseConfig('RUNXIN_SYS_NAME') }} {{ $t('welcome_message_part2') }}

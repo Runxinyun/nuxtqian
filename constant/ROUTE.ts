@@ -1,0 +1,87 @@
+export const NAV_DATA = [
+  {
+    icon: 'mdi:view-dashboard-outline', // 总览 - 优雅的仪表盘轮廓图标
+    t: 'overview',
+    path: '/console',
+  },
+  {
+    icon: 'mdi:monitor-dashboard', // 控制台 - 精美的仪表盘图标
+    t: 'console',
+    list: [
+      {
+        icon: 'mdi:server-network', // 云服务器 - 服务器与网络组合
+        t0: 'cloudServer',
+        path: '/console/cloud-console',
+        list1: [],
+      },
+    ],
+  },
+  {
+    icon: 'mdi:account-circle-outline', // 用户中心 - 优雅的用户轮廓图标
+    t: 'userCenter',
+    list: [
+      {
+        icon: 'mdi:wallet-outline', // 财务中心 - 简洁的钱包轮廓
+        t0: 'financeCenter',
+        path: '14',
+        list1: [
+          {
+            icon: 'mdi:cash-plus', // 充值中心 - 带加号的现金图标
+            t1: 'rechargeCenter',
+            path1: '/console/payment',
+          },
+          {
+            icon: 'mdi:receipt-text', // 收支明细 - 详细的收据图标
+            t1: 'transactionDetails',
+            path1: '/console/money',
+          },
+          {
+            icon: 'mdi:cart-check', // 订单管理 - 购物车确认图标
+            t1: 'orderManagement',
+            path1: '/console/order',
+          },
+        ],
+      },
+      {
+        icon: 'mdi:cog-outline', // 账号设置 - 简洁的齿轮轮廓
+        t0: 'accountSettings',
+        path: '18',
+        list1: [
+          {
+            icon: 'mdi:shield-key', // 安全设置 - 盾牌与钥匙组合
+            t1: 'securitySettings',
+            path1: '/console/safesetting',
+          },
+          {
+            icon: 'mdi:card-account-details-outline', // 基本资料 - 用户卡片轮廓
+            t1: 'basicInfo',
+            path1: '/console/userinfo',
+          },
+          {
+            icon: 'mdi:account-check-outline', // 实名认证 - 用户验证轮廓
+            t1: 'realNameAuth',
+            path1: '/console/verified',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    icon: 'mdi:lifebuoy', // 支持与服务 - 救生圈，象征支持
+    t: 'supportService',
+    list: [
+      {
+        icon: 'mdi:ticket-confirmation-outline', // 工单管理 - 工单确认图标
+        t0: 'ticketManagement',
+        path: '14',
+        list1: [
+          {
+            icon: 'mdi:ticket-account', // 工单列表 - 用户相关的工单图标
+            t1: 'ticketList',
+            path1: '/console/service',
+          },
+        ],
+      },
+    ],
+  },
+];

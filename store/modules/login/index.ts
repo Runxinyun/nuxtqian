@@ -5,6 +5,9 @@ import GetPhoneCodeDialog from '@/components/login/getPhoneCodeDialog.vue';
 export const loginStore = defineStore('login', () => {
   const { t } = useI18n();
 
+  // 微信扫码登录返回的数据
+  let wxUser = ref(null);
+
   // 退出登录
   const logout = () => {
     const token = useCookie('token');
@@ -102,6 +105,7 @@ export const loginStore = defineStore('login', () => {
         phone: data.phone,
         validCode: data.validCode,
         validCodeReqNo: data.validCodeReqNo,
+        ...(wxUser.value ? { authUser: wxUser.value } : {}),
       },
     });
     if (res.code === 200) {
@@ -136,5 +140,5 @@ export const loginStore = defineStore('login', () => {
     }
   };
 
-  return { getPhoneCode, handleLogin, logout, sendPhoneCode, handleLoginByPhone };
+  return { getPhoneCode, handleLogin, logout, sendPhoneCode, handleLoginByPhone, wxUser };
 });

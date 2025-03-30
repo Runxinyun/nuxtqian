@@ -1,6 +1,6 @@
 <template>
   <div class="h-[60px] xl:h-[67.8px] flex items-center header w-[100vw] px-4 md:px-16">
-    <a href="/" class="w-[126px] h-[46.8px] flex items-center relative z-[999]">
+    <a href="/" class="w-[126px] h-[46.8px] flex items-center relative z-[9]">
       <img class="w-full h-full object-cover" :src="useSysBaseConfig('RUNXIN_SYS_LOGO')" alt="" />
     </a>
     <!-- 按钮 -->
@@ -62,12 +62,14 @@
       <!-- 登录和注册按钮 -->
       <div class="login-register-buttons p-4 flex justify-center gap-3">
         <button
-          @click="router.push('/login')"
+          @click="myPush('/login')"
           v-if="useCookie('token').value === ''"
           class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium text-sm py-2 px-4 rounded shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2"
         >
           <el-icon>
-            <Icon name="mdi:login" />
+            <ClientOnly>
+              <Icon name="mdi:login" />
+            </ClientOnly>
           </el-icon>
           <span>{{ $t('login') }}</span>
         </button>
@@ -76,7 +78,9 @@
           class="bg-white hover:bg-gray-100 text-gray-700 font-medium text-sm py-2 px-4 rounded border border-gray-300 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2"
         >
           <el-icon>
-            <Icon name="mdi:account-plus" />
+            <ClientOnly>
+              <Icon name="mdi:account-plus" />
+            </ClientOnly>
           </el-icon>
           <span>{{ $t('register') }}</span>
         </button>
@@ -87,7 +91,9 @@
           class="bg-white hover:bg-red-50 text-red-600 font-semibold text-sm py-2.5 px-5 rounded-lg border border-red-200 shadow-sm hover:shadow-md hover:scale-105 transform transition-all duration-300 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-opacity-50"
         >
           <el-icon class="text-red-500">
-            <Icon name="mdi:logout" size="18" />
+            <ClientOnly>
+              <Icon name="mdi:logout" size="18" />
+            </ClientOnly>
           </el-icon>
           <span>{{ $t('logout') }}</span>
         </button>
@@ -108,6 +114,7 @@ import { useI18n } from 'vue-i18n';
 import Sidebar from './Sidebar.vue';
 import { loginStore } from '@/store/modules/login/index';
 import { useRouter, useRoute } from 'vue-router';
+const { myPush } = useLocaleRouter();
 
 const router = useRouter();
 const route = useRoute();

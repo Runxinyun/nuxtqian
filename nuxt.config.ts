@@ -8,7 +8,9 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/device',
   ],
-
+  routeRules: {
+    '/console/**': { ssr: false }, // 匹配 /console 及其所有子路由
+  },
   i18n: {
     // 移除 lazy，因为语言包已内嵌
     locales: [
@@ -17,7 +19,7 @@ export default defineNuxtConfig({
       { code: 'en', iso: 'en-US' },
     ],
     defaultLocale: 'zh',
-    strategy: 'prefix_except_default',
+    strategy: 'prefix',
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'i18n_lang',
@@ -25,7 +27,9 @@ export default defineNuxtConfig({
     },
     vueI18n: './i18n.config.ts', // 添加此行以明确指定配置文件
   },
-
+  icon: {
+    serverBundle: 'remote', // 预加载所有图标到服务端
+  },
   devServer: {
     port: 3006,
   },
@@ -33,4 +37,9 @@ export default defineNuxtConfig({
   css: ['./style/reset.css', './style/global.css'],
 
   compatibilityDate: '2025-03-07',
+  nitro: {
+    externals: {
+      external: ['echarts', 'echarts-liquidfill'],
+    },
+  },
 });

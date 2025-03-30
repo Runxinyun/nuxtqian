@@ -90,10 +90,10 @@
         "../node_modules/.pnpm/vue-i18n@10.0.5_vue@3.5.12_typescript@5.8.2_/node_modules/vue-i18n/dist/vue-i18n"
       ],
       "@intlify/shared": [
-        "../node_modules/.pnpm/@intlify+shared@10.0.5/node_modules/@intlify/shared/dist/shared"
+        "../node_modules/.pnpm/@intlify+shared@11.1.2/node_modules/@intlify/shared/dist/shared"
       ],
       "@intlify/message-compiler": [
-        "../node_modules/.pnpm/@intlify+message-compiler@11.0.0-rc.1/node_modules/@intlify/message-compiler/dist/message-compiler"
+        "../node_modules/.pnpm/@intlify+message-compiler@11.1.2/node_modules/@intlify/message-compiler/dist/message-compiler"
       ],
       "@intlify/core-base": [
         "../node_modules/.pnpm/@intlify+core-base@10.0.5/node_modules/@intlify/core-base/dist/core-base"
@@ -123,7 +123,7 @@
         "./imports"
       ],
       "#app-manifest": [
-        "./manifest/meta/dev.json"
+        "./manifest/meta/dev"
       ],
       "#build": [
         "."

@@ -50,7 +50,7 @@
 export const menuData = [
   {
     name: 'home', // 翻译键
-    path: '/index',
+    path: '/',
     description: 'home_description', // 翻译键
   },
   {

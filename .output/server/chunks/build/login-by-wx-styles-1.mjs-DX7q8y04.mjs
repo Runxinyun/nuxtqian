@@ -1,0 +1,4 @@
+const loginByWx_vue_vue_type_style_index_0_scoped_3c010553_lang = "[data-v-3c010553] .ray-qrcode{height:100%;width:100%}[data-v-3c010553] .ray-qrcode img{height:100%;width:210px}.containerx[data-v-3c010553]{align-items:center;display:flex;flex-direction:column;justify-content:center}.containerx .line1[data-v-3c010553]{margin-bottom:14px}.containerx .line2[data-v-3c010553]{align-items:center;display:flex;height:32px;margin-bottom:20px}.containerx .line2 .span2[data-v-3c010553]{height:25px;margin-right:9px;width:25px}.containerx .line2 .span3[data-v-3c010553]{color:#666;font-size:12px}.containerx .line3[data-v-3c010553]{border-top:1px solid #e4e0e0;font-size:12px;line-height:36px;width:100%}.containerx .line3 .span5[data-v-3c010553]{color:#0af}.containerx .line3 .span5[data-v-3c010553]:hover{cursor:pointer}";
+
+export { loginByWx_vue_vue_type_style_index_0_scoped_3c010553_lang as l };
+//# sourceMappingURL=login-by-wx-styles-1.mjs-DX7q8y04.mjs.map

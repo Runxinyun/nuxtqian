@@ -1,1 +1,0 @@
-import{u as n}from"./DopJhduf.js";import{e as o,o as a,f as r,r as s,g as t}from"./oiiVmSTk.js";const f=o({__name:"index",setup(p){const{component:e}=n("partnerships");return(c,m)=>(a(),r(s(t(e))))}});export{f as default};

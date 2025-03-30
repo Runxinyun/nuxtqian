@@ -32,13 +32,16 @@
         <el-checkbox v-model="rememberMe" class="remember-me">
           <span class="text-sm text-gray-500">{{ $t('remember_me') }}</span>
         </el-checkbox>
-        <a href="#" class="forget-pwd text-sm text-blue-600 hover:underline">
+        <a
+          @click.prevent="myPush('/forget-login')"
+          class="forget-pwd text-sm text-blue-600 hover:underline cursor-pointer"
+        >
           {{ $t('forget_password') }}
         </a>
       </div>
 
       <el-button
-        class="!login-btn !w-full !h-12 !bg-gradient-to-br !from-blue-600 !to-[#0052cc] !text-white !border-none !rounded-xl !text-base !font-semibold !transition-all !duration-300 !flex !items-center !justify-center !gap-2"
+        class="!login-btn !w-full !h-12 !bg-gradient-to-br !from-blue-600 !to-[#0052cc] !text-white !border-none !rounded-xl hover:!from-blue-700 hover:!to-[#003d99] hover:!shadow-lg !text-base !font-semibold !transition-all !duration-300 !flex !items-center !justify-center !gap-2"
         @click="handleLogin"
       >
         <span class="!btn-text">{{ $t('login') }}</span>
@@ -56,6 +59,8 @@ import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 import { loginStore } from '@/store/modules/login/index';
 const login = loginStore();
+const router = useRouter();
+const { myPush } = useLocaleRouter();
 
 login.getPhoneCode();
 // 表单引用

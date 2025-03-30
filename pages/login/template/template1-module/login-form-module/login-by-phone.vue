@@ -56,7 +56,7 @@
       <el-button
         :loading="phoneForm.loading"
         :disabled="phoneForm.loading"
-        class="!login-btn !w-full !h-12 !bg-gradient-to-br !from-blue-600 !to-[#0052cc] !text-white !border-none !rounded-xl !text-base !font-semibold !transition-all !duration-300 !flex !items-center !justify-center !gap-2"
+        class="!login-btn !w-full !h-12 !bg-gradient-to-br !from-blue-600 !to-[#0052cc] !text-white !border-none !rounded-xl !text-base hover:!from-blue-700 hover:!to-[#003d99] hover:!shadow-lg !font-semibold !transition-all !duration-300 !flex !items-center !justify-center !gap-2"
         @click="handleLogin"
       >
         <span class="!btn-text">{{ $t('login') }}</span>

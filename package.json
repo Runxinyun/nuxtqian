@@ -7,10 +7,12 @@
     "dev": "nuxt dev --open",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "fix-memory-limit": "cross-env LIMIT=8048 increase-memory-limit"
   },
   "dependencies": {
     "@iconify/utils": "^2.3.0",
+    "@intlify/message-compiler": "^11.1.2",
     "@nuxt/icon": "^1.10.3",
     "@nuxtjs/device": "^3.2.4",
     "@nuxtjs/i18n": "^9.2.1",
@@ -18,11 +20,14 @@
     "@vueuse/nuxt": "^12.7.0",
     "dayjs": "^1.11.13",
     "dayjs-nuxt": "2.1.11",
+    "echarts": "^5.4.3",
+    "echarts-liquidfill": "^3.1.0",
     "nuxt": "^3.13.2",
     "pinia": "^2.2.4",
     "sm-crypto": "^0.3.13",
     "vue": "latest",
-    "vue-router": "latest"
+    "vue-router": "latest",
+    "vue3-count-to": "^1.1.2"
   },
   "devDependencies": {
     "@element-plus/nuxt": "^1.0.10",

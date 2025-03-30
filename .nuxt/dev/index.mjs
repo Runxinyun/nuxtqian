@@ -285,6 +285,9 @@ const _inlineRuntimeConfig = {
       "/__nuxt_error": {
         "cache": false
       },
+      "/console/**": {
+        "ssr": false
+      },
       "/_nuxt/builds/meta/**": {
         "headers": {
           "cache-control": "public, max-age=31536000, immutable"
@@ -302,7 +305,7 @@ const _inlineRuntimeConfig = {
       "baseUrl": "",
       "defaultLocale": "zh",
       "defaultDirection": "ltr",
-      "strategy": "prefix_except_default",
+      "strategy": "prefix",
       "lazy": false,
       "rootRedirect": "",
       "routesNameSeparator": "___",

@@ -149,4 +149,7 @@ const getTabLabel = (tab: any) => {
 .animate-dash {
   animation: dash 1.5s ease-in-out infinite;
 }
+:deep(.el-input__inner) {
+  @apply mx-2;
+}
 </style>

@@ -4,7 +4,7 @@
     <div class="left flex-[5.4] relative">
       <ul class="grid grid-cols-6 gap-2">
         <li v-for="(item, index) in menuData" :key="index" class="menu-item relative group">
-          <NuxtLink :to="item.path" class="menu-link font-bold text-[16px] text-[#000] hover:text-blue-500">
+          <NuxtLink to="/" class="menu-link font-bold text-[16px] text-[#000] hover:text-blue-500">
             {{ $t(item.name) }}
           </NuxtLink>
 
@@ -30,7 +30,11 @@
         <span
           class="el-dropdown-link text-[16px] font-bold text-gray-800 cursor-pointer px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-all duration-300 flex items-center gap-1.5 shadow-sm"
         >
-          {{ $t('language') }} <Icon name="mdi:chevron-down" class="w-4 h-4 text-gray-600" />
+          {{ $t('language') }}
+
+          <ClientOnly>
+            <Icon name="mdi:chevron-down" class="w-4 h-4 text-gray-600" />
+          </ClientOnly>
         </span>
         <template #dropdown>
           <el-dropdown-menu class="mt-2 p-1 bg-white shadow-md rounded-lg border border-gray-100">
@@ -66,7 +70,9 @@
         <div class="flex items-center gap-2 cursor-pointer p-2 hover:bg-gray-100 rounded">
           <el-avatar :size="36" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" />
           <span class="text-sm font-medium text-gray-700">{{ userInfo?.account }}</span>
-          <Icon name="mdi:chevron-down" class="text-gray-500" />
+          <ClientOnly>
+            <Icon name="mdi:chevron-down" class="text-gray-500" />
+          </ClientOnly>
         </div>
 
         <!-- 下拉菜单 -->
@@ -86,28 +92,32 @@
 
             <!-- 账户信息 -->
             <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50">
-              <Icon name="mdi:account" class="text-gray-600" />
-              <span class="text-sm text-gray-700">
-                账户信息：{{ userInfo?.realNameVerified === '1' ? '已实名' : '未实名' }}</span
-              >
+              <ClientOnly>
+                <Icon name="mdi:account" class="text-gray-600" />
+                <span class="text-sm text-gray-700">
+                  账户信息：{{ userInfo?.realNameVerified === '1' ? '已实名' : '未实名' }}</span
+                >
+              </ClientOnly>
             </el-dropdown-item>
 
             <!-- 退出登录 -->
             <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50" @click="login.logout">
-              <Icon name="mdi:logout" class="text-red-500" />
-              <span class="text-sm text-red-500">{{ $t('logout') }}</span>
+              <ClientOnly>
+                <Icon name="mdi:logout" class="text-red-500" />
+                <span class="text-sm text-red-500">{{ $t('logout') }}</span>
+              </ClientOnly>
             </el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>
       <ElButton
         v-if="useCookie('token').value === ''"
-        @click="router.push('/login')"
+        @click="myPush('/login')"
         link
         class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500"
         >{{ $t('login') }}</ElButton
       >
-      <ElButton v-if="useCookie('token').value === ''" type="primary" class="min-h-[36px]">
+      <ElButton @click="myPush('/regist')" v-if="useCookie('token').value === ''" type="primary" class="min-h-[36px]">
         <span class="!text-[16px] font-bold">{{ $t('register') }}</span>
       </ElButton>
     </div>
@@ -125,9 +135,7 @@ import { useRouter, useRoute } from 'vue-router';
 import { loginStore } from '@/store/modules/login/index';
 
 const login = loginStore();
-onMounted(() => {
-  console.log(useState('userInfo'));
-});
+const { myPush } = useLocaleRouter();
 const userInfo: any = computed(() => useState('userInfo').value);
 const router = useRouter();
 const route = useRoute();
@@ -140,9 +148,9 @@ function switchLocale(newLocale: any) {
 const toConsole = () => {
   if (useCookie('token').value === '') {
     window.$message?.warning('请先登录');
-    router.push('/login');
+    myPush('/login');
   } else {
-    router.push('/console');
+    myPush('/console');
   }
 };
 // 根据当前菜单名获取子菜单的组件

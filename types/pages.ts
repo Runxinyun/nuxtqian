@@ -9,7 +9,11 @@ export type Pages =
   | 'login'
   | 'console'
   | 'cloudConsole'
-  | 'wxloginbackup';
+  | 'wxloginbackup'
+  | 'regist'
+  | 'cloud_server'
+  | 'cloud-server-buy'
+  | 'forget-login';
 
 // 定义支持的模板名称
 export type TemplateName = 'template1' | 'template2'; // 可以根据需要扩展

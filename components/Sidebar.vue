@@ -31,7 +31,9 @@
     <!-- 新增控制台导航（无子菜单） -->
     <el-menu-item index="/console">
       <el-icon>
-        <Icon name="mdi:console" />
+        <ClientOnly>
+          <Icon name="mdi:console" />
+        </ClientOnly>
       </el-icon>
       <span>{{ $t('console') }}</span>
     </el-menu-item>

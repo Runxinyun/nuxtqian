@@ -58,19 +58,19 @@
         <p class="text-gray-600 text-sm mb-4">{{ $t(child.description) || $t('default_child_description') }}</p>
         <div class="flex flex-col sm:flex-row gap-2">
           <NuxtLink
-            :to="child.path"
+            @click="myPush(child.path)"
             class="text-blue-600 font-semibold hover:text-indigo-600 transition-colors duration-300 text-sm"
           >
             {{ $t('product_details') }}
           </NuxtLink>
           <NuxtLink
-            :to="child.path"
+            @click="myPush(child.path)"
             class="text-blue-600 font-semibold hover:text-indigo-600 transition-colors duration-300 text-sm"
           >
             {{ $t('help_docs') }}
           </NuxtLink>
           <NuxtLink
-            :to="child.path"
+            @click="myPush(child.path)"
             class="bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-indigo-600 transition-colors duration-300 text-sm text-center"
           >
             {{ $t('console') }}
@@ -84,6 +84,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
+const { myPush } = useLocaleRouter();
 
 const router = useRouter();
 const route = useRoute();
