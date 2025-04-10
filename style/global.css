@@ -1,5 +1,5 @@
 .el-message-box {
-  --el-messagebox-width: max-content !important;
-  width: max-content !important;
-  min-width: 330px;
+  --el-messagebox-width: fit-content !important;
+  width: fit-content !important;
+  min-width: 330px !important;
 }

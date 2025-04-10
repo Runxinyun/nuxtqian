@@ -1,20 +1,23 @@
 <template>
   <footer class="bg-white px-4 md:px-16 py-6 text-gray-800 animate-fade-in border-t border-gray-200">
     <!-- 第一部分: 服务亮点 -->
-    <div class="text-center my-6" v-if="useCookie('token').value === ''">
+    <div class="text-center my-6"
+      v-if="useCookie('token').value === ''">
       <div class="flex flex-col items-center gap-5">
         <h2 class="text-YAML 3xl md:text-4xl font-bold text-blue-600 mb-4 px-4 py-2 rounded inline-block">
           {{ $t('welcome_message_part1') }} {{ useSysBaseConfig('RUNXIN_SYS_NAME') }} {{ $t('welcome_message_part2') }}
         </h2>
         <button
-          class="w-[200px] bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-3 rounded-lg shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300 mb-6"
-        >
+          class="w-[200px] bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-3 rounded-lg shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300 mb-6">
           {{ $t('cooperation_consultation') }}
         </button>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-4">
-        <div v-for="(service, index) in services" :key="index" class="text-center">
-          <icon :name="service.icon" class="text-5xl text-blue-400 mb-2" />
+        <div v-for="(service, index) in services"
+          :key="index"
+          class="text-center">
+          <icon :name="service.icon"
+            class="text-5xl text-blue-400 mb-2" />
           <p class="text-sm font-medium">{{ $t(service.title) }}</p>
           <p class="text-xs">{{ $t(service.desc) }}</p>
         </div>
@@ -22,18 +25,19 @@
     </div>
 
     <!-- 第二部分: 导航链接 -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 my-12 max-w-7xl mx-auto px-4">
-      <div v-for="(nav, index) in navigation" :key="index" class="space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 my-12  mx-auto px-4">
+      <div v-for="(nav, index) in navigation"
+        :key="index"
+        class="space-y-4">
         <h4 class="text-lg font-semibold text-blue-300 border-b border-blue-300/30 pb-2 tracking-wide">
           {{ nav.title === useSysBaseConfig('RUNXIN_SYS_NAME') ? nav.title : $t(nav.title as any) }}
         </h4>
         <ul class="space-y-3">
-          <li
-            v-for="(link, linkIndex) in nav.links"
+          <li v-for="(link, linkIndex) in nav.links"
             :key="linkIndex"
-            class="flex items-center justify-center md:justify-start gap-3 hover:text-blue-500 hover:scale-105 transition-all duration-300 cursor-pointer group"
-          >
-            <icon :name="link.icon" class="text-blue-400 group-hover:text-blue-300 transition-colors" />
+            class="flex items-center justify-center md:justify-start gap-3 hover:text-blue-500 hover:scale-105 transition-all duration-300 cursor-pointer group">
+            <icon :name="link.icon"
+              class="text-blue-400 group-hover:text-blue-300 transition-colors" />
             <span class="text-sm">{{ $t(link.text) }}</span>
           </li>
         </ul>
@@ -41,18 +45,17 @@
     </div>
 
     <!-- 第三部分: 公司信息与法律 -->
-    <div class="border-t border-gray-700 pt-8 pb-6 max-w-7xl mx-auto px-4 text-gray-300">
+    <div class="border-t border-gray-700 pt-8 pb-6  px-4 text-gray-300">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-sm">
         <!-- 公司信息 -->
         <div class="space-y-4">
           <h5 class="text-base font-semibold text-blue-500 mb-3 text-center md:text-left">公司信息</h5>
           <div class="flex flex-col items-center md:items-start gap-4">
-            <p
-              v-for="(info, index) in companyInfo"
+            <p v-for="(info, index) in companyInfo"
               :key="index"
-              class="flex items-center text-black gap-3 transition-colors hover:text-blue-500 w-full justify-center md:justify-start"
-            >
-              <icon :name="info.icon" class="text-blue-400 flex-shrink-0 w-5 h-5" />
+              class="flex items-center text-black gap-3 transition-colors hover:text-blue-500 w-full justify-center md:justify-start">
+              <icon :name="info.icon"
+                class="text-blue-400 flex-shrink-0 w-5 h-5" />
               <span class="text-center md:text-left">{{
                 $t(info.text, {
                   RUNXIN_COMPANY_NAME: useSysBaseConfig('RUNXIN_COMPANY_NAME'),
@@ -67,11 +70,9 @@
         <div class="space-y-4">
           <h5 class="text-base font-semibold text-blue-300 mb-3 text-center md:text-right">法律信息</h5>
           <div class="flex flex-col items-center md:items-end gap-4">
-            <p
-              v-for="(legal, index) in legalInfo"
+            <p v-for="(legal, index) in legalInfo"
               :key="index"
-              class="transition-colors text-black hover:text-blue-500 text-center md:text-right w-full"
-            >
+              class="transition-colors text-black hover:text-blue-500 text-center md:text-right w-full">
               {{
                 $t(legal, {
                   RUNXIN_SYS_BEIAN: useSysBaseConfig('RUNXIN_SYS_BEIAN'),
@@ -189,6 +190,7 @@ const legalInfo = computed(() => {
     opacity: 0;
     transform: translateY(20px) scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);

@@ -123,7 +123,7 @@
         "./imports"
       ],
       "#app-manifest": [
-        "./manifest/meta/dev"
+        "./manifest/meta/dev.json"
       ],
       "#build": [
         "."
@@ -167,8 +167,8 @@
     "./nuxt.d.ts",
     "../.config/nuxt.*",
     "../**/*",
-    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_7c73c2cebb9880e9f231694cededccd3/node_modules/@element-plus/nuxt/runtime",
-    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_7c73c2cebb9880e9f231694cededccd3/node_modules/@element-plus/nuxt/dist/runtime",
+    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_f916986b3aca0d7879768a95be46a4b8/node_modules/@element-plus/nuxt/runtime",
+    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_f916986b3aca0d7879768a95be46a4b8/node_modules/@element-plus/nuxt/dist/runtime",
     "../node_modules/.pnpm/dayjs-nuxt@2.1.11_magicast@0.3.5_rollup@4.24.0/node_modules/dayjs-nuxt/runtime",
     "../node_modules/.pnpm/dayjs-nuxt@2.1.11_magicast@0.3.5_rollup@4.24.0/node_modules/dayjs-nuxt/dist/runtime",
     "../node_modules/.pnpm/@vueuse+nuxt@12.7.0_magicas_236d8b58db34ce82cee8be86f4ee6f8d/node_modules/@vueuse/nuxt/runtime",
@@ -191,8 +191,8 @@
     "../dist",
     "../node_modules",
     "../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/node_modules",
-    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_7c73c2cebb9880e9f231694cededccd3/node_modules/@element-plus/nuxt/runtime/server",
-    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_7c73c2cebb9880e9f231694cededccd3/node_modules/@element-plus/nuxt/dist/runtime/server",
+    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_f916986b3aca0d7879768a95be46a4b8/node_modules/@element-plus/nuxt/runtime/server",
+    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_f916986b3aca0d7879768a95be46a4b8/node_modules/@element-plus/nuxt/dist/runtime/server",
     "../node_modules/.pnpm/dayjs-nuxt@2.1.11_magicast@0.3.5_rollup@4.24.0/node_modules/dayjs-nuxt/runtime/server",
     "../node_modules/.pnpm/dayjs-nuxt@2.1.11_magicast@0.3.5_rollup@4.24.0/node_modules/dayjs-nuxt/dist/runtime/server",
     "../node_modules/.pnpm/@vueuse+nuxt@12.7.0_magicas_236d8b58db34ce82cee8be86f4ee6f8d/node_modules/@vueuse/nuxt/runtime/server",

@@ -14,7 +14,7 @@
         <!-- Right Content (Scrollable) -->
         <main class="flex-1 md:ml-60">
           <!-- md:ml-64 留出 Sidebar 宽度 -->
-          <el-scrollbar class="scrollbar p-3 pb-4">
+          <el-scrollbar class="scrollbar p-3 pb-[10px]">
             <NuxtPage />
           </el-scrollbar>
         </main>

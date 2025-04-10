@@ -11,6 +11,9 @@ export default defineNuxtConfig({
   routeRules: {
     '/console/**': { ssr: false }, // 匹配 /console 及其所有子路由
   },
+  // elementPlus: {
+  //   defaultLocale: 'zh-cn', // 强制默认中文
+  // },
   i18n: {
     // 移除 lazy，因为语言包已内嵌
     locales: [
@@ -25,7 +28,7 @@ export default defineNuxtConfig({
       cookieKey: 'i18n_lang',
       alwaysRedirect: false,
     },
-    vueI18n: './i18n.config.ts', // 添加此行以明确指定配置文件
+    vueI18n: '~/i18n.config.ts', // 添加此行以明确指定配置文件
   },
   icon: {
     serverBundle: 'remote', // 预加载所有图标到服务端
@@ -40,6 +43,15 @@ export default defineNuxtConfig({
   nitro: {
     externals: {
       external: ['echarts', 'echarts-liquidfill'],
+    },
+  },
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          api: 'modern-compiler',
+        },
+      },
     },
   },
 });

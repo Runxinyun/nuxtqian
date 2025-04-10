@@ -22,12 +22,16 @@
     "dayjs-nuxt": "2.1.11",
     "echarts": "^5.4.3",
     "echarts-liquidfill": "^3.1.0",
+    "element-plus": "^2.9.7",
     "nuxt": "^3.13.2",
     "pinia": "^2.2.4",
     "sm-crypto": "^0.3.13",
+    "swiper": "^11.2.6",
+    "ua-parser-js": "^2.0.3",
     "vue": "latest",
     "vue-router": "latest",
-    "vue3-count-to": "^1.1.2"
+    "vue3-count-to": "^1.1.2",
+    "vue3-next-qrcode": "^3.1.0"
   },
   "devDependencies": {
     "@element-plus/nuxt": "^1.0.10",

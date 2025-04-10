@@ -1,4 +1,4 @@
-import { version, ref, watchEffect, watch, getCurrentInstance, shallowRef, toRef, onServerPrefetch, isRef as isRef$1, defineAsyncComponent, defineComponent, h, inject, computed, unref, provide, shallowReactive, Suspense, nextTick, Fragment, Transition, useSSRContext, hasInjectionContext, toValue, reactive, mergeProps, withCtx, createVNode, createApp, effectScope, getCurrentScope, onErrorCaptured, resolveDynamicComponent, isReadonly, Text, isShallow, isReactive, toRaw } from 'vue';
+import { hasInjectionContext, inject, version, ref, watchEffect, watch, getCurrentInstance, shallowRef, toRef, onServerPrefetch, isRef as isRef$1, defineAsyncComponent, defineComponent, h, computed, unref, readonly, customRef, getCurrentScope, onScopeDispose, nextTick, renderSlot, provide, shallowReactive, Suspense, Fragment, Transition, useSSRContext, toValue, reactive, mergeProps, withCtx, createVNode, createApp, effectScope, warn as warn$1, onErrorCaptured, resolveDynamicComponent, isReadonly, Text, isShallow, isReactive, toRaw } from 'vue';
 import vt from 'node:http';
 import Bs from 'node:https';
 import st from 'node:zlib';
@@ -9,7 +9,7 @@ import { format as format$1 } from 'node:url';
 import { isIP } from 'node:net';
 import { statSync, promises, createReadStream } from 'node:fs';
 import { basename } from 'node:path';
-import { b as baseURL } from '../routes/renderer.mjs';
+import { a as baseURL } from '../routes/renderer.mjs';
 import { a as getRequestHeader, s as sanitizeStatusCode, b as setCookie, c as getCookie, e as deleteCookie, f as createHooks, h as createError$1, i as getRequestHeaders, t as toRouteMatcher, j as createRouter$1 } from '../routes/api/index.mjs';
 import { CapoPlugin, getActiveHead } from 'unhead';
 import { useRoute as useRoute$1, RouterView, isNavigationFailure, createMemoryHistory, createRouter, START_LOCATION } from 'vue-router';
@@ -25,6 +25,7 @@ import '@unhead/ssr';
 import '@unhead/shared';
 import '@iconify/utils';
 import 'consola/core';
+import 'node:module';
 
 function createContext$1(opts = {}) {
   let currentInstance;
@@ -2804,7 +2805,7 @@ const mr = Symbol.toStringTag, yi = n((i) => typeof i == "object" && typeof i.ap
       for (const [p, h2] of l2) u.append(p, h2);
       return u;
     }
-    const { toFormData: a2 } = await import('./multipart-parser-B3UJU1uV.mjs');
+    const { toFormData: a2 } = await import('./multipart-parser-CVigxocP.mjs');
     return a2(this.body, o2);
   }
   async blob() {
@@ -4653,32 +4654,32 @@ const createError = (error) => {
   return nuxtError;
 };
 version[0] === "3";
-function resolveUnref(r) {
+function resolveUnref$1(r) {
   return typeof r === "function" ? r() : unref(r);
 }
 function resolveUnrefHeadInput(ref2) {
   if (ref2 instanceof Promise || ref2 instanceof Date || ref2 instanceof RegExp)
     return ref2;
-  const root = resolveUnref(ref2);
-  if (!ref2 || !root)
-    return root;
-  if (Array.isArray(root))
-    return root.map((r) => resolveUnrefHeadInput(r));
-  if (typeof root === "object") {
+  const root2 = resolveUnref$1(ref2);
+  if (!ref2 || !root2)
+    return root2;
+  if (Array.isArray(root2))
+    return root2.map((r) => resolveUnrefHeadInput(r));
+  if (typeof root2 === "object") {
     const resolved = {};
-    for (const k in root) {
-      if (!Object.prototype.hasOwnProperty.call(root, k)) {
+    for (const k in root2) {
+      if (!Object.prototype.hasOwnProperty.call(root2, k)) {
         continue;
       }
       if (k === "titleTemplate" || k[0] === "o" && k[1] === "n") {
-        resolved[k] = unref(root[k]);
+        resolved[k] = unref(root2[k]);
         continue;
       }
-      resolved[k] = resolveUnrefHeadInput(root[k]);
+      resolved[k] = resolveUnrefHeadInput(root2[k]);
     }
     return resolved;
   }
-  return root;
+  return root2;
 }
 const headSymbol = "usehead";
 const _global = typeof globalThis !== "undefined" ? globalThis : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
@@ -4934,35 +4935,68 @@ async function getRouteRules(url) {
     return defu({}, ..._routeRulesMatcher.matchAll(url).reverse());
   }
 }
-const __nuxt_page_meta$1 = {
-  layout: "console"
+const __nuxt_page_meta$6 = {
+  layout: "console",
   // 使用 console 布局
+  // nav-active
+  active: "/console/cloud-console"
+};
+const __nuxt_page_meta$5 = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console"
+};
+const __nuxt_page_meta$4 = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console/money"
+};
+const __nuxt_page_meta$3 = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console/order"
+};
+const __nuxt_page_meta$2 = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console/order"
+};
+const __nuxt_page_meta$1 = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console/payment"
 };
 const __nuxt_page_meta = {
   layout: "console",
   // 使用 console 布局
-  ssr: false
+  // nav-active
+  active: "/console/cloud-console"
 };
 const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import('./index-B3rbSyTe.mjs')
+    component: () => import('./index-B-EevU5Y.mjs')
   },
   {
     name: "about___zh",
     path: "/zh/about",
-    component: () => import('./index-DUtjT_Bj.mjs')
+    component: () => import('./index-D0a7MlD4.mjs')
   },
   {
     name: "about___zh-TW",
     path: "/zh-TW/about",
-    component: () => import('./index-DUtjT_Bj.mjs')
+    component: () => import('./index-D0a7MlD4.mjs')
   },
   {
     name: "about___en",
     path: "/en/about",
-    component: () => import('./index-DUtjT_Bj.mjs')
+    component: () => import('./index-D0a7MlD4.mjs')
   },
   {
     name: "about-template-template1___zh",
@@ -4997,17 +5031,17 @@ const _routes = [
   {
     name: "cloud___zh",
     path: "/zh/cloud",
-    component: () => import('./index-Cqvq2hd1.mjs')
+    component: () => import('./index-DI4h796B.mjs')
   },
   {
     name: "cloud___zh-TW",
     path: "/zh-TW/cloud",
-    component: () => import('./index-Cqvq2hd1.mjs')
+    component: () => import('./index-DI4h796B.mjs')
   },
   {
     name: "cloud___en",
     path: "/en/cloud",
-    component: () => import('./index-Cqvq2hd1.mjs')
+    component: () => import('./index-DI4h796B.mjs')
   },
   {
     name: "cloud-template-template1-modules-cloud-introduce___zh",
@@ -5027,17 +5061,17 @@ const _routes = [
   {
     name: "cloud-template-template1___zh",
     path: "/zh/cloud/template/template1",
-    component: () => import('./template1-DJ2VhGrL.mjs')
+    component: () => import('./template1-Dqnp0MM_.mjs')
   },
   {
     name: "cloud-template-template1___zh-TW",
     path: "/zh-TW/cloud/template/template1",
-    component: () => import('./template1-DJ2VhGrL.mjs')
+    component: () => import('./template1-Dqnp0MM_.mjs')
   },
   {
     name: "cloud-template-template1___en",
     path: "/en/cloud/template/template1",
-    component: () => import('./template1-DJ2VhGrL.mjs')
+    component: () => import('./template1-Dqnp0MM_.mjs')
   },
   {
     name: "cloud-template-template2___zh",
@@ -5057,35 +5091,50 @@ const _routes = [
   {
     name: "console-cloud-console___zh",
     path: "/zh/console/cloud-console",
-    meta: __nuxt_page_meta$1 || {},
-    component: () => import('./cloud-console-lIdZNi_O.mjs')
+    meta: __nuxt_page_meta$6 || {},
+    component: () => import('./cloud-console-aD9vEmFG.mjs')
   },
   {
     name: "console-cloud-console___zh-TW",
     path: "/zh-TW/console/cloud-console",
-    meta: __nuxt_page_meta$1 || {},
-    component: () => import('./cloud-console-lIdZNi_O.mjs')
+    meta: __nuxt_page_meta$6 || {},
+    component: () => import('./cloud-console-aD9vEmFG.mjs')
   },
   {
     name: "console-cloud-console___en",
     path: "/en/console/cloud-console",
-    meta: __nuxt_page_meta$1 || {},
-    component: () => import('./cloud-console-lIdZNi_O.mjs')
+    meta: __nuxt_page_meta$6 || {},
+    component: () => import('./cloud-console-aD9vEmFG.mjs')
+  },
+  {
+    name: "console-cloudConsole-template-template1-modules-server-table___zh",
+    path: "/zh/console/cloudConsole-template/template1-modules/server-table",
+    component: () => import('./server-table-fAUNpOP8.mjs')
+  },
+  {
+    name: "console-cloudConsole-template-template1-modules-server-table___zh-TW",
+    path: "/zh-TW/console/cloudConsole-template/template1-modules/server-table",
+    component: () => import('./server-table-fAUNpOP8.mjs')
+  },
+  {
+    name: "console-cloudConsole-template-template1-modules-server-table___en",
+    path: "/en/console/cloudConsole-template/template1-modules/server-table",
+    component: () => import('./server-table-fAUNpOP8.mjs')
   },
   {
     name: "console-cloudConsole-template-template1___zh",
     path: "/zh/console/cloudConsole-template/template1",
-    component: () => import('./template1-BQwiWwq4.mjs')
+    component: () => import('./template1-BhavA0kp.mjs')
   },
   {
     name: "console-cloudConsole-template-template1___zh-TW",
     path: "/zh-TW/console/cloudConsole-template/template1",
-    component: () => import('./template1-BQwiWwq4.mjs')
+    component: () => import('./template1-BhavA0kp.mjs')
   },
   {
     name: "console-cloudConsole-template-template1___en",
     path: "/en/console/cloudConsole-template/template1",
-    component: () => import('./template1-BQwiWwq4.mjs')
+    component: () => import('./template1-BhavA0kp.mjs')
   },
   {
     name: "console-cloudConsole-template-template2___zh",
@@ -5105,110 +5154,632 @@ const _routes = [
   {
     name: "console___zh",
     path: "/zh/console",
-    meta: __nuxt_page_meta || {},
-    component: () => import('./index-Ceo9jcN4.mjs')
+    meta: __nuxt_page_meta$5 || {},
+    component: () => import('./index-DrT6X-VL.mjs')
   },
   {
     name: "console___zh-TW",
     path: "/zh-TW/console",
-    meta: __nuxt_page_meta || {},
-    component: () => import('./index-Ceo9jcN4.mjs')
+    meta: __nuxt_page_meta$5 || {},
+    component: () => import('./index-DrT6X-VL.mjs')
   },
   {
     name: "console___en",
     path: "/en/console",
+    meta: __nuxt_page_meta$5 || {},
+    component: () => import('./index-DrT6X-VL.mjs')
+  },
+  {
+    name: "console-money-template-template1-modules-table___zh",
+    path: "/zh/console/money-template/template1-modules/table",
+    component: () => import('./table-C6QWY8aq.mjs')
+  },
+  {
+    name: "console-money-template-template1-modules-table___zh-TW",
+    path: "/zh-TW/console/money-template/template1-modules/table",
+    component: () => import('./table-C6QWY8aq.mjs')
+  },
+  {
+    name: "console-money-template-template1-modules-table___en",
+    path: "/en/console/money-template/template1-modules/table",
+    component: () => import('./table-C6QWY8aq.mjs')
+  },
+  {
+    name: "console-money-template-template1___zh",
+    path: "/zh/console/money-template/template1",
+    component: () => import('./template1-CzZ5m5RA.mjs')
+  },
+  {
+    name: "console-money-template-template1___zh-TW",
+    path: "/zh-TW/console/money-template/template1",
+    component: () => import('./template1-CzZ5m5RA.mjs')
+  },
+  {
+    name: "console-money-template-template1___en",
+    path: "/en/console/money-template/template1",
+    component: () => import('./template1-CzZ5m5RA.mjs')
+  },
+  {
+    name: "console-money-template-template2___zh",
+    path: "/zh/console/money-template/template2",
+    component: () => import('./template2-CD_m2Vu_.mjs')
+  },
+  {
+    name: "console-money-template-template2___zh-TW",
+    path: "/zh-TW/console/money-template/template2",
+    component: () => import('./template2-CD_m2Vu_.mjs')
+  },
+  {
+    name: "console-money-template-template2___en",
+    path: "/en/console/money-template/template2",
+    component: () => import('./template2-CD_m2Vu_.mjs')
+  },
+  {
+    name: "console-money___zh",
+    path: "/zh/console/money",
+    meta: __nuxt_page_meta$4 || {},
+    component: () => import('./money-DV-qObBB.mjs')
+  },
+  {
+    name: "console-money___zh-TW",
+    path: "/zh-TW/console/money",
+    meta: __nuxt_page_meta$4 || {},
+    component: () => import('./money-DV-qObBB.mjs')
+  },
+  {
+    name: "console-money___en",
+    path: "/en/console/money",
+    meta: __nuxt_page_meta$4 || {},
+    component: () => import('./money-DV-qObBB.mjs')
+  },
+  {
+    name: "console-order-template-template1-modules-order-table___zh",
+    path: "/zh/console/order-template/template1-modules/order-table",
+    component: () => import('./order-table-DbLI9Wxl.mjs')
+  },
+  {
+    name: "console-order-template-template1-modules-order-table___zh-TW",
+    path: "/zh-TW/console/order-template/template1-modules/order-table",
+    component: () => import('./order-table-DbLI9Wxl.mjs')
+  },
+  {
+    name: "console-order-template-template1-modules-order-table___en",
+    path: "/en/console/order-template/template1-modules/order-table",
+    component: () => import('./order-table-DbLI9Wxl.mjs')
+  },
+  {
+    name: "console-order-template-template1___zh",
+    path: "/zh/console/order-template/template1",
+    component: () => import('./template1-COOpY6Jk.mjs')
+  },
+  {
+    name: "console-order-template-template1___zh-TW",
+    path: "/zh-TW/console/order-template/template1",
+    component: () => import('./template1-COOpY6Jk.mjs')
+  },
+  {
+    name: "console-order-template-template1___en",
+    path: "/en/console/order-template/template1",
+    component: () => import('./template1-COOpY6Jk.mjs')
+  },
+  {
+    name: "console-order-template-template2___zh",
+    path: "/zh/console/order-template/template2",
+    component: () => import('./template2-BVcD3hU8.mjs')
+  },
+  {
+    name: "console-order-template-template2___zh-TW",
+    path: "/zh-TW/console/order-template/template2",
+    component: () => import('./template2-BVcD3hU8.mjs')
+  },
+  {
+    name: "console-order-template-template2___en",
+    path: "/en/console/order-template/template2",
+    component: () => import('./template2-BVcD3hU8.mjs')
+  },
+  {
+    name: "console-order___zh",
+    path: "/zh/console/order",
+    meta: __nuxt_page_meta$3 || {},
+    component: () => import('./order-n9Qx-sn0.mjs')
+  },
+  {
+    name: "console-order___zh-TW",
+    path: "/zh-TW/console/order",
+    meta: __nuxt_page_meta$3 || {},
+    component: () => import('./order-n9Qx-sn0.mjs')
+  },
+  {
+    name: "console-order___en",
+    path: "/en/console/order",
+    meta: __nuxt_page_meta$3 || {},
+    component: () => import('./order-n9Qx-sn0.mjs')
+  },
+  {
+    name: "console-orderDetail-template-template1-modules-order-detial___zh",
+    path: "/zh/console/orderDetail-template/template1-modules/order-detial",
+    component: () => import('./order-detial-BRVfcFhq.mjs')
+  },
+  {
+    name: "console-orderDetail-template-template1-modules-order-detial___zh-TW",
+    path: "/zh-TW/console/orderDetail-template/template1-modules/order-detial",
+    component: () => import('./order-detial-BRVfcFhq.mjs')
+  },
+  {
+    name: "console-orderDetail-template-template1-modules-order-detial___en",
+    path: "/en/console/orderDetail-template/template1-modules/order-detial",
+    component: () => import('./order-detial-BRVfcFhq.mjs')
+  },
+  {
+    name: "console-orderDetail-template-template1___zh",
+    path: "/zh/console/orderDetail-template/template1",
+    component: () => import('./template1-ygsFcjnr.mjs')
+  },
+  {
+    name: "console-orderDetail-template-template1___zh-TW",
+    path: "/zh-TW/console/orderDetail-template/template1",
+    component: () => import('./template1-ygsFcjnr.mjs')
+  },
+  {
+    name: "console-orderDetail-template-template1___en",
+    path: "/en/console/orderDetail-template/template1",
+    component: () => import('./template1-ygsFcjnr.mjs')
+  },
+  {
+    name: "console-orderDetail-template-template2___zh",
+    path: "/zh/console/orderDetail-template/template2",
+    component: () => import('./template2-MBdyAwoa.mjs')
+  },
+  {
+    name: "console-orderDetail-template-template2___zh-TW",
+    path: "/zh-TW/console/orderDetail-template/template2",
+    component: () => import('./template2-MBdyAwoa.mjs')
+  },
+  {
+    name: "console-orderDetail-template-template2___en",
+    path: "/en/console/orderDetail-template/template2",
+    component: () => import('./template2-MBdyAwoa.mjs')
+  },
+  {
+    name: "console-orderDetail___zh",
+    path: "/zh/console/orderDetail",
+    meta: __nuxt_page_meta$2 || {},
+    component: () => import('./orderDetail-78vkD9YF.mjs')
+  },
+  {
+    name: "console-orderDetail___zh-TW",
+    path: "/zh-TW/console/orderDetail",
+    meta: __nuxt_page_meta$2 || {},
+    component: () => import('./orderDetail-78vkD9YF.mjs')
+  },
+  {
+    name: "console-orderDetail___en",
+    path: "/en/console/orderDetail",
+    meta: __nuxt_page_meta$2 || {},
+    component: () => import('./orderDetail-78vkD9YF.mjs')
+  },
+  {
+    name: "console-payment-template-template1-modules-livePay___zh",
+    path: "/zh/console/payment-template/template1-modules/livePay",
+    component: () => import('./livePay-BhguzHZE.mjs')
+  },
+  {
+    name: "console-payment-template-template1-modules-livePay___zh-TW",
+    path: "/zh-TW/console/payment-template/template1-modules/livePay",
+    component: () => import('./livePay-BhguzHZE.mjs')
+  },
+  {
+    name: "console-payment-template-template1-modules-livePay___en",
+    path: "/en/console/payment-template/template1-modules/livePay",
+    component: () => import('./livePay-BhguzHZE.mjs')
+  },
+  {
+    name: "console-payment-template-template1-modules-livePayHistory___zh",
+    path: "/zh/console/payment-template/template1-modules/livePayHistory",
+    component: () => import('./livePayHistory-BfSMdCNB.mjs')
+  },
+  {
+    name: "console-payment-template-template1-modules-livePayHistory___zh-TW",
+    path: "/zh-TW/console/payment-template/template1-modules/livePayHistory",
+    component: () => import('./livePayHistory-BfSMdCNB.mjs')
+  },
+  {
+    name: "console-payment-template-template1-modules-livePayHistory___en",
+    path: "/en/console/payment-template/template1-modules/livePayHistory",
+    component: () => import('./livePayHistory-BfSMdCNB.mjs')
+  },
+  {
+    name: "console-payment-template-template1___zh",
+    path: "/zh/console/payment-template/template1",
+    component: () => import('./template1-MC0qejEy.mjs')
+  },
+  {
+    name: "console-payment-template-template1___zh-TW",
+    path: "/zh-TW/console/payment-template/template1",
+    component: () => import('./template1-MC0qejEy.mjs')
+  },
+  {
+    name: "console-payment-template-template1___en",
+    path: "/en/console/payment-template/template1",
+    component: () => import('./template1-MC0qejEy.mjs')
+  },
+  {
+    name: "console-payment-template-template2___zh",
+    path: "/zh/console/payment-template/template2",
+    component: () => import('./template2-BHVwJeZ1.mjs')
+  },
+  {
+    name: "console-payment-template-template2___zh-TW",
+    path: "/zh-TW/console/payment-template/template2",
+    component: () => import('./template2-BHVwJeZ1.mjs')
+  },
+  {
+    name: "console-payment-template-template2___en",
+    path: "/en/console/payment-template/template2",
+    component: () => import('./template2-BHVwJeZ1.mjs')
+  },
+  {
+    name: "console-payment___zh",
+    path: "/zh/console/payment",
+    meta: __nuxt_page_meta$1 || {},
+    component: () => import('./payment-D3TNxTtg.mjs')
+  },
+  {
+    name: "console-payment___zh-TW",
+    path: "/zh-TW/console/payment",
+    meta: __nuxt_page_meta$1 || {},
+    component: () => import('./payment-D3TNxTtg.mjs')
+  },
+  {
+    name: "console-payment___en",
+    path: "/en/console/payment",
+    meta: __nuxt_page_meta$1 || {},
+    component: () => import('./payment-D3TNxTtg.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-reinstall-server___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+    component: () => import('./reinstall-server-C50vjr3h.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-reinstall-server___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+    component: () => import('./reinstall-server-C50vjr3h.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-reinstall-server___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+    component: () => import('./reinstall-server-C50vjr3h.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-renewal-dialog___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+      return n2.r;
+    })
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-renewal-dialog___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+      return n2.r;
+    })
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-renewal-dialog___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+      return n2.r;
+    })
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-resetPws___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+    component: () => import('./resetPws-DbPf1pvh.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-resetPws___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+    component: () => import('./resetPws-DbPf1pvh.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-resetPws___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+    component: () => import('./resetPws-DbPf1pvh.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-updateCof-dialog___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+      return n2.u;
+    })
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-updateCof-dialog___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+      return n2.u;
+    })
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-updateCof-dialog___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+      return n2.u;
+    })
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m1___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
+    component: () => import('./m1-0yM2YyCX.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m1___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
+    component: () => import('./m1-0yM2YyCX.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m1___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
+    component: () => import('./m1-0yM2YyCX.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m2___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
+    component: () => import('./m2-CTxQLdi7.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m2___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
+    component: () => import('./m2-CTxQLdi7.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m2___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
+    component: () => import('./m2-CTxQLdi7.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m3___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
+    component: () => import('./m3-C06cAYlg.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m3___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
+    component: () => import('./m3-C06cAYlg.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m3___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
+    component: () => import('./m3-C06cAYlg.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m4___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
+    component: () => import('./m4-0fVY80V4.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m4___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
+    component: () => import('./m4-0fVY80V4.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m4___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
+    component: () => import('./m4-0fVY80V4.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m5___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
+    component: () => import('./m5-B906E6JN.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m5___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
+    component: () => import('./m5-B906E6JN.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m5___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
+    component: () => import('./m5-B906E6JN.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m6___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
+    component: () => import('./m6-CuWt3gd9.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m6___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
+    component: () => import('./m6-CuWt3gd9.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m6___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
+    component: () => import('./m6-CuWt3gd9.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m7___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
+    component: () => import('./m7-dMLFWiwB.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m7___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
+    component: () => import('./m7-dMLFWiwB.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m7___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
+    component: () => import('./m7-dMLFWiwB.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m8___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
+    component: () => import('./m8-BkvjV00m.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m8___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
+    component: () => import('./m8-BkvjV00m.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m8___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
+    component: () => import('./m8-BkvjV00m.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m9___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
+    component: () => import('./m9-DpwT69L1.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m9___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
+    component: () => import('./m9-DpwT69L1.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-m9___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
+    component: () => import('./m9-DpwT69L1.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1___zh",
+    path: "/zh/console/server-admin-template/template1",
+    component: () => import('./template1-DUAeyvFV.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1",
+    component: () => import('./template1-DUAeyvFV.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1___en",
+    path: "/en/console/server-admin-template/template1",
+    component: () => import('./template1-DUAeyvFV.mjs')
+  },
+  {
+    name: "console-server-admin-template-template2___zh",
+    path: "/zh/console/server-admin-template/template2",
+    component: () => import('./template2-CyPPOrYU.mjs')
+  },
+  {
+    name: "console-server-admin-template-template2___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template2",
+    component: () => import('./template2-CyPPOrYU.mjs')
+  },
+  {
+    name: "console-server-admin-template-template2___en",
+    path: "/en/console/server-admin-template/template2",
+    component: () => import('./template2-CyPPOrYU.mjs')
+  },
+  {
+    name: "console-server-admin___zh",
+    path: "/zh/console/server-admin",
     meta: __nuxt_page_meta || {},
-    component: () => import('./index-Ceo9jcN4.mjs')
+    component: () => import('./server-admin-yDI9ELd1.mjs')
+  },
+  {
+    name: "console-server-admin___zh-TW",
+    path: "/zh-TW/console/server-admin",
+    meta: __nuxt_page_meta || {},
+    component: () => import('./server-admin-yDI9ELd1.mjs')
+  },
+  {
+    name: "console-server-admin___en",
+    path: "/en/console/server-admin",
+    meta: __nuxt_page_meta || {},
+    component: () => import('./server-admin-yDI9ELd1.mjs')
   },
   {
     name: "console-template-template1-modules-iHeader___zh",
     path: "/zh/console/template/template1-modules/iHeader",
-    component: () => import('./iHeader-w_g7g_sw.mjs')
+    component: () => import('./iHeader-C32gKhdv.mjs')
   },
   {
     name: "console-template-template1-modules-iHeader___zh-TW",
     path: "/zh-TW/console/template/template1-modules/iHeader",
-    component: () => import('./iHeader-w_g7g_sw.mjs')
+    component: () => import('./iHeader-C32gKhdv.mjs')
   },
   {
     name: "console-template-template1-modules-iHeader___en",
     path: "/en/console/template/template1-modules/iHeader",
-    component: () => import('./iHeader-w_g7g_sw.mjs')
+    component: () => import('./iHeader-C32gKhdv.mjs')
   },
   {
     name: "console-template-template1-modules-iMain___zh",
     path: "/zh/console/template/template1-modules/iMain",
-    component: () => import('./iMain-Yayxz3Pd.mjs')
+    component: () => import('./iMain-DuNtLMNJ.mjs')
   },
   {
     name: "console-template-template1-modules-iMain___zh-TW",
     path: "/zh-TW/console/template/template1-modules/iMain",
-    component: () => import('./iMain-Yayxz3Pd.mjs')
+    component: () => import('./iMain-DuNtLMNJ.mjs')
   },
   {
     name: "console-template-template1-modules-iMain___en",
     path: "/en/console/template/template1-modules/iMain",
-    component: () => import('./iMain-Yayxz3Pd.mjs')
+    component: () => import('./iMain-DuNtLMNJ.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainB___zh",
     path: "/zh/console/template/template1-modules/main/mainB",
-    component: () => import('./mainB-DGqrNQ3B.mjs')
+    component: () => import('./mainB-wqhkax1w.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainB___zh-TW",
     path: "/zh-TW/console/template/template1-modules/main/mainB",
-    component: () => import('./mainB-DGqrNQ3B.mjs')
+    component: () => import('./mainB-wqhkax1w.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainB___en",
     path: "/en/console/template/template1-modules/main/mainB",
-    component: () => import('./mainB-DGqrNQ3B.mjs')
+    component: () => import('./mainB-wqhkax1w.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainM___zh",
     path: "/zh/console/template/template1-modules/main/mainM",
-    component: () => import('./mainM-DwhB78sU.mjs')
+    component: () => import('./mainM-Cf31E_Mp.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainM___zh-TW",
     path: "/zh-TW/console/template/template1-modules/main/mainM",
-    component: () => import('./mainM-DwhB78sU.mjs')
+    component: () => import('./mainM-Cf31E_Mp.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainM___en",
     path: "/en/console/template/template1-modules/main/mainM",
-    component: () => import('./mainM-DwhB78sU.mjs')
+    component: () => import('./mainM-Cf31E_Mp.mjs')
   },
   {
     name: "console-template-template1-modules-main-maintop___zh",
     path: "/zh/console/template/template1-modules/main/maintop",
-    component: () => import('./maintop-D43E1Ku5.mjs')
+    component: () => import('./maintop-CEaoKUg-.mjs')
   },
   {
     name: "console-template-template1-modules-main-maintop___zh-TW",
     path: "/zh-TW/console/template/template1-modules/main/maintop",
-    component: () => import('./maintop-D43E1Ku5.mjs')
+    component: () => import('./maintop-CEaoKUg-.mjs')
   },
   {
     name: "console-template-template1-modules-main-maintop___en",
     path: "/en/console/template/template1-modules/main/maintop",
-    component: () => import('./maintop-D43E1Ku5.mjs')
+    component: () => import('./maintop-CEaoKUg-.mjs')
   },
   {
     name: "console-template-template1___zh",
     path: "/zh/console/template/template1",
-    component: () => import('./template1-fKx07syD.mjs')
+    component: () => import('./template1-DgqmDs2b.mjs')
   },
   {
     name: "console-template-template1___zh-TW",
     path: "/zh-TW/console/template/template1",
-    component: () => import('./template1-fKx07syD.mjs')
+    component: () => import('./template1-DgqmDs2b.mjs')
   },
   {
     name: "console-template-template1___en",
     path: "/en/console/template/template1",
-    component: () => import('./template1-fKx07syD.mjs')
+    component: () => import('./template1-DgqmDs2b.mjs')
   },
   {
     name: "console-template-template2___zh",
@@ -5228,17 +5799,17 @@ const _routes = [
   {
     name: "forget-login___zh",
     path: "/zh/forget-login",
-    component: () => import('./index-XmE6gfF9.mjs')
+    component: () => import('./index-BqJQlmQq.mjs')
   },
   {
     name: "forget-login___zh-TW",
     path: "/zh-TW/forget-login",
-    component: () => import('./index-XmE6gfF9.mjs')
+    component: () => import('./index-BqJQlmQq.mjs')
   },
   {
     name: "forget-login___en",
     path: "/en/forget-login",
-    component: () => import('./index-XmE6gfF9.mjs')
+    component: () => import('./index-BqJQlmQq.mjs')
   },
   {
     name: "forget-login-template-template1-module-left-brand___zh",
@@ -5273,77 +5844,77 @@ const _routes = [
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-phone___zh",
     path: "/zh/forget-login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-CCSiZsgJ.mjs')
+    component: () => import('./login-by-phone-D4QSLM9W.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-phone___zh-TW",
     path: "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-CCSiZsgJ.mjs')
+    component: () => import('./login-by-phone-D4QSLM9W.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-phone___en",
     path: "/en/forget-login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-CCSiZsgJ.mjs')
+    component: () => import('./login-by-phone-D4QSLM9W.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-pwd___zh",
     path: "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-CugWzgIg.mjs')
+    component: () => import('./login-by-pwd-B41IgvrY.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-pwd___zh-TW",
     path: "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-CugWzgIg.mjs')
+    component: () => import('./login-by-pwd-B41IgvrY.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-pwd___en",
     path: "/en/forget-login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-CugWzgIg.mjs')
+    component: () => import('./login-by-pwd-B41IgvrY.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-wx___zh",
     path: "/zh/forget-login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-DUZ_MZta.mjs')
+    component: () => import('./login-by-wx-CLqzjPOr.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-wx___zh-TW",
     path: "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-DUZ_MZta.mjs')
+    component: () => import('./login-by-wx-CLqzjPOr.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-wx___en",
     path: "/en/forget-login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-DUZ_MZta.mjs')
+    component: () => import('./login-by-wx-CLqzjPOr.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form___zh",
     path: "/zh/forget-login/template/template1-module/login-form",
-    component: () => import('./login-form-DfN3c5Hn.mjs')
+    component: () => import('./login-form-C0L8ZCHY.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form___zh-TW",
     path: "/zh-TW/forget-login/template/template1-module/login-form",
-    component: () => import('./login-form-DfN3c5Hn.mjs')
+    component: () => import('./login-form-C0L8ZCHY.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form___en",
     path: "/en/forget-login/template/template1-module/login-form",
-    component: () => import('./login-form-DfN3c5Hn.mjs')
+    component: () => import('./login-form-C0L8ZCHY.mjs')
   },
   {
     name: "forget-login-template-template1___zh",
     path: "/zh/forget-login/template/template1",
-    component: () => import('./template1-Ahqt1vAW.mjs')
+    component: () => import('./template1-DfR2KUGR.mjs')
   },
   {
     name: "forget-login-template-template1___zh-TW",
     path: "/zh-TW/forget-login/template/template1",
-    component: () => import('./template1-Ahqt1vAW.mjs')
+    component: () => import('./template1-DfR2KUGR.mjs')
   },
   {
     name: "forget-login-template-template1___en",
     path: "/en/forget-login/template/template1",
-    component: () => import('./template1-Ahqt1vAW.mjs')
+    component: () => import('./template1-DfR2KUGR.mjs')
   },
   {
     name: "forget-login-template-template2___zh",
@@ -5363,62 +5934,62 @@ const _routes = [
   {
     name: "index___zh",
     path: "/zh",
-    component: () => import('./index-B3rbSyTe.mjs')
+    component: () => import('./index-B-EevU5Y.mjs')
   },
   {
     name: "index___zh-TW",
     path: "/zh-TW",
-    component: () => import('./index-B3rbSyTe.mjs')
+    component: () => import('./index-B-EevU5Y.mjs')
   },
   {
     name: "index___en",
     path: "/en",
-    component: () => import('./index-B3rbSyTe.mjs')
+    component: () => import('./index-B-EevU5Y.mjs')
   },
   {
     name: "index-template-template1-module-banner___zh",
     path: "/zh//template/template1-module/banner",
-    component: () => import('./banner-D_WCrqZS.mjs')
+    component: () => import('./banner-DmDLwTOi.mjs')
   },
   {
     name: "index-template-template1-module-banner___zh-TW",
     path: "/zh-TW//template/template1-module/banner",
-    component: () => import('./banner-D_WCrqZS.mjs')
+    component: () => import('./banner-DmDLwTOi.mjs')
   },
   {
     name: "index-template-template1-module-banner___en",
     path: "/en//template/template1-module/banner",
-    component: () => import('./banner-D_WCrqZS.mjs')
+    component: () => import('./banner-DmDLwTOi.mjs')
   },
   {
     name: "index-template-template1-module-content___zh",
     path: "/zh//template/template1-module/content",
-    component: () => import('./content-CnTrzAag.mjs')
+    component: () => import('./content-WZSAVI6V.mjs')
   },
   {
     name: "index-template-template1-module-content___zh-TW",
     path: "/zh-TW//template/template1-module/content",
-    component: () => import('./content-CnTrzAag.mjs')
+    component: () => import('./content-WZSAVI6V.mjs')
   },
   {
     name: "index-template-template1-module-content___en",
     path: "/en//template/template1-module/content",
-    component: () => import('./content-CnTrzAag.mjs')
+    component: () => import('./content-WZSAVI6V.mjs')
   },
   {
     name: "index-template-template1___zh",
     path: "/zh//template/template1",
-    component: () => import('./template1-DPJGY4l7.mjs')
+    component: () => import('./template1-CLBCO6Km.mjs')
   },
   {
     name: "index-template-template1___zh-TW",
     path: "/zh-TW//template/template1",
-    component: () => import('./template1-DPJGY4l7.mjs')
+    component: () => import('./template1-CLBCO6Km.mjs')
   },
   {
     name: "index-template-template1___en",
     path: "/en//template/template1",
-    component: () => import('./template1-DPJGY4l7.mjs')
+    component: () => import('./template1-CLBCO6Km.mjs')
   },
   {
     name: "index-template-template2___zh",
@@ -5438,17 +6009,17 @@ const _routes = [
   {
     name: "login___zh",
     path: "/zh/login",
-    component: () => import('./index-CQhbQsIn.mjs')
+    component: () => import('./index-D4Wt6gaM.mjs')
   },
   {
     name: "login___zh-TW",
     path: "/zh-TW/login",
-    component: () => import('./index-CQhbQsIn.mjs')
+    component: () => import('./index-D4Wt6gaM.mjs')
   },
   {
     name: "login___en",
     path: "/en/login",
-    component: () => import('./index-CQhbQsIn.mjs')
+    component: () => import('./index-D4Wt6gaM.mjs')
   },
   {
     name: "login-template-template1-module-left-brand___zh",
@@ -5483,77 +6054,77 @@ const _routes = [
   {
     name: "login-template-template1-module-login-form-module-login-by-phone___zh",
     path: "/zh/login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-CzIHk8_t.mjs')
+    component: () => import('./login-by-phone-AV_oFqNk.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-phone___zh-TW",
     path: "/zh-TW/login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-CzIHk8_t.mjs')
+    component: () => import('./login-by-phone-AV_oFqNk.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-phone___en",
     path: "/en/login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-CzIHk8_t.mjs')
+    component: () => import('./login-by-phone-AV_oFqNk.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-pwd___zh",
     path: "/zh/login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-D4aZGpvi.mjs')
+    component: () => import('./login-by-pwd-BS8cSA-I.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-pwd___zh-TW",
     path: "/zh-TW/login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-D4aZGpvi.mjs')
+    component: () => import('./login-by-pwd-BS8cSA-I.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-pwd___en",
     path: "/en/login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-D4aZGpvi.mjs')
+    component: () => import('./login-by-pwd-BS8cSA-I.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-wx___zh",
     path: "/zh/login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-CM-zjtdl.mjs')
+    component: () => import('./login-by-wx-n3P-pCKn.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-wx___zh-TW",
     path: "/zh-TW/login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-CM-zjtdl.mjs')
+    component: () => import('./login-by-wx-n3P-pCKn.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-wx___en",
     path: "/en/login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-CM-zjtdl.mjs')
+    component: () => import('./login-by-wx-n3P-pCKn.mjs')
   },
   {
     name: "login-template-template1-module-login-form___zh",
     path: "/zh/login/template/template1-module/login-form",
-    component: () => import('./login-form-BHAAGmbq.mjs')
+    component: () => import('./login-form-BSGwvYuE.mjs')
   },
   {
     name: "login-template-template1-module-login-form___zh-TW",
     path: "/zh-TW/login/template/template1-module/login-form",
-    component: () => import('./login-form-BHAAGmbq.mjs')
+    component: () => import('./login-form-BSGwvYuE.mjs')
   },
   {
     name: "login-template-template1-module-login-form___en",
     path: "/en/login/template/template1-module/login-form",
-    component: () => import('./login-form-BHAAGmbq.mjs')
+    component: () => import('./login-form-BSGwvYuE.mjs')
   },
   {
     name: "login-template-template1___zh",
     path: "/zh/login/template/template1",
-    component: () => import('./template1-C_ahPVF-.mjs')
+    component: () => import('./template1-BMhzGOd8.mjs')
   },
   {
     name: "login-template-template1___zh-TW",
     path: "/zh-TW/login/template/template1",
-    component: () => import('./template1-C_ahPVF-.mjs')
+    component: () => import('./template1-BMhzGOd8.mjs')
   },
   {
     name: "login-template-template1___en",
     path: "/en/login/template/template1",
-    component: () => import('./template1-C_ahPVF-.mjs')
+    component: () => import('./template1-BMhzGOd8.mjs')
   },
   {
     name: "login-template-template2___zh",
@@ -5573,17 +6144,17 @@ const _routes = [
   {
     name: "partnerships___zh",
     path: "/zh/partnerships",
-    component: () => import('./index-C-mMU7uY.mjs')
+    component: () => import('./index-BT5Jjgpm.mjs')
   },
   {
     name: "partnerships___zh-TW",
     path: "/zh-TW/partnerships",
-    component: () => import('./index-C-mMU7uY.mjs')
+    component: () => import('./index-BT5Jjgpm.mjs')
   },
   {
     name: "partnerships___en",
     path: "/en/partnerships",
-    component: () => import('./index-C-mMU7uY.mjs')
+    component: () => import('./index-BT5Jjgpm.mjs')
   },
   {
     name: "partnerships-template-template1___zh",
@@ -5618,47 +6189,47 @@ const _routes = [
   {
     name: "products-cloud_server-template-template1-modules-banner___zh",
     path: "/zh/products/cloud_server-template/template1-modules/banner",
-    component: () => import('./banner-JhRn3uiE.mjs')
+    component: () => import('./banner-DVi7blD_.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-banner___zh-TW",
     path: "/zh-TW/products/cloud_server-template/template1-modules/banner",
-    component: () => import('./banner-JhRn3uiE.mjs')
+    component: () => import('./banner-DVi7blD_.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-banner___en",
     path: "/en/products/cloud_server-template/template1-modules/banner",
-    component: () => import('./banner-JhRn3uiE.mjs')
+    component: () => import('./banner-DVi7blD_.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-cloud-introduce___zh",
     path: "/zh/products/cloud_server-template/template1-modules/cloud-introduce",
-    component: () => import('./cloud-introduce-C5eyz38E.mjs')
+    component: () => import('./cloud-introduce--fuLCUfr.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-cloud-introduce___zh-TW",
     path: "/zh-TW/products/cloud_server-template/template1-modules/cloud-introduce",
-    component: () => import('./cloud-introduce-C5eyz38E.mjs')
+    component: () => import('./cloud-introduce--fuLCUfr.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-cloud-introduce___en",
     path: "/en/products/cloud_server-template/template1-modules/cloud-introduce",
-    component: () => import('./cloud-introduce-C5eyz38E.mjs')
+    component: () => import('./cloud-introduce--fuLCUfr.mjs')
   },
   {
     name: "products-cloud_server-template-template1___zh",
     path: "/zh/products/cloud_server-template/template1",
-    component: () => import('./template1-DqFm8IFN.mjs')
+    component: () => import('./template1-CD03mpGy.mjs')
   },
   {
     name: "products-cloud_server-template-template1___zh-TW",
     path: "/zh-TW/products/cloud_server-template/template1",
-    component: () => import('./template1-DqFm8IFN.mjs')
+    component: () => import('./template1-CD03mpGy.mjs')
   },
   {
     name: "products-cloud_server-template-template1___en",
     path: "/en/products/cloud_server-template/template1",
-    component: () => import('./template1-DqFm8IFN.mjs')
+    component: () => import('./template1-CD03mpGy.mjs')
   },
   {
     name: "products-cloud_server-template-template2___zh",
@@ -5693,77 +6264,77 @@ const _routes = [
   {
     name: "products-cloud-server-buy-template-template1-modules-config___zh",
     path: "/zh/products/cloud-server-buy-template/template1-modules/config",
-    component: () => import('./config-DxH8qkOI.mjs')
+    component: () => import('./config-D-xeeDbK.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-config___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1-modules/config",
-    component: () => import('./config-DxH8qkOI.mjs')
+    component: () => import('./config-D-xeeDbK.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-config___en",
     path: "/en/products/cloud-server-buy-template/template1-modules/config",
-    component: () => import('./config-DxH8qkOI.mjs')
+    component: () => import('./config-D-xeeDbK.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-region___zh",
     path: "/zh/products/cloud-server-buy-template/template1-modules/region",
-    component: () => import('./region-BG-C1e4r.mjs')
+    component: () => import('./region--Nkh2F7E.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-region___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1-modules/region",
-    component: () => import('./region-BG-C1e4r.mjs')
+    component: () => import('./region--Nkh2F7E.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-region___en",
     path: "/en/products/cloud-server-buy-template/template1-modules/region",
-    component: () => import('./region-BG-C1e4r.mjs')
+    component: () => import('./region--Nkh2F7E.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-server-footer___zh",
     path: "/zh/products/cloud-server-buy-template/template1-modules/server-footer",
-    component: () => import('./server-footer-Bf2xapxe.mjs')
+    component: () => import('./server-footer-NxeXQJfK.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-server-footer___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1-modules/server-footer",
-    component: () => import('./server-footer-Bf2xapxe.mjs')
+    component: () => import('./server-footer-NxeXQJfK.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-server-footer___en",
     path: "/en/products/cloud-server-buy-template/template1-modules/server-footer",
-    component: () => import('./server-footer-Bf2xapxe.mjs')
+    component: () => import('./server-footer-NxeXQJfK.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-system___zh",
     path: "/zh/products/cloud-server-buy-template/template1-modules/system",
-    component: () => import('./system-CCp6Avj0.mjs')
+    component: () => import('./system-Cc46BIlv.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-system___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1-modules/system",
-    component: () => import('./system-CCp6Avj0.mjs')
+    component: () => import('./system-Cc46BIlv.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-system___en",
     path: "/en/products/cloud-server-buy-template/template1-modules/system",
-    component: () => import('./system-CCp6Avj0.mjs')
+    component: () => import('./system-Cc46BIlv.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1___zh",
     path: "/zh/products/cloud-server-buy-template/template1",
-    component: () => import('./template1-dpRIbSyx.mjs')
+    component: () => import('./template1-Dy91fk2w.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1",
-    component: () => import('./template1-dpRIbSyx.mjs')
+    component: () => import('./template1-Dy91fk2w.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1___en",
     path: "/en/products/cloud-server-buy-template/template1",
-    component: () => import('./template1-dpRIbSyx.mjs')
+    component: () => import('./template1-Dy91fk2w.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template2___zh",
@@ -5783,47 +6354,47 @@ const _routes = [
   {
     name: "products-cloud-server-buy___zh",
     path: "/zh/products/cloud-server-buy",
-    component: () => import('./cloud-server-buy-DzGPjddg.mjs')
+    component: () => import('./cloud-server-buy-B510pZ0E.mjs')
   },
   {
     name: "products-cloud-server-buy___zh-TW",
     path: "/zh-TW/products/cloud-server-buy",
-    component: () => import('./cloud-server-buy-DzGPjddg.mjs')
+    component: () => import('./cloud-server-buy-B510pZ0E.mjs')
   },
   {
     name: "products-cloud-server-buy___en",
     path: "/en/products/cloud-server-buy",
-    component: () => import('./cloud-server-buy-DzGPjddg.mjs')
+    component: () => import('./cloud-server-buy-B510pZ0E.mjs')
   },
   {
     name: "products-cloud-server___zh",
     path: "/zh/products/cloud-server",
-    component: () => import('./cloud-server-CMD9i7IH.mjs')
+    component: () => import('./cloud-server-55Rv8FRj.mjs')
   },
   {
     name: "products-cloud-server___zh-TW",
     path: "/zh-TW/products/cloud-server",
-    component: () => import('./cloud-server-CMD9i7IH.mjs')
+    component: () => import('./cloud-server-55Rv8FRj.mjs')
   },
   {
     name: "products-cloud-server___en",
     path: "/en/products/cloud-server",
-    component: () => import('./cloud-server-CMD9i7IH.mjs')
+    component: () => import('./cloud-server-55Rv8FRj.mjs')
   },
   {
     name: "products___zh",
     path: "/zh/products",
-    component: () => import('./index-CznDJFJk.mjs')
+    component: () => import('./index-Cc409hgy.mjs')
   },
   {
     name: "products___zh-TW",
     path: "/zh-TW/products",
-    component: () => import('./index-CznDJFJk.mjs')
+    component: () => import('./index-Cc409hgy.mjs')
   },
   {
     name: "products___en",
     path: "/en/products",
-    component: () => import('./index-CznDJFJk.mjs')
+    component: () => import('./index-Cc409hgy.mjs')
   },
   {
     name: "products-template-template1___zh",
@@ -5858,17 +6429,17 @@ const _routes = [
   {
     name: "regist___zh",
     path: "/zh/regist",
-    component: () => import('./index-CkpkcHA0.mjs')
+    component: () => import('./index-i7essOjh.mjs')
   },
   {
     name: "regist___zh-TW",
     path: "/zh-TW/regist",
-    component: () => import('./index-CkpkcHA0.mjs')
+    component: () => import('./index-i7essOjh.mjs')
   },
   {
     name: "regist___en",
     path: "/en/regist",
-    component: () => import('./index-CkpkcHA0.mjs')
+    component: () => import('./index-i7essOjh.mjs')
   },
   {
     name: "regist-template-template1-module-left-brand___zh",
@@ -5903,47 +6474,47 @@ const _routes = [
   {
     name: "regist-template-template1-module-login-form-module-regist-form___zh",
     path: "/zh/regist/template/template1-module/login-form-module/regist-form",
-    component: () => import('./regist-form-UE5BYQs9.mjs')
+    component: () => import('./regist-form-vVtfpVY1.mjs')
   },
   {
     name: "regist-template-template1-module-login-form-module-regist-form___zh-TW",
     path: "/zh-TW/regist/template/template1-module/login-form-module/regist-form",
-    component: () => import('./regist-form-UE5BYQs9.mjs')
+    component: () => import('./regist-form-vVtfpVY1.mjs')
   },
   {
     name: "regist-template-template1-module-login-form-module-regist-form___en",
     path: "/en/regist/template/template1-module/login-form-module/regist-form",
-    component: () => import('./regist-form-UE5BYQs9.mjs')
+    component: () => import('./regist-form-vVtfpVY1.mjs')
   },
   {
     name: "regist-template-template1-module-regist-form___zh",
     path: "/zh/regist/template/template1-module/regist-form",
-    component: () => import('./regist-form-BAlP-u0j.mjs')
+    component: () => import('./regist-form-DeG4mt5M.mjs')
   },
   {
     name: "regist-template-template1-module-regist-form___zh-TW",
     path: "/zh-TW/regist/template/template1-module/regist-form",
-    component: () => import('./regist-form-BAlP-u0j.mjs')
+    component: () => import('./regist-form-DeG4mt5M.mjs')
   },
   {
     name: "regist-template-template1-module-regist-form___en",
     path: "/en/regist/template/template1-module/regist-form",
-    component: () => import('./regist-form-BAlP-u0j.mjs')
+    component: () => import('./regist-form-DeG4mt5M.mjs')
   },
   {
     name: "regist-template-template1___zh",
     path: "/zh/regist/template/template1",
-    component: () => import('./template1-UGUEtOir.mjs')
+    component: () => import('./template1-CUQQDlAh.mjs')
   },
   {
     name: "regist-template-template1___zh-TW",
     path: "/zh-TW/regist/template/template1",
-    component: () => import('./template1-UGUEtOir.mjs')
+    component: () => import('./template1-CUQQDlAh.mjs')
   },
   {
     name: "regist-template-template1___en",
     path: "/en/regist/template/template1",
-    component: () => import('./template1-UGUEtOir.mjs')
+    component: () => import('./template1-CUQQDlAh.mjs')
   },
   {
     name: "regist-template-template2___zh",
@@ -5963,17 +6534,17 @@ const _routes = [
   {
     name: "server___zh",
     path: "/zh/server",
-    component: () => import('./index-Bah8rJhu.mjs')
+    component: () => import('./index-CpbQqp_t.mjs')
   },
   {
     name: "server___zh-TW",
     path: "/zh-TW/server",
-    component: () => import('./index-Bah8rJhu.mjs')
+    component: () => import('./index-CpbQqp_t.mjs')
   },
   {
     name: "server___en",
     path: "/en/server",
-    component: () => import('./index-Bah8rJhu.mjs')
+    component: () => import('./index-CpbQqp_t.mjs')
   },
   {
     name: "server-template-template1___zh",
@@ -6008,17 +6579,17 @@ const _routes = [
   {
     name: "services___zh",
     path: "/zh/services",
-    component: () => import('./index-D3oFxdS5.mjs')
+    component: () => import('./index-DL8HSGu0.mjs')
   },
   {
     name: "services___zh-TW",
     path: "/zh-TW/services",
-    component: () => import('./index-D3oFxdS5.mjs')
+    component: () => import('./index-DL8HSGu0.mjs')
   },
   {
     name: "services___en",
     path: "/en/services",
-    component: () => import('./index-D3oFxdS5.mjs')
+    component: () => import('./index-DL8HSGu0.mjs')
   },
   {
     name: "services-template-template1___zh",
@@ -6053,17 +6624,17 @@ const _routes = [
   {
     name: "solutions___zh",
     path: "/zh/solutions",
-    component: () => import('./index-CJljhNeS.mjs')
+    component: () => import('./index-ygvvfLwb.mjs')
   },
   {
     name: "solutions___zh-TW",
     path: "/zh-TW/solutions",
-    component: () => import('./index-CJljhNeS.mjs')
+    component: () => import('./index-ygvvfLwb.mjs')
   },
   {
     name: "solutions___en",
     path: "/en/solutions",
-    component: () => import('./index-CJljhNeS.mjs')
+    component: () => import('./index-ygvvfLwb.mjs')
   },
   {
     name: "solutions-template-template1___zh",
@@ -6098,77 +6669,77 @@ const _routes = [
   {
     name: "wxloginbackup___zh",
     path: "/zh/wxloginbackup",
-    component: () => import('./index-6U3IbmrU.mjs')
+    component: () => import('./index-CbqTh17V.mjs')
   },
   {
     name: "wxloginbackup___zh-TW",
     path: "/zh-TW/wxloginbackup",
-    component: () => import('./index-6U3IbmrU.mjs')
+    component: () => import('./index-CbqTh17V.mjs')
   },
   {
     name: "wxloginbackup___en",
     path: "/en/wxloginbackup",
-    component: () => import('./index-6U3IbmrU.mjs')
+    component: () => import('./index-CbqTh17V.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-callback___zh",
     path: "/zh/wxloginbackup/template/template1-modules/wx-callback",
-    component: () => import('./wx-callback-D2834gU9.mjs')
+    component: () => import('./wx-callback-D5XExyeZ.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-callback___zh-TW",
     path: "/zh-TW/wxloginbackup/template/template1-modules/wx-callback",
-    component: () => import('./wx-callback-D2834gU9.mjs')
+    component: () => import('./wx-callback-D5XExyeZ.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-callback___en",
     path: "/en/wxloginbackup/template/template1-modules/wx-callback",
-    component: () => import('./wx-callback-D2834gU9.mjs')
+    component: () => import('./wx-callback-D5XExyeZ.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-login___zh",
     path: "/zh/wxloginbackup/template/template1-modules/wx-login",
-    component: () => import('./wx-login-CIdv_WJ4.mjs')
+    component: () => import('./wx-login-BBDpn-Z3.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-login___zh-TW",
     path: "/zh-TW/wxloginbackup/template/template1-modules/wx-login",
-    component: () => import('./wx-login-CIdv_WJ4.mjs')
+    component: () => import('./wx-login-BBDpn-Z3.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-login___en",
     path: "/en/wxloginbackup/template/template1-modules/wx-login",
-    component: () => import('./wx-login-CIdv_WJ4.mjs')
+    component: () => import('./wx-login-BBDpn-Z3.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-register___zh",
     path: "/zh/wxloginbackup/template/template1-modules/wx-register",
-    component: () => import('./wx-register-Cf6JE0rm.mjs')
+    component: () => import('./wx-register-BXfz2voL.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-register___zh-TW",
     path: "/zh-TW/wxloginbackup/template/template1-modules/wx-register",
-    component: () => import('./wx-register-Cf6JE0rm.mjs')
+    component: () => import('./wx-register-BXfz2voL.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-register___en",
     path: "/en/wxloginbackup/template/template1-modules/wx-register",
-    component: () => import('./wx-register-Cf6JE0rm.mjs')
+    component: () => import('./wx-register-BXfz2voL.mjs')
   },
   {
     name: "wxloginbackup-template-template1___zh",
     path: "/zh/wxloginbackup/template/template1",
-    component: () => import('./template1-BlhJGkte.mjs')
+    component: () => import('./template1-D1LcUXpY.mjs')
   },
   {
     name: "wxloginbackup-template-template1___zh-TW",
     path: "/zh-TW/wxloginbackup/template/template1",
-    component: () => import('./template1-BlhJGkte.mjs')
+    component: () => import('./template1-D1LcUXpY.mjs')
   },
   {
     name: "wxloginbackup-template-template1___en",
     path: "/en/wxloginbackup/template/template1",
-    component: () => import('./template1-BlhJGkte.mjs')
+    component: () => import('./template1-D1LcUXpY.mjs')
   },
   {
     name: "wxloginbackup-template-template2___zh",
@@ -6216,27 +6787,27 @@ const remove = (arr, el2) => {
     arr.splice(i, 1);
   }
 };
-const hasOwnProperty$1 = Object.prototype.hasOwnProperty;
-const hasOwn$1 = (val, key) => hasOwnProperty$1.call(val, key);
-const isArray$1 = Array.isArray;
+const hasOwnProperty$6 = Object.prototype.hasOwnProperty;
+const hasOwn$1 = (val, key) => hasOwnProperty$6.call(val, key);
+const isArray$2 = Array.isArray;
 const isMap = (val) => toTypeString$1(val) === "[object Map]";
 const isSet = (val) => toTypeString$1(val) === "[object Set]";
 const isDate$1 = (val) => toTypeString$1(val) === "[object Date]";
 const isRegExp$1 = (val) => toTypeString$1(val) === "[object RegExp]";
-const isFunction$1 = (val) => typeof val === "function";
-const isString$1 = (val) => typeof val === "string";
-const isSymbol = (val) => typeof val === "symbol";
-const isObject$1 = (val) => val !== null && typeof val === "object";
+const isFunction$3 = (val) => typeof val === "function";
+const isString$2 = (val) => typeof val === "string";
+const isSymbol$1 = (val) => typeof val === "symbol";
+const isObject$2 = (val) => val !== null && typeof val === "object";
 const isPromise$1 = (val) => {
-  return (isObject$1(val) || isFunction$1(val)) && isFunction$1(val.then) && isFunction$1(val.catch);
+  return (isObject$2(val) || isFunction$3(val)) && isFunction$3(val.then) && isFunction$3(val.catch);
 };
-const objectToString$1 = Object.prototype.toString;
-const toTypeString$1 = (value) => objectToString$1.call(value);
+const objectToString$2 = Object.prototype.toString;
+const toTypeString$1 = (value) => objectToString$2.call(value);
 const toRawType = (value) => {
   return toTypeString$1(value).slice(8, -1);
 };
 const isPlainObject$1 = (val) => toTypeString$1(val) === "[object Object]";
-const isIntegerKey = (key) => isString$1(key) && key !== "NaN" && key[0] !== "-" && "" + parseInt(key, 10) === key;
+const isIntegerKey = (key) => isString$2(key) && key !== "NaN" && key[0] !== "-" && "" + parseInt(key, 10) === key;
 const isReservedProp = /* @__PURE__ */ makeMap(
   // the leading comma is intentional so empty string "" is also included
   ",key,ref,ref_for,ref_key,onVnodeBeforeMount,onVnodeMounted,onVnodeBeforeUpdate,onVnodeUpdated,onVnodeBeforeUnmount,onVnodeUnmounted"
@@ -6289,7 +6860,7 @@ const looseToNumber = (val) => {
   return isNaN(n2) ? val : n2;
 };
 const toNumber = (val) => {
-  const n2 = isString$1(val) ? Number(val) : NaN;
+  const n2 = isString$2(val) ? Number(val) : NaN;
   return isNaN(n2) ? val : n2;
 };
 let _globalThis$1;
@@ -6434,11 +7005,11 @@ function generateCodeFrame$1(source, start = 0, end = source.length) {
   return res.join("\n");
 }
 function normalizeStyle(value) {
-  if (isArray$1(value)) {
+  if (isArray$2(value)) {
     const res = {};
     for (let i = 0; i < value.length; i++) {
       const item = value[i];
-      const normalized = isString$1(item) ? parseStringStyle(item) : normalizeStyle(item);
+      const normalized = isString$2(item) ? parseStringStyle(item) : normalizeStyle(item);
       if (normalized) {
         for (const key in normalized) {
           res[key] = normalized[key];
@@ -6446,7 +7017,7 @@ function normalizeStyle(value) {
       }
     }
     return res;
-  } else if (isString$1(value) || isObject$1(value)) {
+  } else if (isString$2(value) || isObject$2(value)) {
     return value;
   }
 }
@@ -6465,12 +7036,12 @@ function parseStringStyle(cssText) {
 }
 function stringifyStyle(styles) {
   let ret = "";
-  if (!styles || isString$1(styles)) {
+  if (!styles || isString$2(styles)) {
     return ret;
   }
   for (const key in styles) {
     const value = styles[key];
-    if (isString$1(value) || typeof value === "number") {
+    if (isString$2(value) || typeof value === "number") {
       const normalizedKey = key.startsWith(`--`) ? key : hyphenate(key);
       ret += `${normalizedKey}:${value};`;
     }
@@ -6479,16 +7050,16 @@ function stringifyStyle(styles) {
 }
 function normalizeClass(value) {
   let res = "";
-  if (isString$1(value)) {
+  if (isString$2(value)) {
     res = value;
-  } else if (isArray$1(value)) {
+  } else if (isArray$2(value)) {
     for (let i = 0; i < value.length; i++) {
       const normalized = normalizeClass(value[i]);
       if (normalized) {
         res += normalized + " ";
       }
     }
-  } else if (isObject$1(value)) {
+  } else if (isObject$2(value)) {
     for (const name in value) {
       if (value[name]) {
         res += name + " ";
@@ -6500,7 +7071,7 @@ function normalizeClass(value) {
 function normalizeProps(props) {
   if (!props) return null;
   let { class: klass, style } = props;
-  if (klass && !isString$1(klass)) {
+  if (klass && !isString$2(klass)) {
     props.class = normalizeClass(klass);
   }
   if (style) {
@@ -6623,18 +7194,18 @@ function looseEqual(a2, b) {
   if (aValidType || bValidType) {
     return aValidType && bValidType ? a2.getTime() === b.getTime() : false;
   }
-  aValidType = isSymbol(a2);
-  bValidType = isSymbol(b);
+  aValidType = isSymbol$1(a2);
+  bValidType = isSymbol$1(b);
   if (aValidType || bValidType) {
     return a2 === b;
   }
-  aValidType = isArray$1(a2);
-  bValidType = isArray$1(b);
+  aValidType = isArray$2(a2);
+  bValidType = isArray$2(b);
   if (aValidType || bValidType) {
     return aValidType && bValidType ? looseCompareArrays(a2, b) : false;
   }
-  aValidType = isObject$1(a2);
-  bValidType = isObject$1(b);
+  aValidType = isObject$2(a2);
+  bValidType = isObject$2(b);
   if (aValidType || bValidType) {
     if (!aValidType || !bValidType) {
       return false;
@@ -6661,7 +7232,7 @@ const isRef = (val) => {
   return !!(val && val["__v_isRef"] === true);
 };
 const toDisplayString$1 = (val) => {
-  return isString$1(val) ? val : val == null ? "" : isArray$1(val) || isObject$1(val) && (val.toString === objectToString$1 || !isFunction$1(val.toString)) ? isRef(val) ? toDisplayString$1(val.value) : JSON.stringify(val, replacer, 2) : String(val);
+  return isString$2(val) ? val : val == null ? "" : isArray$2(val) || isObject$2(val) && (val.toString === objectToString$2 || !isFunction$3(val.toString)) ? isRef(val) ? toDisplayString$1(val.value) : JSON.stringify(val, replacer, 2) : String(val);
 };
 const replacer = (_key, val) => {
   if (isRef(val)) {
@@ -6680,9 +7251,9 @@ const replacer = (_key, val) => {
     return {
       [`Set(${val.size})`]: [...val.values()].map((v) => stringifySymbol(v))
     };
-  } else if (isSymbol(val)) {
+  } else if (isSymbol$1(val)) {
     return stringifySymbol(val);
-  } else if (isObject$1(val) && !isArray$1(val) && !isPlainObject$1(val)) {
+  } else if (isObject$2(val) && !isArray$2(val) && !isPlainObject$1(val)) {
     return String(val);
   }
   return val;
@@ -6692,7 +7263,7 @@ const stringifySymbol = (v, i = "") => {
   return (
     // Symbol.description in es2019+ so we need to cast here to pass
     // the lib: es2016 check
-    isSymbol(v) ? `Symbol(${(_a2 = v.description) != null ? _a2 : i})` : v
+    isSymbol$1(v) ? `Symbol(${(_a2 = v.description) != null ? _a2 : i})` : v
   );
 };
 shared_cjs_prod.EMPTY_ARR = EMPTY_ARR;
@@ -6720,11 +7291,11 @@ var hasOwn_1 = shared_cjs_prod.hasOwn = hasOwn$1;
 var hyphenate_1 = shared_cjs_prod.hyphenate = hyphenate;
 shared_cjs_prod.includeBooleanAttr = includeBooleanAttr;
 shared_cjs_prod.invokeArrayFns = invokeArrayFns;
-var isArray_1 = shared_cjs_prod.isArray = isArray$1;
+var isArray_1 = shared_cjs_prod.isArray = isArray$2;
 shared_cjs_prod.isBooleanAttr = isBooleanAttr;
 shared_cjs_prod.isBuiltInDirective = isBuiltInDirective;
 shared_cjs_prod.isDate = isDate$1;
-var isFunction_1 = shared_cjs_prod.isFunction = isFunction$1;
+var isFunction_1 = shared_cjs_prod.isFunction = isFunction$3;
 shared_cjs_prod.isGloballyAllowed = isGloballyAllowed;
 shared_cjs_prod.isGloballyWhitelisted = isGloballyWhitelisted;
 shared_cjs_prod.isHTMLTag = isHTMLTag;
@@ -6735,10 +7306,10 @@ shared_cjs_prod.isKnownSvgAttr = isKnownSvgAttr;
 shared_cjs_prod.isMap = isMap;
 shared_cjs_prod.isMathMLTag = isMathMLTag;
 shared_cjs_prod.isModelListener = isModelListener;
-var isObject_1 = shared_cjs_prod.isObject = isObject$1;
+var isObject_1 = shared_cjs_prod.isObject = isObject$2;
 shared_cjs_prod.isOn = isOn;
-shared_cjs_prod.isPlainObject = isPlainObject$1;
-shared_cjs_prod.isPromise = isPromise$1;
+var isPlainObject_1 = shared_cjs_prod.isPlainObject = isPlainObject$1;
+var isPromise_1 = shared_cjs_prod.isPromise = isPromise$1;
 shared_cjs_prod.isRegExp = isRegExp$1;
 shared_cjs_prod.isRenderableAttrValue = isRenderableAttrValue;
 shared_cjs_prod.isReservedProp = isReservedProp;
@@ -6746,8 +7317,8 @@ shared_cjs_prod.isSSRSafeAttrName = isSSRSafeAttrName;
 shared_cjs_prod.isSVGTag = isSVGTag;
 shared_cjs_prod.isSet = isSet;
 shared_cjs_prod.isSpecialBooleanAttr = isSpecialBooleanAttr;
-var isString_1 = shared_cjs_prod.isString = isString$1;
-shared_cjs_prod.isSymbol = isSymbol;
+var isString_1 = shared_cjs_prod.isString = isString$2;
+shared_cjs_prod.isSymbol = isSymbol$1;
 shared_cjs_prod.isVoidTag = isVoidTag;
 shared_cjs_prod.looseEqual = looseEqual;
 shared_cjs_prod.looseIndexOf = looseIndexOf;
@@ -6756,7 +7327,7 @@ shared_cjs_prod.makeMap = makeMap;
 shared_cjs_prod.normalizeClass = normalizeClass;
 shared_cjs_prod.normalizeProps = normalizeProps;
 shared_cjs_prod.normalizeStyle = normalizeStyle;
-shared_cjs_prod.objectToString = objectToString$1;
+shared_cjs_prod.objectToString = objectToString$2;
 shared_cjs_prod.parseStringStyle = parseStringStyle;
 shared_cjs_prod.propsToAttrMap = propsToAttrMap;
 shared_cjs_prod.remove = remove;
@@ -6765,7 +7336,7 @@ shared_cjs_prod.stringifyStyle = stringifyStyle;
 shared_cjs_prod.toDisplayString = toDisplayString$1;
 shared_cjs_prod.toHandlerKey = toHandlerKey;
 shared_cjs_prod.toNumber = toNumber;
-var toRawType_1 = shared_cjs_prod.toRawType = toRawType;
+shared_cjs_prod.toRawType = toRawType;
 shared_cjs_prod.toTypeString = toTypeString$1;
 const _wrapIf = (component, props, slots) => {
   props = props === true ? {} : props;
@@ -7283,9 +7854,9 @@ function createHasher(options) {
       const arr = [...map];
       return this.array(arr, options.unorderedSets !== false);
     },
-    set(set) {
+    set(set2) {
       write("set:");
-      const arr = [...set];
+      const arr = [...set2];
       return this.array(arr, options.unorderedSets !== false);
     },
     file(file) {
@@ -8391,7 +8962,7 @@ const revive_payload_server_9f7SSENMhM = /* @__PURE__ */ defineNuxtPlugin({
     }
   }
 });
-const LazyIcon = defineAsyncComponent(() => import('./index-BeET5ddK.mjs').then((r) => r["default"] || r.default || r));
+const LazyIcon = defineAsyncComponent(() => import('./index-DbREshwJ.mjs').then((r) => r["default"] || r.default || r));
 const lazyGlobalComponents = [
   ["Icon", LazyIcon]
 ];
@@ -8550,23 +9121,23 @@ const create = (obj = null) => _create(obj);
 function escapeHtml(rawText) {
   return rawText.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
-const hasOwnProperty = Object.prototype.hasOwnProperty;
+const hasOwnProperty$5 = Object.prototype.hasOwnProperty;
 function hasOwn(obj, key) {
-  return hasOwnProperty.call(obj, key);
+  return hasOwnProperty$5.call(obj, key);
 }
-const isArray = Array.isArray;
-const isFunction = (val) => typeof val === "function";
-const isString = (val) => typeof val === "string";
+const isArray$1 = Array.isArray;
+const isFunction$2 = (val) => typeof val === "function";
+const isString$1 = (val) => typeof val === "string";
 const isBoolean$1 = (val) => typeof val === "boolean";
-const isObject = (val) => val !== null && typeof val === "object";
+const isObject$1 = (val) => val !== null && typeof val === "object";
 const isPromise = (val) => {
-  return isObject(val) && isFunction(val.then) && isFunction(val.catch);
+  return isObject$1(val) && isFunction$2(val.then) && isFunction$2(val.catch);
 };
-const objectToString = Object.prototype.toString;
-const toTypeString = (value) => objectToString.call(value);
+const objectToString$1 = Object.prototype.toString;
+const toTypeString = (value) => objectToString$1.call(value);
 const isPlainObject = (val) => toTypeString(val) === "[object Object]";
 const toDisplayString = (val) => {
-  return val == null ? "" : isArray(val) || isPlainObject(val) && val.toString === objectToString ? JSON.stringify(val, null, 2) : String(val);
+  return val == null ? "" : isArray$1(val) || isPlainObject(val) && val.toString === objectToString$1 ? JSON.stringify(val, null, 2) : String(val);
 };
 function join(items, separator2 = "") {
   return items.reduce((str, item, index) => index === 0 ? str + item : str + separator2 + item, "");
@@ -8579,7 +9150,7 @@ function warn(msg, err) {
     }
   }
 }
-const isNotObjectOrIsArray = (val) => !isObject(val) || isArray(val);
+const isNotObjectOrIsArray = (val) => !isObject$1(val) || isArray$1(val);
 function deepCopy(src, des) {
   if (isNotObjectOrIsArray(src) || isNotObjectOrIsArray(des)) {
     throw new Error("Invalid value");
@@ -8591,7 +9162,7 @@ function deepCopy(src, des) {
       if (key === "__proto__") {
         return;
       }
-      if (isObject(src2[key]) && !isObject(des2[key])) {
+      if (isObject$1(src2[key]) && !isObject$1(des2[key])) {
         des2[key] = Array.isArray(src2[key]) ? [] : create();
       }
       if (isNotObjectOrIsArray(des2[key]) || isNotObjectOrIsArray(src2[key])) {
@@ -8630,8 +9201,8 @@ const localeLoaders = {
 };
 const vueI18nConfigs = [
   () => import(
-    './i18n.config-C5LsxQpc.mjs'
-    /* webpackChunkName: "__i18n_config_ts_bffaebcb" */
+    './i18n.config-D_LbfI-D.mjs'
+    /* webpackChunkName: "~_i18n_config_ts_bffaebcb" */
   )
 ];
 const normalizedLocales = [
@@ -8680,7 +9251,7 @@ function getLocaleRouteName(routeName, locale, {
   return name;
 }
 function resolveBaseUrl(baseUrl, context) {
-  if (isFunction(baseUrl)) {
+  if (isFunction$2(baseUrl)) {
     return baseUrl(context);
   }
   return baseUrl;
@@ -8758,7 +9329,7 @@ async function loadVueI18nOptions(vueI18nConfigs2, nuxt) {
   const vueI18nOptions = { messages: {} };
   for (const configFile of vueI18nConfigs2) {
     const { default: resolver } = await configFile();
-    const resolved = isFunction(resolver) ? await nuxt.runWithContext(() => resolver()) : resolver;
+    const resolved = isFunction$2(resolver) ? await nuxt.runWithContext(() => resolver()) : resolver;
     deepCopy(resolved, vueI18nOptions);
   }
   return vueI18nOptions;
@@ -8784,7 +9355,7 @@ async function loadMessage(locale, { key, load }, nuxt) {
   let message = null;
   try {
     const getter = await load().then((r) => "default" in r ? r.default : r);
-    if (isFunction(getter)) {
+    if (isFunction$2(getter)) {
       message = await nuxt.runWithContext(() => getter(locale));
     } else {
       message = getter;
@@ -9038,7 +9609,7 @@ function detectRedirect({ to, from, locale, routeLocale }, inMiddleware = false)
   return redirectPath;
 }
 function isRootRedirectOptions(rootRedirect) {
-  return isObject(rootRedirect) && "path" in rootRedirect && "statusCode" in rootRedirect;
+  return isObject$1(rootRedirect) && "path" in rootRedirect && "statusCode" in rootRedirect;
 }
 const useRedirectState = () => useState(NUXT_I18N_MODULE_ID + ":redirect", () => "");
 function _navigate(redirectPath, status) {
@@ -9047,7 +9618,7 @@ function _navigate(redirectPath, status) {
 async function navigate({ nuxtApp, locale, route, redirectPath }, { status = 302, enableNavigate = false } = {}) {
   const { rootRedirect, differentDomains, multiDomainLocales, skipSettingLocaleOnNavigate, locales, strategy } = nuxtApp.$config.public.i18n;
   if (route.path === "/" && rootRedirect) {
-    if (isString(rootRedirect)) {
+    if (isString$1(rootRedirect)) {
       redirectPath = "/" + rootRedirect;
     } else if (isRootRedirectOptions(rootRedirect)) {
       redirectPath = "/" + rootRedirect.path;
@@ -9119,11 +9690,11 @@ function extendBaseUrl() {
   return () => {
     const ctx = useNuxtApp();
     const { baseUrl, defaultLocale, differentDomains } = ctx.$config.public.i18n;
-    if (isFunction(baseUrl)) {
+    if (isFunction$2(baseUrl)) {
       const baseUrlResult = baseUrl(ctx);
       return baseUrlResult;
     }
-    const localeCode = isFunction(defaultLocale) ? defaultLocale() : defaultLocale;
+    const localeCode = isFunction$2(defaultLocale) ? defaultLocale() : defaultLocale;
     if (differentDomains && localeCode) {
       const domain = getDomainFromLocale(localeCode);
       if (domain) {
@@ -9219,7 +9790,7 @@ function detectBrowserLanguage(route, localeCookie, locale = "") {
     };
   }
   const { redirectOn, alwaysRedirect, useCookie: useCookie2, fallbackLocale } = _detect;
-  const path = isString(route) ? route : route.path;
+  const path = isString$1(route) ? route : route.path;
   if (strategy !== "no_prefix") {
     if (redirectOn === "root" && path !== "/") {
       return {
@@ -9262,13 +9833,13 @@ function getHost() {
     } else if ("host" in header) {
       detectedHost = header["host"];
     }
-    host = isArray(detectedHost) ? detectedHost[0] : detectedHost;
+    host = isArray$1(detectedHost) ? detectedHost[0] : detectedHost;
   }
   return host;
 }
 function getLocaleDomain(locales, strategy, route) {
   let host = getHost() || "";
-  const routePath = isObject(route) ? route.path : isString(route) ? route : "";
+  const routePath = isObject$1(route) ? route.path : isString$1(route) ? route : "";
   if (host) {
     let matchingLocale;
     const matchingLocales = locales.filter((locale) => {
@@ -9519,13 +10090,13 @@ function getCanonicalQueryParams(common, ctx) {
     path: void 0,
     name: getRouteBaseName(common, route)
   });
-  const canonicalQueries = isObject(ctx.seo) && ctx.seo.canonicalQueries || [];
+  const canonicalQueries = isObject$1(ctx.seo) && ctx.seo.canonicalQueries || [];
   const currentRouteQueryParams = (currentRoute == null ? void 0 : currentRoute.query) || {};
   const params = new URLSearchParams();
   for (const queryParamName of canonicalQueries) {
     if (queryParamName in currentRouteQueryParams) {
       const queryParamValue = currentRouteQueryParams[queryParamName];
-      if (isArray(queryParamValue)) {
+      if (isArray$1(queryParamValue)) {
         queryParamValue.forEach((v) => params.append(queryParamName, v || ""));
       } else {
         params.append(queryParamName, queryParamValue || "");
@@ -10936,8 +11507,8 @@ function generateNode(generator, node) {
   }
 }
 const generate = (ast, options = {}) => {
-  const mode = isString(options.mode) ? options.mode : "normal";
-  const filename = isString(options.filename) ? options.filename : "message.intl";
+  const mode = isString$1(options.mode) ? options.mode : "normal";
+  const filename = isString$1(options.filename) ? options.filename : "message.intl";
   const sourceMap = !!options.sourceMap;
   const breakLineCode = options.breakLineCode != null ? options.breakLineCode : mode === "arrow" ? ";" : "\n";
   const needIndent = options.needIndent ? options.needIndent : mode !== "arrow";
@@ -11122,7 +11693,7 @@ function createUnhandleNodeError(type) {
 const defaultOnCacheKey = (message) => message;
 let compileCache = create();
 function isMessageAST(val) {
-  return isObject(val) && resolveType(val) === 0 && (hasOwn(val, "b") || hasOwn(val, "body"));
+  return isObject$1(val) && resolveType(val) === 0 && (hasOwn(val, "b") || hasOwn(val, "body"));
 }
 function baseCompile(message, options = {}) {
   let detectError = false;
@@ -11135,7 +11706,7 @@ function baseCompile(message, options = {}) {
 }
 // @__NO_SIDE_EFFECTS__
 function compile(message, context) {
-  if (isString(message)) {
+  if (isString$1(message)) {
     isBoolean$1(context.warnHtmlMessage) ? context.warnHtmlMessage : true;
     const onCacheKey = context.onCacheKey || defaultOnCacheKey;
     const cacheKey = onCacheKey(message);
@@ -11182,10 +11753,10 @@ function getLocale(context, options) {
 }
 let _resolveLocale;
 function resolveLocale(locale) {
-  if (isString(locale)) {
+  if (isString$1(locale)) {
     return locale;
   } else {
-    if (isFunction(locale)) {
+    if (isFunction$2(locale)) {
       if (locale.resolvedOnce && _resolveLocale != null) {
         return _resolveLocale;
       } else if (locale.constructor.name === "Function") {
@@ -11205,11 +11776,11 @@ function resolveLocale(locale) {
 function fallbackWithSimple(ctx, fallback, start) {
   return [.../* @__PURE__ */ new Set([
     start,
-    ...isArray(fallback) ? fallback : isObject(fallback) ? Object.keys(fallback) : isString(fallback) ? [fallback] : [start]
+    ...isArray$1(fallback) ? fallback : isObject$1(fallback) ? Object.keys(fallback) : isString$1(fallback) ? [fallback] : [start]
   ])];
 }
 function fallbackWithLocaleChain(ctx, fallback, start) {
-  const startLocale = isString(start) ? start : DEFAULT_LOCALE;
+  const startLocale = isString$1(start) ? start : DEFAULT_LOCALE;
   const context = ctx;
   if (!context.__localeChainCache) {
     context.__localeChainCache = /* @__PURE__ */ new Map();
@@ -11218,12 +11789,12 @@ function fallbackWithLocaleChain(ctx, fallback, start) {
   if (!chain) {
     chain = [];
     let block = [start];
-    while (isArray(block)) {
+    while (isArray$1(block)) {
       block = appendBlockToChain(chain, block, fallback);
     }
-    const defaults2 = isArray(fallback) || !isPlainObject(fallback) ? fallback : fallback["default"] ? fallback["default"] : null;
-    block = isString(defaults2) ? [defaults2] : defaults2;
-    if (isArray(block)) {
+    const defaults2 = isArray$1(fallback) || !isPlainObject(fallback) ? fallback : fallback["default"] ? fallback["default"] : null;
+    block = isString$1(defaults2) ? [defaults2] : defaults2;
+    if (isArray$1(block)) {
       appendBlockToChain(chain, block, false);
     }
     context.__localeChainCache.set(startLocale, chain);
@@ -11234,7 +11805,7 @@ function appendBlockToChain(chain, block, blocks) {
   let follow = true;
   for (let i = 0; i < block.length && isBoolean$1(follow); i++) {
     const locale = block[i];
-    if (isString(locale)) {
+    if (isString$1(locale)) {
       follow = appendLocaleToChain(chain, block[i], blocks);
     }
   }
@@ -11258,7 +11829,7 @@ function appendItemToChain(chain, target, blocks) {
       follow = target[target.length - 1] !== "!";
       const locale = target.replace(/!/g, "");
       chain.push(locale);
-      if ((isArray(blocks) || isPlainObject(blocks)) && blocks[locale]) {
+      if ((isArray$1(blocks) || isPlainObject(blocks)) && blocks[locale]) {
         follow = blocks[locale];
       }
     }
@@ -11669,10 +12240,10 @@ function parse(path) {
 }
 const cache = /* @__PURE__ */ new Map();
 function resolveWithKeyValue(obj, path) {
-  return isObject(obj) ? obj[path] : null;
+  return isObject$1(obj) ? obj[path] : null;
 }
 function resolveValue(obj, path) {
-  if (!isObject(obj)) {
+  if (!isObject$1(obj)) {
     return null;
   }
   let hit = cache.get(path);
@@ -11693,7 +12264,7 @@ function resolveValue(obj, path) {
     if (val === void 0) {
       return null;
     }
-    if (isFunction(last)) {
+    if (isFunction$2(last)) {
       return null;
     }
     last = val;
@@ -11709,13 +12280,13 @@ const capitalize = (str) => `${str.charAt(0).toLocaleUpperCase()}${str.substr(1)
 function getDefaultLinkedModifiers() {
   return {
     upper: (val, type) => {
-      return type === "text" && isString(val) ? val.toUpperCase() : type === "vnode" && isObject(val) && "__v_isVNode" in val ? val.children.toUpperCase() : val;
+      return type === "text" && isString$1(val) ? val.toUpperCase() : type === "vnode" && isObject$1(val) && "__v_isVNode" in val ? val.children.toUpperCase() : val;
     },
     lower: (val, type) => {
-      return type === "text" && isString(val) ? val.toLowerCase() : type === "vnode" && isObject(val) && "__v_isVNode" in val ? val.children.toLowerCase() : val;
+      return type === "text" && isString$1(val) ? val.toLowerCase() : type === "vnode" && isObject$1(val) && "__v_isVNode" in val ? val.children.toLowerCase() : val;
     },
     capitalize: (val, type) => {
-      return type === "text" && isString(val) ? capitalize(val) : type === "vnode" && isObject(val) && "__v_isVNode" in val ? capitalize(val.children) : val;
+      return type === "text" && isString$1(val) ? capitalize(val) : type === "vnode" && isObject$1(val) && "__v_isVNode" in val ? capitalize(val.children) : val;
     }
   };
 }
@@ -11740,33 +12311,33 @@ const setFallbackContext = (context) => {
 const getFallbackContext = () => _fallbackContext;
 let _cid = 0;
 function createCoreContext(options = {}) {
-  const onWarn = isFunction(options.onWarn) ? options.onWarn : warn;
-  const version2 = isString(options.version) ? options.version : VERSION$1;
-  const locale = isString(options.locale) || isFunction(options.locale) ? options.locale : DEFAULT_LOCALE;
-  const _locale = isFunction(locale) ? DEFAULT_LOCALE : locale;
-  const fallbackLocale = isArray(options.fallbackLocale) || isPlainObject(options.fallbackLocale) || isString(options.fallbackLocale) || options.fallbackLocale === false ? options.fallbackLocale : _locale;
+  const onWarn = isFunction$2(options.onWarn) ? options.onWarn : warn;
+  const version2 = isString$1(options.version) ? options.version : VERSION$1;
+  const locale = isString$1(options.locale) || isFunction$2(options.locale) ? options.locale : DEFAULT_LOCALE;
+  const _locale = isFunction$2(locale) ? DEFAULT_LOCALE : locale;
+  const fallbackLocale = isArray$1(options.fallbackLocale) || isPlainObject(options.fallbackLocale) || isString$1(options.fallbackLocale) || options.fallbackLocale === false ? options.fallbackLocale : _locale;
   const messages = isPlainObject(options.messages) ? options.messages : createResources(_locale);
   const datetimeFormats = isPlainObject(options.datetimeFormats) ? options.datetimeFormats : createResources(_locale);
   const numberFormats = isPlainObject(options.numberFormats) ? options.numberFormats : createResources(_locale);
   const modifiers = assign(create(), options.modifiers, getDefaultLinkedModifiers());
   const pluralRules = options.pluralRules || create();
-  const missing = isFunction(options.missing) ? options.missing : null;
+  const missing = isFunction$2(options.missing) ? options.missing : null;
   const missingWarn = isBoolean$1(options.missingWarn) || isRegExp(options.missingWarn) ? options.missingWarn : true;
   const fallbackWarn = isBoolean$1(options.fallbackWarn) || isRegExp(options.fallbackWarn) ? options.fallbackWarn : true;
   const fallbackFormat = !!options.fallbackFormat;
   const unresolving = !!options.unresolving;
-  const postTranslation = isFunction(options.postTranslation) ? options.postTranslation : null;
+  const postTranslation = isFunction$2(options.postTranslation) ? options.postTranslation : null;
   const processor = isPlainObject(options.processor) ? options.processor : null;
   const warnHtmlMessage = isBoolean$1(options.warnHtmlMessage) ? options.warnHtmlMessage : true;
   const escapeParameter = !!options.escapeParameter;
-  const messageCompiler = isFunction(options.messageCompiler) ? options.messageCompiler : _compiler;
-  const messageResolver = isFunction(options.messageResolver) ? options.messageResolver : _resolver || resolveWithKeyValue;
-  const localeFallbacker = isFunction(options.localeFallbacker) ? options.localeFallbacker : _fallbacker || fallbackWithSimple;
-  const fallbackContext = isObject(options.fallbackContext) ? options.fallbackContext : void 0;
+  const messageCompiler = isFunction$2(options.messageCompiler) ? options.messageCompiler : _compiler;
+  const messageResolver = isFunction$2(options.messageResolver) ? options.messageResolver : _resolver || resolveWithKeyValue;
+  const localeFallbacker = isFunction$2(options.localeFallbacker) ? options.localeFallbacker : _fallbacker || fallbackWithSimple;
+  const fallbackContext = isObject$1(options.fallbackContext) ? options.fallbackContext : void 0;
   const internalOptions = options;
-  const __datetimeFormatters = isObject(internalOptions.__datetimeFormatters) ? internalOptions.__datetimeFormatters : /* @__PURE__ */ new Map();
-  const __numberFormatters = isObject(internalOptions.__numberFormatters) ? internalOptions.__numberFormatters : /* @__PURE__ */ new Map();
-  const __meta = isObject(internalOptions.__meta) ? internalOptions.__meta : {};
+  const __datetimeFormatters = isObject$1(internalOptions.__datetimeFormatters) ? internalOptions.__datetimeFormatters : /* @__PURE__ */ new Map();
+  const __numberFormatters = isObject$1(internalOptions.__numberFormatters) ? internalOptions.__numberFormatters : /* @__PURE__ */ new Map();
+  const __meta = isObject$1(internalOptions.__meta) ? internalOptions.__meta : {};
   _cid++;
   const context = {
     version: version2,
@@ -11805,7 +12376,7 @@ function handleMissing(context, key, locale, missingWarn, type) {
   const { missing, onWarn } = context;
   if (missing !== null) {
     const ret = missing(context, locale, key, type);
-    return isString(ret) ? ret : key;
+    return isString$1(ret) ? ret : key;
   } else {
     return key;
   }
@@ -11846,7 +12417,7 @@ function datetime(context, ...args) {
     fallbackLocale,
     locale
   );
-  if (!isString(key) || key === "") {
+  if (!isString$1(key) || key === "") {
     return new Intl.DateTimeFormat(locale, overrides).format(value);
   }
   let datetimeFormat = {};
@@ -11861,7 +12432,7 @@ function datetime(context, ...args) {
       break;
     handleMissing(context, key, targetLocale, missingWarn, type);
   }
-  if (!isPlainObject(format2) || !isString(targetLocale)) {
+  if (!isPlainObject(format2) || !isString$1(targetLocale)) {
     return unresolving ? NOT_REOSLVED : key;
   }
   let id = `${targetLocale}__${key}`;
@@ -11902,7 +12473,7 @@ function parseDateTimeArgs(...args) {
   const options = create();
   let overrides = create();
   let value;
-  if (isString(arg1)) {
+  if (isString$1(arg1)) {
     const matches = arg1.match(/(\d{4}-\d{2}-\d{2})(T|\s)?(.*)/);
     if (!matches) {
       throw createCoreError(CoreErrorCodes.INVALID_ISO_DATE_ARGUMENT);
@@ -11924,7 +12495,7 @@ function parseDateTimeArgs(...args) {
   } else {
     throw createCoreError(CoreErrorCodes.INVALID_ARGUMENT);
   }
-  if (isString(arg2)) {
+  if (isString$1(arg2)) {
     options.key = arg2;
   } else if (isPlainObject(arg2)) {
     Object.keys(arg2).forEach((key) => {
@@ -11935,7 +12506,7 @@ function parseDateTimeArgs(...args) {
       }
     });
   }
-  if (isString(arg3)) {
+  if (isString$1(arg3)) {
     options.locale = arg3;
   } else if (isPlainObject(arg3)) {
     overrides = arg3;
@@ -11969,7 +12540,7 @@ function number(context, ...args) {
     fallbackLocale,
     locale
   );
-  if (!isString(key) || key === "") {
+  if (!isString$1(key) || key === "") {
     return new Intl.NumberFormat(locale, overrides).format(value);
   }
   let numberFormat = {};
@@ -11984,7 +12555,7 @@ function number(context, ...args) {
       break;
     handleMissing(context, key, targetLocale, missingWarn, type);
   }
-  if (!isPlainObject(format2) || !isString(targetLocale)) {
+  if (!isPlainObject(format2) || !isString$1(targetLocale)) {
     return unresolving ? NOT_REOSLVED : key;
   }
   let id = `${targetLocale}__${key}`;
@@ -12028,7 +12599,7 @@ function parseNumberArgs(...args) {
     throw createCoreError(CoreErrorCodes.INVALID_ARGUMENT);
   }
   const value = arg1;
-  if (isString(arg2)) {
+  if (isString$1(arg2)) {
     options.key = arg2;
   } else if (isPlainObject(arg2)) {
     Object.keys(arg2).forEach((key) => {
@@ -12039,7 +12610,7 @@ function parseNumberArgs(...args) {
       }
     });
   }
-  if (isString(arg3)) {
+  if (isString$1(arg3)) {
     options.locale = arg3;
   } else if (isPlainObject(arg3)) {
     overrides = arg3;
@@ -12086,8 +12657,8 @@ function normalizeNamed(pluralIndex, props) {
 function createMessageContext(options = {}) {
   const locale = options.locale;
   const pluralIndex = getPluralIndex(options);
-  const pluralRule = isObject(options.pluralRules) && isString(locale) && isFunction(options.pluralRules[locale]) ? options.pluralRules[locale] : pluralDefault;
-  const orgPluralRule = isObject(options.pluralRules) && isString(locale) && isFunction(options.pluralRules[locale]) ? pluralDefault : void 0;
+  const pluralRule = isObject$1(options.pluralRules) && isString$1(locale) && isFunction$2(options.pluralRules[locale]) ? options.pluralRules[locale] : pluralDefault;
+  const orgPluralRule = isObject$1(options.pluralRules) && isString$1(locale) && isFunction$2(options.pluralRules[locale]) ? pluralDefault : void 0;
   const plural = (messages) => {
     return messages[pluralRule(pluralIndex, messages.length, orgPluralRule)];
   };
@@ -12097,36 +12668,36 @@ function createMessageContext(options = {}) {
   isNumber$1(options.pluralIndex) && normalizeNamed(pluralIndex, _named);
   const named = (key) => _named[key];
   function message(key, useLinked) {
-    const msg = isFunction(options.messages) ? options.messages(key, !!useLinked) : isObject(options.messages) ? options.messages[key] : false;
+    const msg = isFunction$2(options.messages) ? options.messages(key, !!useLinked) : isObject$1(options.messages) ? options.messages[key] : false;
     return !msg ? options.parent ? options.parent.message(key) : DEFAULT_MESSAGE : msg;
   }
   const _modifier = (name) => options.modifiers ? options.modifiers[name] : DEFAULT_MODIFIER;
-  const normalize = isPlainObject(options.processor) && isFunction(options.processor.normalize) ? options.processor.normalize : DEFAULT_NORMALIZE;
-  const interpolate = isPlainObject(options.processor) && isFunction(options.processor.interpolate) ? options.processor.interpolate : DEFAULT_INTERPOLATE;
-  const type = isPlainObject(options.processor) && isString(options.processor.type) ? options.processor.type : DEFAULT_MESSAGE_DATA_TYPE;
+  const normalize = isPlainObject(options.processor) && isFunction$2(options.processor.normalize) ? options.processor.normalize : DEFAULT_NORMALIZE;
+  const interpolate = isPlainObject(options.processor) && isFunction$2(options.processor.interpolate) ? options.processor.interpolate : DEFAULT_INTERPOLATE;
+  const type = isPlainObject(options.processor) && isString$1(options.processor.type) ? options.processor.type : DEFAULT_MESSAGE_DATA_TYPE;
   const linked = (key, ...args) => {
     const [arg1, arg2] = args;
     let type2 = "text";
     let modifier = "";
     if (args.length === 1) {
-      if (isObject(arg1)) {
+      if (isObject$1(arg1)) {
         modifier = arg1.modifier || modifier;
         type2 = arg1.type || type2;
-      } else if (isString(arg1)) {
+      } else if (isString$1(arg1)) {
         modifier = arg1 || modifier;
       }
     } else if (args.length === 2) {
-      if (isString(arg1)) {
+      if (isString$1(arg1)) {
         modifier = arg1 || modifier;
       }
-      if (isString(arg2)) {
+      if (isString$1(arg2)) {
         type2 = arg2 || type2;
       }
     }
     const ret = message(key, true)(ctx);
     const msg = (
       // The message in vnode resolved with linked are returned as an array by processor.nomalize
-      type2 === "vnode" && isArray(ret) && modifier ? ret[0] : ret
+      type2 === "vnode" && isArray$1(ret) && modifier ? ret[0] : ret
     );
     return modifier ? _modifier(modifier)(msg, type2) : msg;
   };
@@ -12171,16 +12742,16 @@ function createMessageContext(options = {}) {
   return ctx;
 }
 const NOOP_MESSAGE_FUNCTION = () => "";
-const isMessageFunction = (val) => isFunction(val);
-function translate(context, ...args) {
+const isMessageFunction = (val) => isFunction$2(val);
+function translate$1(context, ...args) {
   const { fallbackFormat, postTranslation, unresolving, messageCompiler, fallbackLocale, messages } = context;
   const [key, options] = parseTranslateArgs(...args);
   const missingWarn = isBoolean$1(options.missingWarn) ? options.missingWarn : context.missingWarn;
   const fallbackWarn = isBoolean$1(options.fallbackWarn) ? options.fallbackWarn : context.fallbackWarn;
   const escapeParameter = isBoolean$1(options.escapeParameter) ? options.escapeParameter : context.escapeParameter;
   const resolvedMessage = !!options.resolvedMessage;
-  const defaultMsgOrKey = isString(options.default) || isBoolean$1(options.default) ? !isBoolean$1(options.default) ? options.default : !messageCompiler ? () => key : key : fallbackFormat ? !messageCompiler ? () => key : key : null;
-  const enableDefaultMsg = fallbackFormat || defaultMsgOrKey != null && (isString(defaultMsgOrKey) || isFunction(defaultMsgOrKey));
+  const defaultMsgOrKey = isString$1(options.default) || isBoolean$1(options.default) ? !isBoolean$1(options.default) ? options.default : !messageCompiler ? () => key : key : fallbackFormat ? !messageCompiler ? () => key : key : null;
+  const enableDefaultMsg = fallbackFormat || defaultMsgOrKey != null && (isString$1(defaultMsgOrKey) || isFunction$2(defaultMsgOrKey));
   const locale = getLocale(context, options);
   escapeParameter && escapeParams(options);
   let [formatScope, targetLocale, message] = !resolvedMessage ? resolveMessageFormat(context, key, locale, fallbackLocale, fallbackWarn, missingWarn) : [
@@ -12190,13 +12761,13 @@ function translate(context, ...args) {
   ];
   let format2 = formatScope;
   let cacheBaseKey = key;
-  if (!resolvedMessage && !(isString(format2) || isMessageAST(format2) || isMessageFunction(format2))) {
+  if (!resolvedMessage && !(isString$1(format2) || isMessageAST(format2) || isMessageFunction(format2))) {
     if (enableDefaultMsg) {
       format2 = defaultMsgOrKey;
       cacheBaseKey = format2;
     }
   }
-  if (!resolvedMessage && (!(isString(format2) || isMessageAST(format2) || isMessageFunction(format2)) || !isString(targetLocale))) {
+  if (!resolvedMessage && (!(isString$1(format2) || isMessageAST(format2) || isMessageFunction(format2)) || !isString$1(targetLocale))) {
     return unresolving ? NOT_REOSLVED : key;
   }
   let occurred = false;
@@ -12214,11 +12785,11 @@ function translate(context, ...args) {
   return ret;
 }
 function escapeParams(options) {
-  if (isArray(options.list)) {
-    options.list = options.list.map((item) => isString(item) ? escapeHtml(item) : item);
-  } else if (isObject(options.named)) {
+  if (isArray$1(options.list)) {
+    options.list = options.list.map((item) => isString$1(item) ? escapeHtml(item) : item);
+  } else if (isObject$1(options.named)) {
     Object.keys(options.named).forEach((key) => {
-      if (isString(options.named[key])) {
+      if (isString$1(options.named[key])) {
         options.named[key] = escapeHtml(options.named[key]);
       }
     });
@@ -12237,7 +12808,7 @@ function resolveMessageFormat(context, key, locale, fallbackLocale, fallbackWarn
     if ((format2 = resolveValue2(message, key)) === null) {
       format2 = message[key];
     }
-    if (isString(format2) || isMessageAST(format2) || isMessageFunction(format2)) {
+    if (isString$1(format2) || isMessageAST(format2) || isMessageFunction(format2)) {
       break;
     }
     if (!isImplicitFallback(targetLocale, locales)) {
@@ -12283,22 +12854,22 @@ function evaluateMessage(context, msg, msgCtx) {
 function parseTranslateArgs(...args) {
   const [arg1, arg2, arg3] = args;
   const options = create();
-  if (!isString(arg1) && !isNumber$1(arg1) && !isMessageFunction(arg1) && !isMessageAST(arg1)) {
+  if (!isString$1(arg1) && !isNumber$1(arg1) && !isMessageFunction(arg1) && !isMessageAST(arg1)) {
     throw createCoreError(CoreErrorCodes.INVALID_ARGUMENT);
   }
   const key = isNumber$1(arg1) ? String(arg1) : isMessageFunction(arg1) ? arg1 : arg1;
   if (isNumber$1(arg2)) {
     options.plural = arg2;
-  } else if (isString(arg2)) {
+  } else if (isString$1(arg2)) {
     options.default = arg2;
   } else if (isPlainObject(arg2) && !isEmptyObject(arg2)) {
     options.named = arg2;
-  } else if (isArray(arg2)) {
+  } else if (isArray$1(arg2)) {
     options.list = arg2;
   }
   if (isNumber$1(arg3)) {
     options.plural = arg3;
-  } else if (isString(arg3)) {
+  } else if (isString$1(arg3)) {
     options.default = arg3;
   } else if (isPlainObject(arg3)) {
     assign(options, arg3);
@@ -12335,7 +12906,7 @@ function getMessageContextOptions(context, locale, message, options) {
       );
       val = resolveValue2(message2, key);
     }
-    if (isString(val) || isMessageAST(val)) {
+    if (isString$1(val) || isMessageAST(val)) {
       let occurred = false;
       const onError = () => {
         occurred = true;
@@ -12406,7 +12977,7 @@ const SetPluralRulesSymbol = makeSymbol("__setPluralRules");
 const InejctWithOptionSymbol = /* @__PURE__ */ makeSymbol("__injectWithOption");
 const DisposeSymbol = /* @__PURE__ */ makeSymbol("__dispose");
 function handleFlatJson(obj) {
-  if (!isObject(obj)) {
+  if (!isObject$1(obj)) {
     return obj;
   }
   for (const key in obj) {
@@ -12414,7 +12985,7 @@ function handleFlatJson(obj) {
       continue;
     }
     if (!key.includes(".")) {
-      if (isObject(obj[key])) {
+      if (isObject$1(obj[key])) {
         handleFlatJson(obj[key]);
       }
     } else {
@@ -12426,7 +12997,7 @@ function handleFlatJson(obj) {
         if (!(subKeys[i] in currentObj)) {
           currentObj[subKeys[i]] = create();
         }
-        if (!isObject(currentObj[subKeys[i]])) {
+        if (!isObject$1(currentObj[subKeys[i]])) {
           hasStringValue = true;
           break;
         }
@@ -12436,7 +13007,7 @@ function handleFlatJson(obj) {
         currentObj[subKeys[lastIndex]] = obj[key];
         delete obj[key];
       }
-      if (isObject(currentObj[subKeys[lastIndex]])) {
+      if (isObject$1(currentObj[subKeys[lastIndex]])) {
         handleFlatJson(currentObj[subKeys[lastIndex]]);
       }
     }
@@ -12445,8 +13016,8 @@ function handleFlatJson(obj) {
 }
 function getLocaleMessages(locale, options) {
   const { messages, __i18n, messageResolver, flatJson } = options;
-  const ret = isPlainObject(messages) ? messages : isArray(__i18n) ? create() : { [locale]: create() };
-  if (isArray(__i18n)) {
+  const ret = isPlainObject(messages) ? messages : isArray$1(__i18n) ? create() : { [locale]: create() };
+  if (isArray$1(__i18n)) {
     __i18n.forEach((custom) => {
       if ("locale" in custom && "resource" in custom) {
         const { locale: locale2, resource } = custom;
@@ -12457,7 +13028,7 @@ function getLocaleMessages(locale, options) {
           deepCopy(resource, ret);
         }
       } else {
-        isString(custom) && deepCopy(JSON.parse(custom), ret);
+        isString$1(custom) && deepCopy(JSON.parse(custom), ret);
       }
     });
   }
@@ -12474,7 +13045,7 @@ function getComponentOptions(instance) {
   return instance.type;
 }
 function adjustI18nResources(gl2, options, componentOptions) {
-  let messages = isObject(options.messages) ? options.messages : create();
+  let messages = isObject$1(options.messages) ? options.messages : create();
   if ("__i18nGlobal" in componentOptions) {
     messages = getLocaleMessages(gl2.locale.value, {
       messages,
@@ -12488,7 +13059,7 @@ function adjustI18nResources(gl2, options, componentOptions) {
     });
   }
   {
-    if (isObject(options.datetimeFormats)) {
+    if (isObject$1(options.datetimeFormats)) {
       const locales2 = Object.keys(options.datetimeFormats);
       if (locales2.length) {
         locales2.forEach((locale) => {
@@ -12496,7 +13067,7 @@ function adjustI18nResources(gl2, options, componentOptions) {
         });
       }
     }
-    if (isObject(options.numberFormats)) {
+    if (isObject$1(options.numberFormats)) {
       const locales2 = Object.keys(options.numberFormats);
       if (locales2.length) {
         locales2.forEach((locale) => {
@@ -12531,11 +13102,11 @@ function createComposer(options = {}) {
   let _inheritLocale = isBoolean$1(options.inheritLocale) ? options.inheritLocale : true;
   const _locale = _ref(
     // prettier-ignore
-    __root && _inheritLocale ? __root.locale.value : isString(options.locale) ? options.locale : DEFAULT_LOCALE
+    __root && _inheritLocale ? __root.locale.value : isString$1(options.locale) ? options.locale : DEFAULT_LOCALE
   );
   const _fallbackLocale = _ref(
     // prettier-ignore
-    __root && _inheritLocale ? __root.fallbackLocale.value : isString(options.fallbackLocale) || isArray(options.fallbackLocale) || isPlainObject(options.fallbackLocale) || options.fallbackLocale === false ? options.fallbackLocale : _locale.value
+    __root && _inheritLocale ? __root.fallbackLocale.value : isString$1(options.fallbackLocale) || isArray$1(options.fallbackLocale) || isPlainObject(options.fallbackLocale) || options.fallbackLocale === false ? options.fallbackLocale : _locale.value
   );
   const _messages = _ref(getLocaleMessages(_locale.value, options));
   const _datetimeFormats = _ref(isPlainObject(options.datetimeFormats) ? options.datetimeFormats : { [_locale.value]: {} });
@@ -12544,9 +13115,9 @@ function createComposer(options = {}) {
   let _fallbackWarn = __root ? __root.fallbackWarn : isBoolean$1(options.fallbackWarn) || isRegExp(options.fallbackWarn) ? options.fallbackWarn : true;
   let _fallbackRoot = __root ? __root.fallbackRoot : isBoolean$1(options.fallbackRoot) ? options.fallbackRoot : true;
   let _fallbackFormat = !!options.fallbackFormat;
-  let _missing = isFunction(options.missing) ? options.missing : null;
-  let _runtimeMissing = isFunction(options.missing) ? defineCoreMissingHandler(options.missing) : null;
-  let _postTranslation = isFunction(options.postTranslation) ? options.postTranslation : null;
+  let _missing = isFunction$2(options.missing) ? options.missing : null;
+  let _runtimeMissing = isFunction$2(options.missing) ? defineCoreMissingHandler(options.missing) : null;
+  let _postTranslation = isFunction$2(options.postTranslation) ? options.postTranslation : null;
   let _warnHtmlMessage = __root ? __root.warnHtmlMessage : isBoolean$1(options.warnHtmlMessage) ? options.warnHtmlMessage : true;
   let _escapeParameter = !!options.escapeParameter;
   const _modifiers = __root ? __root.modifiers : isPlainObject(options.modifiers) ? options.modifiers : {};
@@ -12613,7 +13184,7 @@ function createComposer(options = {}) {
   const datetimeFormats = /* @__PURE__ */ computed(() => _datetimeFormats.value);
   const numberFormats = /* @__PURE__ */ computed(() => _numberFormats.value);
   function getPostTranslationHandler() {
-    return isFunction(_postTranslation) ? _postTranslation : null;
+    return isFunction$2(_postTranslation) ? _postTranslation : null;
   }
   function setPostTranslationHandler(handler) {
     _postTranslation = handler;
@@ -12654,23 +13225,23 @@ function createComposer(options = {}) {
     }
   };
   function t2(...args) {
-    return wrapWithDeps((context) => Reflect.apply(translate, null, [context, ...args]), () => parseTranslateArgs(...args), "translate", (root) => Reflect.apply(root.t, root, [...args]), (key) => key, (val) => isString(val));
+    return wrapWithDeps((context) => Reflect.apply(translate$1, null, [context, ...args]), () => parseTranslateArgs(...args), "translate", (root2) => Reflect.apply(root2.t, root2, [...args]), (key) => key, (val) => isString$1(val));
   }
   function rt(...args) {
     const [arg1, arg2, arg3] = args;
-    if (arg3 && !isObject(arg3)) {
+    if (arg3 && !isObject$1(arg3)) {
       throw createI18nError(I18nErrorCodes.INVALID_ARGUMENT);
     }
     return t2(...[arg1, arg2, assign({ resolvedMessage: true }, arg3 || {})]);
   }
   function d2(...args) {
-    return wrapWithDeps((context) => Reflect.apply(datetime, null, [context, ...args]), () => parseDateTimeArgs(...args), "datetime format", (root) => Reflect.apply(root.d, root, [...args]), () => MISSING_RESOLVE_VALUE, (val) => isString(val));
+    return wrapWithDeps((context) => Reflect.apply(datetime, null, [context, ...args]), () => parseDateTimeArgs(...args), "datetime format", (root2) => Reflect.apply(root2.d, root2, [...args]), () => MISSING_RESOLVE_VALUE, (val) => isString$1(val));
   }
   function n2(...args) {
-    return wrapWithDeps((context) => Reflect.apply(number, null, [context, ...args]), () => parseNumberArgs(...args), "number format", (root) => Reflect.apply(root.n, root, [...args]), () => MISSING_RESOLVE_VALUE, (val) => isString(val));
+    return wrapWithDeps((context) => Reflect.apply(number, null, [context, ...args]), () => parseNumberArgs(...args), "number format", (root2) => Reflect.apply(root2.n, root2, [...args]), () => MISSING_RESOLVE_VALUE, (val) => isString$1(val));
   }
   function normalize(values) {
-    return values.map((val) => isString(val) || isNumber$1(val) || isBoolean$1(val) ? createTextNode(String(val)) : val);
+    return values.map((val) => isString$1(val) || isNumber$1(val) || isBoolean$1(val) ? createTextNode(String(val)) : val);
   }
   const interpolate = (val) => val;
   const processor = {
@@ -12684,18 +13255,18 @@ function createComposer(options = {}) {
       const _context2 = context;
       try {
         _context2.processor = processor;
-        ret = Reflect.apply(translate, null, [_context2, ...args]);
+        ret = Reflect.apply(translate$1, null, [_context2, ...args]);
       } finally {
         _context2.processor = null;
       }
       return ret;
-    }, () => parseTranslateArgs(...args), "translate", (root) => root[TranslateVNodeSymbol](...args), (key) => [createTextNode(key)], (val) => isArray(val));
+    }, () => parseTranslateArgs(...args), "translate", (root2) => root2[TranslateVNodeSymbol](...args), (key) => [createTextNode(key)], (val) => isArray$1(val));
   }
   function numberParts(...args) {
-    return wrapWithDeps((context) => Reflect.apply(number, null, [context, ...args]), () => parseNumberArgs(...args), "number format", (root) => root[NumberPartsSymbol](...args), NOOP_RETURN_ARRAY, (val) => isString(val) || isArray(val));
+    return wrapWithDeps((context) => Reflect.apply(number, null, [context, ...args]), () => parseNumberArgs(...args), "number format", (root2) => root2[NumberPartsSymbol](...args), NOOP_RETURN_ARRAY, (val) => isString$1(val) || isArray$1(val));
   }
   function datetimeParts(...args) {
-    return wrapWithDeps((context) => Reflect.apply(datetime, null, [context, ...args]), () => parseDateTimeArgs(...args), "datetime format", (root) => root[DatetimePartsSymbol](...args), NOOP_RETURN_ARRAY, (val) => isString(val) || isArray(val));
+    return wrapWithDeps((context) => Reflect.apply(datetime, null, [context, ...args]), () => parseDateTimeArgs(...args), "datetime format", (root2) => root2[DatetimePartsSymbol](...args), NOOP_RETURN_ARRAY, (val) => isString$1(val) || isArray$1(val));
   }
   function setPluralRules(rules) {
     _pluralRules = rules;
@@ -12706,12 +13277,12 @@ function createComposer(options = {}) {
       if (!key) {
         return false;
       }
-      const targetLocale = isString(locale2) ? locale2 : _locale.value;
+      const targetLocale = isString$1(locale2) ? locale2 : _locale.value;
       const message = getLocaleMessage(targetLocale);
       const resolved = _context.messageResolver(message, key);
-      return isMessageAST(resolved) || isMessageFunction(resolved) || isString(resolved);
-    }, () => [key], "translate exists", (root) => {
-      return Reflect.apply(root.te, root, [key, locale2]);
+      return isMessageAST(resolved) || isMessageFunction(resolved) || isString$1(resolved);
+    }, () => [key], "translate exists", (root2) => {
+      return Reflect.apply(root2.te, root2, [key, locale2]);
     }, NOOP_RETURN_FALSE, (val) => isBoolean$1(val));
   }
   function resolveMessages(key) {
@@ -12973,19 +13544,19 @@ const TranslationImpl = /* @__PURE__ */ defineComponent({
         options.locale = props.locale;
       }
       if (props.plural !== void 0) {
-        options.plural = isString(props.plural) ? +props.plural : props.plural;
+        options.plural = isString$1(props.plural) ? +props.plural : props.plural;
       }
       const arg = getInterpolateArg(context, keys);
       const children = i18n[TranslateVNodeSymbol](props.keypath, arg, options);
       const assignedAttrs = assign(create(), attrs);
-      const tag = isString(props.tag) || isObject(props.tag) ? props.tag : getFragmentableTag();
+      const tag = isString$1(props.tag) || isObject$1(props.tag) ? props.tag : getFragmentableTag();
       return h(tag, assignedAttrs, children);
     };
   }
 });
 const Translation = TranslationImpl;
 function isVNode(target) {
-  return isArray(target) && !isString(target[0]);
+  return isArray$1(target) && !isString$1(target[0]);
 }
 function renderFormatter(props, context, slotKeys, partFormatter) {
   const { slots, attrs } = context;
@@ -12995,10 +13566,10 @@ function renderFormatter(props, context, slotKeys, partFormatter) {
     if (props.locale) {
       options.locale = props.locale;
     }
-    if (isString(props.format)) {
+    if (isString$1(props.format)) {
       options.key = props.format;
-    } else if (isObject(props.format)) {
-      if (isString(props.format.key)) {
+    } else if (isObject$1(props.format)) {
+      if (isString$1(props.format.key)) {
         options.key = props.format.key;
       }
       overrides = Object.keys(props.format).reduce((options2, prop) => {
@@ -13007,7 +13578,7 @@ function renderFormatter(props, context, slotKeys, partFormatter) {
     }
     const parts = partFormatter(...[props.value, options, overrides]);
     let children = [options.key];
-    if (isArray(parts)) {
+    if (isArray$1(parts)) {
       children = parts.map((part, index) => {
         const slot = slots[part.type];
         const node = slot ? slot({ [part.type]: part.value, index, parts }) : [part.value];
@@ -13016,11 +13587,11 @@ function renderFormatter(props, context, slotKeys, partFormatter) {
         }
         return node;
       });
-    } else if (isString(parts)) {
+    } else if (isString$1(parts)) {
       children = [parts];
     }
     const assignedAttrs = assign(create(), attrs);
-    const tag = isString(props.tag) || isObject(props.tag) ? props.tag : getFragmentableTag();
+    const tag = isString$1(props.tag) || isObject$1(props.tag) ? props.tag : getFragmentableTag();
     return h(tag, assignedAttrs, children);
   };
 }
@@ -13130,7 +13701,7 @@ function vTDirective(i18n) {
   };
 }
 function parseValue(value) {
-  if (isString(value)) {
+  if (isString$1(value)) {
     return { path: value };
   } else if (isPlainObject(value)) {
     if (!("path" in value)) {
@@ -13145,7 +13716,7 @@ function makeParams(value) {
   const { path, locale, args, choice, plural } = value;
   const options = {};
   const named = args || {};
-  if (isString(locale)) {
+  if (isString$1(locale)) {
     options.locale = locale;
   }
   if (isNumber$1(choice)) {
@@ -13293,7 +13864,7 @@ function getGlobalComposer(i18n) {
 }
 function getComposer(i18n, target, useComponent = false) {
   let composer = null;
-  const root = target.root;
+  const root2 = target.root;
   let current = getParentComponentInstance(target, useComponent);
   while (current != null) {
     const i18nInternal = i18n;
@@ -13303,7 +13874,7 @@ function getComposer(i18n, target, useComponent = false) {
     if (composer != null) {
       break;
     }
-    if (root === current) {
+    if (root2 === current) {
       break;
     }
     current = current.parent;
@@ -13595,8 +14166,8 @@ const i18n_PQFLe3w15T = /* @__PURE__ */ defineNuxtPlugin({
           ["finalizePendingLocaleChange", () => () => Reflect.apply(c.finalizePendingLocaleChange, c, [])],
           ["waitForPendingLocaleChange", () => () => Reflect.apply(c.waitForPendingLocaleChange, c, [])]
         ];
-        for (const [key, get] of props) {
-          Object.defineProperty(instance, key, { get });
+        for (const [key, get2] of props) {
+          Object.defineProperty(instance, key, { get: get2 });
         }
       }
     });
@@ -15287,37 +15858,7 @@ function renderTeleports(teleports) {
   }, teleports.body || "");
   return { ...teleports, body };
 }
-function isNil(value) {
-  return value == null;
-}
-const isUndefined = (val) => val === void 0;
-const isBoolean = (val) => typeof val === "boolean";
-const isNumber = (val) => typeof val === "number";
-const isElement = (e) => {
-  if (typeof Element === "undefined")
-    return false;
-  return e instanceof Element;
-};
-const isPropAbsent = (prop) => {
-  return isNil(prop);
-};
-const isStringNumber = (val) => {
-  if (!isString_1(val)) {
-    return false;
-  }
-  return !Number.isNaN(Number(val));
-};
-class ElementPlusError extends Error {
-  constructor(m) {
-    super(m);
-    this.name = "ElementPlusError";
-  }
-}
-function throwError(scope, m) {
-  throw new ElementPlusError(`[${scope}] ${m}`);
-}
-function debugWarn(scope, message) {
-}
+const configProviderContextKey = Symbol();
 const defaultNamespace = "el";
 const statePrefix = "is-";
 const _bem = (namespace, block, blockSuffix, element, modifier) => {
@@ -15390,20 +15931,650 @@ const useNamespace = (block, namespaceOverrides) => {
     cssVarBlockName
   };
 };
-const defaultIdInjection = {
-  prefix: Math.floor(Math.random() * 1e4),
-  current: 0
+var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
+var freeSelf = typeof self == "object" && self && self.Object === Object && self;
+var root = freeGlobal || freeSelf || Function("return this")();
+var Symbol$1 = root.Symbol;
+var objectProto$5 = Object.prototype;
+var hasOwnProperty$4 = objectProto$5.hasOwnProperty;
+var nativeObjectToString$1 = objectProto$5.toString;
+var symToStringTag$1 = Symbol$1 ? Symbol$1.toStringTag : void 0;
+function getRawTag(value) {
+  var isOwn = hasOwnProperty$4.call(value, symToStringTag$1), tag = value[symToStringTag$1];
+  try {
+    value[symToStringTag$1] = void 0;
+    var unmasked = true;
+  } catch (e) {
+  }
+  var result = nativeObjectToString$1.call(value);
+  if (unmasked) {
+    if (isOwn) {
+      value[symToStringTag$1] = tag;
+    } else {
+      delete value[symToStringTag$1];
+    }
+  }
+  return result;
+}
+var objectProto$4 = Object.prototype;
+var nativeObjectToString = objectProto$4.toString;
+function objectToString(value) {
+  return nativeObjectToString.call(value);
+}
+var nullTag = "[object Null]", undefinedTag = "[object Undefined]";
+var symToStringTag = Symbol$1 ? Symbol$1.toStringTag : void 0;
+function baseGetTag(value) {
+  if (value == null) {
+    return value === void 0 ? undefinedTag : nullTag;
+  }
+  return symToStringTag && symToStringTag in Object(value) ? getRawTag(value) : objectToString(value);
+}
+function isObjectLike(value) {
+  return value != null && typeof value == "object";
+}
+var symbolTag = "[object Symbol]";
+function isSymbol(value) {
+  return typeof value == "symbol" || isObjectLike(value) && baseGetTag(value) == symbolTag;
+}
+function arrayMap(array, iteratee) {
+  var index = -1, length = array == null ? 0 : array.length, result = Array(length);
+  while (++index < length) {
+    result[index] = iteratee(array[index], index, array);
+  }
+  return result;
+}
+var isArray = Array.isArray;
+var INFINITY$1 = 1 / 0;
+var symbolProto = Symbol$1 ? Symbol$1.prototype : void 0, symbolToString = symbolProto ? symbolProto.toString : void 0;
+function baseToString(value) {
+  if (typeof value == "string") {
+    return value;
+  }
+  if (isArray(value)) {
+    return arrayMap(value, baseToString) + "";
+  }
+  if (isSymbol(value)) {
+    return symbolToString ? symbolToString.call(value) : "";
+  }
+  var result = value + "";
+  return result == "0" && 1 / value == -INFINITY$1 ? "-0" : result;
+}
+function isObject(value) {
+  var type = typeof value;
+  return value != null && (type == "object" || type == "function");
+}
+var asyncTag = "[object AsyncFunction]", funcTag = "[object Function]", genTag = "[object GeneratorFunction]", proxyTag = "[object Proxy]";
+function isFunction$1(value) {
+  if (!isObject(value)) {
+    return false;
+  }
+  var tag = baseGetTag(value);
+  return tag == funcTag || tag == genTag || tag == asyncTag || tag == proxyTag;
+}
+var coreJsData = root["__core-js_shared__"];
+var maskSrcKey = function() {
+  var uid = /[^.]+$/.exec(coreJsData && coreJsData.keys && coreJsData.keys.IE_PROTO || "");
+  return uid ? "Symbol(src)_1." + uid : "";
+}();
+function isMasked(func) {
+  return !!maskSrcKey && maskSrcKey in func;
+}
+var funcProto$1 = Function.prototype;
+var funcToString$1 = funcProto$1.toString;
+function toSource(func) {
+  if (func != null) {
+    try {
+      return funcToString$1.call(func);
+    } catch (e) {
+    }
+    try {
+      return func + "";
+    } catch (e) {
+    }
+  }
+  return "";
+}
+var reRegExpChar = /[\\^$.*+?()[\]{}|]/g;
+var reIsHostCtor = /^\[object .+?Constructor\]$/;
+var funcProto = Function.prototype, objectProto$3 = Object.prototype;
+var funcToString = funcProto.toString;
+var hasOwnProperty$3 = objectProto$3.hasOwnProperty;
+var reIsNative = RegExp(
+  "^" + funcToString.call(hasOwnProperty$3).replace(reRegExpChar, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"
+);
+function baseIsNative(value) {
+  if (!isObject(value) || isMasked(value)) {
+    return false;
+  }
+  var pattern = isFunction$1(value) ? reIsNative : reIsHostCtor;
+  return pattern.test(toSource(value));
+}
+function getValue(object, key) {
+  return object == null ? void 0 : object[key];
+}
+function getNative(object, key) {
+  var value = getValue(object, key);
+  return baseIsNative(value) ? value : void 0;
+}
+var defineProperty = function() {
+  try {
+    var func = getNative(Object, "defineProperty");
+    func({}, "", {});
+    return func;
+  } catch (e) {
+  }
+}();
+var MAX_SAFE_INTEGER = 9007199254740991;
+var reIsUint = /^(?:0|[1-9]\d*)$/;
+function isIndex(value, length) {
+  var type = typeof value;
+  length = length == null ? MAX_SAFE_INTEGER : length;
+  return !!length && (type == "number" || type != "symbol" && reIsUint.test(value)) && (value > -1 && value % 1 == 0 && value < length);
+}
+function baseAssignValue(object, key, value) {
+  if (key == "__proto__" && defineProperty) {
+    defineProperty(object, key, {
+      "configurable": true,
+      "enumerable": true,
+      "value": value,
+      "writable": true
+    });
+  } else {
+    object[key] = value;
+  }
+}
+function eq(value, other) {
+  return value === other || value !== value && other !== other;
+}
+var objectProto$2 = Object.prototype;
+var hasOwnProperty$2 = objectProto$2.hasOwnProperty;
+function assignValue(object, key, value) {
+  var objValue = object[key];
+  if (!(hasOwnProperty$2.call(object, key) && eq(objValue, value)) || value === void 0 && !(key in object)) {
+    baseAssignValue(object, key, value);
+  }
+}
+var reIsDeepProp = /\.|\[(?:[^[\]]*|(["'])(?:(?!\1)[^\\]|\\.)*?\1)\]/, reIsPlainProp = /^\w*$/;
+function isKey(value, object) {
+  if (isArray(value)) {
+    return false;
+  }
+  var type = typeof value;
+  if (type == "number" || type == "symbol" || type == "boolean" || value == null || isSymbol(value)) {
+    return true;
+  }
+  return reIsPlainProp.test(value) || !reIsDeepProp.test(value) || object != null && value in Object(object);
+}
+var nativeCreate = getNative(Object, "create");
+function hashClear() {
+  this.__data__ = nativeCreate ? nativeCreate(null) : {};
+  this.size = 0;
+}
+function hashDelete(key) {
+  var result = this.has(key) && delete this.__data__[key];
+  this.size -= result ? 1 : 0;
+  return result;
+}
+var HASH_UNDEFINED$1 = "__lodash_hash_undefined__";
+var objectProto$1 = Object.prototype;
+var hasOwnProperty$1 = objectProto$1.hasOwnProperty;
+function hashGet(key) {
+  var data = this.__data__;
+  if (nativeCreate) {
+    var result = data[key];
+    return result === HASH_UNDEFINED$1 ? void 0 : result;
+  }
+  return hasOwnProperty$1.call(data, key) ? data[key] : void 0;
+}
+var objectProto = Object.prototype;
+var hasOwnProperty = objectProto.hasOwnProperty;
+function hashHas(key) {
+  var data = this.__data__;
+  return nativeCreate ? data[key] !== void 0 : hasOwnProperty.call(data, key);
+}
+var HASH_UNDEFINED = "__lodash_hash_undefined__";
+function hashSet(key, value) {
+  var data = this.__data__;
+  this.size += this.has(key) ? 0 : 1;
+  data[key] = nativeCreate && value === void 0 ? HASH_UNDEFINED : value;
+  return this;
+}
+function Hash(entries) {
+  var index = -1, length = entries == null ? 0 : entries.length;
+  this.clear();
+  while (++index < length) {
+    var entry2 = entries[index];
+    this.set(entry2[0], entry2[1]);
+  }
+}
+Hash.prototype.clear = hashClear;
+Hash.prototype["delete"] = hashDelete;
+Hash.prototype.get = hashGet;
+Hash.prototype.has = hashHas;
+Hash.prototype.set = hashSet;
+function listCacheClear() {
+  this.__data__ = [];
+  this.size = 0;
+}
+function assocIndexOf(array, key) {
+  var length = array.length;
+  while (length--) {
+    if (eq(array[length][0], key)) {
+      return length;
+    }
+  }
+  return -1;
+}
+var arrayProto = Array.prototype;
+var splice = arrayProto.splice;
+function listCacheDelete(key) {
+  var data = this.__data__, index = assocIndexOf(data, key);
+  if (index < 0) {
+    return false;
+  }
+  var lastIndex = data.length - 1;
+  if (index == lastIndex) {
+    data.pop();
+  } else {
+    splice.call(data, index, 1);
+  }
+  --this.size;
+  return true;
+}
+function listCacheGet(key) {
+  var data = this.__data__, index = assocIndexOf(data, key);
+  return index < 0 ? void 0 : data[index][1];
+}
+function listCacheHas(key) {
+  return assocIndexOf(this.__data__, key) > -1;
+}
+function listCacheSet(key, value) {
+  var data = this.__data__, index = assocIndexOf(data, key);
+  if (index < 0) {
+    ++this.size;
+    data.push([key, value]);
+  } else {
+    data[index][1] = value;
+  }
+  return this;
+}
+function ListCache(entries) {
+  var index = -1, length = entries == null ? 0 : entries.length;
+  this.clear();
+  while (++index < length) {
+    var entry2 = entries[index];
+    this.set(entry2[0], entry2[1]);
+  }
+}
+ListCache.prototype.clear = listCacheClear;
+ListCache.prototype["delete"] = listCacheDelete;
+ListCache.prototype.get = listCacheGet;
+ListCache.prototype.has = listCacheHas;
+ListCache.prototype.set = listCacheSet;
+var Map$1 = getNative(root, "Map");
+function mapCacheClear() {
+  this.size = 0;
+  this.__data__ = {
+    "hash": new Hash(),
+    "map": new (Map$1 || ListCache)(),
+    "string": new Hash()
+  };
+}
+function isKeyable(value) {
+  var type = typeof value;
+  return type == "string" || type == "number" || type == "symbol" || type == "boolean" ? value !== "__proto__" : value === null;
+}
+function getMapData(map, key) {
+  var data = map.__data__;
+  return isKeyable(key) ? data[typeof key == "string" ? "string" : "hash"] : data.map;
+}
+function mapCacheDelete(key) {
+  var result = getMapData(this, key)["delete"](key);
+  this.size -= result ? 1 : 0;
+  return result;
+}
+function mapCacheGet(key) {
+  return getMapData(this, key).get(key);
+}
+function mapCacheHas(key) {
+  return getMapData(this, key).has(key);
+}
+function mapCacheSet(key, value) {
+  var data = getMapData(this, key), size = data.size;
+  data.set(key, value);
+  this.size += data.size == size ? 0 : 1;
+  return this;
+}
+function MapCache(entries) {
+  var index = -1, length = entries == null ? 0 : entries.length;
+  this.clear();
+  while (++index < length) {
+    var entry2 = entries[index];
+    this.set(entry2[0], entry2[1]);
+  }
+}
+MapCache.prototype.clear = mapCacheClear;
+MapCache.prototype["delete"] = mapCacheDelete;
+MapCache.prototype.get = mapCacheGet;
+MapCache.prototype.has = mapCacheHas;
+MapCache.prototype.set = mapCacheSet;
+var FUNC_ERROR_TEXT = "Expected a function";
+function memoize(func, resolver) {
+  if (typeof func != "function" || resolver != null && typeof resolver != "function") {
+    throw new TypeError(FUNC_ERROR_TEXT);
+  }
+  var memoized = function() {
+    var args = arguments, key = resolver ? resolver.apply(this, args) : args[0], cache2 = memoized.cache;
+    if (cache2.has(key)) {
+      return cache2.get(key);
+    }
+    var result = func.apply(this, args);
+    memoized.cache = cache2.set(key, result) || cache2;
+    return result;
+  };
+  memoized.cache = new (memoize.Cache || MapCache)();
+  return memoized;
+}
+memoize.Cache = MapCache;
+var MAX_MEMOIZE_SIZE = 500;
+function memoizeCapped(func) {
+  var result = memoize(func, function(key) {
+    if (cache2.size === MAX_MEMOIZE_SIZE) {
+      cache2.clear();
+    }
+    return key;
+  });
+  var cache2 = result.cache;
+  return result;
+}
+var rePropName = /[^.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|$))/g;
+var reEscapeChar = /\\(\\)?/g;
+var stringToPath = memoizeCapped(function(string) {
+  var result = [];
+  if (string.charCodeAt(0) === 46) {
+    result.push("");
+  }
+  string.replace(rePropName, function(match, number2, quote, subString) {
+    result.push(quote ? subString.replace(reEscapeChar, "$1") : number2 || match);
+  });
+  return result;
+});
+function toString(value) {
+  return value == null ? "" : baseToString(value);
+}
+function castPath(value, object) {
+  if (isArray(value)) {
+    return value;
+  }
+  return isKey(value, object) ? [value] : stringToPath(toString(value));
+}
+var INFINITY = 1 / 0;
+function toKey(value) {
+  if (typeof value == "string" || isSymbol(value)) {
+    return value;
+  }
+  var result = value + "";
+  return result == "0" && 1 / value == -INFINITY ? "-0" : result;
+}
+function baseGet(object, path) {
+  path = castPath(path, object);
+  var index = 0, length = path.length;
+  while (object != null && index < length) {
+    object = object[toKey(path[index++])];
+  }
+  return index && index == length ? object : void 0;
+}
+function get(object, path, defaultValue) {
+  var result = object == null ? void 0 : baseGet(object, path);
+  return result === void 0 ? defaultValue : result;
+}
+function fromPairs(pairs) {
+  var index = -1, length = pairs == null ? 0 : pairs.length, result = {};
+  while (++index < length) {
+    var pair = pairs[index];
+    result[pair[0]] = pair[1];
+  }
+  return result;
+}
+function isNil(value) {
+  return value == null;
+}
+function baseSet(object, path, value, customizer) {
+  if (!isObject(object)) {
+    return object;
+  }
+  path = castPath(path, object);
+  var index = -1, length = path.length, lastIndex = length - 1, nested = object;
+  while (nested != null && ++index < length) {
+    var key = toKey(path[index]), newValue = value;
+    if (key === "__proto__" || key === "constructor" || key === "prototype") {
+      return object;
+    }
+    if (index != lastIndex) {
+      var objValue = nested[key];
+      newValue = void 0;
+      if (newValue === void 0) {
+        newValue = isObject(objValue) ? objValue : isIndex(path[index + 1]) ? [] : {};
+      }
+    }
+    assignValue(nested, key, newValue);
+    nested = nested[key];
+  }
+  return object;
+}
+function set(object, path, value) {
+  return object == null ? object : baseSet(object, path, value);
+}
+const isUndefined = (val) => val === void 0;
+const isBoolean = (val) => typeof val === "boolean";
+const isNumber = (val) => typeof val === "number";
+const isElement = (e) => {
+  if (typeof Element === "undefined")
+    return false;
+  return e instanceof Element;
 };
-const ID_INJECTION_KEY = Symbol("elIdInjection");
-const useIdInjection = () => {
-  return getCurrentInstance() ? inject(ID_INJECTION_KEY, defaultIdInjection) : defaultIdInjection;
+const isPropAbsent = (prop) => isNil(prop);
+const isStringNumber = (val) => {
+  if (!isString_1(val)) {
+    return false;
+  }
+  return !Number.isNaN(Number(val));
 };
-const useId = (deterministicId) => {
-  const idInjection = useIdInjection();
-  const namespace = useGetDerivedNamespace();
-  const idRef = computed(() => unref(deterministicId) || `${namespace.value}-id-${idInjection.prefix}-${idInjection.current++}`);
-  return idRef;
+var __defProp$9 = Object.defineProperty;
+var __defProps$6 = Object.defineProperties;
+var __getOwnPropDescs$6 = Object.getOwnPropertyDescriptors;
+var __getOwnPropSymbols$b = Object.getOwnPropertySymbols;
+var __hasOwnProp$b = Object.prototype.hasOwnProperty;
+var __propIsEnum$b = Object.prototype.propertyIsEnumerable;
+var __defNormalProp$9 = (obj, key, value) => key in obj ? __defProp$9(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues$9 = (a2, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp$b.call(b, prop))
+      __defNormalProp$9(a2, prop, b[prop]);
+  if (__getOwnPropSymbols$b)
+    for (var prop of __getOwnPropSymbols$b(b)) {
+      if (__propIsEnum$b.call(b, prop))
+        __defNormalProp$9(a2, prop, b[prop]);
+    }
+  return a2;
 };
+var __spreadProps$6 = (a2, b) => __defProps$6(a2, __getOwnPropDescs$6(b));
+function computedEager(fn, options) {
+  var _a2;
+  const result = shallowRef();
+  watchEffect(() => {
+    result.value = fn();
+  }, __spreadProps$6(__spreadValues$9({}, options), {
+    flush: (_a2 = void 0) != null ? _a2 : "sync"
+  }));
+  return readonly(result);
+}
+const isClient = false;
+const isDef = (val) => typeof val !== "undefined";
+const isFunction = (val) => typeof val === "function";
+const isString = (val) => typeof val === "string";
+const noop = () => {
+};
+function resolveUnref(r) {
+  return typeof r === "function" ? r() : unref(r);
+}
+function createFilterWrapper(filter, fn) {
+  function wrapper(...args) {
+    return new Promise((resolve2, reject) => {
+      Promise.resolve(filter(() => fn.apply(this, args), { fn, thisArg: this, args })).then(resolve2).catch(reject);
+    });
+  }
+  return wrapper;
+}
+function debounceFilter(ms, options = {}) {
+  let timer;
+  let maxTimer;
+  let lastRejector = noop;
+  const _clearTimeout = (timer2) => {
+    clearTimeout(timer2);
+    lastRejector();
+    lastRejector = noop;
+  };
+  const filter = (invoke2) => {
+    const duration = resolveUnref(ms);
+    const maxDuration = resolveUnref(options.maxWait);
+    if (timer)
+      _clearTimeout(timer);
+    if (duration <= 0 || maxDuration !== void 0 && maxDuration <= 0) {
+      if (maxTimer) {
+        _clearTimeout(maxTimer);
+        maxTimer = null;
+      }
+      return Promise.resolve(invoke2());
+    }
+    return new Promise((resolve2, reject) => {
+      lastRejector = options.rejectOnCancel ? reject : resolve2;
+      if (maxDuration && !maxTimer) {
+        maxTimer = setTimeout(() => {
+          if (timer)
+            _clearTimeout(timer);
+          maxTimer = null;
+          resolve2(invoke2());
+        }, maxDuration);
+      }
+      timer = setTimeout(() => {
+        if (maxTimer)
+          _clearTimeout(maxTimer);
+        maxTimer = null;
+        resolve2(invoke2());
+      }, duration);
+    });
+  };
+  return filter;
+}
+function identity(arg) {
+  return arg;
+}
+function computedWithControl(source, fn) {
+  let v = void 0;
+  let track;
+  let trigger;
+  const dirty = ref(true);
+  const update = () => {
+    dirty.value = true;
+    trigger();
+  };
+  watch(source, update, { flush: "sync" });
+  const get2 = isFunction(fn) ? fn : fn.get;
+  const set2 = isFunction(fn) ? void 0 : fn.set;
+  const result = customRef((_track, _trigger) => {
+    track = _track;
+    trigger = _trigger;
+    return {
+      get() {
+        if (dirty.value) {
+          v = get2();
+          dirty.value = false;
+        }
+        track();
+        return v;
+      },
+      set(v2) {
+        set2 == null ? void 0 : set2(v2);
+      }
+    };
+  });
+  if (Object.isExtensible(result))
+    result.trigger = update;
+  return result;
+}
+function tryOnScopeDispose(fn) {
+  if (getCurrentScope()) {
+    onScopeDispose(fn);
+    return true;
+  }
+  return false;
+}
+function useDebounceFn(fn, ms = 200, options = {}) {
+  return createFilterWrapper(debounceFilter(ms, options), fn);
+}
+function refDebounced(value, ms = 200, options = {}) {
+  const debounced = ref(value.value);
+  const updater = useDebounceFn(() => {
+    debounced.value = value.value;
+  }, ms, options);
+  watch(value, () => updater());
+  return debounced;
+}
+function tryOnMounted(fn, sync = true) {
+  if (getCurrentInstance())
+    ;
+  else if (sync)
+    fn();
+  else
+    nextTick(fn);
+}
+function useTimeoutFn(cb, interval, options = {}) {
+  const {
+    immediate = true
+  } = options;
+  const isPending = ref(false);
+  let timer = null;
+  function clear() {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+  }
+  function stop() {
+    isPending.value = false;
+    clear();
+  }
+  function start(...args) {
+    clear();
+    isPending.value = true;
+    timer = setTimeout(() => {
+      isPending.value = false;
+      timer = null;
+      cb(...args);
+    }, resolveUnref(interval));
+  }
+  if (immediate) {
+    isPending.value = true;
+  }
+  tryOnScopeDispose(stop);
+  return {
+    isPending: readonly(isPending),
+    start,
+    stop
+  };
+}
+class ElementPlusError extends Error {
+  constructor(m) {
+    super(m);
+    this.name = "ElementPlusError";
+  }
+}
+function throwError(scope, m) {
+  throw new ElementPlusError(`[${scope}] ${m}`);
+}
+function debugWarn(scope, message) {
+}
 const initial = {
   current: 0
 };
@@ -15431,6 +16602,427 @@ const useZIndex = (zIndexOverrides) => {
     nextZIndex
   };
 };
+var English = {
+  name: "en",
+  el: {
+    breadcrumb: {
+      label: "Breadcrumb"
+    },
+    colorpicker: {
+      confirm: "OK",
+      clear: "Clear",
+      defaultLabel: "color picker",
+      description: "current color is {color}. press enter to select a new color.",
+      alphaLabel: "pick alpha value"
+    },
+    datepicker: {
+      now: "Now",
+      today: "Today",
+      cancel: "Cancel",
+      clear: "Clear",
+      confirm: "OK",
+      dateTablePrompt: "Use the arrow keys and enter to select the day of the month",
+      monthTablePrompt: "Use the arrow keys and enter to select the month",
+      yearTablePrompt: "Use the arrow keys and enter to select the year",
+      selectedDate: "Selected date",
+      selectDate: "Select date",
+      selectTime: "Select time",
+      startDate: "Start Date",
+      startTime: "Start Time",
+      endDate: "End Date",
+      endTime: "End Time",
+      prevYear: "Previous Year",
+      nextYear: "Next Year",
+      prevMonth: "Previous Month",
+      nextMonth: "Next Month",
+      year: "",
+      month1: "January",
+      month2: "February",
+      month3: "March",
+      month4: "April",
+      month5: "May",
+      month6: "June",
+      month7: "July",
+      month8: "August",
+      month9: "September",
+      month10: "October",
+      month11: "November",
+      month12: "December",
+      week: "week",
+      weeks: {
+        sun: "Sun",
+        mon: "Mon",
+        tue: "Tue",
+        wed: "Wed",
+        thu: "Thu",
+        fri: "Fri",
+        sat: "Sat"
+      },
+      weeksFull: {
+        sun: "Sunday",
+        mon: "Monday",
+        tue: "Tuesday",
+        wed: "Wednesday",
+        thu: "Thursday",
+        fri: "Friday",
+        sat: "Saturday"
+      },
+      months: {
+        jan: "Jan",
+        feb: "Feb",
+        mar: "Mar",
+        apr: "Apr",
+        may: "May",
+        jun: "Jun",
+        jul: "Jul",
+        aug: "Aug",
+        sep: "Sep",
+        oct: "Oct",
+        nov: "Nov",
+        dec: "Dec"
+      }
+    },
+    inputNumber: {
+      decrease: "decrease number",
+      increase: "increase number"
+    },
+    select: {
+      loading: "Loading",
+      noMatch: "No matching data",
+      noData: "No data",
+      placeholder: "Select"
+    },
+    mention: {
+      loading: "Loading"
+    },
+    dropdown: {
+      toggleDropdown: "Toggle Dropdown"
+    },
+    cascader: {
+      noMatch: "No matching data",
+      loading: "Loading",
+      placeholder: "Select",
+      noData: "No data"
+    },
+    pagination: {
+      goto: "Go to",
+      pagesize: "/page",
+      total: "Total {total}",
+      pageClassifier: "",
+      page: "Page",
+      prev: "Go to previous page",
+      next: "Go to next page",
+      currentPage: "page {pager}",
+      prevPages: "Previous {pager} pages",
+      nextPages: "Next {pager} pages",
+      deprecationWarning: "Deprecated usages detected, please refer to the el-pagination documentation for more details"
+    },
+    dialog: {
+      close: "Close this dialog"
+    },
+    drawer: {
+      close: "Close this dialog"
+    },
+    messagebox: {
+      title: "Message",
+      confirm: "OK",
+      cancel: "Cancel",
+      error: "Illegal input",
+      close: "Close this dialog"
+    },
+    upload: {
+      deleteTip: "press delete to remove",
+      delete: "Delete",
+      preview: "Preview",
+      continue: "Continue"
+    },
+    slider: {
+      defaultLabel: "slider between {min} and {max}",
+      defaultRangeStartLabel: "pick start value",
+      defaultRangeEndLabel: "pick end value"
+    },
+    table: {
+      emptyText: "No Data",
+      confirmFilter: "Confirm",
+      resetFilter: "Reset",
+      clearFilter: "All",
+      sumText: "Sum"
+    },
+    tour: {
+      next: "Next",
+      previous: "Previous",
+      finish: "Finish"
+    },
+    tree: {
+      emptyText: "No Data"
+    },
+    transfer: {
+      noMatch: "No matching data",
+      noData: "No data",
+      titles: ["List 1", "List 2"],
+      filterPlaceholder: "Enter keyword",
+      noCheckedFormat: "{total} items",
+      hasCheckedFormat: "{checked}/{total} checked"
+    },
+    image: {
+      error: "FAILED"
+    },
+    pageHeader: {
+      title: "Back"
+    },
+    popconfirm: {
+      confirmButtonText: "Yes",
+      cancelButtonText: "No"
+    },
+    carousel: {
+      leftArrow: "Carousel arrow left",
+      rightArrow: "Carousel arrow right",
+      indicator: "Carousel switch to index {index}"
+    }
+  }
+};
+const buildTranslator = (locale) => (path, option) => translate(path, option, unref(locale));
+const translate = (path, option, locale) => get(locale, path, path).replace(/\{(\w+)\}/g, (_, key) => {
+  var _a2;
+  return `${(_a2 = option == null ? void 0 : option[key]) != null ? _a2 : `{${key}}`}`;
+});
+const buildLocaleContext = (locale) => {
+  const lang = computed(() => unref(locale).name);
+  const localeRef = isRef$1(locale) ? locale : ref(locale);
+  return {
+    lang,
+    locale: localeRef,
+    t: buildTranslator(locale)
+  };
+};
+const localeContextKey = Symbol("localeContextKey");
+const useLocale = (localeOverrides) => {
+  const locale = inject(localeContextKey, ref());
+  return buildLocaleContext(computed(() => locale.value || English));
+};
+const epPropKey = "__epPropKey";
+const definePropType = (val) => val;
+const isEpProp = (val) => isObject_1(val) && !!val[epPropKey];
+const buildProp = (prop, key) => {
+  if (!isObject_1(prop) || isEpProp(prop))
+    return prop;
+  const { values, required, default: defaultValue, type, validator } = prop;
+  const _validator = values || validator ? (val) => {
+    let valid = false;
+    let allowedValues = [];
+    if (values) {
+      allowedValues = Array.from(values);
+      if (hasOwn_1(prop, "default")) {
+        allowedValues.push(defaultValue);
+      }
+      valid || (valid = allowedValues.includes(val));
+    }
+    if (validator)
+      valid || (valid = validator(val));
+    if (!valid && allowedValues.length > 0) {
+      const allowValuesText = [...new Set(allowedValues)].map((value) => JSON.stringify(value)).join(", ");
+      warn$1(`Invalid prop: validation failed${key ? ` for prop "${key}"` : ""}. Expected one of [${allowValuesText}], got value ${JSON.stringify(val)}.`);
+    }
+    return valid;
+  } : void 0;
+  const epProp = {
+    type,
+    required: !!required,
+    validator: _validator,
+    [epPropKey]: true
+  };
+  if (hasOwn_1(prop, "default"))
+    epProp.default = defaultValue;
+  return epProp;
+};
+const buildProps = (props) => fromPairs(Object.entries(props).map(([key, option]) => [
+  key,
+  buildProp(option, key)
+]));
+const componentSizes = ["", "default", "small", "large"];
+const useSizeProp = buildProp({
+  type: String,
+  values: componentSizes,
+  required: false
+});
+const SIZE_INJECTION_KEY = Symbol("size");
+const useGlobalSize = () => {
+  const injectedSize = inject(SIZE_INJECTION_KEY, {});
+  return computed(() => {
+    return unref(injectedSize.size) || "";
+  });
+};
+const emptyValuesContextKey = Symbol("emptyValuesContextKey");
+const DEFAULT_EMPTY_VALUES = ["", void 0, null];
+const DEFAULT_VALUE_ON_CLEAR = void 0;
+const useEmptyValuesProps = buildProps({
+  emptyValues: Array,
+  valueOnClear: {
+    type: [String, Number, Boolean, Function],
+    default: void 0,
+    validator: (val) => isFunction_1(val) ? !val() : !val
+  }
+});
+const useEmptyValues = (props, defaultValue) => {
+  const config = getCurrentInstance() ? inject(emptyValuesContextKey, ref({})) : ref({});
+  const emptyValues = computed(() => props.emptyValues || config.value.emptyValues || DEFAULT_EMPTY_VALUES);
+  const valueOnClear = computed(() => {
+    if (isFunction_1(props.valueOnClear)) {
+      return props.valueOnClear();
+    } else if (props.valueOnClear !== void 0) {
+      return props.valueOnClear;
+    } else if (isFunction_1(config.value.valueOnClear)) {
+      return config.value.valueOnClear();
+    } else if (config.value.valueOnClear !== void 0) {
+      return config.value.valueOnClear;
+    }
+    return defaultValue !== void 0 ? defaultValue : DEFAULT_VALUE_ON_CLEAR;
+  });
+  const isEmptyValue = (value) => {
+    return emptyValues.value.includes(value);
+  };
+  if (!emptyValues.value.includes(valueOnClear.value)) ;
+  return {
+    emptyValues,
+    valueOnClear,
+    isEmptyValue
+  };
+};
+const keysOf = (arr) => Object.keys(arr);
+const entriesOf = (arr) => Object.entries(arr);
+const getProp = (obj, path, defaultValue) => {
+  return {
+    get value() {
+      return get(obj, path, defaultValue);
+    },
+    set value(val) {
+      set(obj, path, val);
+    }
+  };
+};
+const globalConfig = ref();
+function useGlobalConfig(key, defaultValue = void 0) {
+  const config = getCurrentInstance() ? inject(configProviderContextKey, globalConfig) : globalConfig;
+  if (key) {
+    return computed(() => {
+      var _a2, _b2;
+      return (_b2 = (_a2 = config.value) == null ? void 0 : _a2[key]) != null ? _b2 : defaultValue;
+    });
+  } else {
+    return config;
+  }
+}
+const provideGlobalConfig = (config, app, global2 = false) => {
+  var _a2;
+  const inSetup = !!getCurrentInstance();
+  const oldConfig = inSetup ? useGlobalConfig() : void 0;
+  const provideFn = (_a2 = void 0) != null ? _a2 : inSetup ? provide : void 0;
+  if (!provideFn) {
+    return;
+  }
+  const context = computed(() => {
+    const cfg = unref(config);
+    if (!(oldConfig == null ? void 0 : oldConfig.value))
+      return cfg;
+    return mergeConfig(oldConfig.value, cfg);
+  });
+  provideFn(configProviderContextKey, context);
+  provideFn(localeContextKey, computed(() => context.value.locale));
+  provideFn(namespaceContextKey, computed(() => context.value.namespace));
+  provideFn(zIndexContextKey, computed(() => context.value.zIndex));
+  provideFn(SIZE_INJECTION_KEY, {
+    size: computed(() => context.value.size || "")
+  });
+  provideFn(emptyValuesContextKey, computed(() => ({
+    emptyValues: context.value.emptyValues,
+    valueOnClear: context.value.valueOnClear
+  })));
+  if (global2 || !globalConfig.value) {
+    globalConfig.value = context.value;
+  }
+  return context;
+};
+const mergeConfig = (a2, b) => {
+  const keys = [.../* @__PURE__ */ new Set([...keysOf(a2), ...keysOf(b)])];
+  const obj = {};
+  for (const key of keys) {
+    obj[key] = b[key] !== void 0 ? b[key] : a2[key];
+  }
+  return obj;
+};
+const withInstall = (main, extra) => {
+  main.install = (app) => {
+    for (const comp of [main, ...Object.values(extra != null ? extra : {})]) {
+      app.component(comp.name, comp);
+    }
+  };
+  if (extra) {
+    for (const [key, comp] of Object.entries(extra)) {
+      main[key] = comp;
+    }
+  }
+  return main;
+};
+const withNoopInstall = (component) => {
+  component.install = NOOP_1;
+  return component;
+};
+const defaultIdInjection = {
+  prefix: Math.floor(Math.random() * 1e4),
+  current: 0
+};
+const ID_INJECTION_KEY = Symbol("elIdInjection");
+const useIdInjection = () => {
+  return getCurrentInstance() ? inject(ID_INJECTION_KEY, defaultIdInjection) : defaultIdInjection;
+};
+const useId = (deterministicId) => {
+  const idInjection = useIdInjection();
+  const namespace = useGetDerivedNamespace();
+  const idRef = computedEager(() => unref(deterministicId) || `${namespace.value}-id-${idInjection.prefix}-${idInjection.current++}`);
+  return idRef;
+};
+const configProviderProps = buildProps({
+  a11y: {
+    type: Boolean,
+    default: true
+  },
+  locale: {
+    type: definePropType(Object)
+  },
+  size: useSizeProp,
+  button: {
+    type: definePropType(Object)
+  },
+  experimentalFeatures: {
+    type: definePropType(Object)
+  },
+  keyboardNavigation: {
+    type: Boolean,
+    default: true
+  },
+  message: {
+    type: definePropType(Object)
+  },
+  zIndex: Number,
+  namespace: {
+    type: String,
+    default: "el"
+  },
+  ...useEmptyValuesProps
+});
+const messageConfig = {};
+const ConfigProvider = defineComponent({
+  name: "ElConfigProvider",
+  props: configProviderProps,
+  setup(props, { slots }) {
+    watch(() => props.message, (val) => {
+      Object.assign(messageConfig, val != null ? val : {});
+    }, { immediate: true, deep: true });
+    const config = provideGlobalConfig(props);
+    return () => renderSlot(slots, "default", { config: config == null ? void 0 : config.value });
+  }
+});
+const ElConfigProvider = withInstall(ConfigProvider);
 const element_plus_injection_plugin_1RNPi6ogby = /* @__PURE__ */ defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.provide(ID_INJECTION_KEY, { "prefix": 1024, "current": 0 }).provide(ZINDEX_INJECTION_KEY, { "current": 0 });
 });
@@ -15457,7 +17049,6 @@ const useApiFetch = async (url, options = {}) => {
         console.log(JSON.stringify(response), "responseresponseresponseresponse");
       }
     }, "$UqgiltlUfE");
-    console.log(data, "UUUUUUUUUUUUUUUUUUU (server)");
     return { data: data.value, pending: pending.value, error: error.value, refresh };
   }
 };
@@ -15548,9 +17139,9 @@ function createLoadingIndicator(opts = {}) {
   const error = ref(false);
   const start = () => {
     error.value = false;
-    set(0);
+    set2(0);
   };
-  function set(at = 0) {
+  function set2(at = 0) {
     if (nuxtApp.isHydrating) {
       return;
     }
@@ -15586,7 +17177,7 @@ function createLoadingIndicator(opts = {}) {
     isLoading: computed(() => isLoading.value),
     error: computed(() => error.value),
     start,
-    set,
+    set: set2,
     finish,
     clear
   };
@@ -15596,7 +17187,7 @@ function useLoadingIndicator(opts = {}) {
   const indicator = nuxtApp._loadingIndicator = nuxtApp._loadingIndicator || createLoadingIndicator(opts);
   return indicator;
 }
-const __nuxt_component_1$1 = defineComponent({
+const __nuxt_component_1 = defineComponent({
   name: "NuxtLoadingIndicator",
   props: {
     throttle: {
@@ -15660,7 +17251,7 @@ const __nuxt_component_1$1 = defineComponent({
   }
 });
 const layouts = {
-  console: () => import('./console-cKY0OAZN.mjs')
+  console: () => import('./console-DYX8032z.mjs')
 };
 const LayoutLoader = defineComponent({
   name: "LayoutLoader",
@@ -15674,7 +17265,7 @@ const LayoutLoader = defineComponent({
     return () => h(LayoutComponent, props.layoutProps, context.slots);
   }
 });
-const __nuxt_component_2 = defineComponent({
+const __nuxt_component_3 = defineComponent({
   name: "NuxtLayout",
   inheritAttrs: false,
   props: {
@@ -15793,7 +17384,7 @@ const RouteProvider = defineComponent({
     };
   }
 });
-const __nuxt_component_1 = defineComponent({
+const __nuxt_component_4 = defineComponent({
   name: "NuxtPage",
   inheritAttrs: false,
   props: {
@@ -15903,6 +17494,362 @@ function hasChildrenRoutes(fork, newRoute, Component) {
   });
   return index < newRoute.matched.length - 1;
 }
+var zhCn = {
+  name: "zh-cn",
+  el: {
+    breadcrumb: {
+      label: "面包屑"
+    },
+    colorpicker: {
+      confirm: "确定",
+      clear: "清空",
+      defaultLabel: "颜色选择器",
+      description: "当前颜色 {color}，按 Enter 键选择新颜色",
+      alphaLabel: "选择透明度的值"
+    },
+    datepicker: {
+      now: "此刻",
+      today: "今天",
+      cancel: "取消",
+      clear: "清空",
+      confirm: "确定",
+      dateTablePrompt: "使用方向键与 Enter 键可选择日期",
+      monthTablePrompt: "使用方向键与 Enter 键可选择月份",
+      yearTablePrompt: "使用方向键与 Enter 键可选择年份",
+      selectedDate: "已选日期",
+      selectDate: "选择日期",
+      selectTime: "选择时间",
+      startDate: "开始日期",
+      startTime: "开始时间",
+      endDate: "结束日期",
+      endTime: "结束时间",
+      prevYear: "前一年",
+      nextYear: "后一年",
+      prevMonth: "上个月",
+      nextMonth: "下个月",
+      year: "年",
+      month1: "1 月",
+      month2: "2 月",
+      month3: "3 月",
+      month4: "4 月",
+      month5: "5 月",
+      month6: "6 月",
+      month7: "7 月",
+      month8: "8 月",
+      month9: "9 月",
+      month10: "10 月",
+      month11: "11 月",
+      month12: "12 月",
+      weeks: {
+        sun: "日",
+        mon: "一",
+        tue: "二",
+        wed: "三",
+        thu: "四",
+        fri: "五",
+        sat: "六"
+      },
+      weeksFull: {
+        sun: "星期日",
+        mon: "星期一",
+        tue: "星期二",
+        wed: "星期三",
+        thu: "星期四",
+        fri: "星期五",
+        sat: "星期六"
+      },
+      months: {
+        jan: "一月",
+        feb: "二月",
+        mar: "三月",
+        apr: "四月",
+        may: "五月",
+        jun: "六月",
+        jul: "七月",
+        aug: "八月",
+        sep: "九月",
+        oct: "十月",
+        nov: "十一月",
+        dec: "十二月"
+      }
+    },
+    inputNumber: {
+      decrease: "减少数值",
+      increase: "增加数值"
+    },
+    select: {
+      loading: "加载中",
+      noMatch: "无匹配数据",
+      noData: "无数据",
+      placeholder: "请选择"
+    },
+    dropdown: {
+      toggleDropdown: "切换下拉选项"
+    },
+    mention: {
+      loading: "加载中"
+    },
+    cascader: {
+      noMatch: "无匹配数据",
+      loading: "加载中",
+      placeholder: "请选择",
+      noData: "暂无数据"
+    },
+    pagination: {
+      goto: "前往",
+      pagesize: "条/页",
+      total: "共 {total} 条",
+      pageClassifier: "页",
+      page: "页",
+      prev: "上一页",
+      next: "下一页",
+      currentPage: "第 {pager} 页",
+      prevPages: "向前 {pager} 页",
+      nextPages: "向后 {pager} 页",
+      deprecationWarning: "你使用了一些已被废弃的用法，请参考 el-pagination 的官方文档"
+    },
+    dialog: {
+      close: "关闭此对话框"
+    },
+    drawer: {
+      close: "关闭此对话框"
+    },
+    messagebox: {
+      title: "提示",
+      confirm: "确定",
+      cancel: "取消",
+      error: "输入的数据不合法!",
+      close: "关闭此对话框"
+    },
+    upload: {
+      deleteTip: "按 delete 键可删除",
+      delete: "删除",
+      preview: "查看图片",
+      continue: "继续上传"
+    },
+    slider: {
+      defaultLabel: "滑块介于 {min} 至 {max}",
+      defaultRangeStartLabel: "选择起始值",
+      defaultRangeEndLabel: "选择结束值"
+    },
+    table: {
+      emptyText: "暂无数据",
+      confirmFilter: "筛选",
+      resetFilter: "重置",
+      clearFilter: "全部",
+      sumText: "合计"
+    },
+    tour: {
+      next: "下一步",
+      previous: "上一步",
+      finish: "结束导览"
+    },
+    tree: {
+      emptyText: "暂无数据"
+    },
+    transfer: {
+      noMatch: "无匹配数据",
+      noData: "无数据",
+      titles: ["列表 1", "列表 2"],
+      filterPlaceholder: "请输入搜索内容",
+      noCheckedFormat: "共 {total} 项",
+      hasCheckedFormat: "已选 {checked}/{total} 项"
+    },
+    image: {
+      error: "加载失败"
+    },
+    pageHeader: {
+      title: "返回"
+    },
+    popconfirm: {
+      confirmButtonText: "确定",
+      cancelButtonText: "取消"
+    },
+    carousel: {
+      leftArrow: "上一张幻灯片",
+      rightArrow: "下一张幻灯片",
+      indicator: "幻灯片切换至索引 {index}"
+    }
+  }
+};
+var zhTw = {
+  name: "zh-tw",
+  el: {
+    breadcrumb: {
+      label: "面包屑"
+    },
+    colorpicker: {
+      confirm: "確認",
+      clear: "清空",
+      defaultLabel: "色彩選擇器",
+      description: "目前色彩為 {color}。按一下 Enter 以選擇新色彩。",
+      alphaLabel: "選擇透明度的值"
+    },
+    datepicker: {
+      now: "現在",
+      today: "今天",
+      cancel: "取消",
+      clear: "清空",
+      confirm: "確認",
+      dateTablePrompt: "使用方向鍵與 Enter 鍵以選擇日期",
+      monthTablePrompt: "使用方向鍵與 Enter 鍵以選擇月份",
+      yearTablePrompt: "使用方向鍵與 Enter 鍵以選擇年份",
+      selectedDate: "已選日期",
+      selectDate: "選擇日期",
+      selectTime: "選擇時間",
+      startDate: "開始日期",
+      startTime: "開始時間",
+      endDate: "結束日期",
+      endTime: "結束時間",
+      prevYear: "前一年",
+      nextYear: "後一年",
+      prevMonth: "上個月",
+      nextMonth: "下個月",
+      year: "年",
+      month1: "1 月",
+      month2: "2 月",
+      month3: "3 月",
+      month4: "4 月",
+      month5: "5 月",
+      month6: "6 月",
+      month7: "7 月",
+      month8: "8 月",
+      month9: "9 月",
+      month10: "10 月",
+      month11: "11 月",
+      month12: "12 月",
+      weeks: {
+        sun: "日",
+        mon: "一",
+        tue: "二",
+        wed: "三",
+        thu: "四",
+        fri: "五",
+        sat: "六"
+      },
+      weeksFull: {
+        sun: "星期日",
+        mon: "星期一",
+        tue: "星期二",
+        wed: "星期三",
+        thu: "星期四",
+        fri: "星期五",
+        sat: "星期六"
+      },
+      months: {
+        jan: "一月",
+        feb: "二月",
+        mar: "三月",
+        apr: "四月",
+        may: "五月",
+        jun: "六月",
+        jul: "七月",
+        aug: "八月",
+        sep: "九月",
+        oct: "十月",
+        nov: "十一月",
+        dec: "十二月"
+      }
+    },
+    inputNumber: {
+      decrease: "減少數值",
+      increase: "增加數值"
+    },
+    select: {
+      loading: "載入中",
+      noMatch: "無相符資料",
+      noData: "無資料",
+      placeholder: "請選擇"
+    },
+    mention: {
+      loading: "載入中"
+    },
+    dropdown: {
+      toggleDropdown: "切換下拉選單"
+    },
+    cascader: {
+      noMatch: "無相符資料",
+      loading: "載入中",
+      placeholder: "請選擇",
+      noData: "無資料"
+    },
+    pagination: {
+      goto: "前往",
+      pagesize: "項/頁",
+      total: "共 {total} 項",
+      pageClassifier: "頁",
+      page: "頁",
+      prev: "上一頁",
+      next: "下一頁",
+      currentPage: "第 {pager} 頁",
+      prevPages: "向前 {pager} 頁",
+      nextPages: "向後 {pager} 頁",
+      deprecationWarning: "偵測到已過時的使用方式，請參閱 el-pagination 說明文件以了解更多資訊"
+    },
+    dialog: {
+      close: "關閉此對話框"
+    },
+    drawer: {
+      close: "關閉此對話框"
+    },
+    messagebox: {
+      title: "提示",
+      confirm: "確定",
+      cancel: "取消",
+      error: "輸入的資料不符規定!",
+      close: "關閉此對話框"
+    },
+    upload: {
+      deleteTip: "按一下 Delete 鍵以刪除",
+      delete: "刪除",
+      preview: "查看圖片",
+      continue: "繼續上傳"
+    },
+    slider: {
+      defaultLabel: "滑桿介於 {min} 至 {max}",
+      defaultRangeStartLabel: "選擇起始值",
+      defaultRangeEndLabel: "選擇結束值"
+    },
+    table: {
+      emptyText: "暫無資料",
+      confirmFilter: "篩選",
+      resetFilter: "重置",
+      clearFilter: "全部",
+      sumText: "合計"
+    },
+    tour: {
+      next: "下一步",
+      previous: "上一步",
+      finish: "結束導覽"
+    },
+    tree: {
+      emptyText: "暫無資料"
+    },
+    transfer: {
+      noMatch: "無相符資料",
+      noData: "無資料",
+      titles: ["列表 1", "列表 2"],
+      filterPlaceholder: "請輸入搜尋內容",
+      noCheckedFormat: "共 {total} 項",
+      hasCheckedFormat: "已選 {checked}/{total} 項"
+    },
+    image: {
+      error: "載入失敗"
+    },
+    pageHeader: {
+      title: "返回"
+    },
+    popconfirm: {
+      confirmButtonText: "確認",
+      cancelButtonText: "取消"
+    },
+    carousel: {
+      leftArrow: "上一張投影片",
+      rightArrow: "下一張投影片",
+      indicator: "投影片切換至索引 {index}"
+    }
+  }
+};
 const useSysBaseConfig = (key) => {
   const sysBaseConfig = useState("sysBaseConfig");
   if (!sysBaseConfig.value) {
@@ -15920,6 +17867,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     });
     const nuxtApp = useNuxtApp();
     const isFullLoading = ref(true);
+    const { locale } = useI18n();
     nuxtApp.hook("page:start", () => {
       isFullLoading.value = true;
     });
@@ -15928,9 +17876,10 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _push, _parent, _attrs) => {
       const _component_SplashScreen = __nuxt_component_0;
-      const _component_NuxtLoadingIndicator = __nuxt_component_1$1;
-      const _component_NuxtLayout = __nuxt_component_2;
-      const _component_NuxtPage = __nuxt_component_1;
+      const _component_NuxtLoadingIndicator = __nuxt_component_1;
+      const _component_el_config_provider = ElConfigProvider;
+      const _component_NuxtLayout = __nuxt_component_3;
+      const _component_NuxtPage = __nuxt_component_4;
       _push(`<!--[-->`);
       if (unref(isFullLoading)) {
         _push(ssrRenderComponent(_component_SplashScreen, null, null, _parent));
@@ -15938,13 +17887,31 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
         _push(`<!---->`);
       }
       _push(ssrRenderComponent(_component_NuxtLoadingIndicator, null, null, _parent));
-      _push(ssrRenderComponent(_component_NuxtLayout, null, {
+      _push(ssrRenderComponent(_component_el_config_provider, {
+        locale: unref(locale) === "en" ? unref(English) : unref(locale) === "zh-TW" ? unref(zhTw) : unref(zhCn)
+      }, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(ssrRenderComponent(_component_NuxtPage, null, null, _parent2, _scopeId));
+            _push2(ssrRenderComponent(_component_NuxtLayout, null, {
+              default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(ssrRenderComponent(_component_NuxtPage, null, null, _parent3, _scopeId2));
+                } else {
+                  return [
+                    createVNode(_component_NuxtPage)
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
           } else {
             return [
-              createVNode(_component_NuxtPage)
+              createVNode(_component_NuxtLayout, null, {
+                default: withCtx(() => [
+                  createVNode(_component_NuxtPage)
+                ]),
+                _: 1
+              })
             ];
           }
         }),
@@ -16063,5 +18030,5 @@ let entry;
 }
 const entry$1 = (ssrContext) => entry(ssrContext);
 
-export { __nuxt_component_1 as $, isUndefined as A, useAppConfig as B, getIcon as C, loadIcon as D, useAsyncData as E, useApiFetch as F, useLocalePath as G, throwError as H, Icon as I, useId as J, isNil as K, isBoolean as L, useGetDerivedNamespace as M, NOOP_1 as N, useIdInjection as O, useZIndex as P, isArray_1 as Q, camelize_1 as R, isElement as S, isPropAbsent as T, hyphenate_1 as U, toRawType_1 as V, capitalize_1 as W, br as X, On as Y, defaultNamespace as Z, _export_sfc as _, useRouter as a, navigateTo as b, useNuxtApp as c, useRuntimeConfig as d, entry$1 as default, withoutTrailingSlash as e, useI18n as f, useSysBaseConfig as g, hasProtocol as h, useState as i, joinURL as j, useCookie as k, useNamespace as l, debugWarn as m, nuxtLinkDefaults as n, isFunction_1 as o, parseQuery as p, namespaceContextKey as q, resolveRouteObject$1 as r, isNumber as s, isStringNumber as t, useHead as u, isString_1 as v, withTrailingSlash as w, isObject_1 as x, hasOwn_1 as y, zIndexContextKey as z };
+export { isClient as $, useCookie as A, useGlobalConfig as B, useSizeProp as C, isNumber as D, isStringNumber as E, debugWarn as F, entriesOf as G, camelize_1 as H, isUndefined as I, useAppConfig as J, getIcon as K, loadIcon as L, useAsyncData as M, Icon as N, useApiFetch as O, useLocalePath as P, isFunction_1 as Q, useLocale as R, useId as S, componentSizes as T, NOOP_1 as U, isElement as V, fromPairs as W, useZIndex as X, tryOnScopeDispose as Y, buildProp as Z, _export_sfc as _, useRouter as a, isBoolean as a0, useGetDerivedNamespace as a1, useIdInjection as a2, useGlobalSize as a3, defineProperty as a4, isObjectLike as a5, baseGetTag as a6, Symbol$1 as a7, isArray as a8, castPath as a9, isKey as aA, isSymbol as aB, root as aC, MapCache as aD, keysOf as aE, assignValue as aF, refDebounced as aG, getNative as aH, freeGlobal as aI, ListCache as aJ, Map$1 as aK, toSource as aL, capitalize_1 as aM, computedEager as aN, isPromise_1 as aO, br as aP, On as aQ, toKey as aa, isIndex as ab, baseGet as ac, baseSet as ad, isString as ae, noop as af, resolveUnref as ag, computedWithControl as ah, tryOnMounted as ai, identity as aj, isFunction as ak, isDef as al, hasOwn_1 as am, useRoute as an, isObject as ao, eq as ap, baseAssignValue as aq, isFunction$1 as ar, arrayMap as as, getProp as at, get as au, isPropAbsent as av, useEmptyValues as aw, isPlainObject_1 as ax, useEmptyValuesProps as ay, hyphenate_1 as az, navigateTo as b, useNuxtApp as c, useRuntimeConfig as d, entry$1 as default, withoutTrailingSlash as e, useI18n as f, useSysBaseConfig as g, hasProtocol as h, useNamespace as i, joinURL as j, withInstall as k, buildProps as l, isString_1 as m, nuxtLinkDefaults as n, useTimeoutFn as o, parseQuery as p, definePropType as q, resolveRouteObject$1 as r, isObject_1 as s, throwError as t, useHead as u, isNil as v, withTrailingSlash as w, isArray_1 as x, withNoopInstall as y, useState as z };
 //# sourceMappingURL=server.mjs.map

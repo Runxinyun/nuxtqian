@@ -7,16 +7,14 @@
       <div class="select-options flex flex-col md:flex-row gap-4">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">地域：</div>
         <div class="option-items grid grid-cols-2 md:grid-cols-6 gap-3 w-full">
-          <div
-            v-for="(region, index) in regions"
+          <div v-for="(region, index) in regions"
             :key="index"
             @click="setActive(index, regions, 'region')"
             :class="[
               region.active ? 'isactive' : '',
               'select-item flex-1  p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
-            ]"
-          >
+            ]">
             <div class="item-content flex items-center gap-3">
               <div class="item-main flex items-center gap-3 flex-1">
                 <!-- <div class="item-icon text-2xl w-9 h-9 flex items-center justify-center bg-white rounded-lg">
@@ -26,9 +24,10 @@
                 </div> -->
                 <div class="item-info flex flex-col gap-1">
                   <span class="item-name text-sm font-medium text-[#1e293b]">{{ region.name }}</span>
-                  <span v-if="region.tag" class="item-tag px-2 py-1 text-xs text-white bg-[#0066ff] rounded">{{
-                    region.tag
-                  }}</span>
+                  <span v-if="region.tag"
+                    class="item-tag px-2 py-1 text-xs text-white bg-[#0066ff] rounded">{{
+                      region.tag
+                    }}</span>
                 </div>
               </div>
             </div>
@@ -38,20 +37,19 @@
     </div>
 
     <!-- 可用区选择 -->
-    <div class="select-group mb-6" v-if="zones.length !== 0">
+    <div class="select-group mb-6"
+      v-if="zones.length !== 0">
       <div class="select-options flex flex-col md:flex-row gap-4">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">可用区：</div>
         <div class="grid grid-cols-2 md:grid-cols-6 gap-3 w-full">
-          <div
-            v-for="(zone, index) in zones"
+          <div v-for="(zone, index) in zones"
             :key="index"
             @click="setActive(index, zones, 'zone')"
             :class="[
               zone.active ? 'isactive' : '',
               'select-item flex-1  p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
-            ]"
-          >
+            ]">
             <div class="item-content">
               <div class="item-main">
                 <div class="item-info flex flex-col gap-1">
@@ -66,20 +64,19 @@
     </div>
 
     <!-- 线路选择 -->
-    <div class="select-group mb-6" v-if="lines.length !== 0">
+    <div class="select-group mb-6"
+      v-if="lines.length !== 0">
       <div class="select-options flex flex-col md:flex-row gap-4">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">线路：</div>
         <div class="grid grid-cols-2 md:grid-cols-6 gap-3 w-full">
-          <div
-            v-for="(line, index) in lines"
+          <div v-for="(line, index) in lines"
             :key="index"
             @click="setActive(index, lines, 'line')"
             :class="[
               line.active ? 'isactive' : '',
               'select-item flex-1  p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
-            ]"
-          >
+            ]">
             <div class="item-content">
               <div class="item-main">
                 <div class="item-info flex flex-col gap-1">
@@ -236,7 +233,6 @@ const getLineDetail = async (id: string) => {
     },
   });
   if (res.code === 200) {
-    console.log(res, '查询线路详情');
     serverBuy.lineDetail = res.data;
   }
 };
@@ -287,6 +283,7 @@ watchEffect(() => {
   background: #f0f7ff;
   color: var(--el-color-primary);
 }
+
 :deep(.el-button + .el-button) {
   margin-left: 0;
 }

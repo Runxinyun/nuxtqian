@@ -2,7 +2,9 @@ import { defineStore } from 'pinia';
 import { watchEffect, ref, reactive } from 'vue';
 import { useDebounceFn } from '@vueuse/core';
 
-export const serverBuyStore = defineStore('serverBuy', () => {
+export const serverBuyStore: any = defineStore('serverBuy', () => {
+  const { myPush } = useLocaleRouter();
+
   // 线路详情数据
   const lineDetail: any = ref(null);
 
@@ -26,6 +28,30 @@ export const serverBuyStore = defineStore('serverBuy', () => {
     number: 0,
     months: 0,
   });
+
+  function checkCollectConfigAll(config: any) {
+    const errors = [];
+    if (!config.regionId) errors.push('请选择地域');
+    if (!config.availableId) errors.push('请选择可用区');
+    if (!config.lineId) errors.push('请选择线路');
+    if (!config.cpu) errors.push('请选择 cpu');
+    if (!config.ram) errors.push('请选择内存');
+    if (config.harddisks === 0) errors.push('请选择数据盘');
+    if (config.bandwidth === 0) errors.push('请选择带宽');
+    if (!config.systemClassId) errors.push('请选择操作系统');
+    if (!config.systemVersionId) errors.push('请选择操作系统版本');
+    if (config.number === 0) errors.push('请选择购买数量');
+    if (config.months === 0) errors.push('请选择购买月数');
+    return errors;
+  }
+
+  // 使用示例：
+  const errors = checkCollectConfigAll(collectConfig);
+  if (errors.length > 0) {
+    console.log(errors); // 输出所有错误提示的数组
+  } else {
+    return true;
+  }
 
   // 检查是否为有效值
   const isValidValue = (value: any, key: any) => {
@@ -66,13 +92,7 @@ export const serverBuyStore = defineStore('serverBuy', () => {
     console.log('watchEffect triggered with config:', { ...collectConfig }); // 调试：确认 watchEffect 触发
     debouncedCalculate();
   });
-  // const userServerConf = reactive({
-  //   region: '华东-杭州可用区A',
-  //   // 可用区
-  //   available: '华东-杭州可用区A',
-  //   conf: '2核4GB | 50GB SSD | 50GB Mbps 带宽',
-  //   system: 'CentOS-7.9',
-  // });
+
   // 底部用户选择的数据
   const userServerConf = reactive({
     region: '',
@@ -93,7 +113,52 @@ export const serverBuyStore = defineStore('serverBuy', () => {
     if (collectConfig.bandwidth !== 0) {
       userServerConf.bandWidth = collectConfig.bandwidth;
     }
+    checkCollectConfigAll(collectConfig);
   });
 
-  return { lineDetail, collectConfig, userServerConf, priceData };
+  // 创建订单
+  const createOrderH = async () => {
+    console.log(checkCollectConfigAll(collectConfig), '?????');
+    if (checkCollectConfigAll(collectConfig).length === 0) {
+      let obj = {
+        regionId: collectConfig.regionId,
+        availableId: collectConfig.availableId,
+        lineId: collectConfig.lineId,
+        // // CPU
+        cpu: collectConfig.cpu,
+        // 内存
+        ram: collectConfig.ram,
+        // // 数据盘
+        harddisks: [collectConfig.harddisks],
+        //  公网带宽
+        bandwidth: collectConfig.bandwidth,
+        // 防御峰值
+        defense: collectConfig.defense,
+        // 操作系统
+        systemVersionId: collectConfig.systemClassId,
+        // 系统版本
+        systemClassId: collectConfig.systemVersionId,
+        // 登录密码
+        loginPassword: collectConfig.loginPassword,
+        // 确认密码
+        loginPassword2: collectConfig.loginPassword2,
+        // 购买个数
+        number: collectConfig.number,
+        // 购买时长
+        months: collectConfig.months,
+      };
+
+      const { data: res } = await useApiFetch('/member/order/create', { method: 'post', body: obj });
+      if (res.code === 200) {
+        console.log(res, '787878');
+        window.$message.success('创建订单成功');
+
+        myPush(`/console/orderDetail?id=${res.data.orderNo}`);
+      }
+    } else {
+      window.$message.warning('请选择配置');
+    }
+  };
+
+  return { lineDetail, collectConfig, userServerConf, priceData, errors, createOrderH };
 });

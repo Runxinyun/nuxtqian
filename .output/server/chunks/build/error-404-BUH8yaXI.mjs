@@ -17,6 +17,7 @@ import 'vue-bundle-renderer/runtime';
 import '../routes/api/index.mjs';
 import '@iconify/utils';
 import 'consola/core';
+import 'node:module';
 import 'devalue';
 import '@unhead/ssr';
 import 'unhead';

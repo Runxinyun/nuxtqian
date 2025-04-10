@@ -19,11 +19,12 @@ export const NAV_DATA = [
   {
     icon: 'mdi:account-circle-outline', // 用户中心 - 优雅的用户轮廓图标
     t: 'userCenter',
+
     list: [
       {
         icon: 'mdi:wallet-outline', // 财务中心 - 简洁的钱包轮廓
         t0: 'financeCenter',
-        path: '14',
+
         list1: [
           {
             icon: 'mdi:cash-plus', // 充值中心 - 带加号的现金图标

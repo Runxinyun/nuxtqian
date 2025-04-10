@@ -56,14 +56,16 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { NAV_DATA } from '@/constant/ROUTE';
+const route = useRoute();
 // 当前激活的路径
-const activePath = ref('');
+const activePath = computed(() => {
+  return route.meta.active as string;
+});
 const { myPush } = useLocaleRouter();
 // 导航跳转
 const navigateTo = (path: string) => {
   if (path && path !== '14' && path !== '18') {
     myPush(path);
-    activePath.value = path;
   }
 };
 </script>
@@ -98,11 +100,11 @@ const navigateTo = (path: string) => {
 // }
 
 /* 层级缩进 */
-:deep(.el-menu-item) {
-  padding-left: 2.5rem !important;
-}
+// :deep(.el-menu-item) {
+//   padding-left: 2.5rem !important;
+// }
 
-:deep(.el-sub-menu .el-sub-menu__title) {
-  padding-left: 2.5rem !important;
-}
+// :deep(.el-sub-menu .el-sub-menu__title) {
+//   padding-left: 2.5rem !important;
+// }
 </style>

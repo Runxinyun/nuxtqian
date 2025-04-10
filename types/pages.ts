@@ -13,7 +13,12 @@ export type Pages =
   | 'regist'
   | 'cloud_server'
   | 'cloud-server-buy'
-  | 'forget-login';
+  | 'forget-login'
+  | 'server-admin'
+  | 'order'
+  | 'orderDetail'
+  | 'payment'
+  | 'money';
 
 // 定义支持的模板名称
 export type TemplateName = 'template1' | 'template2'; // 可以根据需要扩展

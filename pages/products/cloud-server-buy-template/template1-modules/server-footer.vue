@@ -1,11 +1,12 @@
 <template>
   <section
-    class="purchase-bar hidden md:block sticky bottom-0 bg-white/90 backdrop-blur-md border-t border-[#e2e8f0]/80 z-[100]"
-  >
+    class="purchase-bar hidden md:block sticky bottom-0 bg-white/90 backdrop-blur-md border-t border-[#e2e8f0]/80 z-[100]">
     <div class="purchase-info max-w-7xl mx-auto px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-6">
       <!-- 服务器信息 -->
       <div class="info-group flex flex-wrap gap-8">
-        <div v-for="(item, index) in serverInfo" :key="index" class="info-item flex flex-col gap-1">
+        <div v-for="(item, index) in serverInfo"
+          :key="index"
+          class="info-item flex flex-col gap-1">
           <span class="info-label text-sm text-[#64748b]">{{ item.label }}</span>
           <span class="info-value text-sm text-[#1e293b] font-medium">{{ item.value }}</span>
         </div>
@@ -17,7 +18,9 @@
         <div class="quantity-select flex items-center gap-3">
           <span class="option-label text-sm text-[#64748b]">购买数量</span>
           <div class="number-input flex items-center gap-2">
-            <el-input-number v-model="serverBuy.collectConfig.number" :min="1" :max="serverBuy.lineDetail?.maxOpenNum">
+            <el-input-number v-model="serverBuy.collectConfig.number"
+              :min="1"
+              :max="serverBuy.lineDetail?.maxOpenNum">
               <template #suffix>
                 <span>台</span>
               </template>
@@ -28,17 +31,13 @@
         <!-- 时长选择 -->
         <div class="duration-select flex items-center gap-3">
           <span class="option-label text-sm text-[#64748b]">购买时长</span>
-          <el-select
-            v-model="serverBuy.collectConfig.months"
+          <el-select v-model="serverBuy.collectConfig.months"
             class="duration-input min-w-[100px]"
-            placeholder="请选择时长"
-          >
-            <el-option
-              v-for="option in durationOptions"
+            placeholder="请选择时长">
+            <el-option v-for="option in durationOptions"
               :key="option.value"
               :label="option.label"
-              :value="option.value"
-            />
+              :value="option.value" />
           </el-select>
         </div>
       </div>
@@ -49,21 +48,19 @@
         <div class="price-info text-right">
           <div class="total-price flex items-baseline gap-2">
             <span class="price-label text-sm text-[#64748b]">总计</span>
-            <span class="price-value text-2xl font-semibold text-[#ef4444]"
-              >¥{{ serverBuy.priceData?.orderPayPrice || 0.0 }}</span
-            >
+            <span class="price-value text-2xl font-semibold text-[#ef4444]">¥{{ serverBuy.priceData?.orderPayPrice ||
+              0.0
+              }}</span>
           </div>
           <div class="original-price text-xs text-[#94a3b8] line-through">
             原价：¥{{ serverBuy.priceData?.orderOriginalPrice || 0.0 }}
           </div>
         </div>
         <!-- 购买按钮 -->
-        <el-button
-          type="primary"
+        <el-button type="primary"
           size="large"
           class="purchase-btn px-8 py-3 rounded-lg text-base text-white font-medium hover:-translate-y-0.5 hover:shadow-lg transition-all shadow shadow-[#0066ff]/20"
-          @click="handlePurchase"
-        >
+          @click="handlePurchase">
           立即购买
         </el-button>
       </div>
@@ -71,27 +68,28 @@
   </section>
   <!-- 移动端结构 (md以下) -->
   <div
-    class="block md:hidden sticky bottom-0 bg-white/90 backdrop-blur-md border-t border-[#e2e8f0]/80 z-[100] px-4 py-3"
-  >
+    class="block md:hidden sticky bottom-0 bg-white/90 backdrop-blur-md border-t border-[#e2e8f0]/80 z-[100] px-4 py-3">
     <div class="mobile-purchase-info flex flex-col gap-4">
       <!-- 顶部折叠信息 -->
-      <div class="flex items-center justify-between" @click="toggleMobileInfo">
+      <div class="flex items-center justify-between"
+        @click="toggleMobileInfo">
         <div class="flex items-center gap-2">
           <span class="text-sm text-[#1e293b] font-medium">{{ serverInfo[0].value }}</span>
           <span class="text-xs text-[#64748b]">({{ quantity }}台/{{ duration }}个月)</span>
         </div>
-        <Icon
-          :name="mobileInfoExpanded ? 'mdi:chevron-down' : 'mdi:chevron-up'"
-          class="w-5 h-5 text-[#64748b] cursor-pointer"
-        />
+        <Icon :name="mobileInfoExpanded ? 'mdi:chevron-down' : 'mdi:chevron-up'"
+          class="w-5 h-5 text-[#64748b] cursor-pointer" />
       </div>
 
       <!-- 展开的服务器信息和选择区域 -->
       <transition name="fade">
-        <div v-if="mobileInfoExpanded" class="flex flex-col gap-4">
+        <div v-if="mobileInfoExpanded"
+          class="flex flex-col gap-4">
           <!-- 服务器信息 -->
           <div class="grid grid-cols-1 gap-2">
-            <div v-for="(item, index) in serverInfo" :key="index" class="flex justify-between items-center">
+            <div v-for="(item, index) in serverInfo"
+              :key="index"
+              class="flex justify-between items-center">
               <span class="text-sm text-[#64748b]">{{ item.label }}</span>
               <span class="text-sm text-[#1e293b] font-medium">{{ item.value }}</span>
             </div>
@@ -102,7 +100,9 @@
             <div class="flex items-center justify-between">
               <span class="text-sm text-[#64748b]">购买数量</span>
               <div class="flex items-center gap-2">
-                <el-input-number v-model="serverBuy.collectConfig.number" :min="1" :max="10">
+                <el-input-number v-model="serverBuy.collectConfig.number"
+                  :min="1"
+                  :max="10">
                   <template #suffix>
                     <span>台</span>
                   </template>
@@ -111,13 +111,14 @@
             </div>
             <div class="flex items-center justify-between">
               <span class="text-sm text-[#64748b]">购买时长</span>
-              <el-select v-model="duration" class="min-w-[100px]" placeholder="请选择时长" size="small">
-                <el-option
-                  v-for="option in durationOptions"
+              <el-select v-model="duration"
+                class="min-w-[100px]"
+                placeholder="请选择时长"
+                size="small">
+                <el-option v-for="option in durationOptions"
                   :key="option.value"
                   :label="option.label"
-                  :value="option.value"
-                />
+                  :value="option.value" />
               </el-select>
             </div>
           </div>
@@ -131,16 +132,13 @@
             <span class="text-sm text-[#64748b]">总计</span>
             <span class="text-lg font-semibold text-[#ef4444]">¥{{ serverBuy.priceData?.orderPayPrice || 0.0 }}</span>
           </div>
-          <span class="text-xs text-[#94a3b8] line-through"
-            >原价：¥{{ serverBuy.priceData?.orderOriginalPrice || 0.0 }}</span
-          >
+          <span class="text-xs text-[#94a3b8] line-through">原价：¥{{ serverBuy.priceData?.orderOriginalPrice || 0.0
+            }}</span>
         </div>
-        <el-button
-          type="primary"
+        <el-button type="primary"
           size="small"
           class="px-6 py-2 rounded-lg text-sm text-white font-medium hover:-translate-y-0.5 transition-all shadow shadow-[#0066ff]/20"
-          @click="handlePurchase"
-        >
+          @click="handlePurchase">
           立即购买
         </el-button>
       </div>
@@ -152,6 +150,7 @@
 import { ref } from 'vue';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 const serverBuy = serverBuyStore();
+const { myPush } = useLocaleRouter()
 // 购买信息数据
 const serverInfo = computed(() => {
   return [
@@ -163,6 +162,7 @@ const serverInfo = computed(() => {
     { label: '系统', value: `${serverBuy.userServerConf.os}-${serverBuy.userServerConf.version}` },
   ];
 });
+
 // 价格计算
 const unitPrice = 99; // 单价（示例）
 const originalUnitPrice = 129; // 原价（示例）
@@ -181,7 +181,45 @@ const durationOptions = computed(() => {
 const handlePurchase = () => {
   console.log(`购买: 数量=${quantity.value}, 时长=${duration.value}个月, 总价=${totalPrice.value}`);
   // 这里可以添加实际的购买逻辑
+  // router.push({ name: 'orderdetail' })
+  // 先判断是否登录
+  if (useCookie('token').value !== '') {
+    window.$messagebox.confirm('确定创建该订单', '提示', {
+      confirmButtonText: '确认创建',
+      cancelButtonText: '取消',
+      type: 'warning',
+      callback: (action: any) => {
+        if (action === 'confirm') {
+          // this.createOrderH();
+          serverBuy.createOrderH()
+        }
+      },
+    });
+  } else {
+    window.$message.warning('请先登录');
+    myPush('/login');
+  }
+
+  // ElMessageBox({
+  //   title: '提示',
+  //   message: h(confirmDialog),
+  //   showCancelButton: false,
+  //   showConfirmButton: false,
+  // }).then((action) => {
+  //   ElMessage({
+  //     type: 'info',
+  //     message: `action: ${action}`,
+  //   })
+  // })
+  // 创建订单
 };
+
+
+
+
+
+
+
 
 // 移动端特定状态
 const mobileInfoExpanded = ref(false);
@@ -202,10 +240,12 @@ initData();
 .fade-leave-active {
   transition: opacity 0.3s ease;
 }
+
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
 }
+
 :deep(.el-select) {
   max-width: 120px !important;
 }

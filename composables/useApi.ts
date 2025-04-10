@@ -38,20 +38,18 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
         }
       },
     } as any);
-    console.log(data, 'UUUUUUUUUUUUUUUUUUU (server)');
     return { data: data.value as any | null, pending: pending.value, error: error.value, refresh };
   } else {
     try {
       const data = await $fetch<T>(fullUrl, {
         ...options,
         onResponse: ({ response }: any) => {
-          console.log(JSON.stringify(response), 'responseresponseresponseresponse');
           if (response._data?.code !== 200) {
             window.$message?.error(response._data.msg);
+            navigateTo('/');
           }
         },
       } as any);
-      console.log(data, 'UUUUUUUUUUUUUUUUUUU (client)');
       return {
         data,
         pending: false,

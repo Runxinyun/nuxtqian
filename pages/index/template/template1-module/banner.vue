@@ -1,10 +1,5 @@
 <template>
-  <el-carousel
-    :interval="5000"
-    indicator-position=""
-    :height="$device.isMobile ? '280px' : '71vh'"
-    @change="onCarouselChange"
-  >
+  <el-carousel :interval="5000" indicator-position="" height="71vh" @change="onCarouselChange">
     <el-carousel-item v-for="(item, index) in imgs" :key="index">
       <div class="w-full h-full relative">
         <img :src="item.img" alt="" class="w-full h-full object-cover" />

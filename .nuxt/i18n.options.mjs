@@ -15,7 +15,7 @@ export const localeLoaders = {
 }
 
 export const vueI18nConfigs = [
-  () => import("../i18n.config.ts?hash=bffaebcb&config=1" /* webpackChunkName: "__i18n_config_ts_bffaebcb" */)
+  () => import("../i18n.config.ts?hash=bffaebcb&config=1" /* webpackChunkName: "~_i18n_config_ts_bffaebcb" */)
 ]
 
 export const nuxtI18nOptions = {
@@ -45,7 +45,7 @@ export const nuxtI18nOptions = {
     "defaultSFCLang": "json",
     "globalSFCScope": false
   },
-  "vueI18n": "./i18n.config.ts",
+  "vueI18n": "~/i18n.config.ts",
   "locales": [
     {
       "code": "zh",

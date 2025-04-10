@@ -143,7 +143,7 @@
   },
   "include": [
     "./types/nitro-nuxt.d.ts",
-    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_7c73c2cebb9880e9f231694cededccd3/node_modules/@element-plus/nuxt/runtime/server",
+    "../node_modules/.pnpm/@element-plus+nuxt@1.0.10_@_f916986b3aca0d7879768a95be46a4b8/node_modules/@element-plus/nuxt/runtime/server",
     "../node_modules/.pnpm/dayjs-nuxt@2.1.11_magicast@0.3.5_rollup@4.24.0/node_modules/dayjs-nuxt/runtime/server",
     "../node_modules/.pnpm/@vueuse+nuxt@12.7.0_magicas_236d8b58db34ce82cee8be86f4ee6f8d/node_modules/@vueuse/nuxt/runtime/server",
     "../node_modules/.pnpm/@nuxtjs+tailwindcss@6.13.1_magicast@0.3.5/node_modules/@nuxtjs/tailwindcss/runtime/server",

@@ -1,0 +1,1 @@
+import{u as e}from"./-qNVzYBf.js";import{e as n,o as s,f as a,r as c,g as t}from"./CsO6H--S.js";const _=n({__name:"cloud-console",setup(r){const{component:o}=e("cloudConsole");return(m,p)=>(s(),a(c(t(o))))}});export{_ as default};

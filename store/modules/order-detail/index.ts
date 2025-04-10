@@ -1,0 +1,184 @@
+import { defineStore } from 'pinia';
+import wxCode from './modules/wxCode.vue';
+
+export const orderDetailStore = defineStore('orderDetail', () => {
+  // 点击支付函数
+  const clickPay = async (data: any, t?: any) => {
+    console.log(data);
+
+    // 允许支付
+    // 第一个data是创建订单时候的传参。
+    // 第二个orderObj是订单详情响应结果
+
+    window.$messagebox.confirm(t('store.confirm_payment_order'), t('store.prompt'), {
+      confirmButtonText: t('store.confirm'),
+      cancelButtonText: t('store.cancel'),
+      type: 'warning',
+
+      beforeClose: async (action, instance, done) => {
+        if (action === 'confirm') {
+          console.log('点击了确认');
+
+          const { isIOS, isPC, isMobile, isWeChatOfficial, isMiniProgram, isApp } = useEnvironment('YourAppName');
+          console.log(
+            isIOS.value,
+            isPC.value,
+            isMobile.value,
+            isWeChatOfficial.value,
+            isMiniProgram.value,
+            isApp.value
+          );
+          let platform = '';
+          if (isPC.value) {
+            // pc
+            platform = 'PC';
+          } else if (isMobile.value) {
+            // 手机浏览器展示内容
+            platform = 'H5';
+          } else if (isWeChatOfficial.value) {
+            // 微信公众号展示内容
+            platform = 'OA';
+          } else if (isMiniProgram.value) {
+            // 小程序展示内容
+            platform = 'MP';
+          } else if (isApp.value) {
+            // APP展示内容
+            platform = 'APP';
+          }
+
+          instance.confirmButtonLoading = true;
+          instance.confirmButtonText = 'Loading...';
+          if (data.type === 1) {
+            // 微信支付
+
+            if (platform === 'H5') {
+              // 微信支付
+              const { data: res } = await useApiFetch('/member/order/pay', {
+                method: 'post',
+                body: {
+                  orderNo: data.orderNo,
+                  actionType: '1',
+                  renewAuto: data.orderServer.renewAuto,
+                  payType: data.type,
+                  platform,
+                },
+              });
+              if (res.code === 200) {
+                console.log(res, '///////');
+                // 跳转到res.data
+                window.location.href = res.data;
+              }
+            } else {
+              let link = ref('');
+
+              const { data: res } = await useApiFetch('/member/order/pay', {
+                method: 'post',
+                body: {
+                  orderNo: data.orderNo,
+                  actionType: '1',
+                  renewAuto: data.orderServer.renewAuto,
+                  payType: data.type,
+                  platform,
+                },
+              });
+
+              if (res.code === 200) {
+                console.log(res, '///////');
+                link.value = res.data;
+                window.$messagebox({
+                  title: '扫码支付',
+                  message: h(wxCode, { link: link.value }),
+                  showConfirmButton: false,
+                  beforeClose: async (action, instance, done) => {
+                    if (action === 'confirm') {
+                      instance.confirmButtonLoading = true;
+                      instance.confirmButtonText = 'Loading...';
+
+                      instance.confirmButtonLoading = false;
+                      instance.confirmButtonText = '确定';
+                    } else {
+                      done();
+                    }
+                  },
+                });
+              }
+            }
+          } else if (data.type === 2) {
+            if (isIOS.value) {
+              // ios
+              //  支付宝支付
+
+              const { data: res } = await useApiFetch('/member/order/pay', {
+                method: 'post',
+                body: {
+                  orderNo: data.orderNo,
+                  actionType: '1',
+                  renewAuto: data.orderServer.renewAuto,
+                  payType: data.type,
+                  platform,
+                },
+              });
+
+              if (res.code === 200) {
+                console.log(res, 'iosres');
+                const { generateFormPageUrl } = useFormPage();
+                const url = generateFormPageUrl(res.data);
+                window.location.href = url;
+              }
+            } else {
+              //  支付宝支付
+
+              const { data: res } = await useApiFetch('/member/order/pay', {
+                method: 'post',
+                body: {
+                  orderNo: data.orderNo,
+                  actionType: '1',
+                  renewAuto: data.orderServer.renewAuto,
+                  payType: data.type,
+                  platform,
+                },
+              });
+
+              if (res.code === 200) {
+                // // 创建一个新的窗口
+
+                const { openExternalWindow } = useExternalWindow();
+
+                openExternalWindow(res.data, `云服务器支付`);
+              } else if (res.msg === '用户余额不足') {
+                window.$message.error('用户余额不足,需要跳转到充值页面');
+              }
+            }
+          } else {
+            // 支付宝支付
+            const { data: res } = await useApiFetch('/member/order/pay', {
+              method: 'post',
+              body: {
+                orderNo: data.orderNo,
+                actionType: '4',
+                renewAuto: data.orderServer.renewAuto,
+                payType: data.type,
+              },
+            });
+            if (res.code === 200) {
+              // // 创建一个新的窗口
+              console.log(res.data);
+              window.$message.success(t('store.payment_success'));
+              window.location.reload();
+            } else if (res.msg === '用户余额不足') {
+              window.$message.error('用户余额不足,需要跳转到充值页面');
+            }
+          }
+          done();
+
+          instance.confirmButtonLoading = false;
+        } else {
+          done();
+        }
+      },
+    });
+  };
+  return {
+    clickPay,
+  };
+});

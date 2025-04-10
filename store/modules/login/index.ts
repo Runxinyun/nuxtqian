@@ -82,6 +82,7 @@ export const loginStore = defineStore('login', () => {
               ]),
               type: 'success', // 设置为成功类型
               duration: 3000, // 持续 3 秒
+              position: 'top-left',
             });
             navigateTo('/');
             done();
@@ -135,6 +136,7 @@ export const loginStore = defineStore('login', () => {
         ]),
         type: 'success', // 设置为成功类型
         duration: 3000, // 持续 3 秒
+        position: 'top-left',
       });
       navigateTo('/');
     }

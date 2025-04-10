@@ -1,6 +1,6 @@
 <!-- CaptchaDialog.vue -->
 <template>
-  <div class="!w-[320px] !md:w-[440px] p-4 rounded-lg text-white flex items-center gap-2 animate-fade-in">
+  <div class="!w-[300px] !md:w-[440px] p-4 rounded-lg text-white flex items-center gap-2 animate-fade-in">
     <!-- 输入框 -->
     <input
       v-model="ipt"

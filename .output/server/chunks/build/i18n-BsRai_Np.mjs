@@ -6,6 +6,7 @@ import 'node:path';
 import 'node:url';
 import '@iconify/utils';
 import 'consola/core';
+import 'node:module';
 
 const i18n = defineEventHandler((event) => {
   getHeader(event, "cookie");

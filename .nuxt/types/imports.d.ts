@@ -294,10 +294,11 @@ declare global {
   const ElIconWindPower: typeof import('../../node_modules/.pnpm/@element-plus+icons-vue@2.3.1_vue@3.5.12_typescript@5.8.2_/node_modules/@element-plus/icons-vue/dist/index')['WindPower']
   const ElIconZoomIn: typeof import('../../node_modules/.pnpm/@element-plus+icons-vue@2.3.1_vue@3.5.12_typescript@5.8.2_/node_modules/@element-plus/icons-vue/dist/index')['ZoomIn']
   const ElIconZoomOut: typeof import('../../node_modules/.pnpm/@element-plus+icons-vue@2.3.1_vue@3.5.12_typescript@5.8.2_/node_modules/@element-plus/icons-vue/dist/index')['ZoomOut']
-  const ElLoading: typeof import('../../node_modules/.pnpm/element-plus@2.8.6_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElLoading']
-  const ElMessage: typeof import('../../node_modules/.pnpm/element-plus@2.8.6_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElMessage']
-  const ElMessageBox: typeof import('../../node_modules/.pnpm/element-plus@2.8.6_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElMessageBox']
-  const ElNotification: typeof import('../../node_modules/.pnpm/element-plus@2.8.6_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElNotification']
+  const ElLoading: typeof import('../../node_modules/.pnpm/element-plus@2.9.7_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElLoading']
+  const ElMessage: typeof import('../../node_modules/.pnpm/element-plus@2.9.7_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElMessage']
+  const ElMessageBox: typeof import('../../node_modules/.pnpm/element-plus@2.9.7_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElMessageBox']
+  const ElNotification: typeof import('../../node_modules/.pnpm/element-plus@2.9.7_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElNotification']
+  const Environment: typeof import('../../composables/useEnvironment')['Environment']
   const abortNavigation: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/composables/router')['abortNavigation']
   const addRouteMiddleware: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/composables/router')['addRouteMiddleware']
   const asyncComputed: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['asyncComputed']
@@ -454,6 +455,7 @@ declare global {
   const until: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['until']
   const updateAppConfig: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/config')['updateAppConfig']
   const useActiveElement: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useActiveElement']
+  const useAddMonthsToDate: typeof import('../../composables/useAddMonthsToData')['useAddMonthsToDate']
   const useAnimate: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useAnimate']
   const useApiAsyncData: typeof import('../../composables/useApi')['useApiAsyncData']
   const useApiFetch: typeof import('../../composables/useApi')['useApiFetch']
@@ -517,10 +519,13 @@ declare global {
   const useElementHover: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useElementHover']
   const useElementSize: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useElementSize']
   const useElementVisibility: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useElementVisibility']
+  const useEnvironment: typeof import('../../composables/useEnvironment')['useEnvironment']
   const useError: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/composables/error')['useError']
   const useEventBus: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useEventBus']
   const useEventListener: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useEventListener']
   const useEventSource: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useEventSource']
+  const useExternalLink: typeof import('../../composables/useExternalLink')['useExternalLink']
+  const useExternalWindow: typeof import('../../composables/useWindow')['useExternalWindow']
   const useEyeDropper: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useEyeDropper']
   const useFavicon: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFavicon']
   const useFetch: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/composables/fetch')['useFetch']
@@ -528,9 +533,11 @@ declare global {
   const useFileSystemAccess: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFileSystemAccess']
   const useFocus: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFocus']
   const useFocusWithin: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFocusWithin']
+  const useFormPage: typeof import('../../composables/useCreatUrl')['useFormPage']
   const useFps: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFps']
   const useFullscreen: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFullscreen']
   const useGamepad: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useGamepad']
+  const useGeneratePassword: typeof import('../../composables/generatePassword')['useGeneratePassword']
   const useGeolocation: typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useGeolocation']
   const useHead: typeof import('../../node_modules/.pnpm/@unhead+vue@1.11.10_vue@3.5.12_typescript@5.8.2_/node_modules/@unhead/vue')['useHead']
   const useHeadSafe: typeof import('../../node_modules/.pnpm/@unhead+vue@1.11.10_vue@3.5.12_typescript@5.8.2_/node_modules/@unhead/vue')['useHeadSafe']
@@ -1017,10 +1024,11 @@ declare module 'vue' {
     readonly ElIconWindPower: UnwrapRef<typeof import('../../node_modules/.pnpm/@element-plus+icons-vue@2.3.1_vue@3.5.12_typescript@5.8.2_/node_modules/@element-plus/icons-vue/dist/index')['WindPower']>
     readonly ElIconZoomIn: UnwrapRef<typeof import('../../node_modules/.pnpm/@element-plus+icons-vue@2.3.1_vue@3.5.12_typescript@5.8.2_/node_modules/@element-plus/icons-vue/dist/index')['ZoomIn']>
     readonly ElIconZoomOut: UnwrapRef<typeof import('../../node_modules/.pnpm/@element-plus+icons-vue@2.3.1_vue@3.5.12_typescript@5.8.2_/node_modules/@element-plus/icons-vue/dist/index')['ZoomOut']>
-    readonly ElLoading: UnwrapRef<typeof import('../../node_modules/.pnpm/element-plus@2.8.6_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElLoading']>
-    readonly ElMessage: UnwrapRef<typeof import('../../node_modules/.pnpm/element-plus@2.8.6_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElMessage']>
-    readonly ElMessageBox: UnwrapRef<typeof import('../../node_modules/.pnpm/element-plus@2.8.6_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElMessageBox']>
-    readonly ElNotification: UnwrapRef<typeof import('../../node_modules/.pnpm/element-plus@2.8.6_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElNotification']>
+    readonly ElLoading: UnwrapRef<typeof import('../../node_modules/.pnpm/element-plus@2.9.7_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElLoading']>
+    readonly ElMessage: UnwrapRef<typeof import('../../node_modules/.pnpm/element-plus@2.9.7_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElMessage']>
+    readonly ElMessageBox: UnwrapRef<typeof import('../../node_modules/.pnpm/element-plus@2.9.7_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElMessageBox']>
+    readonly ElNotification: UnwrapRef<typeof import('../../node_modules/.pnpm/element-plus@2.9.7_vue@3.5.12_typescript@5.8.2_/node_modules/element-plus/es/index')['ElNotification']>
+    readonly Environment: UnwrapRef<typeof import('../../composables/useEnvironment')['Environment']>
     readonly abortNavigation: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/composables/router')['abortNavigation']>
     readonly addRouteMiddleware: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/composables/router')['addRouteMiddleware']>
     readonly asyncComputed: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['asyncComputed']>
@@ -1177,6 +1185,7 @@ declare module 'vue' {
     readonly until: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['until']>
     readonly updateAppConfig: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/config')['updateAppConfig']>
     readonly useActiveElement: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useActiveElement']>
+    readonly useAddMonthsToDate: UnwrapRef<typeof import('../../composables/useAddMonthsToData')['useAddMonthsToDate']>
     readonly useAnimate: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useAnimate']>
     readonly useApiAsyncData: UnwrapRef<typeof import('../../composables/useApi')['useApiAsyncData']>
     readonly useApiFetch: UnwrapRef<typeof import('../../composables/useApi')['useApiFetch']>
@@ -1240,10 +1249,13 @@ declare module 'vue' {
     readonly useElementHover: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useElementHover']>
     readonly useElementSize: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useElementSize']>
     readonly useElementVisibility: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useElementVisibility']>
+    readonly useEnvironment: UnwrapRef<typeof import('../../composables/useEnvironment')['useEnvironment']>
     readonly useError: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/composables/error')['useError']>
     readonly useEventBus: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useEventBus']>
     readonly useEventListener: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useEventListener']>
     readonly useEventSource: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useEventSource']>
+    readonly useExternalLink: UnwrapRef<typeof import('../../composables/useExternalLink')['useExternalLink']>
+    readonly useExternalWindow: UnwrapRef<typeof import('../../composables/useWindow')['useExternalWindow']>
     readonly useEyeDropper: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useEyeDropper']>
     readonly useFavicon: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFavicon']>
     readonly useFetch: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/app/composables/fetch')['useFetch']>
@@ -1251,9 +1263,11 @@ declare module 'vue' {
     readonly useFileSystemAccess: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFileSystemAccess']>
     readonly useFocus: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFocus']>
     readonly useFocusWithin: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFocusWithin']>
+    readonly useFormPage: UnwrapRef<typeof import('../../composables/useCreatUrl')['useFormPage']>
     readonly useFps: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFps']>
     readonly useFullscreen: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useFullscreen']>
     readonly useGamepad: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useGamepad']>
+    readonly useGeneratePassword: UnwrapRef<typeof import('../../composables/generatePassword')['useGeneratePassword']>
     readonly useGeolocation: UnwrapRef<typeof import('../../node_modules/.pnpm/@vueuse+core@13.0.0_vue@3.5.12_typescript@5.8.2_/node_modules/@vueuse/core')['useGeolocation']>
     readonly useHead: UnwrapRef<typeof import('../../node_modules/.pnpm/@unhead+vue@1.11.10_vue@3.5.12_typescript@5.8.2_/node_modules/@unhead/vue')['useHead']>
     readonly useHeadSafe: UnwrapRef<typeof import('../../node_modules/.pnpm/@unhead+vue@1.11.10_vue@3.5.12_typescript@5.8.2_/node_modules/@unhead/vue')['useHeadSafe']>

@@ -65,6 +65,26 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
     template1: defineAsyncComponent(() => import('@/pages/forget-login/template/template1.vue')),
     template2: defineAsyncComponent(() => import('@/pages/forget-login/template/template2.vue')),
   },
+  'server-admin': {
+    template1: defineAsyncComponent(() => import('@/pages/console/server-admin-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/server-admin-template/template2.vue')),
+  },
+  order: {
+    template1: defineAsyncComponent(() => import('@/pages/console/order-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/order-template/template2.vue')),
+  },
+  orderDetail: {
+    template1: defineAsyncComponent(() => import('@/pages/console/orderDetail-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/orderDetail-template/template2.vue')),
+  },
+  payment: {
+    template1: defineAsyncComponent(() => import('@/pages/console/payment-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/payment-template/template2.vue')),
+  },
+  money: {
+    template1: defineAsyncComponent(() => import('@/pages/console/money-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/money-template/template2.vue')),
+  },
 };
 
 export function useDynamicPageComponent(pageType: Pages) {

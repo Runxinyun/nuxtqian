@@ -1,27 +1,34 @@
 <template>
-  <div class="login-form" data-aos="fade-up">
-    <el-form :model="accountForm" ref="loginFormRef" :rules="rules">
-      <el-form-item prop="username" class="mb-5">
-        <el-input v-model="accountForm.username" :placeholder="$t('placeholder_username')" class="w-full" clearable>
+  <div class="login-form "
+    data-aos="fade-up">
+    <el-form :model="accountForm"
+      ref="loginFormRef"
+      :rules="rules">
+      <el-form-item prop="username"
+        class="mb-5">
+        <el-input v-model="accountForm.username"
+          :placeholder="$t('placeholder_username')"
+          class="w-full"
+          clearable>
           <template #prefix>
             <i class="text-xl text-gray-500">👤</i>
           </template>
         </el-input>
       </el-form-item>
 
-      <el-form-item prop="password" class="mb-5">
-        <el-input
-          v-model="accountForm.password"
+      <el-form-item prop="password"
+        class="mb-5">
+        <el-input v-model="accountForm.password"
           :type="showPassword ? 'text' : 'password'"
           :placeholder="$t('placeholder_password')"
           class="w-full"
-          clearable
-        >
+          clearable>
           <template #prefix>
             <i class="text-xl text-gray-500">🔒</i>
           </template>
           <template #suffix>
-            <i class="text-xl text-gray-500 cursor-pointer" @click="showPassword = !showPassword">
+            <i class="text-xl text-gray-500 cursor-pointer"
+              @click="showPassword = !showPassword">
               {{ showPassword ? '👁️' : '👁️‍🗨️' }}
             </i>
           </template>
@@ -29,21 +36,19 @@
       </el-form-item>
 
       <div class="form-options flex justify-between items-center mb-5">
-        <el-checkbox v-model="rememberMe" class="remember-me">
+        <el-checkbox v-model="rememberMe"
+          class="remember-me">
           <span class="text-sm text-gray-500">{{ $t('remember_me') }}</span>
         </el-checkbox>
-        <a
-          @click.prevent="myPush('/forget-login')"
-          class="forget-pwd text-sm text-blue-600 hover:underline cursor-pointer"
-        >
+        <a @click.prevent="myPush('/forget-login')"
+          class="forget-pwd text-sm text-blue-600 hover:underline cursor-pointer">
           {{ $t('forget_password') }}
         </a>
       </div>
 
       <el-button
         class="!login-btn !w-full !h-12 !bg-gradient-to-br !from-blue-600 !to-[#0052cc] !text-white !border-none !rounded-xl hover:!from-blue-700 hover:!to-[#003d99] hover:!shadow-lg !text-base !font-semibold !transition-all !duration-300 !flex !items-center !justify-center !gap-2"
-        @click="handleLogin"
-      >
+        @click="handleLogin">
         <span class="!btn-text">{{ $t('login') }}</span>
         <div class="!btn-arrow !transition-transform !duration-300 !group-hover:transform !group-hover:translate-x-1">
           →

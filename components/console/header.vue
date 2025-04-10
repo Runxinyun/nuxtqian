@@ -1,6 +1,6 @@
 <template>
   <div
-    class="bg-blue-500 text-white py-3 md:py-3 px-3 md:px-6 fixed top-0 left-0 right-0 z-10 flex items-center justify-between"
+    class="bg-gradient-to-r from-blue-400 to-blue-600 text-white py-3 md:py-3 px-3 md:px-6 fixed top-0 left-0 right-0 z-10 flex items-center justify-between shadow-md border-b border-blue-300/40 backdrop-blur-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-700 transition-all duration-500 ease-in-out"
   >
     <el-image
       @click="myPush('/')"

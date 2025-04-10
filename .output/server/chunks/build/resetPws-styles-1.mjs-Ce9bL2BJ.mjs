@@ -1,0 +1,4 @@
+const resetPws_vue_vue_type_style_index_0_scoped_f2d0aa10_lang = "[data-v-f2d0aa10] .el-form-item--label-top .el-form-item__label{font-family:han}[data-v-f2d0aa10] .el-form-item--label-left .el-form-item__label{font-family:han}[data-v-f2d0aa10] .el-input__inner{font-family:han}[data-v-f2d0aa10] .el-select__placeholder{font-family:han}.dialog0[data-v-f2d0aa10]{padding:10px 15px}.dialog0 p[data-v-f2d0aa10]{color:var(--text-color2);font-size:var(--font0);margin:20px 0 10px}.dialog1[data-v-f2d0aa10]{gap:25px 0;padding:10px 15px;width:auto!important}.dialog1 .box1[data-v-f2d0aa10]{gap:0 15px;width:100%}[data-v-f2d0aa10] .el-alert__title.with-description{font-size:var(--font1)}";
+
+export { resetPws_vue_vue_type_style_index_0_scoped_f2d0aa10_lang as r };
+//# sourceMappingURL=resetPws-styles-1.mjs-Ce9bL2BJ.mjs.map

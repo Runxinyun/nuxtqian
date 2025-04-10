@@ -18,12 +18,6 @@ onMounted(async () => {
   const params = new URLSearchParams(window.location.search);
   console.log('paramsparamsparams', params);
   if (params.size > 0) {
-    // const { data: res } = await homeStore().getWxLoginResult({
-    //   code: params.get('code'),
-    //   state: params.get('state'),
-    //   platform: 'WECHAT',
-    // })
-
     const res: any = await $fetch('https://template.reckonkvm.com/member-api/member/auth/third/callback', {
       method: 'GET',
       params: {
@@ -60,6 +54,7 @@ onMounted(async () => {
         ]),
         type: 'success', // 设置为成功类型
         duration: 3000, // 持续 3 秒
+        position: 'top-left',
       });
       navigateTo('/');
     }
