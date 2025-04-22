@@ -1,25 +1,22 @@
 <template>
-  <el-card
-    shadow="never"
+  <el-card shadow="never"
     body-class="!p-2 md:!px-4 md:!py-1"
     class="!bg-white !rounded-[8px] !border-0"
-    style="height: calc(100vh - 90px)"
-  >
+    style="height: calc(100vh - 90px)">
     <template #header>
       <div class="flex items-center gap-x-4">
         <button
           class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-blue-100 transition-all duration-300"
-          @click="router.back()"
-        >
-          <Icon
-            name="material-symbols:arrow-back"
-            class="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors duration-300"
-          />
+          @click="router.back()">
+          <Icon name="material-symbols:arrow-back"
+            class="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors duration-300" />
         </button>
-        <span class="font-bold text-gray-800">收支明细</span>
+        <span class="font-bold text-gray-800">{{ $t('payment.income_expense_details') }}</span>
       </div>
     </template>
-    <el-scrollbar class="scrollbar p-3 pb-[10px]"> <MyTable /> </el-scrollbar>
+    <el-scrollbar class="scrollbar p-3 pb-[10px]">
+      <MyTable />
+    </el-scrollbar>
   </el-card>
 </template>
 

@@ -6,5 +6,4 @@ import 'node:path';
 import 'node:url';
 import '@iconify/utils';
 import 'consola/core';
-import 'node:module';
 //# sourceMappingURL=index.mjs.map

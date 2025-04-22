@@ -1,4 +1,0 @@
-const leftBrand_vue_vue_type_style_index_0_scoped_a35beb83_lang = "@keyframes glowPulse-a35beb83{0%,to{opacity:.5;transform:scale(1)}50%{opacity:.8;transform:scale(1.1)}}@keyframes iconGlow-a35beb83{0%,to{opacity:.3;transform:scale(1)}50%{opacity:.6;transform:scale(1.2)}}@keyframes patternFloat-a35beb83{0%{transform:translateY(0)}to{transform:translateY(-50%)}}@keyframes slideInLeft-a35beb83{0%{opacity:0;transform:translateX(-100%)}to{opacity:1;transform:translateX(0)}}.animate-slideInLeft[data-v-a35beb83]{animation:slideInLeft-a35beb83 1.2s ease-out forwards}.animate-glowPulse[data-v-a35beb83]{animation:glowPulse-a35beb83 2s ease-in-out infinite}.animate-iconGlow[data-v-a35beb83]{animation:iconGlow-a35beb83 2s ease-in-out infinite}.animate-patternFloat[data-v-a35beb83]{animation:patternFloat-a35beb83 20s linear infinite}";
-
-export { leftBrand_vue_vue_type_style_index_0_scoped_a35beb83_lang as l };
-//# sourceMappingURL=left-brand-styles-1.mjs-BEsso_pD.mjs.map

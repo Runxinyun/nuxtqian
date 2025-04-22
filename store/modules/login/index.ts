@@ -142,5 +142,14 @@ export const loginStore = defineStore('login', () => {
     }
   };
 
-  return { getPhoneCode, handleLogin, logout, sendPhoneCode, handleLoginByPhone, wxUser };
+  // 获取用户详情更新用户信息
+  const getUserInfo = async () => {
+    const { data: res2 } = await useApiFetch(`/member/auth/c/getLoginUser`);
+    console.log(res2, 'userInfouserInfouserInfouserInfouserInfo');
+    // 更新 userInfo
+    const userInfo2 = useState('userInfo');
+    userInfo2.value = res2.data;
+  };
+
+  return { getPhoneCode, handleLogin, logout, sendPhoneCode, handleLoginByPhone, wxUser, getUserInfo };
 });

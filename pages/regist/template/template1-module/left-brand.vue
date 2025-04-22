@@ -16,7 +16,7 @@
         </div>
 
         <h1
-          class="brand-title text-3xl sm:text-4xl font-bold mt-4 mb-2 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
+          class="brand-title text-3xl sm:text-4xl font-bold my-2 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
         >
           {{ $t('brand_subtitle') }}
         </h1>

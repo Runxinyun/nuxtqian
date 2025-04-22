@@ -45,8 +45,10 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
         ...options,
         onResponse: ({ response }: any) => {
           if (response._data?.code !== 200) {
-            window.$message?.error(response._data.msg);
-            navigateTo('/');
+            if (response._data?.msg !== '认证不通过') {
+              window.$message?.error(response._data.msg);
+            }
+            // navigateTo('/');
           }
         },
       } as any);

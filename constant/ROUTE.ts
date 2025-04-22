@@ -56,7 +56,7 @@ export const NAV_DATA = [
           {
             icon: 'mdi:card-account-details-outline', // 基本资料 - 用户卡片轮廓
             t1: 'basicInfo',
-            path1: '/console/userinfo',
+            path1: '/console/baseInfo',
           },
           {
             icon: 'mdi:account-check-outline', // 实名认证 - 用户验证轮廓

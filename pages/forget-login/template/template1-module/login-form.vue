@@ -1,6 +1,6 @@
 <template>
   <div
-    class="login-container flex-[1] lg:flex-[0.6] flex items-center justify-center p-4 lg:p-10 animate-slideInRight"
+    class="!max-h-fit login-container flex-[1] lg:flex-[0.6] flex items-center justify-center p-4 lg:p-10 animate-slideInRight"
     data-aos="slide-right"
     data-aos-duration="1000"
   >
@@ -9,7 +9,7 @@
     >
       <div class="login-header text-center mb-8">
         <h1
-          class="brand-title text-3xl sm:text-4xl font-bold mt-4 mb-2 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
+          class="brand-title text-3xl sm:text-4xl font-bold my-2 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
         >
           {{ useSysBaseConfig('RUNXIN_SYS_NAME') }}
         </h1>

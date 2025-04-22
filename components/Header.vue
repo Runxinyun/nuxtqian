@@ -134,7 +134,11 @@ const logout = () => {
   active.value = false;
   login.logout();
 };
-// 防止页面滚动
+onMounted(() => {
+  // 防止页面滚动
+  scrollUnlock();
+});
+
 watch(
   () => active.value,
   (val) => {

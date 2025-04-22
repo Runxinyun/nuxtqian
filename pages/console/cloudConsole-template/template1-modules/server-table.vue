@@ -3,25 +3,26 @@
     <!-- 顶部操作区域 -->
     <div class="table-top">
       <div class="top-left">
-        <el-button type="primary"
-          round
-          @click="myPush('/products/cloud-server-buy')">
-          <div class="flex items-center">
-            <Icon name="mdi:plus"
-              class="mr-1 text-xl" />
-            <span class="hidden md:block"> {{ $t('server_list.create_server') }}</span>
+        <el-button
+          class="!bg-gradient-to-br !min-h-[36px] !from-[#409eff] !to-[#67c23a] !border-none !transition-all !duration-300 hover:!translate-y-0.5 hover:!shadow-[0_4px_12px_rgba(0,0,0,0.15)] !text-white !rounded-full !px-4 !py-2 !flex !items-center"
+          @click="myPush('/products/cloud-server-buy')"
+        >
+          <div class="!flex !items-center">
+            <Icon name="mdi:plus" class="!mr-1 !text-xl" />
+            <span class="hidden md:!block">{{ $t('server_list.create_server') }}</span>
           </div>
         </el-button>
       </div>
       <div class="top-right">
-        <el-input v-model="pageData.searchKey"
+        <el-input
+          v-model="pageData.searchKey"
           @input="inputH"
           :placeholder="$t('server_list.search_hostname_ip')"
           clearable
-          class="search-input md:w-[300px]">
+          class="search-input md:w-[300px]"
+        >
           <template #prefix>
-            <Icon name="mdi:magnify"
-              class="search-icon" />
+            <Icon name="mdi:magnify" class="search-icon" />
           </template>
         </el-input>
       </div>
@@ -31,52 +32,41 @@
 
     <!-- 表格主体 -->
     <div class="table-main">
-      <el-table v-loading="pageData.loading"
+      <el-table
+        v-loading="pageData.loading"
         :data="pageData.data"
         class="custom-table !max-w-[94vw] md:!max-w-[80vw]"
-        stripe>
-        <el-table-column prop="hostname"
-          :label="$t('server_list.hostname')"
-          min-width="120px" />
-        <el-table-column prop="ip"
-          label="IP" />
-        <el-table-column prop="lineName"
-          :label="$t('server_list.cloud_line_name')" />
-        <el-table-column prop="system"
-          :label="$t('server_list.system')">
+        stripe
+      >
+        <el-table-column prop="hostname" :label="$t('server_list.hostname')" min-width="120px" />
+        <el-table-column prop="ip" label="IP" />
+        <el-table-column prop="lineName" :label="$t('server_list.cloud_line_name')" />
+        <el-table-column prop="system" :label="$t('server_list.system')">
           <template #default="{ row }">
-            <el-tooltip :content="row.system.name"
-              placement="right">
+            <el-tooltip :content="row.system.name" placement="right">
               <el-button circle>
-                <Icon :name="row.system.icon"
-                  style="font-size: 23px" />
+                <Icon :name="row.system.icon" style="font-size: 23px" />
               </el-button>
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column prop="config"
-          :label="$t('server_list.configuration')">
+        <el-table-column prop="config" :label="$t('server_list.configuration')">
           <template #default="{ row }">
             <ul>
-              <li style="color: var(--el-menu-active-color)"
-                class="text-[13px]">
+              <li style="color: var(--el-menu-active-color)" class="text-[13px]">
                 {{ $t('server_list.specifications') }}: {{ row.cpu || '------' }}核 {{ row.ram || '------' }}G
               </li>
-              <li style="color: var(--el-menu-active-color)"
-                class="text-[13px]">
+              <li style="color: var(--el-menu-active-color)" class="text-[13px]">
                 {{ $t('server_list.bandwidth') }}: {{ row.bandwidth || '------' }}Mbps
               </li>
-              <li style="color: var(--el-menu-active-color)"
-                class="text-[13px]">
+              <li style="color: var(--el-menu-active-color)" class="text-[13px]">
                 {{ $t('server_list.data_disk') }}: {{ row.hardDisks || '------' }}G
               </li>
             </ul>
           </template>
         </el-table-column>
-        <el-table-column prop="buyTime"
-          :label="$t('server_list.purchase_time')" />
-        <el-table-column prop="endTime"
-          :label="$t('server_list.expiration_time')" />
+        <el-table-column prop="buyTime" :label="$t('server_list.purchase_time')" />
+        <el-table-column prop="endTime" :label="$t('server_list.expiration_time')" />
 
         <!-- 业务状态 -->
         <el-table-column :label="$t('server_list.business_status')">
@@ -90,37 +80,31 @@
         <!-- 运行状态 -->
         <el-table-column :label="$t('server_list.running_status')">
           <template #default="{ row }">
-            <span :style="{ color: row.serverStatus().color }"
-              class="status-text">
-              <Icon :name="row.serverStatus().icon"
-                class="mr-1 text-xl" />
+            <span :style="{ color: row.serverStatus().color }" class="status-text">
+              <Icon :name="row.serverStatus().icon" class="mr-1 text-xl" />
               {{ row.serverStatus().t }}
             </span>
           </template>
         </el-table-column>
 
         <!-- 操作列 -->
-        <el-table-column :label="$t('server_list.operation')"
-          width="180"
-          fixed="right">
+        <el-table-column :label="$t('server_list.operation')" width="180" fixed="right">
           <template #default="{ row }">
-            <el-button type="text"
-              @click="handleManage(row)">{{ $t('server_list.management') }}</el-button>
+            <el-button type="text" @click="handleManage(row)">{{ $t('server_list.management') }}</el-button>
             <el-dropdown trigger="click">
-              <el-button type="text"
-                @click="openDropdown(row)">
+              <el-button type="text" @click="openDropdown(row)">
                 {{ $t('server_list.more') }}
-                <Icon name="mdi:chevron-down"
-                  class="ml-1" />
+                <Icon name="mdi:chevron-down" class="ml-1" />
               </el-button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item v-for="(item, index) in buttonStatuses"
+                  <el-dropdown-item
+                    v-for="(item, index) in buttonStatuses"
                     :key="index"
                     :disabled="item.disabled"
-                    @click="HandleClickBtn(item.value, row)">
-                    <Icon :name="item.icon"
-                      class="mr-1" />
+                    @click="HandleClickBtn(item.value, row)"
+                  >
+                    <Icon :name="item.icon" class="mr-1" />
                     {{ item.label }}
                   </el-dropdown-item>
                 </el-dropdown-menu>
@@ -131,7 +115,8 @@
       </el-table>
     </div>
     <el-divider class="!my-4" />
-    <el-pagination v-model:current-page="pageData.currentPage"
+    <el-pagination
+      v-model:current-page="pageData.currentPage"
       size="small"
       :pager-count="3"
       v-model:page-size="pageData.pageSize"
@@ -139,7 +124,8 @@
       layout="total, sizes, prev, pager, next"
       :total="pageData.total"
       @size-change="handleSizeChange"
-      @current-change="handleCurrentChange" />
+      @current-change="handleCurrentChange"
+    />
   </div>
 </template>
 
@@ -166,7 +152,7 @@ const pageData = reactive({
   searchKey: '',
   data: [],
   loading: false,
-  total: 0
+  total: 0,
 });
 
 // 初始化数据
@@ -183,7 +169,7 @@ const initTableData = async () => {
   pageData.loading = false;
   if (res.code === 200) {
     console.log(res, 'res');
-    pageData.total = res.data.total
+    pageData.total = res.data.total;
     const iconMap: any = {
       windows: 'devicon:windows8', // Windows
       macos: 'logos:apple', // macOS
@@ -235,10 +221,10 @@ const initTableData = async () => {
           item.businessStatus === 1
             ? { t: '正常', type: 'success' }
             : item.businessStatus === -1
-              ? { t: '过期', type: 'warning' }
-              : item.businessStatus === -2
-                ? { t: '删除', type: 'danger' }
-                : { t: '未知状态', type: 'danger' },
+            ? { t: '过期', type: 'warning' }
+            : item.businessStatus === -2
+            ? { t: '删除', type: 'danger' }
+            : { t: '未知状态', type: 'danger' },
         // 创建中 运行中 关机 锁定
         serverStatus: () => {
           if (item.serverStatus === 'CREATING') {

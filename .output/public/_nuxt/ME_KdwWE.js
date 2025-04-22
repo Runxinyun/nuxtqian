@@ -1,0 +1,1 @@
+import{u as o}from"./PY0CxNcG.js";import{e as n,o as t,f as a,r,g as s}from"./A4MBvx7c.js";const _=n({__name:"index",setup(c){const{component:e}=o("forget-login");return(m,p)=>(t(),a(r(s(e))))}});export{_ as default};

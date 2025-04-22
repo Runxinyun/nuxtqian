@@ -1,6 +1,6 @@
 <template>
   <div
-    class="brand-section hidden lg:flex flex-[0.6] relative overflow-hidden pt-10 animate-slideInLeft"
+    class="!max-h-fit brand-section hidden lg:flex flex-[0.6] relative overflow-hidden pt-10 animate-slideInLeft"
     data-aos="slide-left"
     data-aos-duration="1000"
   >
@@ -16,7 +16,7 @@
         </div>
 
         <h1
-          class="brand-title text-3xl sm:text-4xl font-bold mt-4 mb-2 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
+          class="brand-title text-3xl sm:text-4xl font-bold my-2 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
         >
           {{ $t('brand_subtitle') }}
         </h1>

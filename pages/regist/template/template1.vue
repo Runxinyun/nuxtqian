@@ -2,7 +2,7 @@
   <Header />
 
   <div class="body pt-[60px] xl:pt-[67.8px] px-4 md:px-16">
-    <div class="login-page flex min-h-screen bg-gradient-to-br from-white to-gray-100 relative overflow-hidden">
+    <div class="login-page flex !max-h-fit bg-gradient-to-br from-white to-gray-100 relative overflow-hidden">
       <div class="particles absolute inset-0 z-0" :style="{ '--particle-count': 60 }">
         <ClientOnly>
           <div

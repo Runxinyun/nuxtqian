@@ -1,7 +1,7 @@
 <template>
   <Header />
   <div class="body pt-[60px] xl:pt-[67.8px]">
-    <div class="cloud-server-page bg-[#f5f7fa] min-h-screen flex flex-col gap-y-14">
+    <div class="cloud-server-page bg-[#f5f7fa] !max-h-fit flex flex-col gap-y-14">
       <!-- 横幅图片 -->
       <MyBanner />
 

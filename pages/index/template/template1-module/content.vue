@@ -6,9 +6,9 @@
       <div
         class="item bg-white p-2 md:p-4 rounded-lg flex items-center gap-2 hover:bg-gray-200 hover:scale-105 hover:shadow-md transition duration-300 cursor-pointer"
         v-for="item in part1Data"
-        :key="item.icon">
-        <icon :name="item.icon"
-          class="text-5xl text-blue-500 hover:text-blue-600 transition-colors" />
+        :key="item.icon"
+      >
+        <icon :name="item.icon" class="text-5xl text-blue-500 hover:text-blue-600 transition-colors" />
         <span class="text-[14px] md:text-[16px] text-gray-800">{{ $t(item.title) }}</span>
       </div>
     </div>
@@ -24,7 +24,8 @@
 
       <!-- 云服务器卡片介绍 -->
       <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div v-for="(card, index) in serverCardsData"
+        <div
+          v-for="(card, index) in serverCardsData"
           :key="index"
           class="bg-gradient-to-br p-6 rounded-lg border shadow-xl text-white animate-fade-in relative overflow-hidden hover:scale-105 hover:shadow-2xl transition duration-300 cursor-pointer"
           :class="[
@@ -34,41 +35,51 @@
                 index === 1,
             },
             { 'from-teal-500 to-cyan-600 border-teal-300 ring-2 ring-teal-400/50 hover:ring-teal-300': index === 2 },
-          ]">
+          ]"
+        >
           <!-- 点状装饰 -->
-          <icon name="mdi:circle"
+          <icon
+            name="mdi:circle"
             class="absolute top-2 left-2 text-opacity-75"
             :class="[
               { 'text-blue-300': index === 0 },
               { 'text-purple-300': index === 1 },
               { 'text-teal-300': index === 2 },
-            ]" />
+            ]"
+          />
           <h3 class="text-xl font-semibold mb-2 animate-pulse relative z-10">{{ $t(card.title) }}</h3>
           <div class="space-y-2">
-            <p v-for="(desc, descIndex) in card.descriptions"
+            <p
+              v-for="(desc, descIndex) in card.descriptions"
               :key="descIndex"
-              class="text-sm mb-1 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full"
+              class="text-sm mb-1 flex items-center gap-2"
+            >
+              <span
+                class="w-2 h-2 rounded-full"
                 :class="[
                   { 'bg-blue-200': index === 0 },
                   { 'bg-purple-200': index === 1 },
                   { 'bg-teal-200': index === 2 },
-                ]"></span>
+                ]"
+              ></span>
               {{ $t(desc) }}
             </p>
             <p class="text-xs font-medium flex items-center gap-2 hover:text-opacity-80 transition">
-              <span class="w-2 h-2 rounded-full"
+              <span
+                class="w-2 h-2 rounded-full"
                 :class="[
                   { 'bg-blue-100': index === 0 },
                   { 'bg-purple-100': index === 1 },
                   { 'bg-teal-100': index === 2 },
-                ]"></span>
+                ]"
+              ></span>
               {{ $t('highlight') }}: {{ $t(card.highlight) }}
             </p>
           </div>
-          <div class="absolute -bottom-2 -right-2 w-20 h-20 bg-opacity-20 rounded-full blur-xl animate-pulse-slow"
-            :class="[{ 'bg-blue-400': index === 0 }, { 'bg-purple-400': index === 1 }, { 'bg-teal-400': index === 2 }]">
-          </div>
+          <div
+            class="absolute -bottom-2 -right-2 w-20 h-20 bg-opacity-20 rounded-full blur-xl animate-pulse-slow"
+            :class="[{ 'bg-blue-400': index === 0 }, { 'bg-purple-400': index === 1 }, { 'bg-teal-400': index === 2 }]"
+          ></div>
         </div>
       </div>
     </div>
@@ -83,41 +94,51 @@
         <span class="text-[14px]">{{ $t('part3_subtitle') }}</span>
       </h1>
       <div class="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div v-for="(item, index) in cloudMarketData"
+        <div
+          v-for="(item, index) in cloudMarketData"
           :key="index"
-          class="bg-white p-6 rounded-lg border shadow-md text-gray-800 animate-fade-in relative overflow-hidden hover:scale-105 hover:shadow-xl transition duration-300 cursor-pointer ring-2 ring-gray-200 hover:ring-gray-300">
+          class="bg-white p-6 rounded-lg border shadow-md text-gray-800 animate-fade-in relative overflow-hidden hover:scale-105 hover:shadow-xl transition duration-300 cursor-pointer ring-2 ring-gray-200 hover:ring-gray-300"
+        >
           <!-- 图标 -->
-          <icon :name="item.icon"
+          <icon
+            :name="item.icon"
             class="text-4xl mb-2"
             :class="[
               { 'text-blue-500': index % 3 === 0 },
               { 'text-purple-500': index % 3 === 1 },
               { 'text-teal-500': index % 3 === 2 },
-            ]" />
+            ]"
+          />
           <!-- 标题 -->
           <h3 class="text-lg font-semibold mb-2 animate-pulse">{{ $t(item.title) }}</h3>
           <!-- 介绍 -->
           <p class="text-sm mb-4 flex flex-col gap-1">
-            <span v-for="(line, lineIndex) in item.description.split('\n')"
+            <span
+              v-for="(line, lineIndex) in item.description.split('\n')"
               :key="lineIndex"
-              class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full"
+              class="flex items-center gap-2"
+            >
+              <span
+                class="w-2 h-2 rounded-full"
                 :class="[
                   { 'bg-blue-200': index % 3 === 0 },
                   { 'bg-purple-200': index % 3 === 1 },
                   { 'bg-teal-200': index % 3 === 2 },
-                ]"></span>
+                ]"
+              ></span>
               {{ $t(line.trim()) || line.trim() }}
             </span>
           </p>
           <!-- 按钮 -->
           <button
-            class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition duration-300">
+            class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition duration-300"
+          >
             {{ $t('online_consultation') }}
           </button>
           <!-- 动态装饰 -->
-          <div class="absolute -bottom-2 -right-2 w-16 h-16 bg-gray-100/50 rounded-full blur-md animate-pulse-slow">
-          </div>
+          <div
+            class="absolute -bottom-2 -right-2 w-16 h-16 bg-gray-100/50 rounded-full blur-md animate-pulse-slow"
+          ></div>
         </div>
       </div>
     </div>
@@ -129,27 +150,17 @@
           {{ $t('part4_title') }}<span class="text-blue-600">{{ $t('part4_title_highlight') }}</span>
         </div>
         <span class="text-[14px]">{{ $t('homePage.business_solutions') }}</span>
-
       </h1>
       <div class="mt-7">
-
-
         <MySwiper class="!hidden md:!block" />
 
-
-        <el-carousel class="!block md:!hidden"
-          :interval="5000"
-          height="380px"
-          motion-blur>
-          <el-carousel-item style="width: 100vw"
-            v-for="(item, index) in part4Data"
-            :key="index">
+        <el-carousel class="!block md:!hidden" :interval="5000" height="380px" motion-blur>
+          <el-carousel-item style="width: 100vw" v-for="(item, index) in part4Data" :key="index">
             <div class="flex flex-col items-center justify-center gap-4 relative z-[999]">
               <h1 class="absolute top-[110px] md:top-[280px] left-[20px] z-[99] text-white font-bold text-[17px]">
                 {{ $t(item.t) }}
               </h1>
-              <img class="!w-[100vw] relative z-[-1]"
-                :src="item.img" />
+              <img class="!w-[100vw] relative z-[-1]" :src="item.img" />
               <p class="!text-left w-[100vw] relative z[999] bg-gray-100 leading-8 tracking-wide !text-wrap">
                 {{ $t(item.text) || item.text }}
               </p>
@@ -163,22 +174,27 @@
     <div class="bg-gray-100 px-4 md:px-16 py-6">
       <h1 class="text-center text-[20px] md:text-2xl font-bold text-gray-800 flex flex-col gap-3">
         <div>
-          <span class="text-blue-600">{{ $t('part5_title_highlight') }}</span>{{ $t('part5_title') }}
+          <span class="text-blue-600">{{ $t('part5_title_highlight') }}</span
+          >{{ $t('part5_title') }}
         </div>
         <span class="text-[14px]">{{ $t('part5_subtitle') }}</span>
       </h1>
       <div class="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div v-for="(item, index) in infraData"
+        <div
+          v-for="(item, index) in infraData"
           :key="index"
-          class="bg-white p-6 rounded-lg border shadow-md text-gray-800 animate-fade-in relative overflow-hidden hover:scale-105 hover:shadow-xl transition duration-500 cursor-pointer ring-2 ring-gray-300 hover:ring-gray-400">
+          class="bg-white p-6 rounded-lg border shadow-md text-gray-800 animate-fade-in relative overflow-hidden hover:scale-105 hover:shadow-xl transition duration-500 cursor-pointer ring-2 ring-gray-300 hover:ring-gray-400"
+        >
           <!-- 图标 -->
-          <icon :name="item.icon"
+          <icon
+            :name="item.icon"
             class="text-4xl mb-2"
             :class="[
               { 'text-gray-500': index % 3 === 0 },
               { 'text-gray-600': index % 3 === 1 },
               { 'text-gray-700': index % 3 === 2 },
-            ]" />
+            ]"
+          />
           <!-- 标题 -->
           <h3 class="text-lg font-semibold mb-2">{{ $t(item.title) }}</h3>
           <!-- 动态装饰 -->
@@ -280,7 +296,7 @@ const part4Data = [
   },
   {
     t: 'part4_item3_title',
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/index/phone.jpg',
+    img: 'https://tse3-mm.cn.bing.net/th/id/OIP-C.u61P7qFOxbHGt18Alpl7rwHaEP?w=288&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7',
     text: 'part4_item3_text',
   },
   {

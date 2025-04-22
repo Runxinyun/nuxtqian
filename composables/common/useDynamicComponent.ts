@@ -85,6 +85,30 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
     template1: defineAsyncComponent(() => import('@/pages/console/money-template/template1.vue')),
     template2: defineAsyncComponent(() => import('@/pages/console/money-template/template2.vue')),
   },
+  safesetting: {
+    template1: defineAsyncComponent(() => import('@/pages/console/safesetting-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/safesetting-template/template2.vue')),
+  },
+  verified: {
+    template1: defineAsyncComponent(() => import('@/pages/console/verified-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/verified-template/template2.vue')),
+  },
+  personal: {
+    template1: defineAsyncComponent(() => import('@/pages/console/personal-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/personal-template/template2.vue')),
+  },
+  enterprise: {
+    template1: defineAsyncComponent(() => import('@/pages/console/enterprise-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/enterprise-template/template2.vue')),
+  },
+  baseInfo: {
+    template1: defineAsyncComponent(() => import('@/pages/console/baseInfo-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/baseInfo-template/template2.vue')),
+  },
+  service: {
+    template1: defineAsyncComponent(() => import('@/pages/console/service-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/service-template/template2.vue')),
+  },
 };
 
 export function useDynamicPageComponent(pageType: Pages) {

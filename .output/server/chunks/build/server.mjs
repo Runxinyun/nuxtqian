@@ -25,7 +25,6 @@ import '@unhead/ssr';
 import '@unhead/shared';
 import '@iconify/utils';
 import 'consola/core';
-import 'node:module';
 
 function createContext$1(opts = {}) {
   let currentInstance;
@@ -4935,68 +4934,98 @@ async function getRouteRules(url) {
     return defu({}, ..._routeRulesMatcher.matchAll(url).reverse());
   }
 }
-const __nuxt_page_meta$6 = {
+const __nuxt_page_meta$b = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console/baseInfo"
+};
+const __nuxt_page_meta$a = {
   layout: "console",
   // 使用 console 布局
   // nav-active
   active: "/console/cloud-console"
 };
-const __nuxt_page_meta$5 = {
+const __nuxt_page_meta$9 = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console/enterprise"
+};
+const __nuxt_page_meta$8 = {
   layout: "console",
   // 使用 console 布局
   // nav-active
   active: "/console"
 };
-const __nuxt_page_meta$4 = {
+const __nuxt_page_meta$7 = {
   layout: "console",
   // 使用 console 布局
   // nav-active
   active: "/console/money"
 };
-const __nuxt_page_meta$3 = {
+const __nuxt_page_meta$6 = {
   layout: "console",
   // 使用 console 布局
   // nav-active
   active: "/console/order"
 };
-const __nuxt_page_meta$2 = {
+const __nuxt_page_meta$5 = {
   layout: "console",
   // 使用 console 布局
   // nav-active
   active: "/console/order"
 };
-const __nuxt_page_meta$1 = {
+const __nuxt_page_meta$4 = {
   layout: "console",
   // 使用 console 布局
   // nav-active
   active: "/console/payment"
 };
-const __nuxt_page_meta = {
+const __nuxt_page_meta$3 = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console/personal"
+};
+const __nuxt_page_meta$2 = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console/safesetting"
+};
+const __nuxt_page_meta$1 = {
   layout: "console",
   // 使用 console 布局
   // nav-active
   active: "/console/cloud-console"
 };
+const __nuxt_page_meta = {
+  layout: "console",
+  // 使用 console 布局
+  // nav-active
+  active: "/console/verified"
+};
 const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import('./index-B-EevU5Y.mjs')
+    component: () => import('./index-BFEeCYd8.mjs')
   },
   {
     name: "about___zh",
     path: "/zh/about",
-    component: () => import('./index-D0a7MlD4.mjs')
+    component: () => import('./index-C8upctds.mjs')
   },
   {
     name: "about___zh-TW",
     path: "/zh-TW/about",
-    component: () => import('./index-D0a7MlD4.mjs')
+    component: () => import('./index-C8upctds.mjs')
   },
   {
     name: "about___en",
     path: "/en/about",
-    component: () => import('./index-D0a7MlD4.mjs')
+    component: () => import('./index-C8upctds.mjs')
   },
   {
     name: "about-template-template1___zh",
@@ -5029,112 +5058,115 @@ const _routes = [
     component: () => import('./template2-BzSSkAJt.mjs')
   },
   {
-    name: "cloud___zh",
-    path: "/zh/cloud",
-    component: () => import('./index-DI4h796B.mjs')
+    name: "console-baseInfo-template-template1-modules-userInfo___zh",
+    path: "/zh/console/baseInfo-template/template1-modules/userInfo",
+    component: () => import('./userInfo-Cc-DneW7.mjs')
   },
   {
-    name: "cloud___zh-TW",
-    path: "/zh-TW/cloud",
-    component: () => import('./index-DI4h796B.mjs')
+    name: "console-baseInfo-template-template1-modules-userInfo___zh-TW",
+    path: "/zh-TW/console/baseInfo-template/template1-modules/userInfo",
+    component: () => import('./userInfo-Cc-DneW7.mjs')
   },
   {
-    name: "cloud___en",
-    path: "/en/cloud",
-    component: () => import('./index-DI4h796B.mjs')
+    name: "console-baseInfo-template-template1-modules-userInfo___en",
+    path: "/en/console/baseInfo-template/template1-modules/userInfo",
+    component: () => import('./userInfo-Cc-DneW7.mjs')
   },
   {
-    name: "cloud-template-template1-modules-cloud-introduce___zh",
-    path: "/zh/cloud/template/template1-modules/cloud-introduce",
-    component: () => import('./cloud-introduce--Vh5UsgM.mjs')
+    name: "console-baseInfo-template-template1___zh",
+    path: "/zh/console/baseInfo-template/template1",
+    component: () => import('./template1-CVl37xof.mjs')
   },
   {
-    name: "cloud-template-template1-modules-cloud-introduce___zh-TW",
-    path: "/zh-TW/cloud/template/template1-modules/cloud-introduce",
-    component: () => import('./cloud-introduce--Vh5UsgM.mjs')
+    name: "console-baseInfo-template-template1___zh-TW",
+    path: "/zh-TW/console/baseInfo-template/template1",
+    component: () => import('./template1-CVl37xof.mjs')
   },
   {
-    name: "cloud-template-template1-modules-cloud-introduce___en",
-    path: "/en/cloud/template/template1-modules/cloud-introduce",
-    component: () => import('./cloud-introduce--Vh5UsgM.mjs')
+    name: "console-baseInfo-template-template1___en",
+    path: "/en/console/baseInfo-template/template1",
+    component: () => import('./template1-CVl37xof.mjs')
   },
   {
-    name: "cloud-template-template1___zh",
-    path: "/zh/cloud/template/template1",
-    component: () => import('./template1-Dqnp0MM_.mjs')
+    name: "console-baseInfo-template-template2___zh",
+    path: "/zh/console/baseInfo-template/template2",
+    component: () => import('./template2-1LLMo7PR.mjs')
   },
   {
-    name: "cloud-template-template1___zh-TW",
-    path: "/zh-TW/cloud/template/template1",
-    component: () => import('./template1-Dqnp0MM_.mjs')
+    name: "console-baseInfo-template-template2___zh-TW",
+    path: "/zh-TW/console/baseInfo-template/template2",
+    component: () => import('./template2-1LLMo7PR.mjs')
   },
   {
-    name: "cloud-template-template1___en",
-    path: "/en/cloud/template/template1",
-    component: () => import('./template1-Dqnp0MM_.mjs')
+    name: "console-baseInfo-template-template2___en",
+    path: "/en/console/baseInfo-template/template2",
+    component: () => import('./template2-1LLMo7PR.mjs')
   },
   {
-    name: "cloud-template-template2___zh",
-    path: "/zh/cloud/template/template2",
-    component: () => import('./template2-BU-l06eo.mjs')
+    name: "console-baseInfo___zh",
+    path: "/zh/console/baseInfo",
+    meta: __nuxt_page_meta$b || {},
+    component: () => import('./baseInfo-_ILh9XOg.mjs')
   },
   {
-    name: "cloud-template-template2___zh-TW",
-    path: "/zh-TW/cloud/template/template2",
-    component: () => import('./template2-BU-l06eo.mjs')
+    name: "console-baseInfo___zh-TW",
+    path: "/zh-TW/console/baseInfo",
+    meta: __nuxt_page_meta$b || {},
+    component: () => import('./baseInfo-_ILh9XOg.mjs')
   },
   {
-    name: "cloud-template-template2___en",
-    path: "/en/cloud/template/template2",
-    component: () => import('./template2-BU-l06eo.mjs')
+    name: "console-baseInfo___en",
+    path: "/en/console/baseInfo",
+    meta: __nuxt_page_meta$b || {},
+    component: () => import('./baseInfo-_ILh9XOg.mjs')
   },
   {
     name: "console-cloud-console___zh",
     path: "/zh/console/cloud-console",
-    meta: __nuxt_page_meta$6 || {},
-    component: () => import('./cloud-console-aD9vEmFG.mjs')
+    meta: __nuxt_page_meta$a || {},
+    component: () => import('./cloud-console-CcCGLaoF.mjs')
   },
   {
     name: "console-cloud-console___zh-TW",
     path: "/zh-TW/console/cloud-console",
-    meta: __nuxt_page_meta$6 || {},
-    component: () => import('./cloud-console-aD9vEmFG.mjs')
+    meta: __nuxt_page_meta$a || {},
+    component: () => import('./cloud-console-CcCGLaoF.mjs')
   },
   {
     name: "console-cloud-console___en",
     path: "/en/console/cloud-console",
-    meta: __nuxt_page_meta$6 || {},
-    component: () => import('./cloud-console-aD9vEmFG.mjs')
+    meta: __nuxt_page_meta$a || {},
+    component: () => import('./cloud-console-CcCGLaoF.mjs')
   },
   {
     name: "console-cloudConsole-template-template1-modules-server-table___zh",
     path: "/zh/console/cloudConsole-template/template1-modules/server-table",
-    component: () => import('./server-table-fAUNpOP8.mjs')
+    component: () => import('./server-table-bIkI-aXw.mjs')
   },
   {
     name: "console-cloudConsole-template-template1-modules-server-table___zh-TW",
     path: "/zh-TW/console/cloudConsole-template/template1-modules/server-table",
-    component: () => import('./server-table-fAUNpOP8.mjs')
+    component: () => import('./server-table-bIkI-aXw.mjs')
   },
   {
     name: "console-cloudConsole-template-template1-modules-server-table___en",
     path: "/en/console/cloudConsole-template/template1-modules/server-table",
-    component: () => import('./server-table-fAUNpOP8.mjs')
+    component: () => import('./server-table-bIkI-aXw.mjs')
   },
   {
     name: "console-cloudConsole-template-template1___zh",
     path: "/zh/console/cloudConsole-template/template1",
-    component: () => import('./template1-BhavA0kp.mjs')
+    component: () => import('./template1-D5dWq1JE.mjs')
   },
   {
     name: "console-cloudConsole-template-template1___zh-TW",
     path: "/zh-TW/console/cloudConsole-template/template1",
-    component: () => import('./template1-BhavA0kp.mjs')
+    component: () => import('./template1-D5dWq1JE.mjs')
   },
   {
     name: "console-cloudConsole-template-template1___en",
     path: "/en/console/cloudConsole-template/template1",
-    component: () => import('./template1-BhavA0kp.mjs')
+    component: () => import('./template1-D5dWq1JE.mjs')
   },
   {
     name: "console-cloudConsole-template-template2___zh",
@@ -5152,52 +5184,100 @@ const _routes = [
     component: () => import('./template2-DHQup2UE.mjs')
   },
   {
+    name: "console-enterprise-template-template1___zh",
+    path: "/zh/console/enterprise-template/template1",
+    component: () => import('./template1-BZlFaHVa.mjs')
+  },
+  {
+    name: "console-enterprise-template-template1___zh-TW",
+    path: "/zh-TW/console/enterprise-template/template1",
+    component: () => import('./template1-BZlFaHVa.mjs')
+  },
+  {
+    name: "console-enterprise-template-template1___en",
+    path: "/en/console/enterprise-template/template1",
+    component: () => import('./template1-BZlFaHVa.mjs')
+  },
+  {
+    name: "console-enterprise-template-template2___zh",
+    path: "/zh/console/enterprise-template/template2",
+    component: () => import('./template2-9vBdPL-h.mjs')
+  },
+  {
+    name: "console-enterprise-template-template2___zh-TW",
+    path: "/zh-TW/console/enterprise-template/template2",
+    component: () => import('./template2-9vBdPL-h.mjs')
+  },
+  {
+    name: "console-enterprise-template-template2___en",
+    path: "/en/console/enterprise-template/template2",
+    component: () => import('./template2-9vBdPL-h.mjs')
+  },
+  {
+    name: "console-enterprise___zh",
+    path: "/zh/console/enterprise",
+    meta: __nuxt_page_meta$9 || {},
+    component: () => import('./enterprise-K5D9US72.mjs')
+  },
+  {
+    name: "console-enterprise___zh-TW",
+    path: "/zh-TW/console/enterprise",
+    meta: __nuxt_page_meta$9 || {},
+    component: () => import('./enterprise-K5D9US72.mjs')
+  },
+  {
+    name: "console-enterprise___en",
+    path: "/en/console/enterprise",
+    meta: __nuxt_page_meta$9 || {},
+    component: () => import('./enterprise-K5D9US72.mjs')
+  },
+  {
     name: "console___zh",
     path: "/zh/console",
-    meta: __nuxt_page_meta$5 || {},
-    component: () => import('./index-DrT6X-VL.mjs')
+    meta: __nuxt_page_meta$8 || {},
+    component: () => import('./index-CFTKEAKp.mjs')
   },
   {
     name: "console___zh-TW",
     path: "/zh-TW/console",
-    meta: __nuxt_page_meta$5 || {},
-    component: () => import('./index-DrT6X-VL.mjs')
+    meta: __nuxt_page_meta$8 || {},
+    component: () => import('./index-CFTKEAKp.mjs')
   },
   {
     name: "console___en",
     path: "/en/console",
-    meta: __nuxt_page_meta$5 || {},
-    component: () => import('./index-DrT6X-VL.mjs')
+    meta: __nuxt_page_meta$8 || {},
+    component: () => import('./index-CFTKEAKp.mjs')
   },
   {
     name: "console-money-template-template1-modules-table___zh",
     path: "/zh/console/money-template/template1-modules/table",
-    component: () => import('./table-C6QWY8aq.mjs')
+    component: () => import('./table-B5ae_xuk.mjs')
   },
   {
     name: "console-money-template-template1-modules-table___zh-TW",
     path: "/zh-TW/console/money-template/template1-modules/table",
-    component: () => import('./table-C6QWY8aq.mjs')
+    component: () => import('./table-B5ae_xuk.mjs')
   },
   {
     name: "console-money-template-template1-modules-table___en",
     path: "/en/console/money-template/template1-modules/table",
-    component: () => import('./table-C6QWY8aq.mjs')
+    component: () => import('./table-B5ae_xuk.mjs')
   },
   {
     name: "console-money-template-template1___zh",
     path: "/zh/console/money-template/template1",
-    component: () => import('./template1-CzZ5m5RA.mjs')
+    component: () => import('./template1-Br3IN_Zm.mjs')
   },
   {
     name: "console-money-template-template1___zh-TW",
     path: "/zh-TW/console/money-template/template1",
-    component: () => import('./template1-CzZ5m5RA.mjs')
+    component: () => import('./template1-Br3IN_Zm.mjs')
   },
   {
     name: "console-money-template-template1___en",
     path: "/en/console/money-template/template1",
-    component: () => import('./template1-CzZ5m5RA.mjs')
+    component: () => import('./template1-Br3IN_Zm.mjs')
   },
   {
     name: "console-money-template-template2___zh",
@@ -5217,50 +5297,50 @@ const _routes = [
   {
     name: "console-money___zh",
     path: "/zh/console/money",
-    meta: __nuxt_page_meta$4 || {},
-    component: () => import('./money-DV-qObBB.mjs')
+    meta: __nuxt_page_meta$7 || {},
+    component: () => import('./money-CB16NxvP.mjs')
   },
   {
     name: "console-money___zh-TW",
     path: "/zh-TW/console/money",
-    meta: __nuxt_page_meta$4 || {},
-    component: () => import('./money-DV-qObBB.mjs')
+    meta: __nuxt_page_meta$7 || {},
+    component: () => import('./money-CB16NxvP.mjs')
   },
   {
     name: "console-money___en",
     path: "/en/console/money",
-    meta: __nuxt_page_meta$4 || {},
-    component: () => import('./money-DV-qObBB.mjs')
+    meta: __nuxt_page_meta$7 || {},
+    component: () => import('./money-CB16NxvP.mjs')
   },
   {
     name: "console-order-template-template1-modules-order-table___zh",
     path: "/zh/console/order-template/template1-modules/order-table",
-    component: () => import('./order-table-DbLI9Wxl.mjs')
+    component: () => import('./order-table-CQg8wq3r.mjs')
   },
   {
     name: "console-order-template-template1-modules-order-table___zh-TW",
     path: "/zh-TW/console/order-template/template1-modules/order-table",
-    component: () => import('./order-table-DbLI9Wxl.mjs')
+    component: () => import('./order-table-CQg8wq3r.mjs')
   },
   {
     name: "console-order-template-template1-modules-order-table___en",
     path: "/en/console/order-template/template1-modules/order-table",
-    component: () => import('./order-table-DbLI9Wxl.mjs')
+    component: () => import('./order-table-CQg8wq3r.mjs')
   },
   {
     name: "console-order-template-template1___zh",
     path: "/zh/console/order-template/template1",
-    component: () => import('./template1-COOpY6Jk.mjs')
+    component: () => import('./template1-CMzjoB5L.mjs')
   },
   {
     name: "console-order-template-template1___zh-TW",
     path: "/zh-TW/console/order-template/template1",
-    component: () => import('./template1-COOpY6Jk.mjs')
+    component: () => import('./template1-CMzjoB5L.mjs')
   },
   {
     name: "console-order-template-template1___en",
     path: "/en/console/order-template/template1",
-    component: () => import('./template1-COOpY6Jk.mjs')
+    component: () => import('./template1-CMzjoB5L.mjs')
   },
   {
     name: "console-order-template-template2___zh",
@@ -5280,50 +5360,50 @@ const _routes = [
   {
     name: "console-order___zh",
     path: "/zh/console/order",
-    meta: __nuxt_page_meta$3 || {},
-    component: () => import('./order-n9Qx-sn0.mjs')
+    meta: __nuxt_page_meta$6 || {},
+    component: () => import('./order-DUVnF0va.mjs')
   },
   {
     name: "console-order___zh-TW",
     path: "/zh-TW/console/order",
-    meta: __nuxt_page_meta$3 || {},
-    component: () => import('./order-n9Qx-sn0.mjs')
+    meta: __nuxt_page_meta$6 || {},
+    component: () => import('./order-DUVnF0va.mjs')
   },
   {
     name: "console-order___en",
     path: "/en/console/order",
-    meta: __nuxt_page_meta$3 || {},
-    component: () => import('./order-n9Qx-sn0.mjs')
+    meta: __nuxt_page_meta$6 || {},
+    component: () => import('./order-DUVnF0va.mjs')
   },
   {
     name: "console-orderDetail-template-template1-modules-order-detial___zh",
     path: "/zh/console/orderDetail-template/template1-modules/order-detial",
-    component: () => import('./order-detial-BRVfcFhq.mjs')
+    component: () => import('./order-detial-BBKKaOzf.mjs')
   },
   {
     name: "console-orderDetail-template-template1-modules-order-detial___zh-TW",
     path: "/zh-TW/console/orderDetail-template/template1-modules/order-detial",
-    component: () => import('./order-detial-BRVfcFhq.mjs')
+    component: () => import('./order-detial-BBKKaOzf.mjs')
   },
   {
     name: "console-orderDetail-template-template1-modules-order-detial___en",
     path: "/en/console/orderDetail-template/template1-modules/order-detial",
-    component: () => import('./order-detial-BRVfcFhq.mjs')
+    component: () => import('./order-detial-BBKKaOzf.mjs')
   },
   {
     name: "console-orderDetail-template-template1___zh",
     path: "/zh/console/orderDetail-template/template1",
-    component: () => import('./template1-ygsFcjnr.mjs')
+    component: () => import('./template1-D3Qls8l4.mjs')
   },
   {
     name: "console-orderDetail-template-template1___zh-TW",
     path: "/zh-TW/console/orderDetail-template/template1",
-    component: () => import('./template1-ygsFcjnr.mjs')
+    component: () => import('./template1-D3Qls8l4.mjs')
   },
   {
     name: "console-orderDetail-template-template1___en",
     path: "/en/console/orderDetail-template/template1",
-    component: () => import('./template1-ygsFcjnr.mjs')
+    component: () => import('./template1-D3Qls8l4.mjs')
   },
   {
     name: "console-orderDetail-template-template2___zh",
@@ -5343,65 +5423,65 @@ const _routes = [
   {
     name: "console-orderDetail___zh",
     path: "/zh/console/orderDetail",
-    meta: __nuxt_page_meta$2 || {},
-    component: () => import('./orderDetail-78vkD9YF.mjs')
+    meta: __nuxt_page_meta$5 || {},
+    component: () => import('./orderDetail-D-yKEUID.mjs')
   },
   {
     name: "console-orderDetail___zh-TW",
     path: "/zh-TW/console/orderDetail",
-    meta: __nuxt_page_meta$2 || {},
-    component: () => import('./orderDetail-78vkD9YF.mjs')
+    meta: __nuxt_page_meta$5 || {},
+    component: () => import('./orderDetail-D-yKEUID.mjs')
   },
   {
     name: "console-orderDetail___en",
     path: "/en/console/orderDetail",
-    meta: __nuxt_page_meta$2 || {},
-    component: () => import('./orderDetail-78vkD9YF.mjs')
+    meta: __nuxt_page_meta$5 || {},
+    component: () => import('./orderDetail-D-yKEUID.mjs')
   },
   {
     name: "console-payment-template-template1-modules-livePay___zh",
     path: "/zh/console/payment-template/template1-modules/livePay",
-    component: () => import('./livePay-BhguzHZE.mjs')
+    component: () => import('./livePay-BqtYymut.mjs')
   },
   {
     name: "console-payment-template-template1-modules-livePay___zh-TW",
     path: "/zh-TW/console/payment-template/template1-modules/livePay",
-    component: () => import('./livePay-BhguzHZE.mjs')
+    component: () => import('./livePay-BqtYymut.mjs')
   },
   {
     name: "console-payment-template-template1-modules-livePay___en",
     path: "/en/console/payment-template/template1-modules/livePay",
-    component: () => import('./livePay-BhguzHZE.mjs')
+    component: () => import('./livePay-BqtYymut.mjs')
   },
   {
     name: "console-payment-template-template1-modules-livePayHistory___zh",
     path: "/zh/console/payment-template/template1-modules/livePayHistory",
-    component: () => import('./livePayHistory-BfSMdCNB.mjs')
+    component: () => import('./livePayHistory-Ba-DnnCl.mjs')
   },
   {
     name: "console-payment-template-template1-modules-livePayHistory___zh-TW",
     path: "/zh-TW/console/payment-template/template1-modules/livePayHistory",
-    component: () => import('./livePayHistory-BfSMdCNB.mjs')
+    component: () => import('./livePayHistory-Ba-DnnCl.mjs')
   },
   {
     name: "console-payment-template-template1-modules-livePayHistory___en",
     path: "/en/console/payment-template/template1-modules/livePayHistory",
-    component: () => import('./livePayHistory-BfSMdCNB.mjs')
+    component: () => import('./livePayHistory-Ba-DnnCl.mjs')
   },
   {
     name: "console-payment-template-template1___zh",
     path: "/zh/console/payment-template/template1",
-    component: () => import('./template1-MC0qejEy.mjs')
+    component: () => import('./template1-DkMi45il.mjs')
   },
   {
     name: "console-payment-template-template1___zh-TW",
     path: "/zh-TW/console/payment-template/template1",
-    component: () => import('./template1-MC0qejEy.mjs')
+    component: () => import('./template1-DkMi45il.mjs')
   },
   {
     name: "console-payment-template-template1___en",
     path: "/en/console/payment-template/template1",
-    component: () => import('./template1-MC0qejEy.mjs')
+    component: () => import('./template1-DkMi45il.mjs')
   },
   {
     name: "console-payment-template-template2___zh",
@@ -5421,242 +5501,473 @@ const _routes = [
   {
     name: "console-payment___zh",
     path: "/zh/console/payment",
-    meta: __nuxt_page_meta$1 || {},
-    component: () => import('./payment-D3TNxTtg.mjs')
+    meta: __nuxt_page_meta$4 || {},
+    component: () => import('./payment-CYLYm6un.mjs')
   },
   {
     name: "console-payment___zh-TW",
     path: "/zh-TW/console/payment",
-    meta: __nuxt_page_meta$1 || {},
-    component: () => import('./payment-D3TNxTtg.mjs')
+    meta: __nuxt_page_meta$4 || {},
+    component: () => import('./payment-CYLYm6un.mjs')
   },
   {
     name: "console-payment___en",
     path: "/en/console/payment",
-    meta: __nuxt_page_meta$1 || {},
-    component: () => import('./payment-D3TNxTtg.mjs')
+    meta: __nuxt_page_meta$4 || {},
+    component: () => import('./payment-CYLYm6un.mjs')
+  },
+  {
+    name: "console-personal-template-template1___zh",
+    path: "/zh/console/personal-template/template1",
+    component: () => import('./template1-CDHRWSdd.mjs')
+  },
+  {
+    name: "console-personal-template-template1___zh-TW",
+    path: "/zh-TW/console/personal-template/template1",
+    component: () => import('./template1-CDHRWSdd.mjs')
+  },
+  {
+    name: "console-personal-template-template1___en",
+    path: "/en/console/personal-template/template1",
+    component: () => import('./template1-CDHRWSdd.mjs')
+  },
+  {
+    name: "console-personal-template-template2___zh",
+    path: "/zh/console/personal-template/template2",
+    component: () => import('./template2-DR9M6Vrv.mjs')
+  },
+  {
+    name: "console-personal-template-template2___zh-TW",
+    path: "/zh-TW/console/personal-template/template2",
+    component: () => import('./template2-DR9M6Vrv.mjs')
+  },
+  {
+    name: "console-personal-template-template2___en",
+    path: "/en/console/personal-template/template2",
+    component: () => import('./template2-DR9M6Vrv.mjs')
+  },
+  {
+    name: "console-personal___zh",
+    path: "/zh/console/personal",
+    meta: __nuxt_page_meta$3 || {},
+    component: () => import('./personal-DZ6RFctW.mjs')
+  },
+  {
+    name: "console-personal___zh-TW",
+    path: "/zh-TW/console/personal",
+    meta: __nuxt_page_meta$3 || {},
+    component: () => import('./personal-DZ6RFctW.mjs')
+  },
+  {
+    name: "console-personal___en",
+    path: "/en/console/personal",
+    meta: __nuxt_page_meta$3 || {},
+    component: () => import('./personal-DZ6RFctW.mjs')
+  },
+  {
+    name: "console-safesetting-template-template1-modules-module-message-box___zh",
+    path: "/zh/console/safesetting-template/template1-modules/module/message-box",
+    component: () => import('./message-box-DUaJPho_.mjs')
+  },
+  {
+    name: "console-safesetting-template-template1-modules-module-message-box___zh-TW",
+    path: "/zh-TW/console/safesetting-template/template1-modules/module/message-box",
+    component: () => import('./message-box-DUaJPho_.mjs')
+  },
+  {
+    name: "console-safesetting-template-template1-modules-module-message-box___en",
+    path: "/en/console/safesetting-template/template1-modules/module/message-box",
+    component: () => import('./message-box-DUaJPho_.mjs')
+  },
+  {
+    name: "console-safesetting-template-template1-modules-safe___zh",
+    path: "/zh/console/safesetting-template/template1-modules/safe",
+    component: () => import('./safe-Bflh1Ien.mjs')
+  },
+  {
+    name: "console-safesetting-template-template1-modules-safe___zh-TW",
+    path: "/zh-TW/console/safesetting-template/template1-modules/safe",
+    component: () => import('./safe-Bflh1Ien.mjs')
+  },
+  {
+    name: "console-safesetting-template-template1-modules-safe___en",
+    path: "/en/console/safesetting-template/template1-modules/safe",
+    component: () => import('./safe-Bflh1Ien.mjs')
+  },
+  {
+    name: "console-safesetting-template-template1___zh",
+    path: "/zh/console/safesetting-template/template1",
+    component: () => import('./template1-tFJi8Zch.mjs')
+  },
+  {
+    name: "console-safesetting-template-template1___zh-TW",
+    path: "/zh-TW/console/safesetting-template/template1",
+    component: () => import('./template1-tFJi8Zch.mjs')
+  },
+  {
+    name: "console-safesetting-template-template1___en",
+    path: "/en/console/safesetting-template/template1",
+    component: () => import('./template1-tFJi8Zch.mjs')
+  },
+  {
+    name: "console-safesetting-template-template2___zh",
+    path: "/zh/console/safesetting-template/template2",
+    component: () => import('./template2-D5E8kpmC.mjs')
+  },
+  {
+    name: "console-safesetting-template-template2___zh-TW",
+    path: "/zh-TW/console/safesetting-template/template2",
+    component: () => import('./template2-D5E8kpmC.mjs')
+  },
+  {
+    name: "console-safesetting-template-template2___en",
+    path: "/en/console/safesetting-template/template2",
+    component: () => import('./template2-D5E8kpmC.mjs')
+  },
+  {
+    name: "console-safesetting___zh",
+    path: "/zh/console/safesetting",
+    meta: __nuxt_page_meta$2 || {},
+    component: () => import('./safesetting-DSChUn6A.mjs')
+  },
+  {
+    name: "console-safesetting___zh-TW",
+    path: "/zh-TW/console/safesetting",
+    meta: __nuxt_page_meta$2 || {},
+    component: () => import('./safesetting-DSChUn6A.mjs')
+  },
+  {
+    name: "console-safesetting___en",
+    path: "/en/console/safesetting",
+    meta: __nuxt_page_meta$2 || {},
+    component: () => import('./safesetting-DSChUn6A.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-Bandwidth-chart___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+    component: () => import('./Bandwidth-chart-nxHFeNr8.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-Bandwidth-chart___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+    component: () => import('./Bandwidth-chart-nxHFeNr8.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-Bandwidth-chart___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+    component: () => import('./Bandwidth-chart-nxHFeNr8.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-line-chart___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+    component: () => import('./line-chart-0UsPw9Nv.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-line-chart___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+    component: () => import('./line-chart-0UsPw9Nv.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-line-chart___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+    component: () => import('./line-chart-0UsPw9Nv.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-line-chart2___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+    component: () => import('./line-chart2-BJiL-ZLC.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-line-chart2___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+    component: () => import('./line-chart2-BJiL-ZLC.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-line-chart2___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+    component: () => import('./line-chart2-BJiL-ZLC.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-line-chart3___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+    component: () => import('./line-chart3-CPFVy03z.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-line-chart3___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+    component: () => import('./line-chart3-CPFVy03z.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-line-chart3___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+    component: () => import('./line-chart3-CPFVy03z.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-NetworkConfiguration-dialog___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+    component: () => import('./NetworkConfiguration-dialog-DXwXt1L9.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-NetworkConfiguration-dialog___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+    component: () => import('./NetworkConfiguration-dialog-DXwXt1L9.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-NetworkConfiguration-dialog___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+    component: () => import('./NetworkConfiguration-dialog-DXwXt1L9.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-spherical-chart___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+    component: () => import('./spherical-chart-C-E9r6gF.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-spherical-chart___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+    component: () => import('./spherical-chart-C-E9r6gF.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-charts-spherical-chart___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+    component: () => import('./spherical-chart-C-E9r6gF.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-addPort___zh",
+    path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+    component: () => import('./addPort-BBjNJc6K.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-addPort___zh-TW",
+    path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+    component: () => import('./addPort-BBjNJc6K.mjs')
+  },
+  {
+    name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-addPort___en",
+    path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+    component: () => import('./addPort-BBjNJc6K.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-reinstall-server___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
-    component: () => import('./reinstall-server-C50vjr3h.mjs')
+    component: () => import('./reinstall-server-D_MB4I2i.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-reinstall-server___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
-    component: () => import('./reinstall-server-C50vjr3h.mjs')
+    component: () => import('./reinstall-server-D_MB4I2i.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-reinstall-server___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
-    component: () => import('./reinstall-server-C50vjr3h.mjs')
+    component: () => import('./reinstall-server-D_MB4I2i.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-renewal-dialog___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
-    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+    component: () => import('./index-CSMfBbI_.mjs').then(function(n2) {
       return n2.r;
     })
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-renewal-dialog___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
-    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+    component: () => import('./index-CSMfBbI_.mjs').then(function(n2) {
       return n2.r;
     })
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-renewal-dialog___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
-    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+    component: () => import('./index-CSMfBbI_.mjs').then(function(n2) {
       return n2.r;
     })
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-resetPws___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
-    component: () => import('./resetPws-DbPf1pvh.mjs')
+    component: () => import('./resetPws-ByS0ZodU.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-resetPws___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
-    component: () => import('./resetPws-DbPf1pvh.mjs')
+    component: () => import('./resetPws-ByS0ZodU.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-resetPws___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
-    component: () => import('./resetPws-DbPf1pvh.mjs')
+    component: () => import('./resetPws-ByS0ZodU.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-updateCof-dialog___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
-    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+    component: () => import('./index-CSMfBbI_.mjs').then(function(n2) {
       return n2.u;
     })
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-updateCof-dialog___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
-    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+    component: () => import('./index-CSMfBbI_.mjs').then(function(n2) {
       return n2.u;
     })
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-dialog-modules-updateCof-dialog___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
-    component: () => import('./index-CxWY_Hgw.mjs').then(function(n2) {
+    component: () => import('./index-CSMfBbI_.mjs').then(function(n2) {
       return n2.u;
     })
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m1___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
-    component: () => import('./m1-0yM2YyCX.mjs')
+    component: () => import('./m1-CvxuECJk.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m1___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
-    component: () => import('./m1-0yM2YyCX.mjs')
+    component: () => import('./m1-CvxuECJk.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m1___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
-    component: () => import('./m1-0yM2YyCX.mjs')
+    component: () => import('./m1-CvxuECJk.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m2___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
-    component: () => import('./m2-CTxQLdi7.mjs')
+    component: () => import('./m2-eXcFDO9e.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m2___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
-    component: () => import('./m2-CTxQLdi7.mjs')
+    component: () => import('./m2-eXcFDO9e.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m2___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
-    component: () => import('./m2-CTxQLdi7.mjs')
+    component: () => import('./m2-eXcFDO9e.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m3___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
-    component: () => import('./m3-C06cAYlg.mjs')
+    component: () => import('./m3-DK5EXulD.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m3___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
-    component: () => import('./m3-C06cAYlg.mjs')
+    component: () => import('./m3-DK5EXulD.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m3___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
-    component: () => import('./m3-C06cAYlg.mjs')
+    component: () => import('./m3-DK5EXulD.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m4___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
-    component: () => import('./m4-0fVY80V4.mjs')
+    component: () => import('./m4-iFo9bT7y.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m4___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
-    component: () => import('./m4-0fVY80V4.mjs')
+    component: () => import('./m4-iFo9bT7y.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m4___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
-    component: () => import('./m4-0fVY80V4.mjs')
+    component: () => import('./m4-iFo9bT7y.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m5___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
-    component: () => import('./m5-B906E6JN.mjs')
+    component: () => import('./m5-DhChNdmc.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m5___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
-    component: () => import('./m5-B906E6JN.mjs')
+    component: () => import('./m5-DhChNdmc.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m5___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
-    component: () => import('./m5-B906E6JN.mjs')
+    component: () => import('./m5-DhChNdmc.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m6___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
-    component: () => import('./m6-CuWt3gd9.mjs')
+    component: () => import('./m6-CH4ampQ8.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m6___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
-    component: () => import('./m6-CuWt3gd9.mjs')
+    component: () => import('./m6-CH4ampQ8.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m6___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
-    component: () => import('./m6-CuWt3gd9.mjs')
+    component: () => import('./m6-CH4ampQ8.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m7___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
-    component: () => import('./m7-dMLFWiwB.mjs')
+    component: () => import('./m7-BgCu_c9-.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m7___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
-    component: () => import('./m7-dMLFWiwB.mjs')
+    component: () => import('./m7-BgCu_c9-.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m7___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
-    component: () => import('./m7-dMLFWiwB.mjs')
+    component: () => import('./m7-BgCu_c9-.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m8___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
-    component: () => import('./m8-BkvjV00m.mjs')
+    component: () => import('./m8-BhSaDwPL.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m8___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
-    component: () => import('./m8-BkvjV00m.mjs')
+    component: () => import('./m8-BhSaDwPL.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m8___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
-    component: () => import('./m8-BkvjV00m.mjs')
+    component: () => import('./m8-BhSaDwPL.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m9___zh",
     path: "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
-    component: () => import('./m9-DpwT69L1.mjs')
+    component: () => import('./m9-C1h0D7G5.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m9___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
-    component: () => import('./m9-DpwT69L1.mjs')
+    component: () => import('./m9-C1h0D7G5.mjs')
   },
   {
     name: "console-server-admin-template-template1-modules-server-admin-index-modules-m9___en",
     path: "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
-    component: () => import('./m9-DpwT69L1.mjs')
+    component: () => import('./m9-C1h0D7G5.mjs')
   },
   {
     name: "console-server-admin-template-template1___zh",
     path: "/zh/console/server-admin-template/template1",
-    component: () => import('./template1-DUAeyvFV.mjs')
+    component: () => import('./template1-CBhhxnEU.mjs')
   },
   {
     name: "console-server-admin-template-template1___zh-TW",
     path: "/zh-TW/console/server-admin-template/template1",
-    component: () => import('./template1-DUAeyvFV.mjs')
+    component: () => import('./template1-CBhhxnEU.mjs')
   },
   {
     name: "console-server-admin-template-template1___en",
     path: "/en/console/server-admin-template/template1",
-    component: () => import('./template1-DUAeyvFV.mjs')
+    component: () => import('./template1-CBhhxnEU.mjs')
   },
   {
     name: "console-server-admin-template-template2___zh",
@@ -5676,110 +5987,110 @@ const _routes = [
   {
     name: "console-server-admin___zh",
     path: "/zh/console/server-admin",
-    meta: __nuxt_page_meta || {},
-    component: () => import('./server-admin-yDI9ELd1.mjs')
+    meta: __nuxt_page_meta$1 || {},
+    component: () => import('./server-admin-D-lprMmY.mjs')
   },
   {
     name: "console-server-admin___zh-TW",
     path: "/zh-TW/console/server-admin",
-    meta: __nuxt_page_meta || {},
-    component: () => import('./server-admin-yDI9ELd1.mjs')
+    meta: __nuxt_page_meta$1 || {},
+    component: () => import('./server-admin-D-lprMmY.mjs')
   },
   {
     name: "console-server-admin___en",
     path: "/en/console/server-admin",
-    meta: __nuxt_page_meta || {},
-    component: () => import('./server-admin-yDI9ELd1.mjs')
+    meta: __nuxt_page_meta$1 || {},
+    component: () => import('./server-admin-D-lprMmY.mjs')
   },
   {
     name: "console-template-template1-modules-iHeader___zh",
     path: "/zh/console/template/template1-modules/iHeader",
-    component: () => import('./iHeader-C32gKhdv.mjs')
+    component: () => import('./iHeader-HcbcU26E.mjs')
   },
   {
     name: "console-template-template1-modules-iHeader___zh-TW",
     path: "/zh-TW/console/template/template1-modules/iHeader",
-    component: () => import('./iHeader-C32gKhdv.mjs')
+    component: () => import('./iHeader-HcbcU26E.mjs')
   },
   {
     name: "console-template-template1-modules-iHeader___en",
     path: "/en/console/template/template1-modules/iHeader",
-    component: () => import('./iHeader-C32gKhdv.mjs')
+    component: () => import('./iHeader-HcbcU26E.mjs')
   },
   {
     name: "console-template-template1-modules-iMain___zh",
     path: "/zh/console/template/template1-modules/iMain",
-    component: () => import('./iMain-DuNtLMNJ.mjs')
+    component: () => import('./iMain-DV6h1h0j.mjs')
   },
   {
     name: "console-template-template1-modules-iMain___zh-TW",
     path: "/zh-TW/console/template/template1-modules/iMain",
-    component: () => import('./iMain-DuNtLMNJ.mjs')
+    component: () => import('./iMain-DV6h1h0j.mjs')
   },
   {
     name: "console-template-template1-modules-iMain___en",
     path: "/en/console/template/template1-modules/iMain",
-    component: () => import('./iMain-DuNtLMNJ.mjs')
+    component: () => import('./iMain-DV6h1h0j.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainB___zh",
     path: "/zh/console/template/template1-modules/main/mainB",
-    component: () => import('./mainB-wqhkax1w.mjs')
+    component: () => import('./mainB-CnDgnFDS.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainB___zh-TW",
     path: "/zh-TW/console/template/template1-modules/main/mainB",
-    component: () => import('./mainB-wqhkax1w.mjs')
+    component: () => import('./mainB-CnDgnFDS.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainB___en",
     path: "/en/console/template/template1-modules/main/mainB",
-    component: () => import('./mainB-wqhkax1w.mjs')
+    component: () => import('./mainB-CnDgnFDS.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainM___zh",
     path: "/zh/console/template/template1-modules/main/mainM",
-    component: () => import('./mainM-Cf31E_Mp.mjs')
+    component: () => import('./mainM-Cp9lWGYu.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainM___zh-TW",
     path: "/zh-TW/console/template/template1-modules/main/mainM",
-    component: () => import('./mainM-Cf31E_Mp.mjs')
+    component: () => import('./mainM-Cp9lWGYu.mjs')
   },
   {
     name: "console-template-template1-modules-main-mainM___en",
     path: "/en/console/template/template1-modules/main/mainM",
-    component: () => import('./mainM-Cf31E_Mp.mjs')
+    component: () => import('./mainM-Cp9lWGYu.mjs')
   },
   {
     name: "console-template-template1-modules-main-maintop___zh",
     path: "/zh/console/template/template1-modules/main/maintop",
-    component: () => import('./maintop-CEaoKUg-.mjs')
+    component: () => import('./maintop-DAYwAfl9.mjs')
   },
   {
     name: "console-template-template1-modules-main-maintop___zh-TW",
     path: "/zh-TW/console/template/template1-modules/main/maintop",
-    component: () => import('./maintop-CEaoKUg-.mjs')
+    component: () => import('./maintop-DAYwAfl9.mjs')
   },
   {
     name: "console-template-template1-modules-main-maintop___en",
     path: "/en/console/template/template1-modules/main/maintop",
-    component: () => import('./maintop-CEaoKUg-.mjs')
+    component: () => import('./maintop-DAYwAfl9.mjs')
   },
   {
     name: "console-template-template1___zh",
     path: "/zh/console/template/template1",
-    component: () => import('./template1-DgqmDs2b.mjs')
+    component: () => import('./template1-DL0rr79m.mjs')
   },
   {
     name: "console-template-template1___zh-TW",
     path: "/zh-TW/console/template/template1",
-    component: () => import('./template1-DgqmDs2b.mjs')
+    component: () => import('./template1-DL0rr79m.mjs')
   },
   {
     name: "console-template-template1___en",
     path: "/en/console/template/template1",
-    component: () => import('./template1-DgqmDs2b.mjs')
+    component: () => import('./template1-DL0rr79m.mjs')
   },
   {
     name: "console-template-template2___zh",
@@ -5797,34 +6108,142 @@ const _routes = [
     component: () => import('./template2-C7nsE9lT.mjs')
   },
   {
+    name: "console-verified-template-template1-modules-auth-dialog___zh",
+    path: "/zh/console/verified-template/template1-modules/auth-dialog",
+    component: () => import('./auth-dialog-C2ICJpVy.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-auth-dialog___zh-TW",
+    path: "/zh-TW/console/verified-template/template1-modules/auth-dialog",
+    component: () => import('./auth-dialog-C2ICJpVy.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-auth-dialog___en",
+    path: "/en/console/verified-template/template1-modules/auth-dialog",
+    component: () => import('./auth-dialog-C2ICJpVy.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-auth___zh",
+    path: "/zh/console/verified-template/template1-modules/auth",
+    component: () => import('./auth-BodJ0Vgr.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-auth___zh-TW",
+    path: "/zh-TW/console/verified-template/template1-modules/auth",
+    component: () => import('./auth-BodJ0Vgr.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-auth___en",
+    path: "/en/console/verified-template/template1-modules/auth",
+    component: () => import('./auth-BodJ0Vgr.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-enterprise___zh",
+    path: "/zh/console/verified-template/template1-modules/enterprise",
+    component: () => import('./enterprise-CdpryOpa.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-enterprise___zh-TW",
+    path: "/zh-TW/console/verified-template/template1-modules/enterprise",
+    component: () => import('./enterprise-CdpryOpa.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-enterprise___en",
+    path: "/en/console/verified-template/template1-modules/enterprise",
+    component: () => import('./enterprise-CdpryOpa.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-personal___zh",
+    path: "/zh/console/verified-template/template1-modules/personal",
+    component: () => import('./personal-B7SmVPof.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-personal___zh-TW",
+    path: "/zh-TW/console/verified-template/template1-modules/personal",
+    component: () => import('./personal-B7SmVPof.mjs')
+  },
+  {
+    name: "console-verified-template-template1-modules-personal___en",
+    path: "/en/console/verified-template/template1-modules/personal",
+    component: () => import('./personal-B7SmVPof.mjs')
+  },
+  {
+    name: "console-verified-template-template1___zh",
+    path: "/zh/console/verified-template/template1",
+    component: () => import('./template1-CgN10AiQ.mjs')
+  },
+  {
+    name: "console-verified-template-template1___zh-TW",
+    path: "/zh-TW/console/verified-template/template1",
+    component: () => import('./template1-CgN10AiQ.mjs')
+  },
+  {
+    name: "console-verified-template-template1___en",
+    path: "/en/console/verified-template/template1",
+    component: () => import('./template1-CgN10AiQ.mjs')
+  },
+  {
+    name: "console-verified-template-template2___zh",
+    path: "/zh/console/verified-template/template2",
+    component: () => import('./template2-B6Ai8lCT.mjs')
+  },
+  {
+    name: "console-verified-template-template2___zh-TW",
+    path: "/zh-TW/console/verified-template/template2",
+    component: () => import('./template2-B6Ai8lCT.mjs')
+  },
+  {
+    name: "console-verified-template-template2___en",
+    path: "/en/console/verified-template/template2",
+    component: () => import('./template2-B6Ai8lCT.mjs')
+  },
+  {
+    name: "console-verified___zh",
+    path: "/zh/console/verified",
+    meta: __nuxt_page_meta || {},
+    component: () => import('./verified-DNRCNQ7R.mjs')
+  },
+  {
+    name: "console-verified___zh-TW",
+    path: "/zh-TW/console/verified",
+    meta: __nuxt_page_meta || {},
+    component: () => import('./verified-DNRCNQ7R.mjs')
+  },
+  {
+    name: "console-verified___en",
+    path: "/en/console/verified",
+    meta: __nuxt_page_meta || {},
+    component: () => import('./verified-DNRCNQ7R.mjs')
+  },
+  {
     name: "forget-login___zh",
     path: "/zh/forget-login",
-    component: () => import('./index-BqJQlmQq.mjs')
+    component: () => import('./index-DkQOATyg.mjs')
   },
   {
     name: "forget-login___zh-TW",
     path: "/zh-TW/forget-login",
-    component: () => import('./index-BqJQlmQq.mjs')
+    component: () => import('./index-DkQOATyg.mjs')
   },
   {
     name: "forget-login___en",
     path: "/en/forget-login",
-    component: () => import('./index-BqJQlmQq.mjs')
+    component: () => import('./index-DkQOATyg.mjs')
   },
   {
     name: "forget-login-template-template1-module-left-brand___zh",
     path: "/zh/forget-login/template/template1-module/left-brand",
-    component: () => import('./left-brand-BVTzYJp6.mjs')
+    component: () => import('./left-brand-B2A6iBGy.mjs')
   },
   {
     name: "forget-login-template-template1-module-left-brand___zh-TW",
     path: "/zh-TW/forget-login/template/template1-module/left-brand",
-    component: () => import('./left-brand-BVTzYJp6.mjs')
+    component: () => import('./left-brand-B2A6iBGy.mjs')
   },
   {
     name: "forget-login-template-template1-module-left-brand___en",
     path: "/en/forget-login/template/template1-module/left-brand",
-    component: () => import('./left-brand-BVTzYJp6.mjs')
+    component: () => import('./left-brand-B2A6iBGy.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-get-pnone-code-dialog___zh",
@@ -5844,77 +6263,77 @@ const _routes = [
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-phone___zh",
     path: "/zh/forget-login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-D4QSLM9W.mjs')
+    component: () => import('./login-by-phone-CmheBNTT.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-phone___zh-TW",
     path: "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-D4QSLM9W.mjs')
+    component: () => import('./login-by-phone-CmheBNTT.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-phone___en",
     path: "/en/forget-login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-D4QSLM9W.mjs')
+    component: () => import('./login-by-phone-CmheBNTT.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-pwd___zh",
     path: "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-B41IgvrY.mjs')
+    component: () => import('./login-by-pwd-ZKr-596f.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-pwd___zh-TW",
     path: "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-B41IgvrY.mjs')
+    component: () => import('./login-by-pwd-ZKr-596f.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-pwd___en",
     path: "/en/forget-login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-B41IgvrY.mjs')
+    component: () => import('./login-by-pwd-ZKr-596f.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-wx___zh",
     path: "/zh/forget-login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-CLqzjPOr.mjs')
+    component: () => import('./login-by-wx-BeChWuTI.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-wx___zh-TW",
     path: "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-CLqzjPOr.mjs')
+    component: () => import('./login-by-wx-BeChWuTI.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form-module-login-by-wx___en",
     path: "/en/forget-login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-CLqzjPOr.mjs')
+    component: () => import('./login-by-wx-BeChWuTI.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form___zh",
     path: "/zh/forget-login/template/template1-module/login-form",
-    component: () => import('./login-form-C0L8ZCHY.mjs')
+    component: () => import('./login-form-Diu9lyd-.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form___zh-TW",
     path: "/zh-TW/forget-login/template/template1-module/login-form",
-    component: () => import('./login-form-C0L8ZCHY.mjs')
+    component: () => import('./login-form-Diu9lyd-.mjs')
   },
   {
     name: "forget-login-template-template1-module-login-form___en",
     path: "/en/forget-login/template/template1-module/login-form",
-    component: () => import('./login-form-C0L8ZCHY.mjs')
+    component: () => import('./login-form-Diu9lyd-.mjs')
   },
   {
     name: "forget-login-template-template1___zh",
     path: "/zh/forget-login/template/template1",
-    component: () => import('./template1-DfR2KUGR.mjs')
+    component: () => import('./template1-CSlA2OAR.mjs')
   },
   {
     name: "forget-login-template-template1___zh-TW",
     path: "/zh-TW/forget-login/template/template1",
-    component: () => import('./template1-DfR2KUGR.mjs')
+    component: () => import('./template1-CSlA2OAR.mjs')
   },
   {
     name: "forget-login-template-template1___en",
     path: "/en/forget-login/template/template1",
-    component: () => import('./template1-DfR2KUGR.mjs')
+    component: () => import('./template1-CSlA2OAR.mjs')
   },
   {
     name: "forget-login-template-template2___zh",
@@ -5934,62 +6353,62 @@ const _routes = [
   {
     name: "index___zh",
     path: "/zh",
-    component: () => import('./index-B-EevU5Y.mjs')
+    component: () => import('./index-BFEeCYd8.mjs')
   },
   {
     name: "index___zh-TW",
     path: "/zh-TW",
-    component: () => import('./index-B-EevU5Y.mjs')
+    component: () => import('./index-BFEeCYd8.mjs')
   },
   {
     name: "index___en",
     path: "/en",
-    component: () => import('./index-B-EevU5Y.mjs')
+    component: () => import('./index-BFEeCYd8.mjs')
   },
   {
     name: "index-template-template1-module-banner___zh",
     path: "/zh//template/template1-module/banner",
-    component: () => import('./banner-DmDLwTOi.mjs')
+    component: () => import('./banner-CbanR6rc.mjs')
   },
   {
     name: "index-template-template1-module-banner___zh-TW",
     path: "/zh-TW//template/template1-module/banner",
-    component: () => import('./banner-DmDLwTOi.mjs')
+    component: () => import('./banner-CbanR6rc.mjs')
   },
   {
     name: "index-template-template1-module-banner___en",
     path: "/en//template/template1-module/banner",
-    component: () => import('./banner-DmDLwTOi.mjs')
+    component: () => import('./banner-CbanR6rc.mjs')
   },
   {
     name: "index-template-template1-module-content___zh",
     path: "/zh//template/template1-module/content",
-    component: () => import('./content-WZSAVI6V.mjs')
+    component: () => import('./content-BI2cZZCt.mjs')
   },
   {
     name: "index-template-template1-module-content___zh-TW",
     path: "/zh-TW//template/template1-module/content",
-    component: () => import('./content-WZSAVI6V.mjs')
+    component: () => import('./content-BI2cZZCt.mjs')
   },
   {
     name: "index-template-template1-module-content___en",
     path: "/en//template/template1-module/content",
-    component: () => import('./content-WZSAVI6V.mjs')
+    component: () => import('./content-BI2cZZCt.mjs')
   },
   {
     name: "index-template-template1___zh",
     path: "/zh//template/template1",
-    component: () => import('./template1-CLBCO6Km.mjs')
+    component: () => import('./template1-5kvD39V_.mjs')
   },
   {
     name: "index-template-template1___zh-TW",
     path: "/zh-TW//template/template1",
-    component: () => import('./template1-CLBCO6Km.mjs')
+    component: () => import('./template1-5kvD39V_.mjs')
   },
   {
     name: "index-template-template1___en",
     path: "/en//template/template1",
-    component: () => import('./template1-CLBCO6Km.mjs')
+    component: () => import('./template1-5kvD39V_.mjs')
   },
   {
     name: "index-template-template2___zh",
@@ -6009,32 +6428,32 @@ const _routes = [
   {
     name: "login___zh",
     path: "/zh/login",
-    component: () => import('./index-D4Wt6gaM.mjs')
+    component: () => import('./index-CoLyAgsq.mjs')
   },
   {
     name: "login___zh-TW",
     path: "/zh-TW/login",
-    component: () => import('./index-D4Wt6gaM.mjs')
+    component: () => import('./index-CoLyAgsq.mjs')
   },
   {
     name: "login___en",
     path: "/en/login",
-    component: () => import('./index-D4Wt6gaM.mjs')
+    component: () => import('./index-CoLyAgsq.mjs')
   },
   {
     name: "login-template-template1-module-left-brand___zh",
     path: "/zh/login/template/template1-module/left-brand",
-    component: () => import('./left-brand-C5XPPEIO.mjs')
+    component: () => import('./left-brand-D2B5S6oy.mjs')
   },
   {
     name: "login-template-template1-module-left-brand___zh-TW",
     path: "/zh-TW/login/template/template1-module/left-brand",
-    component: () => import('./left-brand-C5XPPEIO.mjs')
+    component: () => import('./left-brand-D2B5S6oy.mjs')
   },
   {
     name: "login-template-template1-module-left-brand___en",
     path: "/en/login/template/template1-module/left-brand",
-    component: () => import('./left-brand-C5XPPEIO.mjs')
+    component: () => import('./left-brand-D2B5S6oy.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-get-pnone-code-dialog___zh",
@@ -6054,77 +6473,77 @@ const _routes = [
   {
     name: "login-template-template1-module-login-form-module-login-by-phone___zh",
     path: "/zh/login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-AV_oFqNk.mjs')
+    component: () => import('./login-by-phone-BKIcsSio.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-phone___zh-TW",
     path: "/zh-TW/login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-AV_oFqNk.mjs')
+    component: () => import('./login-by-phone-BKIcsSio.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-phone___en",
     path: "/en/login/template/template1-module/login-form-module/login-by-phone",
-    component: () => import('./login-by-phone-AV_oFqNk.mjs')
+    component: () => import('./login-by-phone-BKIcsSio.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-pwd___zh",
     path: "/zh/login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-BS8cSA-I.mjs')
+    component: () => import('./login-by-pwd-C0L0CAHJ.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-pwd___zh-TW",
     path: "/zh-TW/login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-BS8cSA-I.mjs')
+    component: () => import('./login-by-pwd-C0L0CAHJ.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-pwd___en",
     path: "/en/login/template/template1-module/login-form-module/login-by-pwd",
-    component: () => import('./login-by-pwd-BS8cSA-I.mjs')
+    component: () => import('./login-by-pwd-C0L0CAHJ.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-wx___zh",
     path: "/zh/login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-n3P-pCKn.mjs')
+    component: () => import('./login-by-wx-DUd7p0i5.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-wx___zh-TW",
     path: "/zh-TW/login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-n3P-pCKn.mjs')
+    component: () => import('./login-by-wx-DUd7p0i5.mjs')
   },
   {
     name: "login-template-template1-module-login-form-module-login-by-wx___en",
     path: "/en/login/template/template1-module/login-form-module/login-by-wx",
-    component: () => import('./login-by-wx-n3P-pCKn.mjs')
+    component: () => import('./login-by-wx-DUd7p0i5.mjs')
   },
   {
     name: "login-template-template1-module-login-form___zh",
     path: "/zh/login/template/template1-module/login-form",
-    component: () => import('./login-form-BSGwvYuE.mjs')
+    component: () => import('./login-form-YIvGqVV6.mjs')
   },
   {
     name: "login-template-template1-module-login-form___zh-TW",
     path: "/zh-TW/login/template/template1-module/login-form",
-    component: () => import('./login-form-BSGwvYuE.mjs')
+    component: () => import('./login-form-YIvGqVV6.mjs')
   },
   {
     name: "login-template-template1-module-login-form___en",
     path: "/en/login/template/template1-module/login-form",
-    component: () => import('./login-form-BSGwvYuE.mjs')
+    component: () => import('./login-form-YIvGqVV6.mjs')
   },
   {
     name: "login-template-template1___zh",
     path: "/zh/login/template/template1",
-    component: () => import('./template1-BMhzGOd8.mjs')
+    component: () => import('./template1-BuIE5TV4.mjs')
   },
   {
     name: "login-template-template1___zh-TW",
     path: "/zh-TW/login/template/template1",
-    component: () => import('./template1-BMhzGOd8.mjs')
+    component: () => import('./template1-BuIE5TV4.mjs')
   },
   {
     name: "login-template-template1___en",
     path: "/en/login/template/template1",
-    component: () => import('./template1-BMhzGOd8.mjs')
+    component: () => import('./template1-BuIE5TV4.mjs')
   },
   {
     name: "login-template-template2___zh",
@@ -6144,17 +6563,17 @@ const _routes = [
   {
     name: "partnerships___zh",
     path: "/zh/partnerships",
-    component: () => import('./index-BT5Jjgpm.mjs')
+    component: () => import('./index-DCbVpecJ.mjs')
   },
   {
     name: "partnerships___zh-TW",
     path: "/zh-TW/partnerships",
-    component: () => import('./index-BT5Jjgpm.mjs')
+    component: () => import('./index-DCbVpecJ.mjs')
   },
   {
     name: "partnerships___en",
     path: "/en/partnerships",
-    component: () => import('./index-BT5Jjgpm.mjs')
+    component: () => import('./index-DCbVpecJ.mjs')
   },
   {
     name: "partnerships-template-template1___zh",
@@ -6189,47 +6608,47 @@ const _routes = [
   {
     name: "products-cloud_server-template-template1-modules-banner___zh",
     path: "/zh/products/cloud_server-template/template1-modules/banner",
-    component: () => import('./banner-DVi7blD_.mjs')
+    component: () => import('./banner-pBlfkktw.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-banner___zh-TW",
     path: "/zh-TW/products/cloud_server-template/template1-modules/banner",
-    component: () => import('./banner-DVi7blD_.mjs')
+    component: () => import('./banner-pBlfkktw.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-banner___en",
     path: "/en/products/cloud_server-template/template1-modules/banner",
-    component: () => import('./banner-DVi7blD_.mjs')
+    component: () => import('./banner-pBlfkktw.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-cloud-introduce___zh",
     path: "/zh/products/cloud_server-template/template1-modules/cloud-introduce",
-    component: () => import('./cloud-introduce--fuLCUfr.mjs')
+    component: () => import('./cloud-introduce-C82MG4ou.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-cloud-introduce___zh-TW",
     path: "/zh-TW/products/cloud_server-template/template1-modules/cloud-introduce",
-    component: () => import('./cloud-introduce--fuLCUfr.mjs')
+    component: () => import('./cloud-introduce-C82MG4ou.mjs')
   },
   {
     name: "products-cloud_server-template-template1-modules-cloud-introduce___en",
     path: "/en/products/cloud_server-template/template1-modules/cloud-introduce",
-    component: () => import('./cloud-introduce--fuLCUfr.mjs')
+    component: () => import('./cloud-introduce-C82MG4ou.mjs')
   },
   {
     name: "products-cloud_server-template-template1___zh",
     path: "/zh/products/cloud_server-template/template1",
-    component: () => import('./template1-CD03mpGy.mjs')
+    component: () => import('./template1-mrY-AZ3k.mjs')
   },
   {
     name: "products-cloud_server-template-template1___zh-TW",
     path: "/zh-TW/products/cloud_server-template/template1",
-    component: () => import('./template1-CD03mpGy.mjs')
+    component: () => import('./template1-mrY-AZ3k.mjs')
   },
   {
     name: "products-cloud_server-template-template1___en",
     path: "/en/products/cloud_server-template/template1",
-    component: () => import('./template1-CD03mpGy.mjs')
+    component: () => import('./template1-mrY-AZ3k.mjs')
   },
   {
     name: "products-cloud_server-template-template2___zh",
@@ -6249,92 +6668,92 @@ const _routes = [
   {
     name: "products-cloud-server-buy-template-template1-modules-banner___zh",
     path: "/zh/products/cloud-server-buy-template/template1-modules/banner",
-    component: () => import('./banner-zn7wduDj.mjs')
+    component: () => import('./banner-BVPsOHjN.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-banner___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1-modules/banner",
-    component: () => import('./banner-zn7wduDj.mjs')
+    component: () => import('./banner-BVPsOHjN.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-banner___en",
     path: "/en/products/cloud-server-buy-template/template1-modules/banner",
-    component: () => import('./banner-zn7wduDj.mjs')
+    component: () => import('./banner-BVPsOHjN.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-config___zh",
     path: "/zh/products/cloud-server-buy-template/template1-modules/config",
-    component: () => import('./config-D-xeeDbK.mjs')
+    component: () => import('./config-DphpHpDm.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-config___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1-modules/config",
-    component: () => import('./config-D-xeeDbK.mjs')
+    component: () => import('./config-DphpHpDm.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-config___en",
     path: "/en/products/cloud-server-buy-template/template1-modules/config",
-    component: () => import('./config-D-xeeDbK.mjs')
+    component: () => import('./config-DphpHpDm.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-region___zh",
     path: "/zh/products/cloud-server-buy-template/template1-modules/region",
-    component: () => import('./region--Nkh2F7E.mjs')
+    component: () => import('./region-rFK-NEFY.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-region___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1-modules/region",
-    component: () => import('./region--Nkh2F7E.mjs')
+    component: () => import('./region-rFK-NEFY.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-region___en",
     path: "/en/products/cloud-server-buy-template/template1-modules/region",
-    component: () => import('./region--Nkh2F7E.mjs')
+    component: () => import('./region-rFK-NEFY.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-server-footer___zh",
     path: "/zh/products/cloud-server-buy-template/template1-modules/server-footer",
-    component: () => import('./server-footer-NxeXQJfK.mjs')
+    component: () => import('./server-footer-DqSgnZUL.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-server-footer___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1-modules/server-footer",
-    component: () => import('./server-footer-NxeXQJfK.mjs')
+    component: () => import('./server-footer-DqSgnZUL.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-server-footer___en",
     path: "/en/products/cloud-server-buy-template/template1-modules/server-footer",
-    component: () => import('./server-footer-NxeXQJfK.mjs')
+    component: () => import('./server-footer-DqSgnZUL.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-system___zh",
     path: "/zh/products/cloud-server-buy-template/template1-modules/system",
-    component: () => import('./system-Cc46BIlv.mjs')
+    component: () => import('./system-BdimOEhN.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-system___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1-modules/system",
-    component: () => import('./system-Cc46BIlv.mjs')
+    component: () => import('./system-BdimOEhN.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1-modules-system___en",
     path: "/en/products/cloud-server-buy-template/template1-modules/system",
-    component: () => import('./system-Cc46BIlv.mjs')
+    component: () => import('./system-BdimOEhN.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1___zh",
     path: "/zh/products/cloud-server-buy-template/template1",
-    component: () => import('./template1-Dy91fk2w.mjs')
+    component: () => import('./template1-CjOWXZsk.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1___zh-TW",
     path: "/zh-TW/products/cloud-server-buy-template/template1",
-    component: () => import('./template1-Dy91fk2w.mjs')
+    component: () => import('./template1-CjOWXZsk.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template1___en",
     path: "/en/products/cloud-server-buy-template/template1",
-    component: () => import('./template1-Dy91fk2w.mjs')
+    component: () => import('./template1-CjOWXZsk.mjs')
   },
   {
     name: "products-cloud-server-buy-template-template2___zh",
@@ -6354,47 +6773,47 @@ const _routes = [
   {
     name: "products-cloud-server-buy___zh",
     path: "/zh/products/cloud-server-buy",
-    component: () => import('./cloud-server-buy-B510pZ0E.mjs')
+    component: () => import('./cloud-server-buy-D5J8H4Ea.mjs')
   },
   {
     name: "products-cloud-server-buy___zh-TW",
     path: "/zh-TW/products/cloud-server-buy",
-    component: () => import('./cloud-server-buy-B510pZ0E.mjs')
+    component: () => import('./cloud-server-buy-D5J8H4Ea.mjs')
   },
   {
     name: "products-cloud-server-buy___en",
     path: "/en/products/cloud-server-buy",
-    component: () => import('./cloud-server-buy-B510pZ0E.mjs')
+    component: () => import('./cloud-server-buy-D5J8H4Ea.mjs')
   },
   {
     name: "products-cloud-server___zh",
     path: "/zh/products/cloud-server",
-    component: () => import('./cloud-server-55Rv8FRj.mjs')
+    component: () => import('./cloud-server-BR6bBSGw.mjs')
   },
   {
     name: "products-cloud-server___zh-TW",
     path: "/zh-TW/products/cloud-server",
-    component: () => import('./cloud-server-55Rv8FRj.mjs')
+    component: () => import('./cloud-server-BR6bBSGw.mjs')
   },
   {
     name: "products-cloud-server___en",
     path: "/en/products/cloud-server",
-    component: () => import('./cloud-server-55Rv8FRj.mjs')
+    component: () => import('./cloud-server-BR6bBSGw.mjs')
   },
   {
     name: "products___zh",
     path: "/zh/products",
-    component: () => import('./index-Cc409hgy.mjs')
+    component: () => import('./index-Bvalm6A1.mjs')
   },
   {
     name: "products___zh-TW",
     path: "/zh-TW/products",
-    component: () => import('./index-Cc409hgy.mjs')
+    component: () => import('./index-Bvalm6A1.mjs')
   },
   {
     name: "products___en",
     path: "/en/products",
-    component: () => import('./index-Cc409hgy.mjs')
+    component: () => import('./index-Bvalm6A1.mjs')
   },
   {
     name: "products-template-template1___zh",
@@ -6429,32 +6848,32 @@ const _routes = [
   {
     name: "regist___zh",
     path: "/zh/regist",
-    component: () => import('./index-i7essOjh.mjs')
+    component: () => import('./index-8-B-CE8P.mjs')
   },
   {
     name: "regist___zh-TW",
     path: "/zh-TW/regist",
-    component: () => import('./index-i7essOjh.mjs')
+    component: () => import('./index-8-B-CE8P.mjs')
   },
   {
     name: "regist___en",
     path: "/en/regist",
-    component: () => import('./index-i7essOjh.mjs')
+    component: () => import('./index-8-B-CE8P.mjs')
   },
   {
     name: "regist-template-template1-module-left-brand___zh",
     path: "/zh/regist/template/template1-module/left-brand",
-    component: () => import('./left-brand-BUYxfPZ5.mjs')
+    component: () => import('./left-brand-CVKXRmqC.mjs')
   },
   {
     name: "regist-template-template1-module-left-brand___zh-TW",
     path: "/zh-TW/regist/template/template1-module/left-brand",
-    component: () => import('./left-brand-BUYxfPZ5.mjs')
+    component: () => import('./left-brand-CVKXRmqC.mjs')
   },
   {
     name: "regist-template-template1-module-left-brand___en",
     path: "/en/regist/template/template1-module/left-brand",
-    component: () => import('./left-brand-BUYxfPZ5.mjs')
+    component: () => import('./left-brand-CVKXRmqC.mjs')
   },
   {
     name: "regist-template-template1-module-login-form-module-get-pnone-code-dialog___zh",
@@ -6474,47 +6893,47 @@ const _routes = [
   {
     name: "regist-template-template1-module-login-form-module-regist-form___zh",
     path: "/zh/regist/template/template1-module/login-form-module/regist-form",
-    component: () => import('./regist-form-vVtfpVY1.mjs')
+    component: () => import('./regist-form-C74KX9zO.mjs')
   },
   {
     name: "regist-template-template1-module-login-form-module-regist-form___zh-TW",
     path: "/zh-TW/regist/template/template1-module/login-form-module/regist-form",
-    component: () => import('./regist-form-vVtfpVY1.mjs')
+    component: () => import('./regist-form-C74KX9zO.mjs')
   },
   {
     name: "regist-template-template1-module-login-form-module-regist-form___en",
     path: "/en/regist/template/template1-module/login-form-module/regist-form",
-    component: () => import('./regist-form-vVtfpVY1.mjs')
+    component: () => import('./regist-form-C74KX9zO.mjs')
   },
   {
     name: "regist-template-template1-module-regist-form___zh",
     path: "/zh/regist/template/template1-module/regist-form",
-    component: () => import('./regist-form-DeG4mt5M.mjs')
+    component: () => import('./regist-form-DqMv1U4n.mjs')
   },
   {
     name: "regist-template-template1-module-regist-form___zh-TW",
     path: "/zh-TW/regist/template/template1-module/regist-form",
-    component: () => import('./regist-form-DeG4mt5M.mjs')
+    component: () => import('./regist-form-DqMv1U4n.mjs')
   },
   {
     name: "regist-template-template1-module-regist-form___en",
     path: "/en/regist/template/template1-module/regist-form",
-    component: () => import('./regist-form-DeG4mt5M.mjs')
+    component: () => import('./regist-form-DqMv1U4n.mjs')
   },
   {
     name: "regist-template-template1___zh",
     path: "/zh/regist/template/template1",
-    component: () => import('./template1-CUQQDlAh.mjs')
+    component: () => import('./template1-DPJZIOP0.mjs')
   },
   {
     name: "regist-template-template1___zh-TW",
     path: "/zh-TW/regist/template/template1",
-    component: () => import('./template1-CUQQDlAh.mjs')
+    component: () => import('./template1-DPJZIOP0.mjs')
   },
   {
     name: "regist-template-template1___en",
     path: "/en/regist/template/template1",
-    component: () => import('./template1-CUQQDlAh.mjs')
+    component: () => import('./template1-DPJZIOP0.mjs')
   },
   {
     name: "regist-template-template2___zh",
@@ -6534,17 +6953,17 @@ const _routes = [
   {
     name: "server___zh",
     path: "/zh/server",
-    component: () => import('./index-CpbQqp_t.mjs')
+    component: () => import('./index-CG5Aiu6n.mjs')
   },
   {
     name: "server___zh-TW",
     path: "/zh-TW/server",
-    component: () => import('./index-CpbQqp_t.mjs')
+    component: () => import('./index-CG5Aiu6n.mjs')
   },
   {
     name: "server___en",
     path: "/en/server",
-    component: () => import('./index-CpbQqp_t.mjs')
+    component: () => import('./index-CG5Aiu6n.mjs')
   },
   {
     name: "server-template-template1___zh",
@@ -6579,17 +6998,17 @@ const _routes = [
   {
     name: "services___zh",
     path: "/zh/services",
-    component: () => import('./index-DL8HSGu0.mjs')
+    component: () => import('./index-D-eoHCqy.mjs')
   },
   {
     name: "services___zh-TW",
     path: "/zh-TW/services",
-    component: () => import('./index-DL8HSGu0.mjs')
+    component: () => import('./index-D-eoHCqy.mjs')
   },
   {
     name: "services___en",
     path: "/en/services",
-    component: () => import('./index-DL8HSGu0.mjs')
+    component: () => import('./index-D-eoHCqy.mjs')
   },
   {
     name: "services-template-template1___zh",
@@ -6624,17 +7043,17 @@ const _routes = [
   {
     name: "solutions___zh",
     path: "/zh/solutions",
-    component: () => import('./index-ygvvfLwb.mjs')
+    component: () => import('./index-BfNFVMRK.mjs')
   },
   {
     name: "solutions___zh-TW",
     path: "/zh-TW/solutions",
-    component: () => import('./index-ygvvfLwb.mjs')
+    component: () => import('./index-BfNFVMRK.mjs')
   },
   {
     name: "solutions___en",
     path: "/en/solutions",
-    component: () => import('./index-ygvvfLwb.mjs')
+    component: () => import('./index-BfNFVMRK.mjs')
   },
   {
     name: "solutions-template-template1___zh",
@@ -6669,77 +7088,77 @@ const _routes = [
   {
     name: "wxloginbackup___zh",
     path: "/zh/wxloginbackup",
-    component: () => import('./index-CbqTh17V.mjs')
+    component: () => import('./index-BXrb9Z81.mjs')
   },
   {
     name: "wxloginbackup___zh-TW",
     path: "/zh-TW/wxloginbackup",
-    component: () => import('./index-CbqTh17V.mjs')
+    component: () => import('./index-BXrb9Z81.mjs')
   },
   {
     name: "wxloginbackup___en",
     path: "/en/wxloginbackup",
-    component: () => import('./index-CbqTh17V.mjs')
+    component: () => import('./index-BXrb9Z81.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-callback___zh",
     path: "/zh/wxloginbackup/template/template1-modules/wx-callback",
-    component: () => import('./wx-callback-D5XExyeZ.mjs')
+    component: () => import('./wx-callback-B5ItQBa8.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-callback___zh-TW",
     path: "/zh-TW/wxloginbackup/template/template1-modules/wx-callback",
-    component: () => import('./wx-callback-D5XExyeZ.mjs')
+    component: () => import('./wx-callback-B5ItQBa8.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-callback___en",
     path: "/en/wxloginbackup/template/template1-modules/wx-callback",
-    component: () => import('./wx-callback-D5XExyeZ.mjs')
+    component: () => import('./wx-callback-B5ItQBa8.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-login___zh",
     path: "/zh/wxloginbackup/template/template1-modules/wx-login",
-    component: () => import('./wx-login-BBDpn-Z3.mjs')
+    component: () => import('./wx-login-BnIeIVec.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-login___zh-TW",
     path: "/zh-TW/wxloginbackup/template/template1-modules/wx-login",
-    component: () => import('./wx-login-BBDpn-Z3.mjs')
+    component: () => import('./wx-login-BnIeIVec.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-login___en",
     path: "/en/wxloginbackup/template/template1-modules/wx-login",
-    component: () => import('./wx-login-BBDpn-Z3.mjs')
+    component: () => import('./wx-login-BnIeIVec.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-register___zh",
     path: "/zh/wxloginbackup/template/template1-modules/wx-register",
-    component: () => import('./wx-register-BXfz2voL.mjs')
+    component: () => import('./wx-register-BAotYA07.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-register___zh-TW",
     path: "/zh-TW/wxloginbackup/template/template1-modules/wx-register",
-    component: () => import('./wx-register-BXfz2voL.mjs')
+    component: () => import('./wx-register-BAotYA07.mjs')
   },
   {
     name: "wxloginbackup-template-template1-modules-wx-register___en",
     path: "/en/wxloginbackup/template/template1-modules/wx-register",
-    component: () => import('./wx-register-BXfz2voL.mjs')
+    component: () => import('./wx-register-BAotYA07.mjs')
   },
   {
     name: "wxloginbackup-template-template1___zh",
     path: "/zh/wxloginbackup/template/template1",
-    component: () => import('./template1-D1LcUXpY.mjs')
+    component: () => import('./template1-CAfBtWie.mjs')
   },
   {
     name: "wxloginbackup-template-template1___zh-TW",
     path: "/zh-TW/wxloginbackup/template/template1",
-    component: () => import('./template1-D1LcUXpY.mjs')
+    component: () => import('./template1-CAfBtWie.mjs')
   },
   {
     name: "wxloginbackup-template-template1___en",
     path: "/en/wxloginbackup/template/template1",
-    component: () => import('./template1-D1LcUXpY.mjs')
+    component: () => import('./template1-CAfBtWie.mjs')
   },
   {
     name: "wxloginbackup-template-template2___zh",
@@ -8962,7 +9381,7 @@ const revive_payload_server_9f7SSENMhM = /* @__PURE__ */ defineNuxtPlugin({
     }
   }
 });
-const LazyIcon = defineAsyncComponent(() => import('./index-DbREshwJ.mjs').then((r) => r["default"] || r.default || r));
+const LazyIcon = defineAsyncComponent(() => import('./index-DWIXlG0p.mjs').then((r) => r["default"] || r.default || r));
 const lazyGlobalComponents = [
   ["Icon", LazyIcon]
 ];
@@ -9201,7 +9620,7 @@ const localeLoaders = {
 };
 const vueI18nConfigs = [
   () => import(
-    './i18n.config-D_LbfI-D.mjs'
+    './i18n.config-C2KB_TL7.mjs'
     /* webpackChunkName: "~_i18n_config_ts_bffaebcb" */
   )
 ];
@@ -18030,5 +18449,5 @@ let entry;
 }
 const entry$1 = (ssrContext) => entry(ssrContext);
 
-export { isClient as $, useCookie as A, useGlobalConfig as B, useSizeProp as C, isNumber as D, isStringNumber as E, debugWarn as F, entriesOf as G, camelize_1 as H, isUndefined as I, useAppConfig as J, getIcon as K, loadIcon as L, useAsyncData as M, Icon as N, useApiFetch as O, useLocalePath as P, isFunction_1 as Q, useLocale as R, useId as S, componentSizes as T, NOOP_1 as U, isElement as V, fromPairs as W, useZIndex as X, tryOnScopeDispose as Y, buildProp as Z, _export_sfc as _, useRouter as a, isBoolean as a0, useGetDerivedNamespace as a1, useIdInjection as a2, useGlobalSize as a3, defineProperty as a4, isObjectLike as a5, baseGetTag as a6, Symbol$1 as a7, isArray as a8, castPath as a9, isKey as aA, isSymbol as aB, root as aC, MapCache as aD, keysOf as aE, assignValue as aF, refDebounced as aG, getNative as aH, freeGlobal as aI, ListCache as aJ, Map$1 as aK, toSource as aL, capitalize_1 as aM, computedEager as aN, isPromise_1 as aO, br as aP, On as aQ, toKey as aa, isIndex as ab, baseGet as ac, baseSet as ad, isString as ae, noop as af, resolveUnref as ag, computedWithControl as ah, tryOnMounted as ai, identity as aj, isFunction as ak, isDef as al, hasOwn_1 as am, useRoute as an, isObject as ao, eq as ap, baseAssignValue as aq, isFunction$1 as ar, arrayMap as as, getProp as at, get as au, isPropAbsent as av, useEmptyValues as aw, isPlainObject_1 as ax, useEmptyValuesProps as ay, hyphenate_1 as az, navigateTo as b, useNuxtApp as c, useRuntimeConfig as d, entry$1 as default, withoutTrailingSlash as e, useI18n as f, useSysBaseConfig as g, hasProtocol as h, useNamespace as i, joinURL as j, withInstall as k, buildProps as l, isString_1 as m, nuxtLinkDefaults as n, useTimeoutFn as o, parseQuery as p, definePropType as q, resolveRouteObject$1 as r, isObject_1 as s, throwError as t, useHead as u, isNil as v, withTrailingSlash as w, isArray_1 as x, withNoopInstall as y, useState as z };
+export { buildProp as $, debugWarn as A, isFunction_1 as B, throwError as C, useId as D, refDebounced as E, getProp as F, withNoopInstall as G, isObject_1 as H, get as I, useLocale as J, useEmptyValues as K, isNumber as L, isPlainObject_1 as M, useSizeProp as N, useEmptyValuesProps as O, fromPairs as P, isNil as Q, NOOP_1 as R, Symbol$1 as S, useGlobalConfig as T, isKey as U, toKey as V, baseGet as W, isElement as X, useZIndex as Y, tryOnScopeDispose as Z, _export_sfc as _, useRouter as a, isClient as a0, useGetDerivedNamespace as a1, useIdInjection as a2, useGlobalSize as a3, isStringNumber as a4, entriesOf as a5, camelize_1 as a6, defineProperty as a7, baseGetTag as a8, castPath as a9, Icon as aA, useRoute as aB, useApiFetch as aC, arrayMap as aD, hasOwn_1 as aE, isPropAbsent as aF, hyphenate_1 as aG, useI18n as aH, useLocalePath as aI, keysOf as aJ, computedEager as aK, useCookie as aL, isPromise_1 as aM, useSysBaseConfig as aN, useTimeoutFn as aO, br as aP, On as aQ, isIndex as aa, baseSet as ab, isString as ac, noop as ad, resolveUnref as ae, computedWithControl as af, tryOnMounted as ag, identity as ah, isFunction as ai, isDef as aj, MapCache as ak, eq as al, isSymbol as am, root as an, capitalize_1 as ao, getNative as ap, isFunction$1 as aq, freeGlobal as ar, ListCache as as, Map$1 as at, toSource as au, baseAssignValue as av, useAppConfig as aw, getIcon as ax, loadIcon as ay, useAsyncData as az, navigateTo as b, useNuxtApp as c, useRuntimeConfig as d, entry$1 as default, withoutTrailingSlash as e, buildProps as f, componentSizes as g, hasProtocol as h, useNamespace as i, joinURL as j, isUndefined as k, withInstall as l, useState as m, nuxtLinkDefaults as n, definePropType as o, parseQuery as p, isObjectLike as q, resolveRouteObject$1 as r, isObject as s, isArray as t, useHead as u, assignValue as v, withTrailingSlash as w, isArray_1 as x, isString_1 as y, isBoolean as z };
 //# sourceMappingURL=server.mjs.map
