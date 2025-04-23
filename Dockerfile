@@ -5,7 +5,8 @@ FROM node:20.18.0-slim
 WORKDIR /app
 
 # 全局安装 pnpm
-RUN npm install -g pnpm
+COPY package.json pnpm-lock.yaml ./
+RUN npm install -g pnpm && pnpm install --frozen-lockfile
 
 # 复制预构建的 .output 文件夹
 COPY .output .output
