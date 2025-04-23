@@ -1,0 +1,1 @@
+import{P as u,n as a,G as n}from"./wRHgNPQD.js";const f=u("safeSetting",()=>{const e=a(()=>n("userInfo").value);return{isRealName:a(()=>{var r,s,t;if(((r=e.value)==null?void 0:r.realNameVerified)!=="0"){if((s=e.value)!=null&&s.userType)return((t=e.value)==null?void 0:t.userType)==="PERSONAL"?"1":"2"}else return"0"})}});export{f as s};

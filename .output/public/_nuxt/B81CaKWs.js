@@ -1,1 +1,0 @@
-import{u as o}from"./EDu2nIuH.js";import{e as n,o as r,f as s,r as a,g as t}from"./Bi3aCV7E.js";const f=n({__name:"service",setup(c){const{component:e}=o("service");return(m,p)=>(r(),s(a(t(e))))}});export{f as default};

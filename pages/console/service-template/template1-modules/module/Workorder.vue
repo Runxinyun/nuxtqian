@@ -82,6 +82,7 @@ const getServerListH = async () => {
     params: {
       current: 1,
       size: 99,
+      businessStatus: '1',
     },
   });
   if (res.code == 200) {
@@ -108,6 +109,7 @@ const workorderForm = ref();
 // 表单验证规则
 const rules = ref({
   consultType: [{ required: true, message: '请选择咨询类型', trigger: 'change' }],
+  product: [{ required: true, message: '请选择具体产品', trigger: 'change' }],
 });
 
 // 产品类别数据
