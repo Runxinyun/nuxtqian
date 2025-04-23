@@ -1,0 +1,217 @@
+import __nuxt_component_1 from './index-DWIXlG0p.mjs';
+import { E as ElLink } from './el-link-BDESPKGu.mjs';
+import { E as ElScrollbar } from './index-Czm_4dsy.mjs';
+import { E as ElEmpty } from './el-empty-Cu62GLto.mjs';
+import { _ as _export_sfc, aH as useI18n } from './server.mjs';
+import { useSSRContext, defineComponent, ref, mergeProps, unref, withCtx, createTextVNode, toDisplayString, openBlock, createBlock, Fragment, renderList } from 'vue';
+import { ssrRenderAttrs, ssrInterpolate, ssrRenderList, ssrRenderClass, ssrRenderComponent } from 'vue/server-renderer';
+import '@iconify/utils/lib/css/icon';
+import 'node:http';
+import 'node:https';
+import 'node:zlib';
+import 'node:stream';
+import 'node:buffer';
+import 'node:util';
+import 'node:url';
+import 'node:net';
+import 'node:fs';
+import 'node:path';
+import '../routes/renderer.mjs';
+import 'vue-bundle-renderer/runtime';
+import '../routes/api/index.mjs';
+import '@iconify/utils';
+import 'consola/core';
+import 'devalue';
+import '@unhead/ssr';
+import 'unhead';
+import '@unhead/shared';
+import 'vue-router';
+import 'dayjs';
+import 'dayjs/plugin/updateLocale.js';
+import 'dayjs/plugin/relativeTime.js';
+import 'dayjs/plugin/utc.js';
+import 'pinia';
+import './index-BHfNRVO3.mjs';
+import './plugin-vue_export-helper-BqDg8bah.mjs';
+import './icon-CuxPGMYe.mjs';
+import './index-5xE9ffd3.mjs';
+
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  __name: "mainB",
+  __ssrInlineRender: true,
+  setup(__props) {
+    const { t } = useI18n();
+    let cardData = ref([
+      {
+        list: [
+          {
+            icon1: "mdi:cloud-upload",
+            title: t("console_index.cloudServer"),
+            text: t("console_index.cloudServerDesc"),
+            icon2: "mdi:chevron-down",
+            close: false
+          },
+          {
+            icon1: "mdi:cloud-braces",
+            title: t("console_index.virtualHost"),
+            text: t("console_index.virtualHostDesc"),
+            icon2: "mdi:chevron-right",
+            close: true
+          },
+          {
+            icon1: "mdi:server-security",
+            title: t("console_index.dedicatedServer"),
+            text: t("console_index.dedicatedServerDesc"),
+            icon2: "mdi:chevron-right",
+            close: true
+          }
+        ]
+      },
+      {
+        list: [
+          {
+            icon1: "mdi:server-plus",
+            title: t("console_index.managedServer"),
+            text: t("console_index.managedServerDesc"),
+            icon2: "mdi:chevron-right",
+            close: true
+          },
+          {
+            icon1: "mdi:certificate",
+            title: t("console_index.sslCertificate"),
+            text: t("console_index.sslCertificateDesc"),
+            icon2: "mdi:chevron-right",
+            close: true
+          },
+          {
+            icon1: "mdi:domain",
+            title: t("console_index.domainRegistration"),
+            text: t("console_index.domainRegistrationDesc"),
+            icon2: "mdi:chevron-right",
+            close: true
+          }
+        ]
+      },
+      {
+        list: [
+          {
+            icon1: "mdi:database-settings",
+            title: t("console_index.cloudDatabase"),
+            text: t("console_index.cloudDatabaseDesc"),
+            icon2: "mdi:chevron-right",
+            close: true
+          },
+          {
+            icon1: "mdi:shield-check",
+            title: t("console_index.trademarkService"),
+            text: t("console_index.trademarkServiceDesc"),
+            icon2: "mdi:chevron-right",
+            close: true
+          },
+          {
+            icon1: "mdi:chat-processing",
+            title: t("console_index.smsService"),
+            text: t("console_index.smsServiceDesc"),
+            icon2: "mdi:chevron-right",
+            close: true
+          }
+        ]
+      }
+    ]);
+    let newsData = ref([
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+      // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
+    ]);
+    return (_ctx, _push, _parent, _attrs) => {
+      const _component_Icon = __nuxt_component_1;
+      const _component_el_link = ElLink;
+      const _component_el_scrollbar = ElScrollbar;
+      const _component_el_empty = ElEmpty;
+      _push(`<div${ssrRenderAttrs(mergeProps({ class: "mainM grid grid-cols-1 2xl:grid-cols-[850.66px_1fr] gap-5" }, _attrs))} data-v-bd358d69><div class="mainM-l" data-v-bd358d69><div class="m1T" data-v-bd358d69>${ssrInterpolate(_ctx.$t("console_index.activatedProducts"))}</div><div class="itembox grid grid-cols-1 md:grid-cols-3" data-v-bd358d69><!--[-->`);
+      ssrRenderList(unref(cardData), (item, index) => {
+        _push(`<div class="item" data-v-bd358d69><!--[-->`);
+        ssrRenderList(item.list, (item1, index1) => {
+          _push(`<div class="${ssrRenderClass([item1.close ? "close" : "", "li"])}" data-v-bd358d69><div class="l1" data-v-bd358d69>`);
+          _push(ssrRenderComponent(_component_Icon, {
+            name: item1.icon1,
+            class: "text-[32px]"
+          }, null, _parent));
+          _push(`</div><div class="l2" data-v-bd358d69><div class="l2title" data-v-bd358d69>${ssrInterpolate(item1.title)}</div><div class="l2text" data-v-bd358d69>${ssrInterpolate(item1.text)}</div></div></div>`);
+        });
+        _push(`<!--]--></div>`);
+      });
+      _push(`<!--]--></div></div><div class="mainM-r" data-v-bd358d69><div class="m1T" data-v-bd358d69>${ssrInterpolate(_ctx.$t("console_index.newsNotices"))}</div>`);
+      _push(ssrRenderComponent(_component_el_link, { class: "position" }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`${ssrInterpolate(_ctx.$t("console_index.viewAll"))}`);
+          } else {
+            return [
+              createTextVNode(toDisplayString(_ctx.$t("console_index.viewAll")), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(ssrRenderComponent(_component_el_scrollbar, {
+        class: "ritembox",
+        height: "345px"
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            if (unref(newsData).length > 0) {
+              _push2(`<!--[-->`);
+              ssrRenderList(unref(newsData), (item, index) => {
+                _push2(`<div class="rli" data-v-bd358d69${_scopeId}></div>`);
+              });
+              _push2(`<!--]-->`);
+            } else {
+              _push2(ssrRenderComponent(_component_el_empty, {
+                class: "max-h-[180px]",
+                description: _ctx.$t("console_index.noData")
+              }, null, _parent2, _scopeId));
+            }
+          } else {
+            return [
+              unref(newsData).length > 0 ? (openBlock(true), createBlock(Fragment, { key: 0 }, renderList(unref(newsData), (item, index) => {
+                return openBlock(), createBlock("div", {
+                  class: "rli",
+                  key: index
+                });
+              }), 128)) : (openBlock(), createBlock(_component_el_empty, {
+                key: 1,
+                class: "max-h-[180px]",
+                description: _ctx.$t("console_index.noData")
+              }, null, 8, ["description"]))
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`</div></div>`);
+    };
+  }
+});
+const _sfc_setup = _sfc_main.setup;
+_sfc_main.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("pages/console/template/template1-modules/main/mainB.vue");
+  return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
+};
+const mainB = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-bd358d69"]]);
+
+export { mainB as default };
+//# sourceMappingURL=mainB-YvfGFMwG.mjs.map

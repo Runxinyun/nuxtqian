@@ -47,5 +47,4 @@ export { useDevice } from '../node_modules/.pnpm/@nuxtjs+device@3.2.4/node_modul
 export { useDayjs } from '../node_modules/.pnpm/dayjs-nuxt@2.1.11_magicast@0.3.5_rollup@4.24.0/node_modules/dayjs-nuxt/dist/runtime/composables/dayjs';
 export { useI18n } from '../node_modules/.pnpm/vue-i18n@10.0.5_vue@3.5.12_typescript@5.8.2_/node_modules/vue-i18n/dist/vue-i18n';
 export { useRouteBaseName, useLocalePath, useLocaleRoute, useSwitchLocalePath, useLocaleHead, useBrowserLocale, useCookieLocale, useSetI18nParams, defineI18nRoute, defineI18nLocale, defineI18nConfig } from '../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_c379d2069c2ae1bff06ca337733c4f5f/node_modules/@nuxtjs/i18n/dist/runtime/composables/index';
-export { useNuxtDevTools } from '../node_modules/.pnpm/@nuxt+devtools@1.6.0_rollup_92447ede7a0a160d7a524a96af07fb82/node_modules/@nuxt/devtools/dist/runtime/use-nuxt-devtools';
 export { definePageMeta } from '../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/pages/runtime/composables';

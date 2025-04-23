@@ -4,7 +4,7 @@ import type { FetchOptions } from 'ofetch';
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
-    return 'https://template.reckonkvm.com/member-api';
+    return '/member-api';
   } else {
     // 生产环境
     const headers = useRequestHeaders(['host']);
@@ -14,7 +14,7 @@ const getBaseURL = () => {
     console.log(host, '>>>>');
 
     // return `https://${host}/member-api`;
-    return `https://template.reckonkvm.com/member-api`;
+    return `/member-api`;
   }
 };
 

@@ -1,0 +1,1 @@
+import{u as n}from"./BTJ-uPJ5.js";import{e as o,o as r,f as t,r as s,g as a}from"./B6U6BcSg.js";const f=o({__name:"enterprise",setup(p){const{component:e}=n("enterprise");return(c,m)=>(r(),t(s(a(e))))}});export{f as default};

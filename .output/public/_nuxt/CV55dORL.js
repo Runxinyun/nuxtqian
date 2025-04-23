@@ -1,0 +1,1 @@
+import{u as o}from"./BTJ-uPJ5.js";import{e as n,o as a,f as t,r,g as s}from"./B6U6BcSg.js";const _=n({__name:"index",setup(c){const{component:e}=o("wxloginbackup");return(m,p)=>(a(),t(r(s(e))))}});export{_ as default};

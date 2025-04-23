@@ -123,7 +123,7 @@
         "./imports"
       ],
       "#app-manifest": [
-        "./manifest/meta/dev.json"
+        "./manifest/meta/ae986cbe-e426-4fc9-8dad-97a6d6a0ef0c.json"
       ],
       "#build": [
         "."
