@@ -1,0 +1,1 @@
+import{u as n}from"./EDu2nIuH.js";import{e as o,o as r,f as a,r as s,g as t}from"./Bi3aCV7E.js";const f=o({__name:"server-admin",setup(m){const{component:e}=n("server-admin");return(c,p)=>(r(),a(s(t(e))))}});export{f as default};

@@ -1,1 +1,0 @@
-import{u as o}from"./BTJ-uPJ5.js";import{e as n,o as a,f as s,r as t,g as r}from"./B6U6BcSg.js";const i=n({__name:"index",setup(c){const{component:e}=o("console");return(m,p)=>(a(),s(t(r(e))))}});export{i as default};

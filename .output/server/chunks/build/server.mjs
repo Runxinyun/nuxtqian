@@ -17557,7 +17557,7 @@ const getBaseURL = () => {
     console.log(headers, ">>>>");
     const host = headers.host;
     console.log(host, ">>>>");
-    return `/member-api`;
+    return `https://template.reckonkvm.com/member-api`;
   }
 };
 const useApiFetch = async (url, options = {}) => {
