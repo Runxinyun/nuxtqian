@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: nuxt-app
+    container_name: nuxt
     restart: unless-stopped
     expose:
       - '3000'
@@ -21,3 +21,5 @@ services:
     command: sh -c "rm -f /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'"
     depends_on:
       - nuxt
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
