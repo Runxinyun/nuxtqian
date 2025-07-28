@@ -41,7 +41,9 @@
       <div class="login-footer mt-6 text-center">
         <p class="text-sm text-gray-500">
           {{ $t('no_account') }}
-          <a href="#" class="register-link text-blue-600 hover:underline">{{ $t('register_now') }}</a>
+          <span @click="myPush('/regist')" class="register-link text-blue-600 hover:underline">{{
+            $t('register_now')
+          }}</span>
         </p>
       </div>
     </div>
@@ -53,6 +55,7 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 import LoginByPhone from './login-form-module/login-by-phone.vue';
+const { myPush } = useLocaleRouter();
 
 const activeTab = ref('account');
 

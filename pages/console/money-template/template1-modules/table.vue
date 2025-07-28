@@ -4,66 +4,52 @@
     <div class="rounded-xl p-2">
       <div class="flex items-center mb-4">
         <h2 class="text-xl md:text-2xl font-semibold text-gray-800 flex items-center">
-          <Icon name="mdi:magnify"
-            class="w-8 h-8 mr-3 text-indigo-500 drop-shadow-md" />
+          <Icon name="mdi:magnify" class="w-8 h-8 mr-3 text-indigo-500 drop-shadow-md" />
           <span class="relative"> {{ $t('payment.search_income_expense_details') }} </span>
         </h2>
       </div>
-      <el-input v-model="pageData.searchKey"
+      <el-input
+        v-model="pageData.searchKey"
         :placeholder="$t('payment.please_search')"
         class="!w-full md:!w-[40%]"
         clearable
-        @input="inputH">
+        @input="inputH"
+      >
         <template #prepend>
-          <Icon name="mdi:filter-outline"
-            class="w-5 h-5 text-indigo-500" />
+          <Icon name="mdi:filter-outline" class="w-5 h-5 text-indigo-500" />
         </template>
       </el-input>
     </div>
 
     <!-- 充值记录表格 -->
     <div class="bg-white rounded-xl py-2 md:px-3">
-      <el-table v-loading="pageData.loading"
+      <el-table
+        v-loading="pageData.loading"
         :data="pageData.data"
         stripe
         border
-        class="w-full rounded-lg !max-w-[88vw] md:!max-w-[80vw]">
-        <el-table-column prop="sm"
-          :label="$t('payment.transaction_id')"
-          min-width="150" />
-        <el-table-column prop="revenue"
-          :label="`${$t('payment.income')}(+)`"
-          min-width="120">
-          <template #default="{ row }">
-            <span class="flex items-center">
-              <Icon name="mdi:cash"
-                class="w-5 h-5 mr-2 text-green-500" />
-              {{ row.revenue }} ￥
-            </span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="expenditures"
-          :label="`${$t('payment.expense')}(-)`"
-          min-width="120">
-          <template #default="{ row }">
-            <span class="flex items-center"> {{ row.expenditures }}￥ </span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="time"
-          :label="$t('payment.transaction_date')"
-          min-width="160" />
-        <el-table-column prop="use"
-          :label="$t('payment.source_usage')"
-          min-width="120" />
+        class="w-full rounded-lg !max-w-[88vw] md:!max-w-[80vw]"
+      >
+        <el-table-column prop="id" :label="$t('ID')" />
+        <el-table-column prop="orderNo" :label="$t('订单号')" />
+        <el-table-column prop="tradeNo" :label="$t('交易流水号')" />
+        <el-table-column prop="payAmount" :label="$t('交易金额')" />
+        <el-table-column prop="createTime" :label="$t('创建时间')" />
+        <el-table-column prop="payTime" :label="$t('支付时间')" />
+        <el-table-column prop="payType" :label="$t('支付方式')" />
+        <el-table-column prop="businessType" :label="$t('业务类型')" />
+        <el-table-column prop="remark" :label="$t('备注')" />
       </el-table>
       <el-divider class="!my-4" />
-      <el-pagination v-model:current-page="pageData.currentPage"
+      <el-pagination
+        v-model:current-page="pageData.currentPage"
         v-model:page-size="pageData.pageSize"
         :page-sizes="[12, 24, 36, 48]"
         layout="total, sizes, prev, pager, next"
         :total="pageData.total"
         @size-change="handleSizeChange"
-        @current-change="handleCurrentChange" />
+        @current-change="handleCurrentChange"
+      />
     </div>
   </div>
 </template>
@@ -99,32 +85,38 @@ const initRechargeRecords = async () => {
       const num = Number(value);
       return isNaN(num) ? '0.00' : num.toFixed(2);
     };
-    //     item.tradeNo || '暂无数据'
-    // formatNumber(item.payAmount)
-    // formatNumber(0)
-    // '缺少余额'
-    // useDateFormat(item.payTime, 'YYYY-MM-DD HH:mm:ss')
-    // item.businessType || '暂无数据'
+
     pageData.data = res.data.records.map((item: any) => {
-      if (item.businessType === '用户充值') {
-        return {
-          sm: item.tradeNo || '暂无数据',
-          revenue: formatNumber(item.payAmount), // 收入，保留两位小数
-          expenditures: formatNumber(0), // 支出为 0
-          balance: '缺少余额', // 假值可另行处理
-          time: useDateFormat(item.payTime, 'YYYY-MM-DD HH:mm:ss'),
-          use: item.businessType || '暂无数据',
-        };
-      } else {
-        return {
-          sm: item.tradeNo || '暂无数据',
-          revenue: formatNumber(0), // 收入为 0
-          expenditures: formatNumber(item.payAmount), // 支出，保留两位小数
-          balance: '缺少余额', // 假值可另行处理
-          time: useDateFormat(item.payTime, 'YYYY-MM-DD HH:mm:ss').value,
-          use: item.businessType || '暂无数据',
-        };
-      }
+      return {
+        id: item.id,
+        orderNo: item.orderNo,
+        tradeNo: item.tradeNo,
+        payAmount: formatNumber(item.payAmount),
+        createTime: useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss').value,
+        payTime: useDateFormat(item.payTime, 'YYYY-MM-DD HH:mm:ss').value,
+        payType: (() => {
+          switch (item.payType) {
+            case 1:
+              return '微信';
+            case 2:
+              return '支付宝';
+            case 3:
+              return '积分';
+            case 4:
+              return '余额';
+            case 5:
+              return '其他';
+            case 6:
+              return '管理员增加余额';
+            case 7:
+              return '管理员扣减余额';
+            default:
+              return '未知';
+          }
+        })(), // 注意这里是立即执行函数
+        businessType: item.businessType,
+        remark: item.remark,
+      };
     });
   }
 };

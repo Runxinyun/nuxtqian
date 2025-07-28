@@ -1,5 +1,5 @@
 <template>
-  <div class="dialog1 flex-col">
+  <div class="dialog1 flex-col w-[300px] md:w-[600px]">
     <el-card shadow="never" v-if="!ready">
       <el-skeleton :rows="5" animated />
     </el-card>
@@ -484,7 +484,6 @@ defineExpose({
 }
 
 .dialog1 {
-  width: 600px;
   padding: 10px 15px;
   gap: 25px 0;
   .box1 {

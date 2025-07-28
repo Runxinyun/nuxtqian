@@ -109,6 +109,70 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
     template1: defineAsyncComponent(() => import('@/pages/console/service-template/template1.vue')),
     template2: defineAsyncComponent(() => import('@/pages/console/service-template/template2.vue')),
   },
+  announcements: {
+    template1: defineAsyncComponent(() => import('@/pages/services/announcements-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/services/announcements-template/template2.vue')),
+  },
+  intro: {
+    template1: defineAsyncComponent(() => import('@/pages/about/intro-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/about/intro-template/template2.vue')),
+  },
+  contact: {
+    template1: defineAsyncComponent(() => import('@/pages/about/contact-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/about/contact-template/template2.vue')),
+  },
+  links: {
+    template1: defineAsyncComponent(() => import('@/pages/about/links-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/about/links-template/template2.vue')),
+  },
+  web: {
+    template1: defineAsyncComponent(() => import('@/pages/solutions/web-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/solutions/web-template/template2.vue')),
+  },
+  finance: {
+    template1: defineAsyncComponent(() => import('@/pages/solutions/finance-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/solutions/finance-template/template2.vue')),
+  },
+  ecommerce: {
+    template1: defineAsyncComponent(() => import('@/pages/solutions/ecommerce-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/solutions/ecommerce-template/template2.vue')),
+  },
+  mobile: {
+    template1: defineAsyncComponent(() => import('@/pages/solutions/mobile-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/solutions/mobile-template/template2.vue')),
+  },
+  gaming: {
+    template1: defineAsyncComponent(() => import('@/pages/solutions/gaming-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/solutions/gaming-template/template2.vue')),
+  },
+  newsDetail: {
+    template1: defineAsyncComponent(() => import('@/pages/newsDetail/template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/newsDetail/template/template2.vue')),
+  },
+  dedicatedCloudServer: {
+    template1: defineAsyncComponent(() => import('@/pages/products/dedicatedCloudServer/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/products/dedicatedCloudServer/template2.vue')),
+  },
+  'dedicatedCloudServer-buy': {
+    template1: defineAsyncComponent(() => import('@/pages/products/dedicatedCloudServer-buy-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/products/dedicatedCloudServer-buy-template/template2.vue')),
+  },
+  transferPlus: {
+    template1: defineAsyncComponent(() => import('@/pages/console/supportService-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/supportService-template/template2.vue')),
+  },
+  cps: {
+    template1: defineAsyncComponent(() => import('@/pages/partnerships/cps-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/partnerships/cps-template/template2.vue')),
+  },
+  agent: {
+    template1: defineAsyncComponent(() => import('@/pages/partnerships/agent-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/partnerships/agent-template/template2.vue')),
+  },
+  support: {
+    template1: defineAsyncComponent(() => import('@/pages/services/support-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/services/support-template/template2.vue')),
+  },
 };
 
 export function useDynamicPageComponent(pageType: Pages) {

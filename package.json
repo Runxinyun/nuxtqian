@@ -11,6 +11,8 @@
     "fix-memory-limit": "cross-env LIMIT=8048 increase-memory-limit"
   },
   "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.3",
+    "@codemirror/theme-one-dark": "^6.1.2",
     "@iconify/utils": "^2.3.0",
     "@intlify/message-compiler": "^11.1.2",
     "@nuxt/icon": "^1.10.3",
@@ -18,17 +20,20 @@
     "@nuxtjs/i18n": "^9.2.1",
     "@vueuse/core": "^13.0.0",
     "@vueuse/nuxt": "^12.7.0",
+    "adm-zip": "^0.5.16",
     "dayjs": "^1.11.13",
     "dayjs-nuxt": "2.1.11",
     "echarts": "^5.4.3",
     "echarts-liquidfill": "^3.1.0",
     "element-plus": "^2.9.7",
+    "fs-extra": "^11.3.0",
     "nuxt": "^3.13.2",
     "pinia": "^2.2.4",
     "sm-crypto": "^0.3.13",
     "swiper": "^11.2.6",
     "ua-parser-js": "^2.0.3",
     "vue": "latest",
+    "vue-codemirror": "^6.1.1",
     "vue-router": "latest",
     "vue3-count-to": "^1.1.2",
     "vue3-next-qrcode": "^3.1.0"
@@ -36,6 +41,7 @@
   "devDependencies": {
     "@element-plus/nuxt": "^1.0.10",
     "@nuxtjs/tailwindcss": "^6.13.1",
-    "sass-embedded": "^1.85.1"
+    "sass-embedded": "^1.85.1",
+    "terser": "^5.43.1"
   }
 }

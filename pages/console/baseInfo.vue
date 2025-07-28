@@ -12,6 +12,19 @@ definePageMeta({
   // nav-active
   active: '/console/baseInfo',
 });
+useHead({
+  title: `控制台-资本资料`,
+  meta: [
+    {
+      name: 'description',
+      content: useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'),
+    },
+    {
+      name: 'keywords',
+      content: useSysBaseConfig('RUNXIN_SYS_KEYWORDS'),
+    },
+  ],
+});
 </script>
 
 <style lang="scss" scoped></style>

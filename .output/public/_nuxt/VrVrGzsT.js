@@ -1,0 +1,1 @@
+import{u as o}from"./lDN-ct2m.js";import{d as n,o as a,c as t,r as c,b as r}from"./rOTTrr17.js";const _=n({__name:"index",setup(s){const{component:e}=o("wxloginbackup");return(m,p)=>(a(),t(c(r(e))))}});export{_ as default};

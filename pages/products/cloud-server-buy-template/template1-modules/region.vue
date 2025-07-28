@@ -1,20 +1,31 @@
 <template>
-  <section class="region-select p-6 bg-white rounded-xl shadow-sm">
+  <el-skeleton
+    :rows="5"
+    class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6"
+    loading
+    v-if="isPending"
+    animated
+  />
+
+  <section class="region-select p-6 bg-white rounded-xl shadow-sm" v-else>
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择区域</h2>
     <!-- {{ serverBuy.collectConfig }} -->
+
     <!-- 地域选择 -->
     <div class="select-group mb-6">
       <div class="select-options flex flex-col md:flex-row gap-4">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">地域：</div>
         <div class="option-items grid grid-cols-2 md:grid-cols-6 gap-3 w-full">
-          <div v-for="(region, index) in regions"
+          <div
+            v-for="(region, index) in regions"
             :key="index"
             @click="setActive(index, regions, 'region')"
             :class="[
               region.active ? 'isactive' : '',
               'select-item flex-1  p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
-            ]">
+            ]"
+          >
             <div class="item-content flex items-center gap-3">
               <div class="item-main flex items-center gap-3 flex-1">
                 <!-- <div class="item-icon text-2xl w-9 h-9 flex items-center justify-center bg-white rounded-lg">
@@ -24,10 +35,9 @@
                 </div> -->
                 <div class="item-info flex flex-col gap-1">
                   <span class="item-name text-sm font-medium text-[#1e293b]">{{ region.name }}</span>
-                  <span v-if="region.tag"
-                    class="item-tag px-2 py-1 text-xs text-white bg-[#0066ff] rounded">{{
-                      region.tag
-                    }}</span>
+                  <span v-if="region.tag" class="item-tag px-2 py-1 text-xs text-white bg-[#0066ff] rounded">{{
+                    region.tag
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -37,19 +47,20 @@
     </div>
 
     <!-- 可用区选择 -->
-    <div class="select-group mb-6"
-      v-if="zones.length !== 0">
+    <div class="select-group mb-6" v-if="zones.length !== 0">
       <div class="select-options flex flex-col md:flex-row gap-4">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">可用区：</div>
         <div class="grid grid-cols-2 md:grid-cols-6 gap-3 w-full">
-          <div v-for="(zone, index) in zones"
+          <div
+            v-for="(zone, index) in zones"
             :key="index"
             @click="setActive(index, zones, 'zone')"
             :class="[
               zone.active ? 'isactive' : '',
               'select-item flex-1  p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
-            ]">
+            ]"
+          >
             <div class="item-content">
               <div class="item-main">
                 <div class="item-info flex flex-col gap-1">
@@ -64,19 +75,20 @@
     </div>
 
     <!-- 线路选择 -->
-    <div class="select-group mb-6"
-      v-if="lines.length !== 0">
+    <div class="select-group mb-6" v-if="lines.length !== 0">
       <div class="select-options flex flex-col md:flex-row gap-4">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">线路：</div>
         <div class="grid grid-cols-2 md:grid-cols-6 gap-3 w-full">
-          <div v-for="(line, index) in lines"
+          <div
+            v-for="(line, index) in lines"
             :key="index"
             @click="setActive(index, lines, 'line')"
             :class="[
               line.active ? 'isactive' : '',
               'select-item flex-1  p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
-            ]">
+            ]"
+          >
             <div class="item-content">
               <div class="item-main">
                 <div class="item-info flex flex-col gap-1">
@@ -97,7 +109,11 @@ import { ref } from 'vue';
 import { useDateFormat, useNow } from '@vueuse/core';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 const serverBuy = serverBuyStore();
+import { useTimeoutFn } from '@vueuse/core';
 
+const { isPending, start, stop } = useTimeoutFn(() => {
+  /* ... */
+}, 3000);
 // 区域选择数据
 const regions: any = ref([]);
 const zones: any = ref([]);
@@ -118,6 +134,13 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
         serverBuy.userServerConf.region = item.name;
       }
     });
+    // 线路清空
+    lines.value = [];
+    serverBuy.collectConfig.harddisks = 0;
+    serverBuy.collectConfig.bandwidth = 0;
+    serverBuy.priceData = null;
+
+    serverBuy.lineDetail = null;
   } else if (type === 'zone') {
     // 点击可用区
     await getLine(zones.value[selectedIndex].id);
@@ -128,6 +151,9 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
         serverBuy.userServerConf.available = item.name;
       }
     });
+    serverBuy.collectConfig.harddisks = 0;
+    serverBuy.collectConfig.bandwidth = 0;
+    serverBuy.priceData = null;
   } else if (type === 'line') {
     // 点击线路
     await getLineDetail(lines.value[selectedIndex].id);

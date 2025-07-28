@@ -83,6 +83,11 @@ export const NAV_DATA = [
           },
         ],
       },
+      {
+        icon: 'mdi:transfer', // 工单管理 - 工单确认图标
+        t0: 'transferPlus',
+        path: '/console/transferPlus',
+      },
     ],
   },
 ];

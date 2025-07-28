@@ -60,9 +60,6 @@
         @click="handleLogin"
       >
         <span class="!btn-text">{{ $t('login') }}</span>
-        <div class="!btn-arrow !transition-transform !duration-300 !group-hover:transform !group-hover:translate-x-1">
-          →
-        </div>
       </el-button>
     </el-form>
   </div>
@@ -98,14 +95,18 @@ const phoneRules = {
 };
 
 const handleSendCode = async () => {
-  const rs = await sendCode(phoneForm.value.phone, async () => {
+  const rs: any = await sendCode(phoneForm.value.phone, async () => {
     return new Promise((resolve) => {
       phoneFormRef.value?.validateField('phone', (valid: boolean) => {
         resolve(valid);
       });
     });
   });
+
+  console.log(rs, '验证码发送结果');
+
   if (rs) {
+    // ✅ 判断是否有 validCodeReqNo 并保存，否则回退使用 data 字段
     phoneForm.value.validCodeReqNo = rs.data;
   }
 };

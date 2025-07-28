@@ -1,0 +1,1 @@
+import{u as n}from"./lDN-ct2m.js";import{d as s,a,u as e,o as t,c,r,b as m}from"./rOTTrr17.js";const d=s({__name:"cloud-console",setup(_){a({title:"控制台-云服务器",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]});const{component:o}=n("cloudConsole");return(p,u)=>(t(),c(r(m(o))))}});export{d as default};

@@ -1,1 +1,0 @@
-import{u as o}from"./CDxKBxaa.js";import{e as n,o as r,f as a,r as t,g as s}from"./wRHgNPQD.js";const f=n({__name:"orderDetail",setup(c){const{component:e}=o("orderDetail");return(m,p)=>(r(),a(t(s(e))))}});export{f as default};

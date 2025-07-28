@@ -92,7 +92,6 @@ const MyrenewalApiH = async (v = 1) => {
     body: {
       orderNo: route.query.orderNo,
       months: formData.optionV1,
-      payType: '2',
       serverId: route.query.id,
     },
   });
@@ -101,10 +100,8 @@ const MyrenewalApiH = async (v = 1) => {
     // orderData.orderNo = res.data.orderNo
     // console.log(orderData.orderNo, 'HHH')
     // 调用自定义 Hook
-    const { newDate } = useAddMonthsToDate(
-      useDateFormat(server.serverDetail?.endTime, 'YYYY-MM-DD HH:mm:ss'),
-      Number(formData.optionV1)
-    );
+    console.log(server.serverDetail?.endTime, Number(formData.optionV1), 'OOOOOOOO');
+    const { newDate } = useAddMonthsToDate(server.serverDetail?.endTime, Number(formData.optionV1));
     formData.orderExpiresTime = useDateFormat(newDate.value, 'YYYY-MM-DD HH:mm:ss');
     formData.orderOriginalPrice = res.data.orderOriginalPrice || 0;
     formData.renewPrice = res.data.orderPayPrice || 0;

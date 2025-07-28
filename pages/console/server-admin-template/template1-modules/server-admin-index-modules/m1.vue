@@ -4,9 +4,7 @@
     <!-- 头部：状态 -->
     <div class="mb-6">
       <div class="flex items-center space-x-4">
-        <Icon :name="serverStatusData?.icon"
-          class="text-4xl"
-          :class="serverStatusData?.color" />
+        <Icon :name="serverStatusData?.icon" class="text-4xl" :class="serverStatusData?.color" />
         <div>
           <span class="text-lg font-medium text-gray-600">
             {{ $t('server_main.status') }}:
@@ -19,7 +17,8 @@
     <!-- 操作按钮 -->
     <div class="mb-6">
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-        <el-button v-for="(action, index) in buttonStatuses"
+        <el-button
+          v-for="(action, index) in buttonStatuses"
           :key="index"
           :type="action.type"
           size="small"
@@ -31,9 +30,9 @@
             'manage-btn': ['重设密码', 'VNC连接', '重装系统', '同步'].includes(action.label),
             'billing-btn': ['续费', '升级'].includes(action.label),
           }"
-          @click="server.btnClick(action.label, route.query.id, appContext)">
-          <Icon :name="action.icon"
-            class="mr-1 text-[22px] transition-transform duration-300" />
+          @click="server.btnClick(action.label, route.query.id, appContext)"
+        >
+          <Icon :name="action.icon" class="mr-1 text-[22px] transition-transform duration-300" />
           <span class="font-medium text-[15px]">{{ action.label }}</span>
         </el-button>
       </div>
@@ -45,15 +44,12 @@
       <!-- 基本信息 -->
       <div class="info-section">
         <h2 class="section-title">
-          <Icon name="mdi:information-outline"
-            class="mr-2" />
+          <Icon name="mdi:information-outline" class="mr-2" />
           {{ $t('server_main.basic_info') }}
         </h2>
         <ul class="space-y-2">
-          <li v-for="(item, index) in basicInfo"
-            :key="index">
-            <Icon :name="item.icon"
-              class="mr-2 text-blue-500" />
+          <li v-for="(item, index) in basicInfo" :key="index">
+            <Icon :name="item.icon" class="mr-2 text-blue-500" />
             {{ item.label }}: {{ item.value }}
           </li>
         </ul>
@@ -62,33 +58,32 @@
       <!-- 配置信息 -->
       <div class="info-section">
         <h2 class="section-title">
-          <Icon name="mdi:cog"
-            class="mr-2" />
+          <Icon name="mdi:cog" class="mr-2" />
           {{ $t('server_main.config_info') }}
         </h2>
         <ul class="space-y-2">
-          <li v-for="(item, index) in configInfo"
-            :key="index"
-            class="flex items-center">
-            <Icon :name="item.icon"
-              class="mr-2 text-green-500" />
+          <li v-for="(item, index) in configInfo" :key="index" class="flex items-center">
+            <Icon :name="item.icon" class="mr-2 text-green-500" />
             <span>{{ item.label }}: {{ item.value }}</span>
             <!-- 为远程地址和远程密码添加复制按钮 -->
-            <button v-if="item.label === '远程地址' || item.label === '远程密码'"
+            <button
+              v-if="item.label === '远程地址' || item.label === '远程密码'"
               @click="copyToClipboard(item.value)"
               class="ml-2 p-1 text-green-500 hover:text-green-700 focus:outline-none"
-              title="复制">
-              <Icon name="mdi:content-copy"
-                class="w-4 h-4" />
+              title="复制"
+            >
+              <Icon name="mdi:content-copy" class="w-4 h-4" />
             </button>
             <!-- 为是否同步物理机器时间添加开关 -->
-            <el-switch v-if="item.label === '是否同步物理机器时间'"
+            <el-switch
+              v-if="item.label === '是否同步物理机器时间'"
               v-model="item.value"
               active-value="是"
               inactive-value="否"
               active-color="#13ce66"
               inactive-color="#ff4949"
-              class="ml-2" />
+              class="ml-2"
+            />
           </li>
         </ul>
       </div>
@@ -96,15 +91,12 @@
       <!-- 其他信息 -->
       <div class="info-section">
         <h2 class="section-title">
-          <Icon name="mdi:file-document-outline"
-            class="mr-2" />
+          <Icon name="mdi:file-document-outline" class="mr-2" />
           {{ $t('server_main.other_info') }}
         </h2>
         <ul class="space-y-2">
-          <li v-for="(item, index) in otherInfo"
-            :key="index">
-            <Icon :name="item.icon"
-              class="mr-2 text-purple-500" />
+          <li v-for="(item, index) in otherInfo" :key="index">
+            <Icon :name="item.icon" class="mr-2 text-purple-500" />
             {{ item.label }}: {{ item.value }}
           </li>
         </ul>
@@ -118,7 +110,7 @@ import { ref, computed, getCurrentInstance } from 'vue';
 import { useClipboard } from '@vueuse/core';
 import { serverStore } from '@/store/modules/server/index';
 import { useDateFormat } from '@vueuse/core';
-const { t } = useI18n()
+const { t } = useI18n();
 
 const { appContext } = getCurrentInstance()!;
 
@@ -205,6 +197,7 @@ const actions: any = ref([
   { label: '同步', icon: 'mdi:sync', type: 'primary' },
   { label: '续费', icon: 'mdi:currency-usd', type: 'success' },
   { label: '升级', icon: 'mdi:arrow-up-bold', type: 'primary' },
+  { label: 'Plus过户', icon: 'mdi-transfer', type: 'primary' },
 ]);
 
 // 状态规则映射表
@@ -216,7 +209,7 @@ const stateRules: any = {
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     升级中: ['同步'],
     锁定: ['同步'],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级'],
+    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
   },
 
   过期: {
@@ -254,10 +247,18 @@ const buttonStatuses: any = computed(() => {
 const basicInfo = computed(() => {
   if (server.serverDetail) {
     return [
-      { label: t('server_main.hostname'), value: server.serverDetail?.hostName || '暂无数据', icon: 'mdi:desktop-classic' },
+      {
+        label: t('server_main.hostname'),
+        value: server.serverDetail?.hostName || '暂无数据',
+        icon: 'mdi:desktop-classic',
+      },
       { label: t('server_main.region'), value: server.serverDetail?.areaName || '暂无数据', icon: 'mdi:map-marker' },
       { label: t('server_main.network_line'), value: server.serverDetail?.lineName || '暂无数据', icon: 'mdi:network' },
-      { label: t('server_main.operating_system'), value: server.serverDetail?.osName || '暂无数据', icon: 'mdi:windows' },
+      {
+        label: t('server_main.operating_system'),
+        value: server.serverDetail?.osName || '暂无数据',
+        icon: 'mdi:windows',
+      },
       {
         label: t('server_main.host_status'),
         value: (() => {
@@ -307,7 +308,11 @@ const basicInfo = computed(() => {
           }
         })(),
       },
-      { label: t('server_main.system_password'), value: server.serverDetail?.osPassword || '暂无数据', icon: 'mdi:lock' },
+      {
+        label: t('server_main.system_password'),
+        value: server.serverDetail?.osPassword || '暂无数据',
+        icon: 'mdi:lock',
+      },
     ];
   }
   return [];
@@ -343,11 +348,25 @@ const configInfo = computed(() => {
         icon: 'mdi:shield',
       },
       ...(route.query.shareIp === '1'
-        ? [{ label: t('server_main.remote_address'), value: server.serverDetail?.masterIp || '暂无数据', icon: 'mdi:ip' }]
+        ? [
+            {
+              label: t('server_main.remote_address'),
+              value: server.serverDetail?.masterIp || '暂无数据',
+              icon: 'mdi:ip',
+            },
+          ]
         : [{ label: '远程地址', value: server.serverDetail?.publicIp || '暂无数据', icon: 'mdi:ip' }]),
       { label: t('server_main.remote_port'), value: server.serverDetail?.port || '暂无数据', icon: 'mdi:door' },
-      { label: t('server_main.remote_username'), value: server.serverDetail?.osUserName || '暂无数据', icon: 'mdi:account' },
-      { label: t('server_main.remote_password'), value: server.serverDetail?.osPassword || '暂无数据', icon: 'mdi:key' },
+      {
+        label: t('server_main.remote_username'),
+        value: server.serverDetail?.osUserName || '暂无数据',
+        icon: 'mdi:account',
+      },
+      {
+        label: t('server_main.remote_password'),
+        value: server.serverDetail?.osPassword || '暂无数据',
+        icon: 'mdi:key',
+      },
       {
         label: t('server_main.sync_physical_machine_time'),
         value: server.serverDetail?.syncTimeFlag === 1 ? '是' : '否',
@@ -376,7 +395,11 @@ const otherInfo = computed(() => {
           : '暂无数据',
         icon: 'mdi:calendar-end',
       },
-      { label: t('server_main.member_id'), value: server.serverDetail?.memberNo || '暂无数据', icon: 'mdi:account-box' },
+      {
+        label: t('server_main.member_id'),
+        value: server.serverDetail?.memberNo || '暂无数据',
+        icon: 'mdi:account-box',
+      },
       {
         label: t('server_main.renewal_price'),
         value: server.serverDetail?.renewPrice ? `${server.serverDetail?.renewPrice.toFixed(2)}元` : '暂无数据',

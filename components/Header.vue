@@ -74,6 +74,7 @@
           <span>{{ $t('login') }}</span>
         </button>
         <button
+          @click="myPush('/regist')"
           v-if="useCookie('token').value === ''"
           class="bg-white hover:bg-gray-100 text-gray-700 font-medium text-sm py-2 px-4 rounded border border-gray-300 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2"
         >

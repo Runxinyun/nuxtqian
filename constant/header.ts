@@ -53,6 +53,7 @@ export const menuData = [
     path: '/',
     description: 'home_description', // 翻译键
   },
+
   {
     name: 'products', // 翻译键
     path: '/products',
@@ -61,6 +62,11 @@ export const menuData = [
       {
         name: 'cloud_server',
         path: '/products/cloud-server',
+        description: 'cloud_server_description', // 翻译键
+      },
+      {
+        name: 'dedicatedCloudServer',
+        path: '/products/dedicatedCloudServer',
         description: 'cloud_server_description', // 翻译键
       },
     ],
@@ -136,7 +142,7 @@ export const menuData = [
       },
       {
         name: 'agents',
-        path: '/services/agents',
+        path: '/partnerships/agent',
         description: 'agents_description', // 翻译键
       },
     ],

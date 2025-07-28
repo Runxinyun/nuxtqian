@@ -18,7 +18,9 @@
         </div>
       </div>
       <div class="m1B">
-        <el-button class="m1btn" type="primary">{{ $t('console_index.recharge') }}</el-button>
+        <el-button @click="myPush('/console/payment')" class="m1btn" type="primary">{{
+          $t('console_index.recharge')
+        }}</el-button>
 
         <el-link class="link" type="primary">{{ $t('console_index.invoiceRequest') }}</el-link>
         <el-link class="link" type="primary">{{ $t('console_index.contractRequest') }}</el-link>
@@ -42,7 +44,7 @@ import { ref, onMounted } from 'vue';
 import * as echarts from 'echarts';
 import 'echarts-liquidfill/src/liquidFill.js'; // 在需要水滴图的页面js引入
 import { CountTo } from 'vue3-count-to';
-
+const { myPush } = useLocaleRouter();
 // 用户余额
 let balance = ref(0);
 onMounted(async () => {

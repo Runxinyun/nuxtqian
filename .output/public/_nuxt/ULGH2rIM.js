@@ -1,1 +1,0 @@
-import{u as n}from"./CDxKBxaa.js";import{e as o,o as t,f as s,r as a,g as r}from"./wRHgNPQD.js";const _=o({__name:"safesetting",setup(c){const{component:e}=n("safesetting");return(m,p)=>(t(),s(a(r(e))))}});export{_ as default};

@@ -115,16 +115,13 @@ getPortPageH();
 const handleAddPort = () => {
   window.$messagebox({
     title: t('m9.confirm_add_port_mapping'),
-    confirmButtonText: t('m9.tip_1'),
+    confirmButtonText: t('m9.confirm_1'),
     cancelButtonText: t('m9.confirm_1'),
 
     message: h(AddPort),
 
     beforeClose: async (action, instance: any, done) => {
       if (action === 'confirm') {
-        instance.confirmButtonLoading = true;
-        instance.confirmButtonText = 'Loading...';
-
         // 模拟异步
         const rs = await new Promise((resolve, reject) => {
           instance.message.component.exposed.formRef.value.validate((valid: any, fields: any) => {
@@ -136,7 +133,10 @@ const handleAddPort = () => {
             }
           });
         });
+        console.log(rs);
         if (rs) {
+          instance.confirmButtonLoading = true;
+          instance.confirmButtonText = 'Loading...';
           console.log(instance.message.component.exposed);
           const { data: res } = await useApiFetch('/member/cloud/port/add', {
             method: 'post',
@@ -152,7 +152,7 @@ const handleAddPort = () => {
           });
           console.log(res, 'KKKK');
           if (res.code === 200) {
-            window.$message?.success(t('m9.check_form_validity'));
+            window.$message?.success(t('m9.add_success'));
             instance.confirmButtonText = t('m9.add_success');
             instance.confirmButtonLoading = false;
             done();
@@ -176,8 +176,8 @@ const handleAddPort = () => {
 
 const handleDelete = (row: any) => {
   window.$messagebox.confirm(t('m9.confirm_4'), t('m9.confirm_delete_port'), {
-    confirmButtonText: t('m9.tip_2'),
-    cancelButtonText: t('m9.confirm_5'),
+    confirmButtonText: t('m9.confirm_5'),
+    cancelButtonText: t('m9.cancel_2'),
     type: 'warning',
     beforeClose: async (action, instance: any, done) => {
       if (action === 'confirm') {
@@ -186,9 +186,11 @@ const handleDelete = (row: any) => {
 
         const { data: res } = await useApiFetch('/member/cloud/port/delete', {
           method: 'post',
-          body: {
-            id: row.id,
-          },
+          body: [
+            {
+              id: row.id,
+            },
+          ],
         });
 
         if (res.code === 200) {

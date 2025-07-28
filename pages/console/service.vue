@@ -11,6 +11,19 @@ definePageMeta({
   // nav-active
   active: '/console/service',
 });
+useHead({
+  title: `控制台-工单列表`,
+  meta: [
+    {
+      name: 'description',
+      content: useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'),
+    },
+    {
+      name: 'keywords',
+      content: useSysBaseConfig('RUNXIN_SYS_KEYWORDS'),
+    },
+  ],
+});
 </script>
 
 <style lang="scss" scoped></style>

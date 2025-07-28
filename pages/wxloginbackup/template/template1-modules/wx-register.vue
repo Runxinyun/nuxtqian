@@ -88,7 +88,6 @@
         @click="handleLogin"
       >
         <span class="!btn-text">{{ $t('register_button') }}</span>
-        <div class="!btn-arrow !transition-transform !duration-300 group-hover:!translate-x-1">→</div>
       </el-button>
     </el-form>
   </div>
@@ -129,11 +128,10 @@ const formRules = {
     { len: 6, message: t('code_length_validation'), trigger: 'blur' },
   ],
   password: [
-    { required: true, message: t('password_placeholder'), trigger: 'blur' },
-    { min: 6, max: 20, message: t('password_length_validation'), trigger: 'blur' },
     {
-      pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{6,20}$/,
-      message: t('password_format_validation'),
+      required: true,
+      pattern: /^(?=.*[a-z])(?=.*[A-Z]).{8,}$/,
+      message: t('password_rule_message'),
       trigger: 'blur',
     },
   ],
@@ -170,6 +168,7 @@ const handleLogin = () => {
     if (valid) {
       formData.value.loading = true;
       console.log('提交登录数据：', formData.value);
+      const wxUser = useState('wxUser');
       const { data: res } = await useApiFetch('/member/auth/c/register', {
         method: 'POST',
         body: {
@@ -179,7 +178,7 @@ const handleLogin = () => {
           validCodeReqNo: formData.value.validCodeReqNo,
           password: formData.value.password,
           passwordConfirm: formData.value.confirmPassword,
-          ...(login.wxUser ? { authUser: login.wxUser } : {}),
+          ...(wxUser.value ? { authUser: wxUser.value } : {}),
         },
       });
       if (res.code === 200) {

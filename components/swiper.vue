@@ -154,3 +154,8 @@ const setActive = (index) => {
   opacity: 1;
 }
 </style>
+<style>
+.carousel__container {
+  width: 100% !important;
+}
+</style>

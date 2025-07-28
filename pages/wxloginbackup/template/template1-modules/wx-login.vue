@@ -47,9 +47,6 @@
         @click="handleLogin"
       >
         <span class="!btn-text">{{ $t('login') }}</span>
-        <div class="!btn-arrow !transition-transform !duration-300 !group-hover:transform !group-hover:translate-x-1">
-          →
-        </div>
       </el-button>
     </el-form>
   </div>

@@ -9,7 +9,7 @@ export function useGeneratePassword() {
     const allCharacters = lowerCase + upperCase + numbers;
 
     // 随机生成密码长度（12到30位）
-    const passwordLength = Math.floor(Math.random() * (30 - 12 + 1)) + 12;
+    const passwordLength = 12;
 
     let password = '';
 

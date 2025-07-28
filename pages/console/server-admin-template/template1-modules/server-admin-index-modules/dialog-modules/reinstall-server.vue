@@ -105,7 +105,7 @@ onMounted(async () => {
 const changeH = async (value: any) => {
   ruleForm.optionObj.optionV2 = null;
   const { data: res } = await useApiFetch('/member/os/version/page', {
-    params: { current: 1, size: 999999, osClassId: value },
+    params: { current: 1, size: 999999, osClassId: value, availableId: route.query.availableId },
   });
 
   if (res.code === 200) {
@@ -123,7 +123,7 @@ const changeH = async (value: any) => {
 const validator1 = (rule: any, value: any, callback: any) => {
   if (value) {
     // 更新长度校验为 12-30 位
-    const lengthValid = value.length >= 12 && value.length <= 30;
+    const lengthValid = value.length >= 8 && value.length <= 30;
 
     // 检查是否包含大小写字母和数字
     const hasLowercase = /[a-z]/.test(value);
@@ -134,7 +134,7 @@ const validator1 = (rule: any, value: any, callback: any) => {
     const isValid = lengthValid && hasLowercase && hasUppercase && hasDigit;
 
     if (!isValid) {
-      callback(new Error('密码必须为12-30位，且包含大小写字母和数字'));
+      callback(new Error('密码必须为8-30位，且包含大小写字母和数字'));
     } else {
       callback();
     }

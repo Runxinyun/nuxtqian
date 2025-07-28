@@ -88,7 +88,6 @@
         @click="handleLogin"
       >
         <span class="!btn-text">{{ $t('register_button') }}</span>
-        <div class="!btn-arrow !transition-transform !duration-300 group-hover:!translate-x-1">→</div>
       </el-button>
     </el-form>
   </div>
@@ -127,11 +126,10 @@ const formRules = {
     { len: 6, message: t('code_length_validation'), trigger: 'blur' },
   ],
   password: [
-    { required: true, message: t('password_placeholder'), trigger: 'blur' },
-    { min: 6, max: 20, message: t('password_length_validation'), trigger: 'blur' },
     {
-      pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{6,20}$/,
-      message: t('password_format_validation'),
+      required: true,
+      pattern: /^(?=.*[a-z])(?=.*[A-Z]).{8,}$/,
+      message: t('password_rule_message'),
       trigger: 'blur',
     },
   ],
@@ -158,6 +156,7 @@ const handleSendCode = async () => {
       });
     });
   });
+  console.log(rs, 'PPPPPPPP');
   if (rs) {
     formData.value.validCodeReqNo = rs.data;
   }

@@ -9,11 +9,14 @@ declare module 'nitropack' {
     '/api/login': {
       'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../server/api/login/index').default>>>>
     }
+    '/api/triggerUpdate': {
+      'post': Simplify<Serialize<Awaited<ReturnType<typeof import('../../server/api/triggerUpdate.post').default>>>>
+    }
     '/__nuxt_error': {
-      'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_031dab8a87623ba9c634afcd1ebed4cb/node_modules/nuxt/dist/core/runtime/nitro/renderer').default>>>>
+      'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/core/runtime/nitro/renderer').default>>>>
     }
     '/api/_nuxt_icon/:collection': {
-      'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../node_modules/.pnpm/@nuxt+icon@1.10.3_magicast@_979a7e6249f494828d5438ade29aa017/node_modules/@nuxt/icon/dist/runtime/server/api').default>>>>
+      'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../node_modules/.pnpm/@nuxt+icon@1.10.3_magicast@_956b89066ff943be562d1715a5b49fc0/node_modules/@nuxt/icon/dist/runtime/server/api').default>>>>
     }
   }
 }

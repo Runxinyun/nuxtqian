@@ -1,12 +1,10 @@
 import { defineStore } from 'pinia';
 import { useI18n } from 'vue-i18n';
 import GetPhoneCodeDialog from '@/components/login/getPhoneCodeDialog.vue';
-
+import { captchaButtonStore } from '@/store/modules/captchaButton/index';
 export const loginStore = defineStore('login', () => {
   const { t } = useI18n();
-
-  // 微信扫码登录返回的数据
-  let wxUser = ref(null);
+  const CaptchaButton = captchaButtonStore();
 
   // 退出登录
   const logout = () => {
@@ -34,72 +32,122 @@ export const loginStore = defineStore('login', () => {
 
   // 账号密码登录
   const handleLogin = (data: any) => {
-    // 先进行防刷
-    window.$messagebox({
-      title: t('captcha_title'),
-      message: h(GetPhoneCodeDialog), // 使用动态组件
-      showCancelButton: true,
-      confirmButtonText: t('confirm'),
-      cancelButtonText: t('cancel'),
-      beforeClose: async (action, instance: any, done) => {
-        if (action === 'confirm') {
-          console.log(instance.message.component.exposed);
-          instance.confirmButtonLoading = true;
-          instance.confirmButtonText = t('loading');
-          const { encryptMessage } = useSM2Encrypt();
-          const { data: res } = await useApiFetch('/member/auth/c/doLogin', {
-            method: 'post',
-            body: {
-              account: data.account,
-              password: encryptMessage(data.password),
-              validCode: instance.message.component.exposed.ipt.value,
-              validCodeReqNo: instance.message.component.exposed.picData.value.validCodeReqNo,
-            },
-          });
-          if (res.code === 200) {
-            console.log(res);
-            const token = useCookie('token');
-            token.value = res.data; // 存储 token
+    // CaptchaButton.showCaptcha();
+    console.log(useSysBaseConfig('RUNXIN_SYS_DEFAULT_CAPTCHA_TYPE'), '888888888888');
 
-            const { data: res2 } = await useApiFetch(`/member/auth/c/getLoginUser`, {
-              headers: {
-                token: token.value, // 手动添加 token 到请求头
-              } as any,
+    if (useSysBaseConfig('RUNXIN_SYS_DEFAULT_CAPTCHA_TYPE') === 'LOCAL') {
+      // 先进行防刷
+      window.$messagebox({
+        title: t('captcha_title'),
+        message: h(GetPhoneCodeDialog), // 使用动态组件
+        showCancelButton: true,
+        confirmButtonText: t('confirm'),
+        cancelButtonText: t('cancel'),
+        beforeClose: async (action, instance: any, done) => {
+          if (action === 'confirm') {
+            console.log(instance.message.component.exposed);
+            instance.confirmButtonLoading = true;
+            instance.confirmButtonText = t('loading');
+            const { encryptMessage } = useSM2Encrypt();
+            const { data: res } = await useApiFetch('/member/auth/c/doLogin', {
+              method: 'post',
+              body: {
+                account: data.account,
+                password: encryptMessage(data.password),
+                validCode: instance.message.component.exposed.ipt.value,
+                validCodeReqNo: instance.message.component.exposed.picData.value.validCodeReqNo,
+              },
             });
-            console.log(res2, 'userInfouserInfouserInfouserInfouserInfo');
-            const userInfo: any = res2.data;
-            // 更新 userInfo
-            const userInfo2 = useState('userInfo');
-            userInfo2.value = res2.data;
-            window.$notification({
-              title: t('welcomeBack'),
-              message: h('div', { class: 'flex items-center gap-3' }, [
-                // 用户信息
-                h('div', { class: 'flex flex-col' }, [
-                  h('span', { class: 'text-sm font-semibold' }, `${t('username')}: ${userInfo.name}`),
-                  h('span', { class: 'text-xs text-gray-500' }, `${t('account')}: ${userInfo.account}`),
+            if (res.code === 200) {
+              console.log(res);
+              const token = useCookie('token');
+              token.value = res.data; // 存储 token
+
+              const { data: res2 } = await useApiFetch(`/member/auth/c/getLoginUser`, {
+                headers: {
+                  token: token.value, // 手动添加 token 到请求头
+                } as any,
+              });
+              console.log(res2, 'userInfouserInfouserInfouserInfouserInfo');
+              const userInfo: any = res2.data;
+              // 更新 userInfo
+              const userInfo2 = useState('userInfo');
+              userInfo2.value = res2.data;
+              window.$notification({
+                title: t('welcomeBack'),
+                message: h('div', { class: 'flex items-center gap-3' }, [
+                  // 用户信息
+                  h('div', { class: 'flex flex-col' }, [
+                    h('span', { class: 'text-sm font-semibold' }, `${t('username')}: ${userInfo.name}`),
+                    h('span', { class: 'text-xs text-gray-500' }, `${t('account')}: ${userInfo.account}`),
+                  ]),
                 ]),
-              ]),
-              type: 'success', // 设置为成功类型
-              duration: 3000, // 持续 3 秒
-              position: 'top-left',
-            });
-            navigateTo('/');
-            done();
+                type: 'success', // 设置为成功类型
+                duration: 3000, // 持续 3 秒
+                position: 'top-left',
+              });
+              navigateTo('/');
+              done();
+            } else {
+              done();
+              instance.confirmButtonLoading = false;
+              instance.confirmButtonText = t('confirm');
+            }
           } else {
             done();
-            instance.confirmButtonLoading = false;
-            instance.confirmButtonText = t('confirm');
           }
-        } else {
-          done();
+        },
+      });
+    } else if (useSysBaseConfig('RUNXIN_SYS_DEFAULT_CAPTCHA_TYPE') === 'TENCENT') {
+      CaptchaButton.showCaptcha().then(async (res2: any) => {
+        console.log(res2, 'fffffffffffffff');
+        const { encryptMessage } = useSM2Encrypt();
+        const { data: res } = await useApiFetch('/member/auth/c/doLogin', {
+          method: 'post',
+          body: {
+            account: data.account,
+            password: encryptMessage(data.password),
+            validCode: res2.ticket,
+            validCodeReqNo: res2.randstr,
+          },
+        });
+        if (res.code === 200) {
+          console.log(res);
+          const token = useCookie('token');
+          token.value = res.data; // 存储 token
+          const { data: res2 } = await useApiFetch(`/member/auth/c/getLoginUser`, {
+            headers: {
+              token: token.value, // 手动添加 token 到请求头
+            } as any,
+          });
+          console.log(res2, 'userInfouserInfouserInfouserInfouserInfo');
+          const userInfo: any = res2.data;
+          // 更新 userInfo
+          const userInfo2 = useState('userInfo');
+          userInfo2.value = res2.data;
+          window.$notification({
+            title: t('welcomeBack'),
+            message: h('div', { class: 'flex items-center gap-3' }, [
+              // 用户信息
+              h('div', { class: 'flex flex-col' }, [
+                h('span', { class: 'text-sm font-semibold' }, `${t('username')}: ${userInfo.name}`),
+                h('span', { class: 'text-xs text-gray-500' }, `${t('account')}: ${userInfo.account}`),
+              ]),
+            ]),
+            type: 'success', // 设置为成功类型
+            duration: 3000, // 持续 3 秒
+            position: 'top-left',
+          });
+          navigateTo('/');
         }
-      },
-    });
+      });
+    }
   };
 
   // 手机号登录
   const handleLoginByPhone = async (data: any) => {
+    const wxUser = useState('wxUser');
+
     const { data: res } = await useApiFetch('/member/auth/c/doLoginByPhone', {
       method: 'post',
       body: {
@@ -149,7 +197,8 @@ export const loginStore = defineStore('login', () => {
     // 更新 userInfo
     const userInfo2 = useState('userInfo');
     userInfo2.value = res2.data;
+    console.log(userInfo2.value, 'userInfo2.valueuserInfo2.value');
   };
 
-  return { getPhoneCode, handleLogin, logout, sendPhoneCode, handleLoginByPhone, wxUser, getUserInfo };
+  return { getPhoneCode, handleLogin, logout, sendPhoneCode, handleLoginByPhone, getUserInfo };
 });

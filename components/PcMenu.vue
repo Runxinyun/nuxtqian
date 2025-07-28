@@ -11,7 +11,7 @@
           <!-- 下拉盒子 -->
           <div
             v-if="item.children && item.children.length > 0"
-            class="dropdown-box fixed left-0 bg-gray-400/30 backdrop-blur-lg shadow-lg rounded-b-lg overflow-hidden z-50"
+            class="dropdown-box cursor-pointer fixed left-0 bg-gray-400/30 backdrop-blur-lg shadow-lg rounded-b-lg overflow-hidden z-50"
           >
             <div class="dropdown-content p-4">
               <el-scrollbar height="410px" class="px-4 md:px-16">

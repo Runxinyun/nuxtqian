@@ -24,7 +24,23 @@ export type Pages =
   | 'personal'
   | 'enterprise'
   | 'baseInfo'
-  | 'service';
+  | 'service'
+  | 'announcements'
+  | 'intro'
+  | 'contact'
+  | 'links'
+  | 'web'
+  | 'finance'
+  | 'ecommerce'
+  | 'mobile'
+  | 'gaming'
+  | 'newsDetail'
+  | 'dedicatedCloudServer'
+  | 'dedicatedCloudServer-buy'
+  | 'transferPlus'
+  | 'cps'
+  | 'agent'
+  | 'support';
 
 // 定义支持的模板名称
 export type TemplateName = 'template1' | 'template2'; // 可以根据需要扩展

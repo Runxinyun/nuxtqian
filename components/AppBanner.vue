@@ -1,0 +1,107 @@
+<template>
+  <section class="hero-section relative overflow-hidden text-black py-16 md:py-20">
+    <div
+      class="hero-bg absolute inset-0 bg-no-repeat bg-left-center bg-[70%]"
+      :style="{ backgroundImage: `url('${props.img}')` }"
+    >
+      <div class="bg-overlay absolute inset-0"></div>
+    </div>
+    <div
+      class="hero-content relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-10 lg:gap-24"
+    >
+      <div class="hero-left flex-1 text-left md:text-left">
+        <div class="hero-header mb-8">
+          <div class="title-group mb-4">
+            <h1 class="hero-title text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+              {{ $t(title) }}
+            </h1>
+          </div>
+        </div>
+        <p class="text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+          {{ $t(des) }}
+        </p>
+        <p v-if="props.btnText">
+          <button
+            class="primary-button flex items-center justify-center gap-2 px-8 py-4 text-blue-800 font-semibold rounded-xl shadow-md hover:bg-gray-100 hover:shadow-lg transition-all duration-300"
+          >
+            {{ $t(props.btnText) }}
+            <span class="button-icon text-lg transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </button>
+        </p>
+      </div>
+      <div class="hero-right relative w-full max-w-md aspect-[4/3] mx-auto hidden md:block">
+        <div class="server-illustration relative w-full max-w-xs h-80 mx-auto flex items-center justify-center">
+          <div class="data-center absolute top-1/5 right-1/5">
+            <img
+              :src="cloudServerIntro.dataCenterIcon"
+              :alt="$t('cloudServerIntroFeature1Alt')"
+              :aria-label="$t('cloudServerIntroFeature1Alt')"
+              class="data-center-icon w-1/4 max-w-24 brightness-0 invert animate-[float_6s_ease-in-out_infinite]"
+            />
+          </div>
+          <div
+            class="pulse-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 border-2 border-blue-500/50 rounded-full animate-[pulse_2s_ease-out_infinite]"
+          ></div>
+          <div class="cloud-computing absolute bottom-1/5 left-1/5">
+            <img
+              :src="cloudServerIntro.cloudIcon"
+              :alt="$t('cloudServerIntroFeature2Alt')"
+              :aria-label="$t('cloudServerIntroFeature2Alt')"
+              class="cloud-icon w-1/4 max-w-24 brightness-0 invert animate-[float_7s_ease-in-out_infinite_reverse]"
+            />
+          </div>
+          <div
+            class="data-flow absolute inset-0 bg-gradient-to-br from-transparent via-blue-500/30 to-transparent animate-[dataFlow_2s_linear_infinite]"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue';
+import img from '@/assets/svg/001.svg';
+const { router } = useLocaleRouter();
+const props: any = defineProps({
+  title: {
+    type: String,
+    default: '',
+  },
+  des: {
+    type: String,
+    default: '',
+  },
+  img: {
+    type: String,
+    default: 'https://cache.yisu.com/www/images/cloud-server-banner.png',
+  },
+  btnText: {
+    type: String,
+    default: '',
+  },
+});
+
+onMounted(() => {
+  console.log(props);
+});
+// 静态数据，图标等保持不变
+const cloudServerIntro = ref({
+  features: [
+    { icon: 'https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Cloudflare-Dark.svg' },
+    { icon: 'https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Firebase-Dark.svg' },
+    { icon: 'https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Azure-Dark.svg' },
+  ],
+  dataCenterIcon: img,
+  cloudIcon: img,
+});
+const { myPush } = useLocaleRouter();
+</script>
+
+<style lang="scss" scoped>
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 40px 0;
+  }
+}
+</style>

@@ -1,1 +1,0 @@
-import{u as o}from"./CDxKBxaa.js";import{e as n,o as a,f as s,r as t,g as r}from"./wRHgNPQD.js";const u=n({__name:"baseInfo",setup(c){const{component:e}=o("baseInfo");return(m,p)=>(a(),s(t(r(e))))}});export{u as default};

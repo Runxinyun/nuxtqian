@@ -68,18 +68,24 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     }
     return false;
   };
+  let isLoading = ref(false);
 
   // 定义防抖函数
   const debouncedCalculate = useDebounceFn(async () => {
     const allValid = Object.entries(collectConfig).every(([key, value]) => isValidValue(value, key));
     if (allValid) {
-      console.log('Debounce executed, sending request with:', { ...collectConfig }); // 调试：确认防抖执行
+      const restConfig = Object.fromEntries(
+        Object.entries(collectConfig).filter(([key]) => key !== 'systemVersionId' && key !== 'systemClassId')
+      );
+
+      console.log('Debounce executed, sending request with:', { ...restConfig }); // 调试：确认防抖执行
       const { data: res } = await useApiFetch('/member/server/calculate', {
-        body: { ...collectConfig, harddisks: [collectConfig.harddisks] },
+        body: { ...restConfig, harddisks: [collectConfig.harddisks] },
         method: 'POST',
       });
       if (res.code === 200) {
         console.log(res, '计算价格');
+
         priceData.value = res.data;
       }
     } else {
@@ -88,9 +94,11 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
   }, 500); // 1000ms 防抖延迟
 
   // 监听变化并触发防抖
-  watchEffect(() => {
+  watchEffect(async () => {
+    isLoading.value = true;
     console.log('watchEffect triggered with config:', { ...collectConfig }); // 调试：确认 watchEffect 触发
-    debouncedCalculate();
+    await debouncedCalculate();
+    isLoading.value = false;
   });
 
   // 底部用户选择的数据
@@ -160,5 +168,5 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     }
   };
 
-  return { lineDetail, collectConfig, userServerConf, priceData, errors, createOrderH };
+  return { lineDetail, collectConfig, userServerConf, priceData, errors, createOrderH, isLoading };
 });

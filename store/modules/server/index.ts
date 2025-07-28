@@ -3,8 +3,12 @@ import changePwd from '@/pages/console/server-admin-template/template1-modules/s
 import reinstallServer from '@/pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue';
 import renewalDialog from '@/pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog.vue';
 import updateCofDialog from '@/pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog.vue';
+import TransferDialog from '@/pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue';
 import { upCpuStore } from '../update/cpu';
+
 export const serverStore = defineStore('server', () => {
+  const { myPush } = useLocaleRouter();
+
   // 云服务器详情
   let serverDetail: any = ref(null);
   // 控制刷新组件
@@ -15,7 +19,6 @@ export const serverStore = defineStore('server', () => {
   const getServerDetail = async (id: string) => {
     const { data: res } = await useApiFetch('/member/cloud/server/detail', { params: { id } });
     if (res.code === 200) {
-      console.log(res, '云服务器详情');
       serverDetail.value = res.data;
     }
   };
@@ -41,7 +44,6 @@ export const serverStore = defineStore('server', () => {
   const restartServerH = async (id: string) => {
     const { data: res } = await await useApiFetch('/member/cloud/server/restart', { method: 'post', body: { id } });
     if (res.code === 200) {
-      console.log(res, '///');
       window.$message.success(res.msg);
       getServerDetail(id);
     }
@@ -50,7 +52,6 @@ export const serverStore = defineStore('server', () => {
   const powerOffServerH = async (id: string) => {
     const { data: res } = await await useApiFetch('/member/cloud/server/power', { method: 'post', body: { id } });
     if (res.code === 200) {
-      console.log(res, '///');
       window.$message.success(res.msg);
       getServerDetail(id);
     }
@@ -92,7 +93,6 @@ export const serverStore = defineStore('server', () => {
       beforeClose: async (action, instance: any, done) => {
         if (action === 'confirm') {
           if (instance.message.component.exposed.isLastStep0.value) {
-            console.log(instance.message.component.exposed);
             instance.message.component.exposed.ruleFormRef.value.validate(async (valid: any, fields: any) => {
               if (valid) {
                 // 进行最后一步
@@ -148,7 +148,6 @@ export const serverStore = defineStore('server', () => {
         beforeClose: async (action, instance: any, done) => {
           if (action === 'confirm') {
             if (instance.message.component.exposed.isLastStep.value) {
-              console.log(instance.message.component.exposed.ruleForm);
               instance.message.component.exposed.ruleFormRef.value.validate(async (valid: any, fields: any) => {
                 if (valid) {
                   // 进行最后一步
@@ -226,31 +225,13 @@ export const serverStore = defineStore('server', () => {
                     serverId: instance.message.component.exposed.serverId,
                   },
                 });
-                console.log(res, 'res22222');
-                if (res.code === 200) {
-                  // const { data: res3 } = await payOrder({
-                  //   orderNo: res2.data.orderNo,
-                  //   actionType: '2',
-                  //   payType: '2',
-                  // })
 
-                  // if (res3.code === 200) {
-                  //   console.log(res3, 'res3res3res3res3')
-                  //   const { openExternalWindow } = useExternalWindow()
-                  //   openExternalWindow(res3.data, `${APP.appTitle}-云服务器支付`)
-                  //   instance.confirmButtonLoading = false
-                  //   done()
-                  // }
+                if (res.code === 200) {
                   done();
 
                   window.$message.success('请及时支付！');
 
-                  // router.push({
-                  //   name: 'orderdetail',
-                  //   query: {
-                  //     orderNo: res2.data.orderNo,
-                  //   },
-                  // });
+                  myPush(`/console/orderDetail?id=${res.data.orderNo}`);
                 }
               } else {
                 window.$message.error('格式不合法，请检查');
@@ -278,7 +259,6 @@ export const serverStore = defineStore('server', () => {
         beforeClose: async (action, instance: any, done) => {
           if (action === 'confirm') {
             if (instance.message.component.exposed.isLastStep.value) {
-              console.log(instance.message.component.exposed.ruleForm);
               instance.message.component.exposed.ruleFormRef.value.validate(async (valid: any, fields: any) => {
                 if (valid) {
                   // 进行最后一步
@@ -286,46 +266,11 @@ export const serverStore = defineStore('server', () => {
                   instance.confirmButtonText = 'Loading...';
                   const { data: res } = await instance.message.component.exposed.handlerConfirm();
                   if (res.code === 200) {
-                    console.log(res, '<<<<<');
-
-                    // const res2 = await payOrder({
-                    //   orderNo: res.data.orderNo,
-                    //   lineId: instance.message.component.exposed.lineId,
-                    //   ...(upCpuStore().ruleForm.optionV1 ? { cpu: upCpuStore().ruleForm.optionV1 } : {}),
-                    //   ...(upCpuStore().ruleForm.optionV2 ? { ram: upCpuStore().ruleForm.optionV2 } : {}),
-                    //   ...(upCpuStore().ruleForm.optionV4 ? { bandwidth: upCpuStore().ruleForm.optionV4 } : {}),
-                    //   ...(upCpuStore().ruleForm.optionV3 ? { harddisks: upCpuStore().ruleForm.optionV3 } : {}),
-                    //   ...(upCpuStore().ruleForm.optionV5 ? { defense: upCpuStore().ruleForm.optionV5 } : {}),
-                    //   productType: '1',
-                    //   actionType: '3',
-                    //   payType: '2',
-                    //   serverId: instance.message.component.exposed.serverId,
-                    // })
-                    // const { openExternalWindow } = useExternalWindow()
-
-                    // openExternalWindow(res2.data.data, `${APP.appTitle}-云服务器支付`)
-                    // console.log(res2, 'AAAAAAAAAAAAAaa')
-                    // window.$message.success('升级成功')
-
-                    //  // 初始化线路
-                    //  await upCpu.getLineDetail(
-                    //   instance.message.component.exposed.lineId,
-                    //   this.baseObj.cpu,
-                    //   this.baseObj.ram,
-                    //   this.baseObj.bandwidth,
-                    //   this.baseObj.hardDisks,
-                    //   this.baseObj.defense
-                    // )
-
                     done();
 
                     window.$message.success('请及时支付！');
-                    // router.push({
-                    //   name: 'orderdetail',
-                    //   query: {
-                    //     orderNo: res.data.orderNo,
-                    //   },
-                    // });
+
+                    myPush(`/console/orderDetail?id=${res.data.orderNo}`);
                   }
                   instance.confirmButtonLoading = false;
                   done();
@@ -356,10 +301,57 @@ export const serverStore = defineStore('server', () => {
     );
   };
 
+  // 过户
+  const plusTransferH = async (id: string, appContext: any) => {
+    window.$messagebox(
+      {
+        title: '您确定要执行 Plus过户 操作吗？',
+        message: h(TransferDialog),
+        confirmButtonText: '确认',
+        cancelButtonText: '取消',
+        showCancelButton: true,
+        beforeClose: async (action, instance: any, done) => {
+          if (action === 'confirm') {
+            instance.message.component.exposed.ruleFormRef.value.validate(async (valid: any, fields: any) => {
+              if (valid) {
+                // 进行最后一步
+                instance.confirmButtonLoading = true;
+                instance.confirmButtonText = 'Loading...';
+                const { encryptMessage } = useSM2Encrypt();
+
+                const { data: res } = await useApiFetch('/member/cloud/server/plus', {
+                  method: 'post',
+                  body: {
+                    hostName: serverDetail.value?.hostName,
+                    targetMemberNo: instance.message.component.exposed.form.memberId,
+                    payAmount: instance.message.component.exposed.form.amount,
+                    memberPassword: encryptMessage(instance.message.component.exposed.form.pwd),
+                  },
+                });
+                if (res.code === 200) {
+                  window.$message.success(res.msg);
+                  done();
+                } else {
+                  instance.confirmButtonLoading = false;
+                  instance.confirmButtonText = '确认';
+                  return false;
+                }
+              } else {
+                window.$message.error('格式不合法，请检查');
+              }
+            });
+          } else {
+            done();
+            instance.message.component.exposed.isLastStep.value = false;
+          }
+        },
+      },
+      appContext
+    );
+  };
+
   // 根据按钮进行不同云服务器操作
   const btnClick = async (str: any, id: any, appContext: any) => {
-    console.log(str, id);
-
     // 弹出框信息
     let t = '';
     // 弹出框处理函数
@@ -372,6 +364,7 @@ export const serverStore = defineStore('server', () => {
       '您确定要执行 升级 操作吗？',
       '您确定要执行 重设密码 操作吗？',
       '您确定要执行 续费 操作吗？',
+      '您确定要执行 Plus过户 操作吗？',
     ]);
 
     switch (str) {
@@ -409,7 +402,6 @@ export const serverStore = defineStore('server', () => {
 
       case '重装系统':
         t = '您确定要执行 重装系统 操作吗？';
-        console.log('您确定要执行 重装系统 操作吗？');
         await reinstallSystemH(id, appContext);
 
         break;
@@ -430,14 +422,18 @@ export const serverStore = defineStore('server', () => {
 
       case '续费':
         t = '您确定要执行 续费 操作吗？';
-        console.log('您确定要执行 续费 操作吗？');
         await renewServerH(id, appContext);
         break;
 
       case '升级':
         t = '您确定要执行 升级 操作吗？';
-        console.log('您确定要执行 升级 操作吗？');
         await upgradeServerH(id, appContext);
+        break;
+
+      case 'Plus过户':
+        t = '您确定要执行 Plus过户 操作吗？';
+        await plusTransferH(id, appContext);
+
         break;
 
       default:

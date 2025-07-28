@@ -1,1 +1,0 @@
-import{u as o}from"./CDxKBxaa.js";import{e as n,o as a,f as t,r,g as s}from"./wRHgNPQD.js";const f=n({__name:"index",setup(c){const{component:e}=o("about");return(m,p)=>(a(),t(r(s(e))))}});export{f as default};

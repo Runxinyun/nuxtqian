@@ -45,7 +45,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
             // APP展示内容
             platform = 'APP';
           }
-
+          console.log(platform, 'platformplatformplatformplatform');
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
           if (data.type === 1) {
@@ -158,6 +158,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 actionType: '4',
                 renewAuto: data.orderServer.renewAuto,
                 payType: data.type,
+                platform,
               },
             });
             if (res.code === 200) {

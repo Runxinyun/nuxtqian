@@ -19,7 +19,7 @@
       </div>
     </div>
     <div class="mainM-r">
-      <img class="mainM-rl" src="https://www.rxinyun.com/Uploads/2022-10-24/6355aafb7335a.jpg" alt="" />
+      <img class="mainM-rl" src="@/assets/svg/code.svg" alt="" />
       <div class="mainM-rr">
         <div class="t h-[70px] md:h-auto overflow-hidden text-ellipsis md:overflow-visible">
           {{ $t('console_index.noDownloadSlogan') }}

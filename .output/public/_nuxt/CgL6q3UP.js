@@ -1,0 +1,1 @@
+import{u as o}from"./lDN-ct2m.js";import{d as s,a,u as e,o as t,c,r,b as m}from"./rOTTrr17.js";const N=s({__name:"cps",setup(_){const{component:n}=o("cps");return a({title:`${e("RUNXIN_SYS_NAME")}-CPS推广`,meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(p,i)=>(t(),c(r(m(n))))}});export{N as default};

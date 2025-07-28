@@ -5,16 +5,18 @@ const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
     return 'https://template.reckonkvm.com/member-api';
+    // return 'https://runxinyun.com/member-api';
   } else {
     // 生产环境
-    const headers = useRequestHeaders(['host']);
-    console.log(headers, '>>>>');
-    const host = headers.host; // 默认值兜底
-
-    console.log(host, '>>>>');
-
-    // return `https://${host}/member-api`;
-    return `https://template.reckonkvm.com/member-api`;
+    // return 'https://template.reckonkvm.com/member-api';
+    if (import.meta.client) {
+      return `https://${window.location.host}/member-api`;
+    } else {
+      const headers = useRequestHeaders(['host']);
+      console.log(headers, '>>>>');
+      const host = headers.host; // 默认值兜底
+      return `https://${host}/member-api`;
+    }
   }
 };
 

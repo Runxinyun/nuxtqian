@@ -1,0 +1,1 @@
+import{u as o}from"./lDN-ct2m.js";import{d as n,o as t,c as a,r,b as s}from"./rOTTrr17.js";const u=n({__name:"index",setup(c){const{component:e}=o("regist");return(m,p)=>(t(),a(r(s(e))))}});export{u as default};

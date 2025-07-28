@@ -1,5 +1,5 @@
 <template>
-  <el-carousel :interval="5000" indicator-position="" height="71vh" @change="onCarouselChange">
+  <el-carousel :interval="5000" indicator-position="" height="71vh" @change="onCarouselChange" style="width: 100%">
     <el-carousel-item v-for="(item, index) in imgs" :key="index">
       <div class="w-full h-full relative">
         <img :src="item.img" alt="" class="w-full h-full object-cover" />
@@ -33,8 +33,9 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed } from 'vue';
+import { ref, computed, nextTick } from 'vue';
 const { isMobile } = useDevice();
+const router = useRouter();
 
 // 动态计算轮播图数据，使用翻译键
 const imgs = computed(() => {
@@ -111,5 +112,13 @@ const onCarouselChange = (index: number) => {
     height: 6px;
     border-radius: 10px;
   }
+}
+:deep(.el-carousel__container) {
+  width: 100% !important;
+}
+</style>
+<style>
+.el-carousel__container {
+  width: 100vw !important;
 }
 </style>

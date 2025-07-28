@@ -22,12 +22,18 @@
       <el-link class="position">{{ $t('console_index.viewAll') }}</el-link>
 
       <el-scrollbar class="ritembox" height="345px">
-        <div v-if="newsData.length > 0" class="rli" v-for="(item, index) in newsData" :key="index">
-          <!-- <span class="span0"> <my-svg :name="item.icon" /></span> -->
+        <el-skeleton
+          :rows="5"
+          class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6"
+          loading
+          v-if="newsData.length <= 0"
+          animated
+        />
+        <div v-else class="rli" v-for="(item, index) in newsData" :key="index" @click="toNewsDetail(item)">
+          <span class="span0"> <Icon :name="item.icon" /></span>
 
-          <!-- <span class="span1">[{{ item.time }}]</span>{{ item.t }} -->
+          <span class="span1">[{{ item.time }}]</span>{{ item.t }}
         </div>
-        <el-empty class="max-h-[180px]" v-else :description="$t('console_index.noData')" />
       </el-scrollbar>
     </div>
   </div>
@@ -36,6 +42,9 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 const { t } = useI18n();
+import { useDateFormat, useNow } from '@vueuse/core';
+const { myPush } = useLocaleRouter();
+
 // leftData
 let cardData = ref([
   {
@@ -120,24 +129,38 @@ let cardData = ref([
 //     router.push({ name: 'serverManage' })
 //   }
 // }
+
 // rightData
-let newsData = ref([
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-  // { icon: 'news', time: '2024-07-30', t: '洛杉矶大带宽云IP更换公告' },
-]);
+let newsData: any = ref([]);
+
+// 获取新闻列表数据
+const initNewsData = async () => {
+  const { data: res } = await useApiFetch('/member/news/noticePage', {
+    params: {
+      current: 1,
+      size: 999999,
+    },
+  });
+  if (res.code === 200) {
+    console.log(res, '获取新闻列表数据');
+    newsData.value = res.data.records.map((item: any) => {
+      return {
+        id: item.id,
+        icon: 'hugeicons:news',
+        time: useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss'),
+        t: item.title,
+      };
+    });
+  }
+};
+initNewsData();
+
+// 去往新闻详情页
+const toNewsDetail = (item: any) => {
+  console.log(item);
+  // myPush(`newsDetail?id=${item.id}`);
+  myPush(`/newsDetail?id=${item.id}`);
+};
 </script>
 
 <style lang="scss" scoped>

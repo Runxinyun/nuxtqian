@@ -2,6 +2,8 @@ import { ref, h } from 'vue';
 import { useI18n } from 'vue-i18n';
 import GetPhoneCodeDialog from '@/components/login/getPhoneCodeDialog.vue';
 import { loginStore } from '@/store/modules/login/index';
+import { captchaButtonStore } from '@/store/modules/captchaButton/index';
+const CaptchaButton = captchaButtonStore();
 
 export function useSendCode(options = { countdownTime: 60 }) {
   const { t } = useI18n();
@@ -68,45 +70,78 @@ export function useSendCode(options = { countdownTime: 60 }) {
   };
 
   const sendCode = async (phone: string, validateFn?: () => Promise<boolean>) => {
-    try {
-      isSending.value = true;
-      if (validateFn) {
-        const isValid = await validateFn();
-        if (!isValid) {
+    if (useSysBaseConfig('RUNXIN_SYS_DEFAULT_CAPTCHA_TYPE') === 'LOCAL') {
+      try {
+        isSending.value = true;
+
+        if (validateFn) {
+          const isValid = await validateFn();
+          if (!isValid) {
+            window.$message?.error(t('phone_format_error'));
+            return;
+          }
+        }
+
+        if (!/^1[3-9]\d{9}$/.test(phone)) {
           window.$message?.error(t('phone_format_error'));
           return;
         }
-      }
-      if (!/^1[3-9]\d{9}$/.test(phone)) {
-        window.$message?.error(t('phone_format_error'));
-        return;
-      }
-      await showCaptchaDialog();
-      console.log('发送验证码逻辑', phone, GetPhoneCodeDialogData.validCode, GetPhoneCodeDialogData.validCodeReqNo);
 
-      // 发送验证码逻辑
-      const { data: res } = await login.sendPhoneCode({
-        phone: phone,
-        validCode: GetPhoneCodeDialogData.validCode,
-        validCodeReqNo: GetPhoneCodeDialogData.validCodeReqNo,
-      });
-      if (res.code === 200) {
-        window.$message?.success(t('code_sent_success'));
-        startCountdown();
-        console.log(res.data, 'MMMMM');
-        return {
-          data: res.data,
-        };
-      } else {
+        await showCaptchaDialog();
+
+        const { data: res } = await login.sendPhoneCode({
+          phone: phone,
+          validCode: GetPhoneCodeDialogData.validCode,
+          validCodeReqNo: GetPhoneCodeDialogData.validCodeReqNo,
+        });
+
+        if (res.code === 200) {
+          window.$message?.success(t('code_sent_success'));
+          startCountdown();
+          return {
+            data: res.data,
+          };
+        } else {
+          return false;
+        }
+      } catch (error: any) {
+        if (error.message !== '用户取消') {
+          window.$message?.error(t('send_code_failed') + (error instanceof Error ? `: ${error.message}` : ''));
+        }
         return false;
+      } finally {
+        isSending.value = false;
       }
-    } catch (error: any) {
-      if (error.message !== '用户取消') {
-        window.$message?.error(t('send_code_failed') + (error instanceof Error ? `: ${error.message}` : ''));
-      }
-      return false;
-    } finally {
-      isSending.value = false;
+    } else if (useSysBaseConfig('RUNXIN_SYS_DEFAULT_CAPTCHA_TYPE') === 'TENCENT') {
+      // ✅ 修改点：将整个腾讯验证码流程封装进 Promise 中并返回 validCodeReqNo
+      return new Promise(async (resolve) => {
+        try {
+          const res2 = await CaptchaButton.showCaptcha(); // 等待用户拖动验证码
+          isSending.value = true;
+
+          const { data: res } = await login.sendPhoneCode({
+            phone: phone,
+            validCode: res2.ticket,
+            validCodeReqNo: res2.randstr,
+          });
+
+          if (res.code === 200) {
+            window.$message?.success(t('code_sent_success'));
+            startCountdown();
+            console.log(res, '>>>>>>>>>>>');
+            resolve({
+              data: res.data,
+              validCodeReqNo: res2.ticket, // ✅ 加上这一行
+            });
+          } else {
+            resolve(false);
+          }
+        } catch (error) {
+          resolve(false);
+        } finally {
+          isSending.value = false;
+        }
+      });
     }
   };
 

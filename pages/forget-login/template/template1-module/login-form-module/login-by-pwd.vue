@@ -8,8 +8,8 @@
           </template>
         </el-input>
       </el-form-item>
-
-      <el-form-item prop="password" class="mb-5">
+      <!-- prop="password" -->
+      <el-form-item class="mb-5">
         <el-input
           v-model="accountForm.password"
           :type="showPassword ? 'text' : 'password'"
@@ -42,9 +42,6 @@
         @click="handleLogin"
       >
         <span class="!btn-text">{{ $t('login') }}</span>
-        <div class="!btn-arrow !transition-transform !duration-300 !group-hover:transform !group-hover:translate-x-1">
-          →
-        </div>
       </el-button>
     </el-form>
   </div>

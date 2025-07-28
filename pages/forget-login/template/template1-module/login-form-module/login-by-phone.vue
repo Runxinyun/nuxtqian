@@ -83,9 +83,6 @@
         @click="handleLogin"
       >
         <span class="!btn-text">{{ $t('reset_password') }}</span>
-        <div class="!btn-arrow !transition-transform !duration-300 !group-hover:transform !group-hover:translate-x-1">
-          →
-        </div>
       </el-button>
     </el-form>
   </div>
@@ -153,7 +150,7 @@ const phoneRules = {
 };
 
 const handleSendCode = async () => {
-  const rs = await sendCode(phoneForm.value.phone, async () => {
+  const rs: any = await sendCode(phoneForm.value.phone, async () => {
     return new Promise((resolve) => {
       phoneFormRef.value?.validateField('phone', (valid: boolean) => {
         resolve(valid);
@@ -175,16 +172,19 @@ const handleLogin = () => {
       //   validCode: phoneForm.value.code,
       //   validCodeReqNo: phoneForm.value.validCodeReqNo,
       // });
+      const { encryptMessage } = useSM2Encrypt();
+
       const { data: res } = await useApiFetch('/member/auth/c/resetPassword', {
         method: 'POST',
         body: {
           phone: phoneForm.value.phone,
           validCode: phoneForm.value.code,
           validCodeReqNo: phoneForm.value.validCodeReqNo,
-          newPassword: phoneForm.value.pwd,
-          passwordConfirm: phoneForm.value.okPwd,
+          newPassword: encryptMessage(phoneForm.value.pwd),
+          passwordConfirm: encryptMessage(phoneForm.value.okPwd),
         },
       });
+
       console.log(res, '>>>>>>>>>>>');
       if (res.code === 200) {
         window.$message?.success(t('password_reset_success'));

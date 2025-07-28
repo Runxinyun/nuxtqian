@@ -1,31 +1,25 @@
 <template>
   <Header />
   <div class="body pt-[60px] xl:pt-[67.8px]">
-    <Banner />
+    <Banner :key="bannerKey" />
+    <!-- <h1 class="text-3xl font-bold text-primary-500">我是新版本88888888</h1> -->
     <!-- 内容 -->
     <MyContent />
     <!-- footer -->
     <Footer />
   </div>
 </template>
-<!-- https://www.shiwaiyun.net/upload/a6acd57dda8ad2f395d5599f9fa3c18f1726824909.jpeg -->
 <script lang="ts" setup>
+import { ref, onMounted } from 'vue';
 import Banner from './template1-module/banner.vue';
 import MyContent from './template1-module/content.vue';
 
-useHead({
-  title: useSysBaseConfig('RUNXIN_SYS_NAME'),
-  meta: [
-    {
-      name: 'description',
-      content: useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'),
-    },
-    {
-      name: 'keywords',
-      content: useSysBaseConfig('RUNXIN_SYS_KEYWORDS'),
-    },
-  ],
+// 关键：控制 Banner 的 key
+const bannerKey = ref(0);
+
+onMounted(() => {
+  setTimeout(() => {
+    bannerKey.value += 1; // 修改 key，强制重新渲染 Banner
+  }, 200); // 2 秒后
 });
 </script>
-
-<style lang="scss" scoped></style>

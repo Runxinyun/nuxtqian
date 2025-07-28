@@ -39,6 +39,27 @@
         stripe
       >
         <el-table-column prop="hostname" :label="$t('server_list.hostname')" min-width="120px" />
+        <!-- <el-table-column prop="remark" label="备注" min-width="120px">
+          <template #default="{ row }">
+            <el-input @blur="blurRemark(row)" v-model="row.remark" placeholder="请输入备注"></el-input>
+          </template>
+        </el-table-column> -->
+
+        <el-table-column prop="remark" label="备注" min-width="150px">
+          <template #default="{ row }">
+            <div class="remark-wrapper flex items-center gap-2">
+              <!-- 管理员备注：使用 el-popover 展示完整内容 -->
+              <el-popover placement="top" trigger="hover" :content="row.remark" popper-class="NPopoverdefault">
+                <template #reference>
+                  <div class="remark-content">{{ row.remark || '暂无数据' }}</div>
+                </template>
+              </el-popover>
+
+              <!-- 图标按钮触发备注编辑弹窗 -->
+              <Icon name="twemoji:writing-hand" class="!mr-1 !text-xl cursor-pointer" @click="handleEditRemark(row)" />
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column prop="ip" label="IP" />
         <el-table-column prop="lineName" :label="$t('server_list.cloud_line_name')" />
         <el-table-column prop="system" :label="$t('server_list.system')">
@@ -134,6 +155,8 @@ import { ref, computed, getCurrentInstance } from 'vue';
 import { useDateFormat, useDebounceFn } from '@vueuse/core';
 const { myPush } = useLocaleRouter();
 import { serverStore } from '@/store/modules/server/index';
+import AddRemarkDialog from './dialog/addRemarkDialog.vue';
+
 const { appContext } = getCurrentInstance()!;
 
 const server = serverStore();
@@ -142,7 +165,7 @@ const route = useRoute();
 const props = defineProps({
   activeName: {
     type: String,
-    default: '1',
+    default: 1,
   },
 });
 // 分页数据
@@ -163,7 +186,7 @@ const initTableData = async () => {
       current: pageData.currentPage,
       size: pageData.pageSize,
       ...(pageData.searchKey ? { searchKey: pageData.searchKey } : {}),
-      businessStatus: props.activeName === '1' ? 1 : -2,
+      businessStatus: props.activeName,
     },
   });
   pageData.loading = false;
@@ -196,6 +219,7 @@ const initTableData = async () => {
       console.log(item, 'item');
       const icon = iconMap[item.osClass] || 'fa-globe'; // 默认使用 'logos:freebsd'
       return {
+        availableId: item.availableId,
         cpu: item.cpu,
         ram: item.ram,
         bandwidth: item.bandwidth,
@@ -203,6 +227,7 @@ const initTableData = async () => {
         lineId: item.lineId,
         defense: item.defense,
         orderNo: item.orderNo,
+        remark: item.memberRemark,
         id: item.id,
         shareIp: item.shareIp,
         hostname: item.hostName || '暂无数据',
@@ -311,22 +336,21 @@ const handleCurrentChange = (val: number) => {
 const dropdownData = ref([
   { label: '开机', value: '开机', icon: 'mdi:power' },
   { label: '关机', value: '关机', icon: 'mdi:power-off' },
-  { label: '重设密码', value: '重设密码', icon: 'mdi:lock-reset' },
+  // { label: '重设密码', value: '重设密码', icon: 'mdi:lock-reset' },
   { label: '重启', value: '重启', icon: 'mdi:restart' },
-  { label: 'VNC连接', value: 'VNC连接', icon: 'mdi:monitor-eye' },
-  { label: '重装系统', value: '重装系统', icon: 'mdi:desktop-classic' },
+  // { label: 'VNC连接', value: 'VNC连接', icon: 'mdi:monitor-eye' },
+  // { label: '重装系统', value: '重装系统', icon: 'mdi:desktop-classic' },
   { label: '断开电源', value: '断开电源', icon: 'mdi:power-plug-off' },
   { label: '同步', value: '同步', icon: 'mdi:sync' },
   { label: '续费', value: '续费', icon: 'mdi:wallet-plus-outline' },
-  { label: '升级', value: '升级', icon: 'mdi:arrow-up-bold-circle-outline' },
+  // { label: '升级', value: '升级', icon: 'mdi:arrow-up-bold-circle-outline' },
+  { label: 'Plus过户', value: 'Plus过户', icon: 'mdi-transfer' },
 ]);
 
 const handleManage = (row: any) => {
-  myPush(`/console/server-admin?id=${row.id}&shareIp=${row.shareIp}&lineId=${row.lineId}`);
-};
-
-const handleDropdownCommand = (command: string, row: any) => {
-  ElMessage.info(`对 ${row.hostname} 执行操作: ${command}`);
+  myPush(
+    `/console/server-admin?id=${row.id}&shareIp=${row.shareIp}&lineId=${row.lineId}&availableId=${row.availableId}`
+  );
 };
 
 const debouncedFn = useDebounceFn(() => {
@@ -346,7 +370,7 @@ const stateRules: any = {
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     锁定: ['同步'],
     升级中: ['同步'],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级'],
+    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
   },
 
   过期: {
@@ -354,7 +378,7 @@ const stateRules: any = {
   },
 };
 function computeButtonStatus(businessStatus: string, runStatus: string) {
-  console.log(businessStatus, runStatus);
+  console.log(businessStatus, runStatus, '/////');
   // 获取允许启用的按钮
   const enabledButtons = stateRules[businessStatus]?.[runStatus] || [];
   console.log(enabledButtons, 'enabledButtons');
@@ -374,13 +398,54 @@ const buttonStatuses: any = computed(() => dropdownData.value);
 
 // // 处理按钮点击事件
 const HandleClickBtn = async (value: string, row: any) => {
-  console.log(row);
+  console.log(row, 'buttonStatusesbuttonStatuses');
 
-  await myPush(`/console/cloud-console?id=${row.id}&shareIp=${row.shareIp}&lineId=${row.lineId}`);
+  await myPush(
+    `/console/cloud-console?id=${row.id}&shareIp=${row.shareIp}&lineId=${row.lineId}&availableId=${row.availableId}`
+  );
   // // 初始化云服务器详情页数据
   await server.getServerDetail(route.query.id as any);
   await server.btnClick(value, route.query.id, appContext);
   initTableData();
+};
+
+// 显示备注弹窗
+const handleEditRemark = (row: any) => {
+  window.$messagebox({
+    title: '提示',
+    message: h(AddRemarkDialog, { remark: row.remark }),
+    showCancelButton: true,
+    showConfirmButton: true,
+    cancelButtonText: '取消',
+    confirmButtonText: '确认',
+    customClass: 'message-box-custom-class0',
+    beforeClose: async (action, instance: any, done) => {
+      if (action === 'confirm') {
+        instance.confirmButtonLoading = true;
+        instance.confirmButtonText = 'Loading...';
+
+        const { data: res } = await useApiFetch('/member/cloud/server/editRemark', {
+          method: 'post',
+          body: {
+            id: row.id,
+            memberRemark: instance.message.component.exposed.model.remark,
+          },
+        });
+
+        if (res.code === 200) {
+          window.$message.success('修改备注成功');
+          initTableData();
+
+          done();
+        }
+
+        instance.confirmButtonText = '确认';
+        instance.confirmButtonLoading = false;
+      } else {
+        done();
+      }
+    },
+  });
 };
 </script>
 

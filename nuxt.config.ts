@@ -53,5 +53,15 @@ export default defineNuxtConfig({
         },
       },
     },
+
+    // build: {
+    //   minify: 'terser',
+    //   terserOptions: {
+    //     compress: {
+    //       drop_debugger: true,
+    //       pure_funcs: ['console.log', 'console.info'], // 更安全
+    //     },
+    //   },
+    // },
   },
 });

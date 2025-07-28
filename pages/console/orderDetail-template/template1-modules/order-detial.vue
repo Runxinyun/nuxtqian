@@ -102,8 +102,12 @@ const detail = ref(null);
 
 // 初始化云服务器详情
 const getServerDetail = async () => {
-  // /member/order/detail?orderNo=20250402172412978100003
-  const { data: res } = await useApiFetch('/member/order/detail', { params: { orderNo: route.query.id } });
+  console.log(route.query, 'route.queryroute.queryroute.queryroute.queryroute.queryroute.queryroute.query', {
+    orderNo: route.query.id ? route.query.id : route.query.orderNo,
+  });
+  const { data: res } = await useApiFetch('/member/order/detail', {
+    params: { orderNo: route.query.id ? route.query.id : route.query.orderNo },
+  });
   if (res.code === 200) {
     console.log(res.data, 'KKKKK');
     detail.value = res.data;
@@ -183,7 +187,12 @@ const payStatusValue = computed(() => {
 
 const isShowOrder = computed(() => {
   console.log(payStatusValue.value);
-  if (payStatusValue.value === '已支付' || payStatusValue.value === 'Paid') {
+  if (
+    payStatusValue.value === '已支付' ||
+    payStatusValue.value === 'Paid' ||
+    payStatusValue.value === '已取消' ||
+    payStatusValue.value === 'Cancelled'
+  ) {
     return false;
   } else {
     return true;
@@ -270,16 +279,6 @@ const selectedPayment = ref(-8); // 选中的支付方式
 const totalAmount = computed(() => {
   return detail.value?.orderPayPrice;
 });
-
-// 支付操作
-const handlePay = () => {
-  if (!selectedPayment.value) {
-    window.$message.error('请选择支付方式');
-    return;
-  }
-  console.log(`使用 ${selectedPayment.value} 支付 ${totalAmount.value} 元`);
-  window.$message.success('支付请求已提交');
-};
 </script>
 
 <style scoped>

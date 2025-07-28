@@ -201,6 +201,9 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
     // 根据cpu查询类存
     await getLineCpu(arr[selectedIndex]);
     memories.value[0].active = true;
+    console.log(memories.value, 'EEEEEEEEEEEEEE');
+    serverBuy.collectConfig.ram = memories.value[0].v;
+    serverBuy.userServerConf.ram = memories.value[0].v;
 
     cpus.value.forEach((item: any, index: any) => {
       item.active = index === selectedIndex;
@@ -241,7 +244,12 @@ const getLineCpu = async (item: any) => {
     });
     console.log(res, '查询线路下的cpu');
     if (res.code === 200) {
-      memories.value = res.data.map((item: any) => {
+      memories.value = res.data.map((item: any, index: number) => {
+        // if (index === 0) {
+        //   serverBuy.collectConfig.ram = item.v;
+        //   serverBuy.userServerConf.ram = item.v;
+        // }
+
         return { name: item.ram + 'G', active: false, id: item.id, v: item.ram };
       });
     }

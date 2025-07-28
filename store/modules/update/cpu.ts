@@ -66,21 +66,16 @@ export const upCpuStore: any = defineStore('upCpu', () => {
 
   const getLineDetail = async (id: string, cpu: any, ram: any, bandwidth: any, hardDisks: any, defense: any) => {
     const { data: res } = await useApiFetch(`/member/line/detail?id=${id}`);
-    console.log(res, 'YYYYYYYY未定义');
     if (res.code === 200) {
       if (res.data.serverLineSkuList.length !== 0) {
         // 过滤掉相同的 cpu 属性值
 
         const deduplicatedData = deduplicateArrayByKey(res.data.serverLineSkuList, 'cpu');
-        console.log(deduplicatedData);
         ruleForm.optionV1 = Number(cpu);
         ruleForm.optionV2 = Number(ram);
         ruleForm.bandwidthMinSize = res.data.bandwidthMinSize;
         ruleForm.bandwidthMaxSize = res.data.bandwidthMaxSize;
-        console.log(
-          res.data.bandwidthMaxSize,
-          'res.data.bandwidthMaxSizeres.data.bandwidthMaxSizeres.data.bandwidthMaxSize'
-        );
+
         ruleForm.hardDiskMinSize = res.data.hardDiskMinSize;
         ruleForm.hardDiskMaxSize = res.data.hardDiskMaxSize;
         ruleForm.hardDiskStep = res.data.hardDiskStep;
@@ -97,7 +92,6 @@ export const upCpuStore: any = defineStore('upCpu', () => {
             disabled: Number(cpu) > item.cpu ? true : false,
           };
         });
-        console.log(ruleForm.option1, ruleForm.optionV1, 'ruleForm.option1ruleForm.option1ruleForm.option1');
         ruleForm.optionV4 = Number(bandwidth);
         ruleForm.optionV3 = Number(hardDisks);
         ruleForm.optionV5 = Number(defense);
@@ -154,7 +148,6 @@ export const upCpuStore: any = defineStore('upCpu', () => {
     });
 
     if (res.code === 200) {
-      console.log(Number(data.cpu), ruleForm.optionV1, 'MMMMMMMMMMMMMMM');
       if (Number(data.routeCpu) === ruleForm.optionV1) {
         ruleForm.option2 = res.data.map((item: any) => {
           return {
@@ -181,11 +174,8 @@ export const upCpuStore: any = defineStore('upCpu', () => {
 
   const computedCpuPriceH = async (data: any) => {
     const { data: res } = await useApiFetch('/member/calculate/upgrade/cpu-ram', { method: 'post', body: data });
-    console.log(res, ':::::::::');
     if (res.code === 200) {
-      console.log(res.data.orderPayPrice, '计算升级后的cpu价格');
       ruleForm.reducePrice = res.data.orderPayPrice || 0;
-      console.log(ruleForm.reducePrice, 'AAAAAAAAAAAAAAAAAAAAAAAa');
     }
   };
 
@@ -194,10 +184,8 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
   const computedbandwidthPriceH = async (data: any) => {
     const { data: res } = await useApiFetch('/member/calculate/upgrade/bandwidth', { method: 'post', body: data });
-    console.log(res, '计算升级后的cpu价格');
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.orderPayPrice || 0;
-      console.log(ruleForm.reducePrice, 'MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM', res);
     }
   };
 
@@ -206,7 +194,6 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
   const computedhardDisksPriceH = async (data: any) => {
     const { data: res } = await useApiFetch('/member/calculate/upgrade/harddisk', { method: 'post', body: data });
-    console.log(res, '计算升级后的cpu价格');
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.orderPayPrice || 0;
     }
@@ -217,7 +204,6 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
   const computeddefensesPriceH = async (data: any) => {
     const { data: res } = await useApiFetch('/member/calculate/upgrade/defense', { method: 'post', body: data });
-    console.log(res, '计算升级后的cpu价格');
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.orderPayPrice || 0;
     }

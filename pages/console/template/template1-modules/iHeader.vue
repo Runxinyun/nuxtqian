@@ -14,9 +14,14 @@
           <template #content>
             <div class="flex">
               <span :class="item.isSuccess ? 'successx' : 'infox'">{{ item.t }}</span>
-              <el-link href="/console/safesetting" class="linktoauth" v-if="!item.isSuccess" type="primary">
+              <span
+                @click="myPush('/console/safesetting')"
+                class="text-primary-500 underline cursor-pointer"
+                v-if="!item.isSuccess"
+                type="primary"
+              >
                 {{ $t('console_index.clickToBind') }}
-              </el-link>
+              </span>
             </div>
           </template>
           <el-link class="link0" :underline="false" target="_blank">
@@ -34,7 +39,7 @@
 import { computed, ref, onMounted } from 'vue';
 const { t } = useI18n();
 const userInfo: any = computed(() => useState('userInfo').value);
-
+const { myPush } = useLocaleRouter();
 interface IconDataT {
   icon: string;
   t: string;

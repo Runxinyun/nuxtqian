@@ -1,11 +1,12 @@
 <template>
   <el-scrollbar class="scrollbar">
+    <!-- 默认展开所有 -->
     <el-menu
       :default-active="activePath"
       class="nav-menu"
       :collapse="false"
       background-color="transparent"
-      :unique-opened="true"
+      :default-openeds="defaultOpeneds"
     >
       <template v-for="(item, index) in NAV_DATA" :key="index">
         <!-- 一级菜单（无子菜单，直接作为菜单项） -->
@@ -64,10 +65,21 @@ const activePath = computed(() => {
 const { myPush } = useLocaleRouter();
 // 导航跳转
 const navigateTo = (path: string) => {
+  console.log(path, 'pathpathpathpath');
   if (path && path !== '14' && path !== '18') {
     myPush(path);
   }
 };
+
+const defaultOpeneds = computed(() => {
+  const openeds: string[] = [];
+  NAV_DATA.forEach((item, index) => {
+    if (item.list) {
+      openeds.push(String(index)); // 只展开一级菜单
+    }
+  });
+  return openeds;
+});
 </script>
 
 <style lang="scss" scoped>
@@ -84,27 +96,4 @@ const navigateTo = (path: string) => {
 :deep(.el-sub-menu__title) {
   border-radius: 0.5rem; /* 轻微圆角 */
 }
-
-/* 鼠标悬停效果 */
-// :deep(.el-menu-item:hover),
-// :deep(.el-sub-menu__title:hover) {
-//   background: #f1f5f9; /* 浅灰背景 */
-//   box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.1), /* 外部阴影 */ -4px -4px 8px rgba(255, 255, 255, 0.7); /* 内部高光 */
-// }
-
-// /* 选中效果 */
-// :deep(.el-menu-item.is-active) {
-//   background: #e5e7eb; /* 更深的灰色 */
-//   box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.1), /* 内凹阴影 */ inset -3px -3px 6px rgba(255, 255, 255, 0.7);
-//   color: #2563eb; /* 保持活跃文字颜色 */
-// }
-
-/* 层级缩进 */
-// :deep(.el-menu-item) {
-//   padding-left: 2.5rem !important;
-// }
-
-// :deep(.el-sub-menu .el-sub-menu__title) {
-//   padding-left: 2.5rem !important;
-// }
 </style>
