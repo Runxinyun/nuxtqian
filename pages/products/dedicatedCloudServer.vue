@@ -7,7 +7,7 @@ import { ref } from 'vue';
 import { useDynamicPageComponent } from '@/composables/common/useDynamicComponent';
 const { component } = useDynamicPageComponent('dedicatedCloudServer');
 useHead({
-  title: `${useSysBaseConfig('RUNXIN_SYS_NAME')}-独立云服务器`,
+  title: `${useSysBaseConfig('RUNXIN_SYS_NAME')}-裸金属服务器`,
   meta: [
     {
       name: 'description',

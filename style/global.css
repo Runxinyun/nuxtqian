@@ -6,3 +6,10 @@
 .el-message {
   z-index: 99999999 !important;
 }
+/* .el-input-number {
+  width: 100% !important;
+} */
+.el-dropdown__popper.el-popper {
+  position: relative;
+  z-index: 999999999999 !important;
+}

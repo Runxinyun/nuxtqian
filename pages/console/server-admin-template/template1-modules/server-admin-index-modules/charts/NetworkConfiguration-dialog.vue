@@ -41,7 +41,7 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive, ref, defineExpose } from 'vue';
+import { reactive, ref } from 'vue';
 import type { ComponentSize, FormInstance, FormRules } from 'element-plus';
 
 const formSize = ref<ComponentSize>('default');

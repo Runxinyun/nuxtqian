@@ -1,0 +1,1 @@
+import{u as n}from"./CGqmHoNQ.js";import{d as o,o as a,c as t,r as s,b as r}from"./BniwWsdq.js";const u=o({__name:"index",setup(c){const{component:e}=n("newsDetail");return(m,p)=>(a(),t(s(r(e))))}});export{u as default};

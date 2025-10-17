@@ -20,16 +20,10 @@
       </div>
     </template>
     <el-scrollbar class="scrollbar p-3 pb-[10px]">
-      <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
-        <el-tab-pane :label="$t('server_list.normal')" :name="1">
-          <serverTable :activeName="activeName" />
-        </el-tab-pane>
-
-        <el-tab-pane :label="$t('已过期')" :name="-1">
-          <serverTable :activeName="activeName" />
-        </el-tab-pane>
-        <el-tab-pane :label="$t('server_list.deleted2')" :name="-2">
-          <serverTable :activeName="activeName" />
+      <el-tabs v-model="activeName" @tab-click="handleClick">
+        <el-tab-pane v-for="(tab, index) in tabs" :key="index" lazy :label="$t(tab.label)" :name="tab.name">
+          <!-- 修成固定值 + 只渲染激活 -->
+          <serverTable v-if="activeName === tab.name" :activeName="tab.name" />
         </el-tab-pane>
       </el-tabs>
     </el-scrollbar>
@@ -41,9 +35,17 @@ import { ref } from 'vue';
 import serverTable from './template1-modules/server-table.vue';
 
 const activeName: any = ref(1);
+// tabs数据
+
+const tabs: any = [
+  { name: 1, vc: serverTable, label: 'server_list.normal' },
+  { name: -1, vc: serverTable, label: '已过期' },
+  { name: -2, vc: serverTable, label: 'server_list.deleted2' },
+];
 
 const handleClick = (tab: any, event: Event) => {
   console.log(tab, event);
+  activeName.value = tab.props.name;
 };
 const router = useRouter();
 </script>
@@ -51,9 +53,9 @@ const router = useRouter();
 <style lang="scss" scoped>
 /* 确保 el-scrollbar 占满高度 */
 .scrollbar {
+  position: relative;
   height: calc(100vh - 60px);
   /* 减去 Header 高度 (mt-16 = 4rem) */
-  padding: 0px !important;
-  padding-bottom: 116px !important;
+  padding-bottom: 120px !important;
 }
 </style>

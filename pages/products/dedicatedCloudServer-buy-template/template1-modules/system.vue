@@ -1,6 +1,5 @@
 <template>
   <section class="os-select p-6 bg-white rounded-xl shadow-sm">
-    <!-- 用户选择的数据: {{ independent.userSelectData }} -->
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择操作系统</h2>
     <div class="os-container mt-5">
       <el-divider content-position="left">操作系统</el-divider>

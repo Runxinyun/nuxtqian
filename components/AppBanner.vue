@@ -1,7 +1,7 @@
 <template>
   <section class="hero-section relative overflow-hidden text-black py-16 md:py-20">
     <div
-      class="hero-bg absolute inset-0 bg-no-repeat bg-left-center bg-[70%]"
+      class="hero-bg absolute inset-0 bg-no-repeat bg-left-center w-full"
       :style="{ backgroundImage: `url('${props.img}')` }"
     >
       <div class="bg-overlay absolute inset-0"></div>
@@ -103,5 +103,9 @@ const { myPush } = useLocaleRouter();
   .hero-section {
     padding: 40px 0;
   }
+}
+.hero-bg {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 </style>

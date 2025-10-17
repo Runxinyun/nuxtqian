@@ -4,7 +4,7 @@ import wxCode from './modules/wxCode.vue';
 export const orderDetailStore = defineStore('orderDetail', () => {
   // 点击支付函数
   const clickPay = async (data: any, t?: any) => {
-    console.log(data);
+    console.log(data, '点击支付函数点击支付函数');
 
     // 允许支付
     // 第一个data是创建订单时候的传参。
@@ -58,7 +58,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 body: {
                   orderNo: data.orderNo,
                   actionType: '1',
-                  renewAuto: data.orderServer.renewAuto,
+                  renewAuto: data.memberServerConfig.renewAuto || 1,
                   payType: data.type,
                   platform,
                 },
@@ -76,7 +76,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 body: {
                   orderNo: data.orderNo,
                   actionType: '1',
-                  renewAuto: data.orderServer.renewAuto,
+                  renewAuto: data.memberServerConfig.renewAuto || 1,
                   payType: data.type,
                   platform,
                 },
@@ -113,7 +113,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 body: {
                   orderNo: data.orderNo,
                   actionType: '1',
-                  renewAuto: data.orderServer.renewAuto,
+                  renewAuto: data.memberServerConfig.renewAuto || 1,
                   payType: data.type,
                   platform,
                 },
@@ -133,7 +133,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 body: {
                   orderNo: data.orderNo,
                   actionType: '1',
-                  renewAuto: data.orderServer.renewAuto,
+                  renewAuto: data.memberServerConfig.renewAuto || 1,
                   payType: data.type,
                   platform,
                 },
@@ -156,7 +156,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
               body: {
                 orderNo: data.orderNo,
                 actionType: '4',
-                renewAuto: data.orderServer.renewAuto,
+                renewAuto: data.memberServerConfig.renewAuto || 1,
                 payType: data.type,
                 platform,
               },

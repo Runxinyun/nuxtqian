@@ -1,4 +1,0 @@
-const products_vue_vue_type_style_index_0_scoped_ed7c8fb9_lang = "@keyframes fade-in-down-ed7c8fb9{0%{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}@keyframes fade-in-up-ed7c8fb9{0%{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes slide-in-right-ed7c8fb9{0%{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}.animate-fade-in-down[data-v-ed7c8fb9]{animation:fade-in-down-ed7c8fb9 .5s ease-in-out forwards}.animate-fade-in-up[data-v-ed7c8fb9]{animation:fade-in-up-ed7c8fb9 .5s ease-in-out forwards}.animate-slide-in-right[data-v-ed7c8fb9]{animation:slide-in-right-ed7c8fb9 .5s ease-in-out forwards}.delay-200[data-v-ed7c8fb9]{animation-delay:.2s}.delay-400[data-v-ed7c8fb9]{animation-delay:.4s}";
-
-export { products_vue_vue_type_style_index_0_scoped_ed7c8fb9_lang as p };
-//# sourceMappingURL=products-styles-1.mjs-BajSSzew.mjs.map

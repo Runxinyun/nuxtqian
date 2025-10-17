@@ -15,6 +15,8 @@ interface SelectGroup {
   bandwidth?: number;
   bandwidthMinSize?: number;
   bandwidthMaxSize?: number;
+  defense?: any;
+  ipQuantity?: any;
 }
 
 export const independentStore = defineStore('independent', () => {
@@ -47,6 +49,7 @@ export const independentStore = defineStore('independent', () => {
     {
       label: '机型规格',
       key: 'conf',
+      ipQuantity: 0,
       options: [
         {
           name: 'E5-32G',
@@ -56,6 +59,7 @@ export const independentStore = defineStore('independent', () => {
             core: '14 核28线程 * 1',
             memory: 'DDR4 2133 32GB',
             disk: 'SSD 500GB *1',
+            monthlyPrice: 99,
           },
         },
         {
@@ -66,6 +70,7 @@ export const independentStore = defineStore('independent', () => {
             core: '18 核36线程 * 1',
             memory: 'DDR4 2133 64GB',
             disk: 'SSD 1TB *1',
+            monthlyPrice: 99,
           },
         },
       ],
@@ -81,6 +86,7 @@ export const independentStore = defineStore('independent', () => {
     {
       label: '防御峰值',
       key: 'defen',
+      defense: 0,
       options: [
         { name: `${88}G`, active: true },
         { name: `${88}G`, active: false },
@@ -123,6 +129,7 @@ export const independentStore = defineStore('independent', () => {
   // 获取并初始化地域
   const getRegion = async () => {
     const { data: res } = await useApiFetch('/member/independent/region/purchase');
+
     if (res.code === 200) {
       if (res.data.length === 0) {
         selectGroups.value[0].options = [];
@@ -143,7 +150,7 @@ export const independentStore = defineStore('independent', () => {
   };
   // 根据地域查询线路
   const getLine = async (id: string) => {
-    const { data: res } = await useApiFetch(`/member/independent/line/${id}`);
+    const { data: res } = await useApiFetch(`/member/independent/line/region?regionId=${id}`);
     if (res.code === 200) {
       if (res.data.length === 0) {
         selectGroups.value[1].options = [];
@@ -163,12 +170,14 @@ export const independentStore = defineStore('independent', () => {
 
   // 根据线路查询机型规格
   const getLineDetail = async (id: string) => {
-    const { data: res } = await useApiFetch(`/member/independent/machine/find/machine/${id}`);
+    const { data: res } = await useApiFetch(`/member/independent/machine/find/line?lineId=${id}`);
     if (res.code === 200) {
       console.log(res, '根据线路查询配置详情');
+
       if (res.data.length !== 0) {
         // 设置机型规格
         selectGroups.value[3].options = res.data.map((item: any, index: number) => {
+          console.log(item, 'RRRRRRRRRRRRRRRRRRRR');
           if (index === 0) {
             getMachineDetail(item.id);
             return {
@@ -177,10 +186,11 @@ export const independentStore = defineStore('independent', () => {
               active: true,
 
               specs: {
-                core: item.cpuType,
-                memory: item.internalStorage + 'G',
-                disk: `${item.diskSize}G ${item.diskType} * ${item.diskNumber}`,
-                cpu: item.ipQuantity + '个',
+                core: item.cpuInfo,
+                memory: item.ramInfo + 'G',
+                disk: item.disksInfo || '---',
+                cpu: item.ipFreeSize + '个',
+                monthlyPrice: item.machineMonthPrice,
               },
             };
           } else {
@@ -189,10 +199,11 @@ export const independentStore = defineStore('independent', () => {
               name: item.name,
               active: false,
               specs: {
-                core: item.cpuType,
-                memory: item.internalStorage + 'G',
-                disk: `${item.diskSize}G ${item.diskType} * ${item.diskNumber}`,
-                cpu: item.ipQuantity + '个',
+                core: item.cpuInfo,
+                memory: item.ramInfo + 'G',
+                disk: item.disksInfo || '---',
+                cpu: item.ipFreeSize + '个',
+                monthlyPrice: item.machineMonthPrice,
               },
             };
           }
@@ -205,20 +216,21 @@ export const independentStore = defineStore('independent', () => {
 
   // 根据机型规格查询机型详情
   const getMachineDetail = async (id: string) => {
-    const { data: res } = await useApiFetch(`/member/independent/machine/find/${id}`);
+    const { data: res } = await useApiFetch(`/member/independent/machine/detail?id=${id}`);
     if (res.code === 200) {
       console.log(res, '根据机型规格查询机型详情');
       // 设置带宽
-      selectGroups.value[5].bandwidth = res.data.bandwidth;
-      selectGroups.value[5].bandwidthMinSize = res.data.bandwidthMin;
-      selectGroups.value[5].bandwidthMaxSize = res.data.bandwidthMax;
+      selectGroups.value[6].bandwidth = res.data.bandwidthFreeSize;
+      selectGroups.value[6].bandwidthMinSize = res.data.bandwidthMinSize;
+      selectGroups.value[6].bandwidthMaxSize = res.data.bandwidthMaxSize;
       // 设置IP
-      selectGroups.value[4].bandwidth = res.data.ipQuantity;
-      selectGroups.value[4].bandwidthMinSize = res.data.ipQuantityMin;
-      selectGroups.value[4].bandwidthMaxSize = res.data.ipQuantityMax;
+      selectGroups.value[4].bandwidth = res.data.ipFreeSize;
+      selectGroups.value[4].bandwidthMinSize = res.data.ipMinSize;
+      selectGroups.value[4].bandwidthMaxSize = res.data.ipMaxSize;
       // 设置防御峰值
+      selectGroups.value[5].defense = res.data.defenseFreeSize;
       if (res.data.length !== 0) {
-        selectGroups.value[5].options = res.data.defenseMax.split(',').map((item: any, index: number) => {
+        selectGroups.value[5].options = res.data.defenseMaxSize.split(',').map((item: any, index: number) => {
           if (index === 0) {
             return { name: `${item}G`, active: true, v: item };
           } else {
@@ -226,10 +238,10 @@ export const independentStore = defineStore('independent', () => {
           }
         });
       } else {
-        selectGroups.value[5].options = [];
-        selectGroups.value[5].bandwidth = 0;
-        selectGroups.value[5].bandwidthMinSize = 1;
-        selectGroups.value[5].bandwidthMaxSize = 100;
+        selectGroups.value[6].options = [];
+        selectGroups.value[6].bandwidth = 0;
+        selectGroups.value[6].bandwidthMinSize = 1;
+        selectGroups.value[6].bandwidthMaxSize = 100;
 
         selectGroups.value[4].bandwidth = 0;
         selectGroups.value[4].bandwidthMinSize = 1;
@@ -298,8 +310,19 @@ export const independentStore = defineStore('independent', () => {
   // 定义防抖函数
   const debouncedCalculate = useDebounceFn(async () => {
     console.log(userSelectData.value, 'userSelectDatauserSelectData', selectGroups.value);
+
+    const body = {
+      billingMode: 1,
+      machineId: userSelectData.value.machineId,
+      bandwidth: userSelectData.value.bandwidth,
+      defense: userSelectData.value.defense,
+      ipSize: userSelectData.value.ipQuantity,
+      unit: 'm',
+      duration: userSelectData.value.months,
+      number: userSelectData.value.number,
+    };
     const { data: res } = await useApiFetch('/member/independent/server/calculate', {
-      body: userSelectData.value,
+      body,
       method: 'POST',
     });
     if (res.code === 200) {

@@ -60,7 +60,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, reactive, ref, defineExpose, watchEffect, computed } from 'vue';
+import { onMounted, reactive, ref, watchEffect, computed } from 'vue';
 import { useTimeout } from '@vueuse/core';
 const { ready } = useTimeout(1000, { controls: true });
 import { useRouter, useRoute } from 'vue-router';
@@ -91,7 +91,7 @@ const MyrenewalApiH = async (v = 1) => {
     method: 'post',
     body: {
       orderNo: route.query.orderNo,
-      months: formData.optionV1,
+      duration: formData.optionV1,
       serverId: route.query.id,
     },
   });
@@ -103,16 +103,17 @@ const MyrenewalApiH = async (v = 1) => {
     console.log(server.serverDetail?.endTime, Number(formData.optionV1), 'OOOOOOOO');
     const { newDate } = useAddMonthsToDate(server.serverDetail?.endTime, Number(formData.optionV1));
     formData.orderExpiresTime = useDateFormat(newDate.value, 'YYYY-MM-DD HH:mm:ss');
-    formData.orderOriginalPrice = res.data.orderOriginalPrice || 0;
-    formData.renewPrice = res.data.orderPayPrice || 0;
+    formData.orderOriginalPrice = res.data.totalPrice || 0;
+    formData.renewPrice = res.data.payPrice || 0;
   }
 };
 
 onMounted(async () => {
   // 初始化线路详情
+
   const { data: res } = await useApiFetch('/member/line/detail', { params: { id: route.query.lineId } });
+
   if (res.code === 200) {
-    console.log(res, '线路详情');
     formData.option1 = res.data.purchaseDurations.map((item: any) => {
       return {
         value: item,

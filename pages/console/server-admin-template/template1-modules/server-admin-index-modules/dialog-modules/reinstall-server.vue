@@ -64,7 +64,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, reactive, ref, defineExpose } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 const { generatePassword } = useGeneratePassword();
 import { useRouter, useRoute } from 'vue-router';
 

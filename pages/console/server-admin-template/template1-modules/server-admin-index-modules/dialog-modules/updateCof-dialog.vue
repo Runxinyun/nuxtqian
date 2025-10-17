@@ -1,11 +1,11 @@
 <template>
-  <div class="dialog1 flex-col w-[300px] md:w-[600px]">
+  <div class="dialog1 flex-col w-[300px] sm:w-[440px] md:w-[600px]">
     <el-card shadow="never" v-if="!ready">
       <el-skeleton :rows="5" animated />
     </el-card>
 
     <el-card v-else shadow="never">
-      <div v-if="!isLastStep" class="grid grid-cols-2 gap-3">
+      <div v-if="!isLastStep" class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <el-card
           shadow="never"
           v-for="(item, index) in upgradeOptions"
@@ -33,130 +33,34 @@
         :rules="rules"
         class="demo-upCpu.ruleForm"
         :size="formSize"
-        label-position="left"
+        label-position="top"
         status-icon
       >
         <!-- 当是配置升级时 -->
-        <el-row :gutter="40" v-if="flag === 0">
-          <el-col :span="24">
-            <el-form-item :label="`当前CPU核数是：${server.serverDetail?.cpu}核`" prop="optionV1">
-              <el-select clearable @change="changeH0" v-model="upCpu.ruleForm.optionV1" placeholder="请选择CPU">
-                <el-option
-                  :label="item.label"
-                  v-for="(item, index) in upCpu.ruleForm.option1"
-                  :key="index"
-                  :value="item.value"
-                  :disabled="item.disabled"
-                >
-                  <div v-if="!item.disabled" class="flex items-center">
-                    {{ item.label }}
-                  </div>
-                  <div v-else class="flex items-center gap-x-3">
-                    <span>{{ item.label }}</span>
-                    <el-tag type="warning" size="small">不能选择比现在小的配置</el-tag>
-                  </div>
-                </el-option>
-              </el-select>
-            </el-form-item></el-col
-          >
-          <el-col :span="24">
-            <el-form-item :label="`当前内存配置是：${server.serverDetail?.ram || 0}G`" prop="optionV2">
-              <el-select clearable @change="changeH1" v-model="upCpu.ruleForm.optionV2" placeholder="请选择内存">
-                <el-option
-                  :label="item.label"
-                  v-for="(item, index) in upCpu.ruleForm.option2"
-                  :key="index"
-                  :value="item.value"
-                  :disabled="item.disabled"
-                >
-                  <div v-if="!item.disabled" class="flex items-center">
-                    {{ item.label }}
-                  </div>
-                  <div v-else class="flex items-center gap-x-3">
-                    <span>{{ item.label }}</span>
-                    <el-tag type="warning" size="small">不能选择比现在小的配置</el-tag>
-                  </div>
-                </el-option>
-              </el-select>
-            </el-form-item></el-col
-          >
-        </el-row>
-        <!-- 当是带宽升级时 -->
-        <el-row :gutter="40" v-else-if="flag === 1">
-          <el-col :span="24">
-            <el-form-item :label="`当前带宽是：${server.serverDetail?.bandwidth || 0}M`" prop="optionV4">
-              <el-input-number
-                style="width: 100%"
-                v-model="upCpu.ruleForm.optionV4"
-                :min="server.serverDetail?.bandwidth"
-                :max="upCpu.ruleForm.bandwidthMaxSize"
-                placeholder="请输入带宽"
-                @change="reCount"
-              />
 
-              <div class="flex items-center text-gray-500 space-x-2">
-                <!-- 文本内容 -->
-                <span>
-                  最大可升级到 <span>{{ upCpu.ruleForm.bandwidthMaxSize }}M</span>
-                </span>
-              </div>
-            </el-form-item></el-col
-          >
-        </el-row>
+        <ConfigUpgradePanel :changeH0="changeH0" :changeH1="changeH1" v-if="flag === 0" />
+        <!-- 当是带宽升级时 -->
+
+        <BandwidthUpgradePanel :reCount="reCount" v-else-if="flag === 1" />
         <!-- 当是磁盘升级时 -->
-        <el-row :gutter="40" v-else-if="flag === 2">
-          <el-col :span="24">
-            <el-form-item :label="`当前硬盘是：${server.serverDetail?.hardDisks || 0}GB`" prop="optionV3">
-              <el-input-number
-                style="width: 100%"
-                v-model="upCpu.ruleForm.optionV3"
-                :min="server.serverDetail?.hardDisks"
-                :max="upCpu.ruleForm.hardDiskMaxSize"
-                placeholder="请输入硬盘"
-                :step="upCpu.ruleForm.hardDiskStep"
-                step-strictly
-                @change="reCount"
-              />
-              <div class="flex items-center text-gray-500 space-x-2">
-                <!-- 文本内容 -->
-                <span>
-                  最大可升级到 <span>{{ upCpu.ruleForm.hardDiskMaxSize }}GB</span>
-                </span>
-              </div>
-            </el-form-item></el-col
-          >
-        </el-row>
+
+        <DiskUpgradePanel :reCount="reCount" v-else-if="flag === 2" />
         <!-- 当是防御升级时 -->
 
-        <el-row :gutter="40" v-else-if="flag === 3">
-          <el-col :span="24">
-            <el-form-item :label="`当前防御选项是：${server.serverDetail?.defense || 0}G`" prop="optionV5">
-              <el-select
-                @change="reCount"
-                style="width: 100%"
-                v-model="upCpu.ruleForm.optionV5"
-                placeholder="请选择防御"
-              >
-                <el-option
-                  v-for="item in upCpu.ruleForm.defenseSize"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
-                />
-              </el-select> </el-form-item
-          ></el-col>
-        </el-row>
-        <el-divider />
+        <DefenseUpgradePanel :reCount="reCount" v-else-if="flag === 3" />
 
-        <el-row>
-          <el-col :span="8">
-            <el-form-item label="会员ID:"> {{ userInfo?.id }} </el-form-item></el-col
-          >
-
-          <el-col :span="16">
-            <el-form-item label="扣除金额:" prop="reducePrice">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+          <el-form-item>
+            <div class="flex items-center gap-1">
+              <span>会员ID:</span>
+              <span> {{ userInfo?.id }}</span>
+            </div>
+          </el-form-item>
+          <el-form-item prop="reducePrice">
+            <div class="flex items-center gap-1 w-full">
+              <span> 扣除金额:</span>
               <div>
-                <span style="color: #ff0000" class="text-3xl" v-show="!loading"
+                <span class="text-2xl text-error-500" v-show="!loading"
                   >{{ upCpu.ruleForm.reducePrice.toFixed(2) }} <span class="text-base">元</span></span
                 >
 
@@ -165,16 +69,21 @@
                   费用计算中
                   <div class="loader"></div>
                 </div>
-              </div> </el-form-item
-          ></el-col>
-        </el-row>
+              </div>
+            </div>
+          </el-form-item>
+        </div>
       </el-form>
     </el-card>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { onMounted, reactive, ref, defineExpose, watchEffect, computed } from 'vue';
+import { onMounted, reactive, ref, watchEffect, computed } from 'vue';
+import ConfigUpgradePanel from './updateCof-dialog-modules/ConfigUpgradePanel.vue';
+import BandwidthUpgradePanel from './updateCof-dialog-modules/BandwidthUpgradePanel.vue';
+import DiskUpgradePanel from './updateCof-dialog-modules/DiskUpgradePanel.vue';
+import DefenseUpgradePanel from './updateCof-dialog-modules/DefenseUpgradePanel.vue';
 
 import { useTimeout } from '@vueuse/core';
 const { ready } = useTimeout(1000, { controls: true });
@@ -187,17 +96,19 @@ const userInfo: any = computed(() => useState('userInfo').value);
 import { serverStore } from '@/store/modules/server/index';
 const server = serverStore();
 let isLastStep = ref(false);
+
 // 监听是否是下一步进行查询线路详情
 watchEffect(async () => {
-  if (isLastStep.value) {
+  if (route.query.lineId || route.query.orderNo) {
     // 初始化线路
     await upCpu.getLineDetail(
-      route.query.lineId as string,
+      route.query.lineId || route.query.orderNo,
       server.serverDetail?.cpu,
       server.serverDetail?.ram,
       server.serverDetail?.bandwidth,
-      server.serverDetail?.hardDisks,
-      server.serverDetail?.defense
+      server.serverDetail?.dataDisks,
+      server.serverDetail?.defense,
+      server.serverDetail?.systemDisk
     );
     // 选择cpu
     await upCpu.cpuClickH({
@@ -384,6 +295,7 @@ const debouncedFn = useDebounceFn(async () => {
       } else if (flag.value === 1) {
         // 带宽升级计算价格
         await upCpu.computedbandwidthPriceH({
+          lineId: route.query.lineId,
           serverId: route.query.id,
           bandwidth: Number(upCpu.ruleForm.optionV4),
         });
@@ -392,8 +304,10 @@ const debouncedFn = useDebounceFn(async () => {
       } else if (flag.value === 2) {
         // 磁盘升级计算价格
         await upCpu.computedhardDisksPriceH({
+          lineId: route.query.lineId,
           serverId: route.query.id,
-          harddisks: Number(upCpu.ruleForm.optionV3),
+          dataDisks: upCpu.ruleForm.optionV3,
+          systemDisk: upCpu.ruleForm.systemDisk || 0,
         });
         loading.value = false;
       } else if (flag.value === 3) {
@@ -401,6 +315,7 @@ const debouncedFn = useDebounceFn(async () => {
         await upCpu.computeddefensesPriceH({
           serverId: route.query.id,
           defense: Number(upCpu.ruleForm.optionV5),
+          lineId: route.query.lineId,
         });
         loading.value = false;
       }
@@ -409,6 +324,7 @@ const debouncedFn = useDebounceFn(async () => {
 }, 1500);
 // 重新计价
 const reCount = async () => {
+  console.log(888);
   loading.value = true;
   await debouncedFn();
 };
@@ -432,14 +348,15 @@ const handlerConfirm = async () => {
       bandwidth: upCpu.ruleForm.optionV4,
       serverId: route.query.id,
     });
-    console.log('带宽升级计算价格');
+    console.log('带宽升级计算价格', res);
     return res;
   } else if (flag.value === 2) {
     // 磁盘升级计算价格
     console.log('磁盘升级计算价格');
     const res = await upCpu.uphardDisksH({
-      harddisks: upCpu.ruleForm.optionV3,
+      dataDisks: upCpu.ruleForm.optionV3,
       serverId: route.query.id,
+      systemDisk: upCpu.ruleForm.systemDisk || 0,
     });
     return res;
   } else if (flag.value === 3) {
@@ -464,6 +381,9 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+:deep(.el-input-number) {
+  width: 100% !important;
+}
 .isactive {
   border: 2px solid var(--el-color-primary) !important;
   &:hover {
@@ -484,8 +404,6 @@ defineExpose({
 }
 
 .dialog1 {
-  padding: 10px 15px;
-  gap: 25px 0;
   .box1 {
     width: 100%;
     gap: 0 15px;

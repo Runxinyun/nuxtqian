@@ -6,7 +6,7 @@
       <MyBanner />
 
       <!-- 主要内容区域 -->
-      <div class="main-content mx-auto md:w-[1200px] px-4 sm:px-6 flex flex-col gap-y-14">
+      <div class="main-content mx-auto md:w-[1300px] px-4 sm:px-6 flex flex-col gap-y-14">
         <MyRegion />
         <MySystem />
       </div>

@@ -1,14 +1,13 @@
 <!-- components/ServerOverview.vue -->
 <template>
-  <div class="server-overview bg-white p-6 rounded-lg shadow-lg">
+  <div class="server-overview bg-white px-3 py-4 md:p-6 rounded-lg shadow-lg">
     <!-- 头部：状态 -->
     <div class="mb-6">
-      <div class="flex items-center space-x-4">
-        <Icon :name="serverStatusData?.icon" class="text-4xl" :class="serverStatusData?.color" />
+      <div class="flex items-center space-x-1">
+        <Icon :name="serverStatusData?.icon" class="text-3xl" :class="serverStatusData?.color" />
         <div>
           <span class="text-lg font-medium text-gray-600">
-            {{ $t('server_main.status') }}:
-            <span :class="serverStatusData?.color">{{ serverStatusData?.label }}</span>
+            <span :class="serverStatusData?.color">{{ $t('server_main.status') }}：{{ serverStatusData?.label }}</span>
           </span>
         </div>
       </div>
@@ -16,15 +15,14 @@
 
     <!-- 操作按钮 -->
     <div class="mb-6">
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+      <div class="flex flex-wrap gap-4">
         <el-button
           v-for="(action, index) in buttonStatuses"
           :key="index"
-          :type="action.type"
+          :color="action.color"
           size="small"
           :disabled="action.disabled"
-          round
-          class="action-btn"
+          class="action-btn flex items-center justify-center px-3 py-2 rounded-md border text-sm font-normal transition-colors duration-200"
           :class="{
             'power-btn': ['开机', '关机', '重启', '断开电源'].includes(action.label),
             'manage-btn': ['重设密码', 'VNC连接', '重装系统', '同步'].includes(action.label),
@@ -32,8 +30,8 @@
           }"
           @click="server.btnClick(action.label, route.query.id, appContext)"
         >
-          <Icon :name="action.icon" class="mr-1 text-[22px] transition-transform duration-300" />
-          <span class="font-medium text-[15px]">{{ action.label }}</span>
+          <Icon :name="action.icon" class="mr-1 text-[18px]" />
+          <span>{{ action.label }}</span>
         </el-button>
       </div>
     </div>
@@ -74,16 +72,6 @@
             >
               <Icon name="mdi:content-copy" class="w-4 h-4" />
             </button>
-            <!-- 为是否同步物理机器时间添加开关 -->
-            <el-switch
-              v-if="item.label === '是否同步物理机器时间'"
-              v-model="item.value"
-              active-value="是"
-              inactive-value="否"
-              active-color="#13ce66"
-              inactive-color="#ff4949"
-              class="ml-2"
-            />
           </li>
         </ul>
       </div>
@@ -121,83 +109,77 @@ const route = useRoute();
 server.getServerDetail(route.query.id as any);
 // 服务器状态
 const serverStatusData = computed(() => {
-  if (server.serverDetail) {
-    if (server.serverDetail.serverStatus === 'CREATING') {
-      return {
-        label: '创建中',
-        icon: 'mdi:progress-wrench',
-        color: '#FFA500',
-      };
-    } else if (server.serverDetail.serverStatus === 'RUNNING') {
-      return {
-        label: '运行中',
-        icon: 'mdi:play-circle',
-        color: 'text-green-600',
-      };
-    } else if (server.serverDetail.serverStatus === 'STOP') {
-      return {
-        label: '已关机',
-        icon: 'mdi:progress-close',
-        color: '#FF6347',
-      };
-    } else if (server.serverDetail.serverStatus === 'LOCKED') {
-      return {
-        label: '锁定',
-        icon: 'mdi:lock',
-        color: '#808080',
-      };
-    } else if (server.serverDetail.serverStatus === 'REINSTALLING') {
-      return {
-        label: '系统重装中',
-        icon: 'mdi:desktop-classic',
-        color: '#FFD700',
-      };
-    } else if (server.serverDetail.serverStatus === 'REBUILDING') {
-      return {
-        label: '重建中',
-        icon: 'tabler-refresh-dot',
-        color: '#007bff',
-      };
-    } else if (server.serverDetail.serverStatus === 'DELETING') {
-      return {
-        label: '删除中',
-        icon: 'tabler-refresh-dot',
-        color: '#dc3545',
-      };
-    } else if (server.serverDetail.serverStatus === 'UPGRADE') {
-      return {
-        label: '升级中',
-        icon: 'mdi-progress-wrench',
-        color: '#ffc107',
-      };
-    } else {
-      return {
-        label: '异常',
-        icon: 'mdi:alert-circle',
-        color: '#FF0000',
-      };
-    }
-  } else {
-    return {
+  const status = server.serverDetail?.serverStatus;
+
+  const statusMap: Record<string, { label: string; icon: string; color: string }> = {
+    CREATING: {
+      label: '创建中',
+      icon: 'mdi:clock-outline',
+      color: 'text-amber-600',
+    },
+    RUNNING: {
+      label: '运行中',
+      icon: 'mdi:server',
+      color: 'text-green-600',
+    },
+    STOP: {
+      label: '已关机',
+      icon: 'mdi:power',
+      color: 'text-gray-500',
+    },
+    LOCKED: {
+      label: '锁定',
+      icon: 'mdi:lock-outline',
+      color: 'text-gray-500',
+    },
+    REINSTALLING: {
+      label: '系统重装中',
+      icon: 'mdi:download-outline',
+      color: 'text-blue-500',
+    },
+    REBUILDING: {
+      label: '重建中',
+      icon: 'mdi:database-cog-outline',
+      color: 'text-blue-500',
+    },
+    DELETING: {
+      label: '删除中',
+      icon: 'mdi:trash-can-outline',
+      color: 'text-red-500',
+    },
+    UPGRADE: {
+      label: '升级中',
+      icon: 'mdi:arrow-up-bold',
+      color: 'text-indigo-500',
+    },
+    DEFAULT: {
       label: '异常',
-      icon: 'mdi:alert-circle',
-      color: '#FF0000',
-    };
-  }
+      icon: 'mdi:alert-circle-outline',
+      color: 'text-red-600',
+    },
+  };
+
+  return (
+    statusMap[status as string] ?? {
+      label: '异常',
+      icon: 'tabler:alert-circle',
+      color: 'text-red-600',
+    }
+  );
 });
 // 操作按钮
 const actions: any = ref([
-  { label: '开机', icon: 'mdi:power', type: 'success' },
-  { label: '关机', icon: 'mdi:power-off', type: 'danger' },
-  { label: '重启', icon: 'mdi:restart', type: 'primary' },
-  { label: '断开电源', icon: 'mdi:power-plug-off', type: 'danger' },
-  { label: '重设密码', icon: 'mdi:lock-reset', type: 'warning' },
-  { label: 'VNC连接', icon: 'mdi:monitor', type: 'info' },
-  { label: '重装系统', icon: 'mdi:reload', type: 'warning' },
-  { label: '同步', icon: 'mdi:sync', type: 'primary' },
-  { label: '续费', icon: 'mdi:currency-usd', type: 'success' },
-  { label: '升级', icon: 'mdi:arrow-up-bold', type: 'primary' },
-  { label: 'Plus过户', icon: 'mdi-transfer', type: 'primary' },
+  { label: '开机', icon: 'mdi:power', type: 'default', color: '#1e40af' },
+  { label: '关机', icon: 'mdi:power-off', type: 'default', color: '#1e40af' },
+  { label: '重启', icon: 'mdi:restart', type: 'default', color: '#1e40af' },
+  { label: '断开电源', icon: 'mdi:power-plug-off', type: 'default', color: '#1e40af' },
+  { label: '重设密码', icon: 'mdi:lock-reset', type: 'default', color: '#1e40af' },
+  { label: 'VNC连接', icon: 'mdi:monitor', type: 'default', color: '#1e40af' },
+  { label: '重装系统', icon: 'mdi:reload', type: 'default', color: '#1e40af' },
+  { label: '同步', icon: 'mdi:sync', type: 'default', color: '#1e40af' },
+  { label: '续费', icon: 'mdi:currency-usd', type: 'default', color: '#1e40af' },
+  { label: '升级', icon: 'mdi:arrow-up-bold', type: 'default', color: '#1e40af' },
+  { label: 'Plus过户', icon: 'mdi-transfer', type: 'default', color: '#1e40af' },
 ]);
 
 // 状态规则映射表
@@ -256,7 +238,7 @@ const basicInfo = computed(() => {
       { label: t('server_main.network_line'), value: server.serverDetail?.lineName || '暂无数据', icon: 'mdi:network' },
       {
         label: t('server_main.operating_system'),
-        value: server.serverDetail?.osName || '暂无数据',
+        value: server.serverDetail?.systemName || '暂无数据',
         icon: 'mdi:windows',
       },
       {
@@ -308,11 +290,6 @@ const basicInfo = computed(() => {
           }
         })(),
       },
-      {
-        label: t('server_main.system_password'),
-        value: server.serverDetail?.osPassword || '暂无数据',
-        icon: 'mdi:lock',
-      },
     ];
   }
   return [];
@@ -339,7 +316,7 @@ const configInfo = computed(() => {
       },
       {
         label: t('server_main.data_disk'),
-        value: server.serverDetail?.hardDisks ? `${server.serverDetail?.hardDisks}GB` : '暂无数据',
+        value: Array.isArray(server.serverDetail?.dataDisks) ? `${server.serverDetail?.dataDisks[0]}GB` : '暂无数据',
         icon: 'mdi:harddisk',
       },
       {
@@ -359,12 +336,12 @@ const configInfo = computed(() => {
       { label: t('server_main.remote_port'), value: server.serverDetail?.port || '暂无数据', icon: 'mdi:door' },
       {
         label: t('server_main.remote_username'),
-        value: server.serverDetail?.osUserName || '暂无数据',
+        value: server.serverDetail?.systemUserName || '暂无数据',
         icon: 'mdi:account',
       },
       {
         label: t('server_main.remote_password'),
-        value: server.serverDetail?.osPassword || '暂无数据',
+        value: server.serverDetail?.systemPassword || '暂无数据',
         icon: 'mdi:key',
       },
       {

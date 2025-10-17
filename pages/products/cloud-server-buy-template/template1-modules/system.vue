@@ -1,5 +1,12 @@
 <template>
-  <section class="os-select p-6 bg-white rounded-xl shadow-sm">
+  <el-skeleton
+    :rows="5"
+    class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6 w-full"
+    loading
+    v-if="isPending"
+    animated
+  />
+  <section v-else class="os-select p-6 bg-white rounded-xl shadow-sm">
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择操作系统</h2>
     <div class="os-container mt-5">
       <el-divider content-position="left">操作系统</el-divider>
@@ -47,7 +54,7 @@
   </section>
 
   <!-- 登录方式选择 -->
-  <section class="login-select p-6 bg-white rounded-xl shadow-sm">
+  <!-- <section class="login-select p-6 bg-white rounded-xl shadow-sm">
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">登录方式</h2>
     <div class="login-container mt-6">
       <div class="login-row flex flex-col md:flex-row gap-10">
@@ -69,13 +76,21 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
+
+  <GenaratePwd />
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue';
+import GenaratePwd from './genarate-pwd.vue';
+import { useTimeoutFn } from '@vueuse/core';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
+
 const serverBuy = serverBuyStore();
+const { isPending, start, stop } = useTimeoutFn(() => {
+  /* ... */
+}, 1000);
 // 图标映射
 const iconMap: any = {
   windows: 'devicon:windows8', // Windows
@@ -176,7 +191,7 @@ const getIcon = computed(() => {
   if (osTypes.value.length !== 0) {
     const rs = osTypes.value.find((item: any) => item.active);
     console.log(rs);
-    return rs.icon;
+    return rs?.icon;
   } else {
     return '';
   }
@@ -195,7 +210,6 @@ const init = async () => {
         serverBuy.userServerConf.os = item.name;
       }
     });
-    console.log('//////////////////////////////////////');
     await getOsVersion(osTypes.value[0].id);
     if (osVersions.value.length !== 0) {
       osVersions.value[0].active = true;

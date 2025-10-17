@@ -12,9 +12,9 @@
         </nav>
 
         <!-- Right Content (Scrollable) -->
-        <main class="flex-1 md:ml-60">
+        <main class="md:ml-60 w-full md:w-[calc(100%-242px)] bg-slate-600">
           <!-- md:ml-64 留出 Sidebar 宽度 -->
-          <el-scrollbar class="scrollbar p-3 pb-[10px]">
+          <el-scrollbar class="scrollbar p-3 pb-[10px] w-full">
             <NuxtPage />
           </el-scrollbar>
         </main>

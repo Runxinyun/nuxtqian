@@ -1,13 +1,13 @@
 <template>
   <el-skeleton
     :rows="5"
-    class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6"
+    class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6 w-full"
     loading
     v-if="isPending"
     animated
   />
 
-  <section class="region-select p-6 bg-white rounded-xl shadow-sm" v-else>
+  <section v-else class="region-select p-6 bg-white rounded-xl shadow-sm">
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择区域</h2>
     <!-- {{ serverBuy.collectConfig }} -->
 
@@ -15,7 +15,7 @@
     <div class="select-group mb-6">
       <div class="select-options flex flex-col md:flex-row gap-4">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">地域：</div>
-        <div class="option-items grid grid-cols-2 md:grid-cols-6 gap-3 w-full">
+        <div class="option-items grid grid-cols-2 md:grid-cols-8 gap-3 w-full">
           <div
             v-for="(region, index) in regions"
             :key="index"
@@ -28,12 +28,7 @@
           >
             <div class="item-content flex items-center gap-3">
               <div class="item-main flex items-center gap-3 flex-1">
-                <!-- <div class="item-icon text-2xl w-9 h-9 flex items-center justify-center bg-white rounded-lg">
-                  <ClientOnly>
-                    <Icon name="mdi:map-marker" style="color: #1e293b" />
-                  </ClientOnly>
-                </div> -->
-                <div class="item-info flex flex-col gap-1">
+                <div class="item-info flex flex-col gap-1 justify-center items-center w-full">
                   <span class="item-name text-sm font-medium text-[#1e293b]">{{ region.name }}</span>
                   <span v-if="region.tag" class="item-tag px-2 py-1 text-xs text-white bg-[#0066ff] rounded">{{
                     region.tag
@@ -50,7 +45,7 @@
     <div class="select-group mb-6" v-if="zones.length !== 0">
       <div class="select-options flex flex-col md:flex-row gap-4">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">可用区：</div>
-        <div class="grid grid-cols-2 md:grid-cols-6 gap-3 w-full">
+        <div class="grid grid-cols-2 md:grid-cols-8 gap-3 w-full">
           <div
             v-for="(zone, index) in zones"
             :key="index"
@@ -63,7 +58,7 @@
           >
             <div class="item-content">
               <div class="item-main">
-                <div class="item-info flex flex-col gap-1">
+                <div class="item-info flex flex-col gap-1 justify-center items-center w-full">
                   <span class="item-name text-sm font-medium text-[#1e293b]">{{ zone.name }}</span>
                   <!-- <span class="item-desc text-xs text-[#64748b]">{{ zone.desc }}</span> -->
                 </div>
@@ -78,7 +73,7 @@
     <div class="select-group mb-6" v-if="lines.length !== 0">
       <div class="select-options flex flex-col md:flex-row gap-4">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">线路：</div>
-        <div class="grid grid-cols-2 md:grid-cols-6 gap-3 w-full">
+        <div class="grid grid-cols-2 md:grid-cols-8 gap-3 w-full">
           <div
             v-for="(line, index) in lines"
             :key="index"
@@ -91,7 +86,7 @@
           >
             <div class="item-content">
               <div class="item-main">
-                <div class="item-info flex flex-col gap-1">
+                <div class="item-info flex flex-col gap-1 justify-center items-center w-full">
                   <span class="item-name text-sm font-medium text-[#1e293b]">{{ line.name }}</span>
                   <span class="item-desc text-xs text-[#64748b]">{{ line.desc }}</span>
                 </div>
@@ -113,7 +108,7 @@ import { useTimeoutFn } from '@vueuse/core';
 
 const { isPending, start, stop } = useTimeoutFn(() => {
   /* ... */
-}, 3000);
+}, 1000);
 // 区域选择数据
 const regions: any = ref([]);
 const zones: any = ref([]);
@@ -258,6 +253,7 @@ const getLineDetail = async (id: string) => {
       id,
     },
   });
+
   if (res.code === 200) {
     serverBuy.lineDetail = res.data;
   }
@@ -294,6 +290,8 @@ const initData = async () => {
         serverBuy.collectConfig.lineId = item.id;
       }
     });
+    serverBuy.collectConfig.dataDiskFreeSize = serverBuy.lineDetail.dataDiskFreeSize;
+    serverBuy.collectConfig.systemDiskSize = serverBuy.lineDetail.systemDiskFreeSize;
   }
 
   console.log(lines.value, 'lines.value');

@@ -1,0 +1,4 @@
+const reinstallServer_vue_vue_type_style_index_0_scoped_7cde13bd_lang = "[data-v-7cde13bd] .el-form-item--label-top .el-form-item__label{font-family:han}[data-v-7cde13bd] .el-form-item--label-left .el-form-item__label{font-family:han}[data-v-7cde13bd] .el-input__inner{font-family:han}[data-v-7cde13bd] .el-select__placeholder{font-family:han}.dialog0[data-v-7cde13bd]{padding:10px 15px}.dialog0 p[data-v-7cde13bd]{color:var(--text-color2);font-size:var(--font0);margin:20px 0 10px}.dialog1[data-v-7cde13bd]{gap:25px 0;padding:10px 15px;width:auto!important}.dialog1 .box1[data-v-7cde13bd]{gap:0 15px;width:100%}[data-v-7cde13bd] .el-alert__title.with-description{font-size:var(--font1)}";
+
+export { reinstallServer_vue_vue_type_style_index_0_scoped_7cde13bd_lang as r };
+//# sourceMappingURL=reinstall-server-styles-1.mjs-BiWHAraq.mjs.map

@@ -1,0 +1,452 @@
+import { K as _export_sfc, b as useI18n, c as useRouter, bl as useRoute, _ as __nuxt_component_1, N as ElButton, O as ElDivider } from './server.mjs';
+import { useSSRContext, defineComponent, getCurrentInstance, computed, ref, mergeProps, unref, withCtx, createVNode, toDisplayString } from 'vue';
+import { ssrRenderAttrs, ssrRenderComponent, ssrRenderClass, ssrInterpolate, ssrRenderList } from 'vue/server-renderer';
+import { u as useClipboard } from './index-Bp0dWy3m.mjs';
+import { s as serverStore } from './index-C3P7wmfg.mjs';
+import { a as useDateFormat } from './index-BX8I2q4p.mjs';
+import 'node:http';
+import 'node:https';
+import 'node:zlib';
+import 'node:stream';
+import 'node:buffer';
+import 'node:util';
+import 'node:url';
+import 'node:net';
+import 'node:fs';
+import 'node:path';
+import '../routes/renderer.mjs';
+import 'vue-bundle-renderer/runtime';
+import '../routes/api/index.mjs';
+import '@iconify/utils';
+import 'consola/core';
+import 'devalue';
+import '@unhead/ssr';
+import 'unhead';
+import '@unhead/shared';
+import 'vue-router';
+import 'dayjs';
+import 'dayjs/plugin/updateLocale.js';
+import 'dayjs/plugin/relativeTime.js';
+import 'dayjs/plugin/utc.js';
+import 'pinia';
+import '@iconify/utils/lib/css/icon';
+import './resetPws-BJa3CQ6O.mjs';
+import './el-alert-tuGJPufR.mjs';
+import './el-form-item-BL7sXyDO.mjs';
+import './castArray-Dfo_ADyP.mjs';
+import './_baseClone-CkAo-7x7.mjs';
+import './_Uint8Array-C7FRi0l3.mjs';
+import './_initCloneObject-VMQKJv05.mjs';
+import './el-input-P0VW8b29.mjs';
+import './typescript-D6L75muK.mjs';
+import './event-BZTOGHfp.mjs';
+import './index-DCTrhFOz.mjs';
+import './index-BiEK2N6p.mjs';
+import './generatePassword-BUC7CnQp.mjs';
+import './reinstall-server-Do1gX7Io.mjs';
+import './el-select-F_8TRCGe.mjs';
+import './index-DkhcRogv.mjs';
+import './index-D9ANNrrG.mjs';
+import './strings-DNtGygIW.mjs';
+import './isEqual-Chh7Ecs0.mjs';
+import './debounce-B3ndU3Ve.mjs';
+import './_baseIteratee-CYvBussD.mjs';
+import './index-BznHALL9.mjs';
+import './el-card-81zYSk7P.mjs';
+import './el-skeleton-item-BR-sps0Z.mjs';
+import './el-input-number-CrYp_QVz.mjs';
+import './transferDialog-Dp1Ql8r9.mjs';
+import './usePush-D6aSaMm8.mjs';
+import './useSM2Encrypt-Q0Lfle1K.mjs';
+import 'sm-crypto';
+
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  __name: "m1",
+  __ssrInlineRender: true,
+  setup(__props) {
+    const { t } = useI18n();
+    const { appContext } = getCurrentInstance();
+    const server = serverStore();
+    useRouter();
+    const route = useRoute();
+    server.getServerDetail(route.query.id);
+    const serverStatusData = computed(() => {
+      var _a2;
+      var _a;
+      const status = (_a = server.serverDetail) == null ? void 0 : _a.serverStatus;
+      const statusMap = {
+        CREATING: {
+          label: "\u521B\u5EFA\u4E2D",
+          icon: "mdi:clock-outline",
+          color: "text-amber-600"
+        },
+        RUNNING: {
+          label: "\u8FD0\u884C\u4E2D",
+          icon: "mdi:server",
+          color: "text-green-600"
+        },
+        STOP: {
+          label: "\u5DF2\u5173\u673A",
+          icon: "mdi:power",
+          color: "text-gray-500"
+        },
+        LOCKED: {
+          label: "\u9501\u5B9A",
+          icon: "mdi:lock-outline",
+          color: "text-gray-500"
+        },
+        REINSTALLING: {
+          label: "\u7CFB\u7EDF\u91CD\u88C5\u4E2D",
+          icon: "mdi:download-outline",
+          color: "text-blue-500"
+        },
+        REBUILDING: {
+          label: "\u91CD\u5EFA\u4E2D",
+          icon: "mdi:database-cog-outline",
+          color: "text-blue-500"
+        },
+        DELETING: {
+          label: "\u5220\u9664\u4E2D",
+          icon: "mdi:trash-can-outline",
+          color: "text-red-500"
+        },
+        UPGRADE: {
+          label: "\u5347\u7EA7\u4E2D",
+          icon: "mdi:arrow-up-bold",
+          color: "text-indigo-500"
+        },
+        DEFAULT: {
+          label: "\u5F02\u5E38",
+          icon: "mdi:alert-circle-outline",
+          color: "text-red-600"
+        }
+      };
+      return (_a2 = statusMap[status]) != null ? _a2 : {
+        label: "\u5F02\u5E38",
+        icon: "tabler:alert-circle",
+        color: "text-red-600"
+      };
+    });
+    const actions = ref([
+      { label: "\u5F00\u673A", icon: "mdi:power", type: "default", color: "#1e40af" },
+      { label: "\u5173\u673A", icon: "mdi:power-off", type: "default", color: "#1e40af" },
+      { label: "\u91CD\u542F", icon: "mdi:restart", type: "default", color: "#1e40af" },
+      { label: "\u65AD\u5F00\u7535\u6E90", icon: "mdi:power-plug-off", type: "default", color: "#1e40af" },
+      { label: "\u91CD\u8BBE\u5BC6\u7801", icon: "mdi:lock-reset", type: "default", color: "#1e40af" },
+      { label: "VNC\u8FDE\u63A5", icon: "mdi:monitor", type: "default", color: "#1e40af" },
+      { label: "\u91CD\u88C5\u7CFB\u7EDF", icon: "mdi:reload", type: "default", color: "#1e40af" },
+      { label: "\u540C\u6B65", icon: "mdi:sync", type: "default", color: "#1e40af" },
+      { label: "\u7EED\u8D39", icon: "mdi:currency-usd", type: "default", color: "#1e40af" },
+      { label: "\u5347\u7EA7", icon: "mdi:arrow-up-bold", type: "default", color: "#1e40af" },
+      { label: "Plus\u8FC7\u6237", icon: "mdi-transfer", type: "default", color: "#1e40af" }
+    ]);
+    const stateRules = {
+      \u6B63\u5E38: {
+        \u7CFB\u7EDF\u91CD\u88C5\u4E2D: ["\u540C\u6B65"],
+        \u91CD\u5EFA\u4E2D: ["\u540C\u6B65"],
+        \u521B\u5EFA\u4E2D: ["\u540C\u6B65"],
+        \u5DF2\u5173\u673A: ["\u5F00\u673A", "\u91CD\u88C5\u7CFB\u7EDF", "\u91CD\u8BBE\u5BC6\u7801", "\u540C\u6B65", "\u7EED\u8D39", "\u5347\u7EA7"],
+        \u5347\u7EA7\u4E2D: ["\u540C\u6B65"],
+        \u9501\u5B9A: ["\u540C\u6B65"],
+        \u8FD0\u884C\u4E2D: ["\u5F00\u673A", "\u5173\u673A", "\u91CD\u8BBE\u5BC6\u7801", "\u91CD\u542F", "VNC\u8FDE\u63A5", "\u91CD\u88C5\u7CFB\u7EDF", "\u65AD\u5F00\u7535\u6E90", "\u540C\u6B65", "\u7EED\u8D39", "\u5347\u7EA7", "Plus\u8FC7\u6237"]
+      },
+      \u8FC7\u671F: {
+        \u5DF2\u5173\u673A: ["\u7EED\u8D39", "\u540C\u6B65"]
+      }
+    };
+    function computeButtonStatus(businessStatus, runStatus) {
+      var _a;
+      console.log(businessStatus, runStatus);
+      const enabledButtons = ((_a = stateRules[businessStatus]) == null ? void 0 : _a[runStatus]) || [];
+      console.log(enabledButtons);
+      return actions.value.map((btn) => ({
+        ...btn,
+        disabled: !enabledButtons.includes(btn.label)
+        // 不在启用列表则禁用
+      }));
+    }
+    const buttonStatuses = computed(() => {
+      var _a;
+      let str = "";
+      if (server.serverDetail) {
+        if (((_a = server.serverDetail) == null ? void 0 : _a.businessStatus) === 1) {
+          str = "\u6B63\u5E38";
+        } else if (server.serverDetail.businessStatus === -1) {
+          str = "\u8FC7\u671F";
+        } else if (server.serverDetail.businessStatus === -2) {
+          str = "\u5220\u9664";
+        }
+        return computeButtonStatus(str, serverStatusData.value.label);
+      }
+    });
+    const basicInfo = computed(() => {
+      var _a, _b, _c, _d;
+      if (server.serverDetail) {
+        return [
+          {
+            label: t("server_main.hostname"),
+            value: ((_a = server.serverDetail) == null ? void 0 : _a.hostName) || "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:desktop-classic"
+          },
+          { label: t("server_main.region"), value: ((_b = server.serverDetail) == null ? void 0 : _b.areaName) || "\u6682\u65E0\u6570\u636E", icon: "mdi:map-marker" },
+          { label: t("server_main.network_line"), value: ((_c = server.serverDetail) == null ? void 0 : _c.lineName) || "\u6682\u65E0\u6570\u636E", icon: "mdi:network" },
+          {
+            label: t("server_main.operating_system"),
+            value: ((_d = server.serverDetail) == null ? void 0 : _d.systemName) || "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:windows"
+          },
+          {
+            label: t("server_main.host_status"),
+            value: (() => {
+              var _a2, _b2;
+              if (!((_a2 = server.serverDetail) == null ? void 0 : _a2.serverStatus))
+                return "\u6682\u65E0\u6570\u636E";
+              switch ((_b2 = server.serverDetail) == null ? void 0 : _b2.serverStatus) {
+                case "CREATING":
+                  return t("server_main.creating");
+                case "RUNNING":
+                  return t("server_main.running");
+                case "STOP":
+                  return t("server_main.stopped");
+                case "LOCKED":
+                  return t("server_main.locked");
+                case "REINSTALLING":
+                  return t("server_main.reinstalling");
+                case "REBUILDING":
+                  return t("server_main.rebuilding");
+                case "DELETING":
+                  return t("server_main.deleting");
+                case "UPGRADE":
+                  return t("server_main.upgrading");
+                default:
+                  return t("server_main.abnormal");
+              }
+            })(),
+            icon: (() => {
+              var _a2, _b2;
+              if (!((_a2 = server.serverDetail) == null ? void 0 : _a2.serverStatus))
+                return "mdi:shield-check";
+              switch ((_b2 = server.serverDetail) == null ? void 0 : _b2.serverStatus) {
+                case "CREATING":
+                  return "mdi:progress-wrench";
+                case "RUNNING":
+                  return "mdi:server";
+                case "STOP":
+                  return "mdi:progress-close";
+                case "LOCKED":
+                  return "mdi:lock";
+                case "REINSTALLING":
+                  return "mdi:desktop-classic";
+                case "REBUILDING":
+                  return "tabler-refresh-dot";
+                case "DELETING":
+                  return "tabler-refresh-dot";
+                case "UPGRADE":
+                  return "mdi:progress-wrench";
+                default:
+                  return "mdi:alert-circle";
+              }
+            })()
+          }
+        ];
+      }
+      return [];
+    });
+    const configInfo = computed(() => {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o;
+      if (server.serverDetail) {
+        return [
+          {
+            label: t("server_main.core_count"),
+            value: ((_a = server.serverDetail) == null ? void 0 : _a.cpu) ? `${(_b = server.serverDetail) == null ? void 0 : _b.cpu}\u6838` : "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:cpu-64-bit"
+          },
+          {
+            label: t("server_main.actual_memory"),
+            value: ((_c = server.serverDetail) == null ? void 0 : _c.ram) ? `${(_d = server.serverDetail) == null ? void 0 : _d.ram}G` : "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:memory"
+          },
+          {
+            label: t("server_main.actual_bandwidth"),
+            value: ((_e = server.serverDetail) == null ? void 0 : _e.bandwidth) ? `${(_f = server.serverDetail) == null ? void 0 : _f.bandwidth}M` : "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:speedometer"
+          },
+          {
+            label: t("server_main.data_disk"),
+            value: Array.isArray((_g = server.serverDetail) == null ? void 0 : _g.dataDisks) ? `${(_h = server.serverDetail) == null ? void 0 : _h.dataDisks[0]}GB` : "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:harddisk"
+          },
+          {
+            label: t("server_main.defense_peak"),
+            value: `${(_i = server.serverDetail) == null ? void 0 : _i.defense}GB`,
+            icon: "mdi:shield"
+          },
+          ...route.query.shareIp === "1" ? [
+            {
+              label: t("server_main.remote_address"),
+              value: ((_j = server.serverDetail) == null ? void 0 : _j.masterIp) || "\u6682\u65E0\u6570\u636E",
+              icon: "mdi:ip"
+            }
+          ] : [{ label: "\u8FDC\u7A0B\u5730\u5740", value: ((_k = server.serverDetail) == null ? void 0 : _k.publicIp) || "\u6682\u65E0\u6570\u636E", icon: "mdi:ip" }],
+          { label: t("server_main.remote_port"), value: ((_l = server.serverDetail) == null ? void 0 : _l.port) || "\u6682\u65E0\u6570\u636E", icon: "mdi:door" },
+          {
+            label: t("server_main.remote_username"),
+            value: ((_m = server.serverDetail) == null ? void 0 : _m.systemUserName) || "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:account"
+          },
+          {
+            label: t("server_main.remote_password"),
+            value: ((_n = server.serverDetail) == null ? void 0 : _n.systemPassword) || "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:key"
+          },
+          {
+            label: t("server_main.sync_physical_machine_time"),
+            value: ((_o = server.serverDetail) == null ? void 0 : _o.syncTimeFlag) === 1 ? "\u662F" : "\u5426",
+            icon: "mdi:clock"
+          }
+        ];
+      }
+      return [];
+    });
+    const otherInfo = computed(() => {
+      var _a, _b, _c, _d, _e, _f, _g;
+      if (server.serverDetail) {
+        return [
+          {
+            label: t("server_main.activation_date"),
+            value: ((_a = server.serverDetail) == null ? void 0 : _a.buyTime) ? useDateFormat((_b = server.serverDetail) == null ? void 0 : _b.buyTime, "YYYY-MM-DD HH:mm:ss").value : "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:calendar-start"
+          },
+          {
+            label: t("server_main.expiration_date"),
+            value: ((_c = server.serverDetail) == null ? void 0 : _c.endTime) ? useDateFormat((_d = server.serverDetail) == null ? void 0 : _d.endTime, "YYYY-MM-DD HH:mm:ss").value : "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:calendar-end"
+          },
+          {
+            label: t("server_main.member_id"),
+            value: ((_e = server.serverDetail) == null ? void 0 : _e.memberNo) || "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:account-box"
+          },
+          {
+            label: t("server_main.renewal_price"),
+            value: ((_f = server.serverDetail) == null ? void 0 : _f.renewPrice) ? `${(_g = server.serverDetail) == null ? void 0 : _g.renewPrice.toFixed(2)}\u5143` : "\u6682\u65E0\u6570\u636E",
+            icon: "mdi:cash"
+          }
+        ];
+      }
+      return [];
+    });
+    useClipboard();
+    return (_ctx, _push, _parent, _attrs) => {
+      var _a, _b, _c, _d;
+      const _component_Icon = __nuxt_component_1;
+      const _component_el_button = ElButton;
+      const _component_el_divider = ElDivider;
+      _push(`<div${ssrRenderAttrs(mergeProps({ class: "server-overview bg-white px-3 py-4 md:p-6 rounded-lg shadow-lg" }, _attrs))} data-v-d3431e13><div class="mb-6" data-v-d3431e13><div class="flex items-center space-x-1" data-v-d3431e13>`);
+      _push(ssrRenderComponent(_component_Icon, {
+        name: (_a = serverStatusData.value) == null ? void 0 : _a.icon,
+        class: ["text-3xl", (_b = serverStatusData.value) == null ? void 0 : _b.color]
+      }, null, _parent));
+      _push(`<div data-v-d3431e13><span class="text-lg font-medium text-gray-600" data-v-d3431e13><span class="${ssrRenderClass((_c = serverStatusData.value) == null ? void 0 : _c.color)}" data-v-d3431e13>${ssrInterpolate(_ctx.$t("server_main.status"))}\uFF1A${ssrInterpolate((_d = serverStatusData.value) == null ? void 0 : _d.label)}</span></span></div></div></div><div class="mb-6" data-v-d3431e13><div class="flex flex-wrap gap-4" data-v-d3431e13><!--[-->`);
+      ssrRenderList(buttonStatuses.value, (action, index) => {
+        _push(ssrRenderComponent(_component_el_button, {
+          key: index,
+          color: action.color,
+          size: "small",
+          disabled: action.disabled,
+          class: ["action-btn flex items-center justify-center px-3 py-2 rounded-md border text-sm font-normal transition-colors duration-200", {
+            "power-btn": ["\u5F00\u673A", "\u5173\u673A", "\u91CD\u542F", "\u65AD\u5F00\u7535\u6E90"].includes(action.label),
+            "manage-btn": ["\u91CD\u8BBE\u5BC6\u7801", "VNC\u8FDE\u63A5", "\u91CD\u88C5\u7CFB\u7EDF", "\u540C\u6B65"].includes(action.label),
+            "billing-btn": ["\u7EED\u8D39", "\u5347\u7EA7"].includes(action.label)
+          }],
+          onClick: ($event) => unref(server).btnClick(action.label, unref(route).query.id, unref(appContext))
+        }, {
+          default: withCtx((_, _push2, _parent2, _scopeId) => {
+            if (_push2) {
+              _push2(ssrRenderComponent(_component_Icon, {
+                name: action.icon,
+                class: "mr-1 text-[18px]"
+              }, null, _parent2, _scopeId));
+              _push2(`<span data-v-d3431e13${_scopeId}>${ssrInterpolate(action.label)}</span>`);
+            } else {
+              return [
+                createVNode(_component_Icon, {
+                  name: action.icon,
+                  class: "mr-1 text-[18px]"
+                }, null, 8, ["name"]),
+                createVNode("span", null, toDisplayString(action.label), 1)
+              ];
+            }
+          }),
+          _: 2
+        }, _parent));
+      });
+      _push(`<!--]--></div></div>`);
+      _push(ssrRenderComponent(_component_el_divider, null, null, _parent));
+      _push(`<div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-v-d3431e13><div class="info-section" data-v-d3431e13><h2 class="section-title" data-v-d3431e13>`);
+      _push(ssrRenderComponent(_component_Icon, {
+        name: "mdi:information-outline",
+        class: "mr-2"
+      }, null, _parent));
+      _push(` ${ssrInterpolate(_ctx.$t("server_main.basic_info"))}</h2><ul class="space-y-2" data-v-d3431e13><!--[-->`);
+      ssrRenderList(basicInfo.value, (item, index) => {
+        _push(`<li data-v-d3431e13>`);
+        _push(ssrRenderComponent(_component_Icon, {
+          name: item.icon,
+          class: "mr-2 text-blue-500"
+        }, null, _parent));
+        _push(` ${ssrInterpolate(item.label)}: ${ssrInterpolate(item.value)}</li>`);
+      });
+      _push(`<!--]--></ul></div><div class="info-section" data-v-d3431e13><h2 class="section-title" data-v-d3431e13>`);
+      _push(ssrRenderComponent(_component_Icon, {
+        name: "mdi:cog",
+        class: "mr-2"
+      }, null, _parent));
+      _push(` ${ssrInterpolate(_ctx.$t("server_main.config_info"))}</h2><ul class="space-y-2" data-v-d3431e13><!--[-->`);
+      ssrRenderList(configInfo.value, (item, index) => {
+        _push(`<li class="flex items-center" data-v-d3431e13>`);
+        _push(ssrRenderComponent(_component_Icon, {
+          name: item.icon,
+          class: "mr-2 text-green-500"
+        }, null, _parent));
+        _push(`<span data-v-d3431e13>${ssrInterpolate(item.label)}: ${ssrInterpolate(item.value)}</span>`);
+        if (item.label === "\u8FDC\u7A0B\u5730\u5740" || item.label === "\u8FDC\u7A0B\u5BC6\u7801") {
+          _push(`<button class="ml-2 p-1 text-green-500 hover:text-green-700 focus:outline-none" title="\u590D\u5236" data-v-d3431e13>`);
+          _push(ssrRenderComponent(_component_Icon, {
+            name: "mdi:content-copy",
+            class: "w-4 h-4"
+          }, null, _parent));
+          _push(`</button>`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`</li>`);
+      });
+      _push(`<!--]--></ul></div><div class="info-section" data-v-d3431e13><h2 class="section-title" data-v-d3431e13>`);
+      _push(ssrRenderComponent(_component_Icon, {
+        name: "mdi:file-document-outline",
+        class: "mr-2"
+      }, null, _parent));
+      _push(` ${ssrInterpolate(_ctx.$t("server_main.other_info"))}</h2><ul class="space-y-2" data-v-d3431e13><!--[-->`);
+      ssrRenderList(otherInfo.value, (item, index) => {
+        _push(`<li data-v-d3431e13>`);
+        _push(ssrRenderComponent(_component_Icon, {
+          name: item.icon,
+          class: "mr-2 text-purple-500"
+        }, null, _parent));
+        _push(` ${ssrInterpolate(item.label)}: ${ssrInterpolate(item.value)}</li>`);
+      });
+      _push(`<!--]--></ul></div></div></div>`);
+    };
+  }
+});
+const _sfc_setup = _sfc_main.setup;
+_sfc_main.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("pages/console/server-admin-template/template1-modules/server-admin-index-modules/m1.vue");
+  return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
+};
+const m1 = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-d3431e13"]]);
+
+export { m1 as default };
+//# sourceMappingURL=m1-ItIElkO5.mjs.map

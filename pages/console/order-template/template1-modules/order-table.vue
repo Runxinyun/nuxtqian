@@ -13,7 +13,7 @@
         @input="handleSearch"
         placeh:older="$t('order.search_order_product')"
         clearable
-        class="search-input"
+        class="search-input max-w-[50%]"
       >
         <template #prefix>
           <Icon name="mdi:magnify" class="search-icon" />
@@ -25,7 +25,7 @@
     <el-table
       :data="pageData.data"
       v-loading="pageData.loading"
-      class="order-table !max-w-[88vw] md:!max-w-[80vw]"
+      class="order-table !max-w-[88vw] md:!max-w-[99%]"
       stripe
     >
       <el-table-column prop="orderNo" :label="$t('order.order_number')" width="220">
@@ -34,7 +34,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column prop="productName" :label="$t('order.product_name')" min-width="100">
+      <el-table-column prop="productName" label="产品类型" min-width="120">
         <template #default="{ row }">
           <div class="product-cell">
             <Icon name="mdi:package-variant" class="product-icon" />
@@ -42,10 +42,24 @@
           </div>
         </template>
       </el-table-column>
-
-      <el-table-column prop="amount" :label="$t('order.amount')" width="120">
+      <el-table-column prop="orderType" label="产品类型" min-width="120">
         <template #default="{ row }">
-          <span class="amount">￥{{ row.amount.toFixed(2) }}</span>
+          <div class="product-cell">
+            <span>{{ row.orderType }}</span>
+          </div>
+        </template>
+      </el-table-column>
+
+      <el-table-column prop="upgradeItem" label="升级项目" min-width="120" />
+      <el-table-column prop="totalPrice" label="总价" width="120">
+        <template #default="{ row }">
+          <span class="amount">￥{{ row.totalPrice.toFixed(2) }}</span>
+        </template>
+      </el-table-column>
+
+      <el-table-column prop="payPrice" label="实付金额" width="120">
+        <template #default="{ row }">
+          <span class="amount">￥{{ row.payPrice.toFixed(2) }}</span>
         </template>
       </el-table-column>
 
@@ -55,15 +69,21 @@
         </template>
       </el-table-column>
 
-      <el-table-column prop="status" :label="$t('order.status')" width="100">
+      <el-table-column prop="status" :label="$t('order.status')" fixed="right" width="90">
         <template #default="{ row }">
-          <el-tag :type="row.status().v === 2 ? 'success' : 'warning'" effect="dark" class="status-tag">
+          <el-button
+            :type="row.status().v === 2 ? 'success' : 'warning'"
+            round
+            plain
+            size="small"
+            @click="handleView(row)"
+          >
             {{ $t(row.status().str) }}
-          </el-tag>
+          </el-button>
         </template>
       </el-table-column>
 
-      <el-table-column prop="paymentMethod" :label="$t('order.payment_method')" width="180">
+      <!-- <el-table-column prop="paymentMethod" :label="$t('order.payment_method')" width="180">
         <template #default="{ row }">
           <div class="payment-cell">
             <Icon
@@ -74,9 +94,9 @@
             <span>{{ $t(row.paymentMethod()) }}</span>
           </div>
         </template>
-      </el-table-column>
+      </el-table-column> -->
 
-      <el-table-column :label="$t('order.operation')" min-width="100" fixed="right">
+      <el-table-column :label="$t('order.operation')" min-width="80" fixed="right">
         <template #default="{ row }">
           <el-button type="primary" size="small" round @click.stop="handleView(row)">
             <Icon name="mdi:eye" class="mr-1" />
@@ -118,6 +138,19 @@ const pageData = reactive({
 });
 
 // 初始化订单分页数据
+// 订单类型 (1: 新购订单, 2: 升级订单, 3: 续费订单)
+const map: any = {
+  1: '新购订单',
+  2: '升级订单',
+  3: '续费订单',
+};
+// 升级项目 (1: 升级核心配置, 2: 升级带宽, 3: 升级防御, 4: 升级磁盘)
+const map2: any = {
+  1: '升级核心配置',
+  2: '升级带宽',
+  3: '升级防御',
+  4: '升级磁盘',
+};
 const getOrderPage = async () => {
   pageData.loading = true;
   const { data: res } = await useApiFetch('/member/order/page', {
@@ -130,8 +163,12 @@ const getOrderPage = async () => {
     pageData.data = res.data.records.map((item: any) => {
       return {
         orderNo: item.orderNo || '暂无数据',
-        productName: t('cloud_server'),
-        amount: item.orderPayPrice || 0,
+        productName: item.productType === 1 ? '云服务器' : '裸金属服务器',
+        // 订单类型 (1: 新购订单, 2: 升级订单, 3: 续费订单)
+        orderType: map[item.orderType],
+        upgradeItem: item.upgradeItem ? map2[item.upgradeItem] : '暂无数据',
+        totalPrice: item.totalPrice || 0,
+        payPrice: item.payPrice || 0,
         createTime: useDateFormat(item.orderCreateTime, 'YYYY-MM-DD HH:mm:ss'),
         status: () => {
           if (item.orderStatus === 0) {
@@ -216,7 +253,6 @@ const handleRowClick = (row: any) => {
 
 .table-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 20px;
 
@@ -278,13 +314,11 @@ const handleRowClick = (row: any) => {
   }
 
   .amount {
-    font-weight: 600;
     color: #e6a23c;
   }
 
   .status-tag {
     font-weight: 500;
-    padding: 4px 12px;
     border-radius: 12px;
   }
 

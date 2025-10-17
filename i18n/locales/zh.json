@@ -1039,5 +1039,5 @@
     "solution": "游戏云解决方案",
     "description": "打造虚拟化、高可用的游戏集群"
   },
-  "dedicatedCloudServer": "独立云服务器"
+  "dedicatedCloudServer": "裸金属服务器"
 }

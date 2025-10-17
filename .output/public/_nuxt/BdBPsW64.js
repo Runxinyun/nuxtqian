@@ -1,0 +1,1 @@
+import{u as o}from"./CGqmHoNQ.js";import{d as a,a as s,u as e,o as t,c,r,b as m}from"./BniwWsdq.js";const S=a({__name:"baseInfo",setup(_){const{component:n}=o("baseInfo");return s({title:"控制台-资本资料",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(p,i)=>(t(),c(r(m(n))))}});export{S as default};

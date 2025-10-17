@@ -3,7 +3,7 @@
     <el-table
       :data="workorderData.tableData"
       stripe
-      class="order-table !max-w-[88vw] md:!max-w-[80vw]"
+      class="order-table !max-w-[88vw] md:!max-w-[99%]"
       fit
       v-loading="workorderData.loading"
     >

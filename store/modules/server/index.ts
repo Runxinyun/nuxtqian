@@ -20,6 +20,7 @@ export const serverStore = defineStore('server', () => {
     const { data: res } = await useApiFetch('/member/cloud/server/detail', { params: { id } });
     if (res.code === 200) {
       serverDetail.value = res.data;
+      console.log(serverDetail.value, 'HHHHHHHHHHH');
     }
   };
 
@@ -220,7 +221,7 @@ export const serverStore = defineStore('server', () => {
                 const { data: res } = await useApiFetch('/member/order/renew', {
                   method: 'post',
                   body: {
-                    months: instance.message.component.exposed.formData.optionV1,
+                    duration: instance.message.component.exposed.formData.optionV1,
                     payType: '2',
                     serverId: instance.message.component.exposed.serverId,
                   },
@@ -232,6 +233,9 @@ export const serverStore = defineStore('server', () => {
                   window.$message.success('请及时支付！');
 
                   myPush(`/console/orderDetail?id=${res.data.orderNo}`);
+                } else {
+                  instance.confirmButtonLoading = false;
+                  instance.confirmButtonText = '确认续费';
                 }
               } else {
                 window.$message.error('格式不合法，请检查');
@@ -269,7 +273,7 @@ export const serverStore = defineStore('server', () => {
                     done();
 
                     window.$message.success('请及时支付！');
-
+                    console.log(res, '请及时支付！');
                     myPush(`/console/orderDetail?id=${res.data.orderNo}`);
                   }
                   instance.confirmButtonLoading = false;

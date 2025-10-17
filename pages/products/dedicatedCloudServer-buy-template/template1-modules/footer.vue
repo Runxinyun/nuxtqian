@@ -1,7 +1,7 @@
 <template>
   <!-- 桌面端购买栏 -->
   <section
-    class="purchase-bar hidden md:block sticky bottom-0 bg-white/90 backdrop-blur-md border-t border-[#e2e8f0]/80 z-[100]"
+    class="purchase-bar hidden md:block sticky bottom-0 bg-white backdrop-blur-md border-t border-[#e2e8f0]/80 z-[9999999]"
   >
     <div class="purchase-info max-w-7xl mx-auto px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-6">
       <!-- 服务器信息展示 -->
@@ -48,14 +48,14 @@
               class="text-lg flex items-center flex-nowrap font-semibold text-[#ef4444]"
             >
               <span class="price-label text-sm text-[#64748b] whitespace-nowrap">总计:</span>¥{{
-                independent.priceDada?.orderPayPrice || 0.0
+                independent.priceDada?.payPrice.toFixed(2) || 0.0
               }}
             </div>
 
             <!-- <span class="price-value text-2xl font-semibold text-[#ef4444]">¥{{ totalPrice }}</span> -->
           </div>
           <div class="original-price text-xs text-[#94a3b8] line-through flex items-center whitespace-nowrap">
-            原价：¥{{ independent.priceDada?.orderTotalPrice }}
+            原价：¥{{ independent.priceDada?.totalPrice.toFixed(2) }}
           </div>
         </div>
         <el-button
@@ -133,11 +133,12 @@
             class="text-lg flex items-center flex-nowrap font-semibold text-[#ef4444]"
           >
             <span class="price-label text-sm text-[#64748b] whitespace-nowrap">总计:</span>¥{{
-              Number(independent.priceDada?.orderPayPrice).toFixed(2) || 0.0
+              independent.priceDada?.payPrice.toFixed(2) || 0.0
             }}
           </div>
+
           <span class="text-xs text-[#94a3b8] line-through">
-            原价：¥{{ Number(independent.priceDada?.orderTotalPrice).toFixed(2) }}
+            原价：¥ {{ independent.priceDada?.totalPrice.toFixed(2) }}
           </span>
         </div>
         <el-button
@@ -156,7 +157,10 @@
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
 import { independentStore } from '@/store/modules/independent/index';
+import { useRouter, useRoute } from 'vue-router';
 
+const router = useRouter();
+const route = useRoute();
 const independent = independentStore();
 // 静态模拟服务器信息数据
 const serverInfo = ref([
@@ -165,6 +169,7 @@ const serverInfo = ref([
   { label: '公网带宽', value: '2个' },
   { label: '防御峰值', value: '2G' },
   { label: '操作系统', value: 'CentOS 7.9' },
+  { label: '规格名称', value: 'BGP' },
 ]);
 watch(
   () => independent.userSelectData2,
@@ -175,6 +180,7 @@ watch(
     serverInfo.value[2].value = independent.userSelectData2.bandwidth as any;
     serverInfo.value[3].value = independent.userSelectData2.defense as any;
     serverInfo.value[4].value = independent.userSelectData2.os() as any;
+    serverInfo.value[5].value = independent.userSelectData2.machine as any;
   }
 );
 
@@ -192,7 +198,6 @@ const durationOptions = ref([
 const unitPrice = 99;
 const originalUnitPrice = 129;
 const totalPrice = computed(() => (quantity.value * duration.value * unitPrice).toFixed(2));
-const originalPrice = computed(() => (quantity.value * duration.value * originalUnitPrice).toFixed(2));
 
 // 模拟购买行为
 const handlePurchase = () => {

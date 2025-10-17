@@ -86,7 +86,8 @@ export const loginStore = defineStore('login', () => {
                 duration: 3000, // 持续 3 秒
                 position: 'top-left',
               });
-              navigateTo('/');
+              navigateTo('/console');
+
               done();
             } else {
               done();
@@ -138,7 +139,7 @@ export const loginStore = defineStore('login', () => {
             duration: 3000, // 持续 3 秒
             position: 'top-left',
           });
-          navigateTo('/');
+          navigateTo('/console');
         }
       });
     }
@@ -186,7 +187,7 @@ export const loginStore = defineStore('login', () => {
         duration: 3000, // 持续 3 秒
         position: 'top-left',
       });
-      navigateTo('/');
+      navigateTo('/console');
     }
   };
 

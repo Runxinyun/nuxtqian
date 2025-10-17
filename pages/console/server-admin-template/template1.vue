@@ -1,30 +1,28 @@
 <template>
-  <el-card shadow="never"
+  <el-card
+    shadow="never"
     body-class="!p-2 md:!px-4 md:!py-1"
     class="!bg-white !rounded-[8px] !border-0"
-    style="height: calc(100vh - 90px)">
+    style="height: calc(100vh - 90px)"
+  >
     <template #header>
       <div class="flex items-center gap-x-4">
         <button
           class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-blue-100 transition-all duration-300"
-          @click="router.back()">
-          <Icon name="material-symbols:arrow-back"
-            class="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors duration-300" />
+          @click="router.back()"
+        >
+          <Icon
+            name="material-symbols:arrow-back"
+            class="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors duration-300"
+          />
         </button>
         <span class="font-bold text-gray-800">{{ $t('server_main.cloud_server_details') }}</span>
       </div>
     </template>
     <el-scrollbar class="scrollbar p-3 pb-[10px]">
-      <el-tabs v-model="activeName"
-        class="demo-tabs max-w-[88vw]"
-        @tab-click="handleClick">
-        <el-tab-pane v-for="(item, index) in tabs"
-          :key="index"
-          :label="item.name"
-          :name="item.name">
-          <component v-if="activeName === item.name"
-            :is="item.vc"
-            :key="index" />
+      <el-tabs v-model="activeName" class="demo-tabs max-w-[88vw]" @tab-click="handleClick">
+        <el-tab-pane v-for="(item, index) in tabs" :key="index" :label="item.name" :name="item.name">
+          <component v-if="activeName === item.name" :is="item.vc" :key="index" />
         </el-tab-pane>
       </el-tabs>
     </el-scrollbar>
@@ -43,7 +41,7 @@ const m6 = defineAsyncComponent(() => import('./template1-modules/server-admin-i
 const m7 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m7.vue'));
 const m8 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m8.vue'));
 const m9 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m9.vue'));
-const { t } = useI18n()
+const { t } = useI18n();
 const activeName = ref(t('server_main.server_overview'));
 const server = serverStore();
 

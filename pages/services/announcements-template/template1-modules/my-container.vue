@@ -11,11 +11,14 @@
       </div>
 
       <!-- Tabs -->
-      <el-tabs :lazy="true" v-model="activeTab" class="announcement-tabs">
+      <el-tabs v-if="categoryData.length !== 0" :lazy="true" v-model="activeTab" class="announcement-tabs">
         <el-tab-pane v-for="(item, index) in categoryData" :key="item.value" :label="item.label" :name="item.value">
           <MyList :newsId="item.value" v-if="activeTab === item.value" />
         </el-tab-pane>
       </el-tabs>
+
+      <!-- 没有数据 -->
+      <el-empty v-else description="暂无数据" />
     </div>
   </div>
 </template>
@@ -32,6 +35,7 @@ const getCategory = async () => {
   const { data: res } = await useApiFetch('/member/news/newsTypeList');
   if (res.code === 200) {
     console.log(res, 'KKK');
+    if (res.data.length === 0) return;
     activeTab.value = res.data[0].id;
     categoryData.value = res.data.map((item: any) => {
       return {

@@ -4,10 +4,10 @@
   >
     <div class="purchase-info max-w-7xl mx-auto px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-6">
       <!-- 服务器信息 -->
-      <div class="info-group flex flex-wrap gap-8">
+      <div class="info-group flex flex-wrap gap-5">
         <div v-for="(item, index) in serverInfo" :key="index" class="info-item flex flex-col gap-1">
-          <span class="info-label text-sm text-[#64748b]">{{ item.label }}</span>
-          <span class="info-value text-sm text-[#1e293b] font-medium">{{ item.value }}</span>
+          <span class="info-label text-[13px] text-[#64748b]">{{ item.label }}</span>
+          <span class="info-value text-[13px] text-[#1e293b] font-medium">{{ item.value }}</span>
         </div>
       </div>
 
@@ -15,9 +15,14 @@
       <div class="purchase-options flex flex-col sm:flex-row gap-6 w-full lg:w-auto">
         <!-- 数量选择 -->
         <div class="quantity-select flex items-center gap-3">
-          <span class="option-label text-sm text-[#64748b]">购买数量</span>
+          <span class="option-label text-[#64748b] text-[13px]">购买数量</span>
           <div class="number-input flex items-center gap-2">
-            <el-input-number v-model="serverBuy.collectConfig.number" :min="1" :max="serverBuy.lineDetail?.maxOpenNum">
+            <el-input-number
+              class="max-w-[130px]"
+              v-model="serverBuy.collectConfig.number"
+              :min="1"
+              :max="serverBuy.lineDetail?.maxOpenNum"
+            >
               <template #suffix>
                 <span>台</span>
               </template>
@@ -27,10 +32,10 @@
 
         <!-- 时长选择 -->
         <div class="duration-select flex items-center gap-3">
-          <span class="option-label text-sm text-[#64748b]">购买时长</span>
+          <span class="option-label text-[#64748b] text-[13px] whitespace-nowrap"> 购买时长 </span>
           <el-select
             v-model="serverBuy.collectConfig.months"
-            class="duration-input min-w-[100px]"
+            class="duration-input min-w-[100px] max-w-[110px]"
             placeholder="请选择时长"
           >
             <el-option
@@ -48,22 +53,18 @@
         <!-- 价格信息 -->
         <div class="price-info text-right">
           <div class="total-price flex items-baseline gap-2">
-            <span class="price-label text-sm text-[#64748b]" v-show="!serverBuy.isLoading">总计</span>
+            <span class="price-label text-sm text-[#64748b] whitespace-nowrap" v-show="!serverBuy.isLoading">总计</span>
 
             <div class="rsc flex items-center flex-center" v-show="serverBuy.isLoading">
               <span class="text-[15px] text-nowrap">计算中</span>
               <div class="loader !max-w-[20px]"></div>
             </div>
             <span v-show="!serverBuy.isLoading" class="text-lg font-semibold text-[#ef4444]"
-              >¥{{ serverBuy.priceData?.orderPayPrice || 0.0 }}</span
+              >¥{{ serverBuy.priceData?.payPrice || 0.0 }}</span
             >
-
-            <!-- <span class="price-value text-2xl font-semibold text-[#ef4444]"
-              >¥{{ serverBuy.priceData?.orderPayPrice || 0.0 }}</span
-            > -->
           </div>
           <div class="original-price text-xs text-[#94a3b8] line-through">
-            原价：¥{{ serverBuy.priceData?.orderOriginalPrice || 0.0 }}
+            原价：¥{{ serverBuy.priceData?.totalPrice || 0.0 }}
           </div>
         </div>
         <!-- 购买按钮 -->
@@ -144,12 +145,10 @@
               <div class="loader"></div>
             </div>
             <span v-show="!serverBuy.isLoading" class="text-lg font-semibold text-[#ef4444]"
-              >¥{{ serverBuy.priceData?.orderPayPrice || 0.0 }}</span
+              >¥{{ serverBuy.priceData?.payPrice || 0.0 }}</span
             >
           </div>
-          <span class="text-xs text-[#94a3b8] line-through"
-            >原价：¥{{ serverBuy.priceData?.orderOriginalPrice || 0.0 }}</span
-          >
+          <span class="text-xs text-[#94a3b8] line-through">原价：¥{{ serverBuy.priceData?.totalPrice || 0.0 }}</span>
         </div>
         <el-button
           type="primary"
@@ -175,7 +174,7 @@ const serverInfo = computed(() => {
     { label: '地域', value: `${serverBuy.userServerConf.region}-${serverBuy.userServerConf.available}` },
     {
       label: '配置',
-      value: `${serverBuy.userServerConf.cpu}核${serverBuy.userServerConf.ram}GB | ${serverBuy.userServerConf.ssd}GB SSD | ${serverBuy.userServerConf.bandWidth}Mbps带宽`,
+      value: `${serverBuy.userServerConf.cpu}核${serverBuy.userServerConf.ram}GB |  ${serverBuy.userServerConf.bandWidth}Mbps带宽`,
     },
     { label: '系统', value: `${serverBuy.userServerConf.os}-${serverBuy.userServerConf.version}` },
   ];
@@ -208,8 +207,13 @@ const handlePurchase = () => {
       type: 'warning',
       callback: (action: any) => {
         if (action === 'confirm') {
+          console.log(serverBuy.collectConfig.loginPassword, serverBuy.collectConfig.loginPassword2, '8888888888888');
+          if (serverBuy.collectConfig.loginPassword !== '' && serverBuy.collectConfig.loginPassword2 !== '') {
+            serverBuy.createOrderH();
+          } else {
+            window.$message.warning('自定义密码格式不正确,请检查');
+          }
           // this.createOrderH();
-          serverBuy.createOrderH();
         }
       },
     });

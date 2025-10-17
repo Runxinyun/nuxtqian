@@ -1,14 +1,13 @@
 import type { FetchOptions } from 'ofetch';
+import { appStore } from '@/store/modules/app/index';
 
 // 获取 baseURL 的通用函数
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
     return 'https://template.reckonkvm.com/member-api';
-    // return 'https://runxinyun.com/member-api';
   } else {
     // 生产环境
-    // return 'https://template.reckonkvm.com/member-api';
     if (import.meta.client) {
       return `https://${window.location.host}/member-api`;
     } else {
@@ -34,7 +33,6 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
     const { data, pending, error, refresh } = await useFetch<T>(fullUrl, {
       ...options,
       onResponse: ({ response }: any) => {
-        console.log(JSON.stringify(response), 'responseresponseresponseresponse');
         if (process.client && response._data?.code !== 200) {
           window.$message?.error(response._data.msg);
         }
@@ -49,8 +47,13 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
           if (response._data?.code !== 200) {
             if (response._data?.msg !== '认证不通过') {
               window.$message?.error(response._data.msg);
+              console.log(response, 'responseresponse');
+              if (response._data.code === 401) {
+                console.log('HHHHHHHHHHHHHHHHHHHHHH');
+                window.location.reload();
+                navigateTo('/login');
+              }
             }
-            // navigateTo('/');
           }
         },
       } as any);

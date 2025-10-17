@@ -9,7 +9,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted, reactive, defineExpose } from 'vue';
+import { ref, onMounted, reactive } from 'vue';
 import type { FormInstance, FormRules } from 'element-plus';
 
 // 接收 props

@@ -1,319 +1,229 @@
 const client_manifest = {
-  "_!~{00Z}~.js": {
+  "_!~{00$}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "index.BFjYuWBW.css",
-    "src": "_!~{00Z}~.js"
+    "file": "index.C3pcClCH.css",
+    "src": "_!~{00$}~.js"
   },
-  "_!~{03B}~.js": {
+  "_!~{03$}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-avatar.Ca9gIz_i.css",
-    "src": "_!~{03B}~.js"
+    "file": "el-card.BJ3sbP9B.css",
+    "src": "_!~{03$}~.js"
+  },
+  "_!~{03E}~.js": {
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true,
+    "file": "Footer.DGHVi9_y.css",
+    "src": "_!~{03E}~.js"
+  },
+  "_!~{03F}~.js": {
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true,
+    "file": "AppBanner.BQSOPAyb.css",
+    "src": "_!~{03F}~.js"
   },
   "_!~{03H}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-menu.CLA52Vu_.css",
+    "file": "el-scrollbar.DgVM_IK3.css",
     "src": "_!~{03H}~.js"
   },
-  "_!~{03L}~.js": {
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true,
-    "file": "el-skeleton-item.ODRhKdw_.css",
-    "src": "_!~{03L}~.js"
-  },
-  "_!~{03M}~.js": {
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true,
-    "file": "el-image-viewer.QZIh28kC.css",
-    "src": "_!~{03M}~.js"
-  },
-  "_!~{03S}~.js": {
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true,
-    "file": "el-card.BJ3sbP9B.css",
-    "src": "_!~{03S}~.js"
-  },
-  "_!~{03X}~.js": {
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true,
-    "file": "el-select.MZSSyEQ8.css",
-    "src": "_!~{03X}~.js"
-  },
-  "_!~{03v}~.js": {
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true,
-    "file": "Footer.CEyqvAb3.css",
-    "src": "_!~{03v}~.js"
-  },
-  "_!~{03w}~.js": {
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true,
-    "file": "AppBanner.2ApSzGrb.css",
-    "src": "_!~{03w}~.js"
-  },
-  "_!~{03y}~.js": {
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true,
-    "file": "el-scrollbar.DgVM_IK3.css",
-    "src": "_!~{03y}~.js"
-  },
-  "_!~{03z}~.js": {
+  "_!~{03I}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
     "file": "el-dropdown.DR0EaS2B.css",
-    "src": "_!~{03z}~.js"
+    "src": "_!~{03I}~.js"
   },
-  "_!~{040}~.js": {
+  "_!~{03K}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-tag.5TqU4q48.css",
-    "src": "_!~{040}~.js"
+    "file": "el-avatar.Ca9gIz_i.css",
+    "src": "_!~{03K}~.js"
   },
-  "_!~{041}~.js": {
+  "_!~{03Q}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-form.C7mvLyhA.css",
-    "src": "_!~{041}~.js"
+    "file": "el-menu.CLA52Vu_.css",
+    "src": "_!~{03Q}~.js"
   },
-  "_!~{043}~.js": {
+  "_!~{03U}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-tabs.D0xDbMlT.css",
-    "src": "_!~{043}~.js"
+    "file": "el-skeleton-item.ODRhKdw_.css",
+    "src": "_!~{03U}~.js"
+  },
+  "_!~{03V}~.js": {
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true,
+    "file": "el-image-viewer.QZIh28kC.css",
+    "src": "_!~{03V}~.js"
   },
   "_!~{044}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-table.CJiTj-Nr.css",
+    "file": "el-select.MZSSyEQ8.css",
     "src": "_!~{044}~.js"
   },
-  "_!~{045}~.js": {
+  "_!~{049}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-checkbox.D-TbOrpm.css",
-    "src": "_!~{045}~.js"
+    "file": "el-tag.5TqU4q48.css",
+    "src": "_!~{049}~.js"
   },
-  "_!~{046}~.js": {
+  "_!~{04A}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-pagination.C49Sr6Bb.css",
-    "src": "_!~{046}~.js"
+    "file": "el-empty.BqhwQd7n.css",
+    "src": "_!~{04A}~.js"
   },
-  "_!~{047}~.js": {
+  "_!~{04D}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-loading.x7H6yciF.css",
-    "src": "_!~{047}~.js"
+    "file": "el-carousel.KSYmma1D.css",
+    "src": "_!~{04D}~.js"
   },
-  "_!~{048}~.js": {
+  "_!~{04E}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-alert.CGNjtr_4.css",
-    "src": "_!~{048}~.js"
+    "file": "el-collapse.49iVlY31.css",
+    "src": "_!~{04E}~.js"
+  },
+  "_!~{04G}~.js": {
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true,
+    "file": "el-slider.CnmVMuSd.css",
+    "src": "_!~{04G}~.js"
   },
   "_!~{04a}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-input-number.BsIJA5VT.css",
+    "file": "el-form.C7mvLyhA.css",
     "src": "_!~{04a}~.js"
-  },
-  "_!~{04b}~.js": {
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true,
-    "file": "el-progress.Dw77gSi3.css",
-    "src": "_!~{04b}~.js"
   },
   "_!~{04c}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "style.eeU_1Ohb.css",
+    "file": "el-tabs.D0xDbMlT.css",
     "src": "_!~{04c}~.js"
   },
   "_!~{04d}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "useWindow.CoEb_xSs.css",
+    "file": "el-table.CJiTj-Nr.css",
     "src": "_!~{04d}~.js"
   },
-  "_!~{04q}~.js": {
+  "_!~{04e}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-carousel.KSYmma1D.css",
-    "src": "_!~{04q}~.js"
+    "file": "el-checkbox.D-TbOrpm.css",
+    "src": "_!~{04e}~.js"
   },
-  "_!~{04r}~.js": {
+  "_!~{04f}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-collapse.49iVlY31.css",
-    "src": "_!~{04r}~.js"
+    "file": "el-pagination.C49Sr6Bb.css",
+    "src": "_!~{04f}~.js"
   },
-  "_!~{04t}~.js": {
+  "_!~{04g}~.js": {
     "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "el-slider.CnmVMuSd.css",
-    "src": "_!~{04t}~.js"
-  },
-  "_0_1ZaKT6.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "0_1ZaKT6.js",
-    "name": "Footer",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_BH5X3mOg.js",
-      "_l0sNRNKZ.js"
-    ],
-    "css": [
-      "Footer.CEyqvAb3.css"
-    ]
-  },
-  "Footer.CEyqvAb3.css": {
-    "file": "Footer.CEyqvAb3.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_0y6F-msk.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "0y6F-msk.js",
-    "name": "el-loading",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ],
-    "css": [
-      "el-loading.x7H6yciF.css"
-    ]
-  },
-  "el-loading.x7H6yciF.css": {
     "file": "el-loading.x7H6yciF.css",
+    "src": "_!~{04g}~.js"
+  },
+  "_!~{04h}~.js": {
     "resourceType": "style",
     "prefetch": true,
-    "preload": true
+    "preload": true,
+    "file": "el-alert.CGNjtr_4.css",
+    "src": "_!~{04h}~.js"
   },
-  "_2J2JAjdM.js": {
-    "resourceType": "script",
-    "module": true,
+  "_!~{04j}~.js": {
+    "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "2J2JAjdM.js",
-    "name": "castArray",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
+    "file": "el-input-number.BsIJA5VT.css",
+    "src": "_!~{04j}~.js"
   },
-  "_Aw2w9Kk6.js": {
-    "resourceType": "script",
-    "module": true,
+  "_!~{04k}~.js": {
+    "resourceType": "style",
     "prefetch": true,
     "preload": true,
-    "file": "Aw2w9Kk6.js",
-    "name": "index",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
-    ]
-  },
-  "_B1yhMz1y.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "B1yhMz1y.js",
-    "name": "useApi",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_B8Mv0dzm.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "B8Mv0dzm.js",
-    "name": "el-progress",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CRppbCiC.js",
-      "_Dt1S_npc.js"
-    ],
-    "css": [
-      "el-progress.Dw77gSi3.css"
-    ]
-  },
-  "el-progress.Dw77gSi3.css": {
     "file": "el-progress.Dw77gSi3.css",
+    "src": "_!~{04k}~.js"
+  },
+  "_!~{04l}~.js": {
     "resourceType": "style",
     "prefetch": true,
-    "preload": true
+    "preload": true,
+    "file": "style.eeU_1Ohb.css",
+    "src": "_!~{04l}~.js"
   },
-  "_B9sx_CR4.js": {
+  "_!~{04o}~.js": {
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true,
+    "file": "el-radio.BdTlHqvI.css",
+    "src": "_!~{04o}~.js"
+  },
+  "_!~{04p}~.js": {
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true,
+    "file": "useWindow.C7dESo7b.css",
+    "src": "_!~{04p}~.js"
+  },
+  "_-_EpmEeY.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "B9sx_CR4.js",
-    "name": "useDevice",
+    "file": "-_EpmEeY.js",
+    "name": "my-container.vue",
     "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ]
   },
-  "_BCjVc-Ee.js": {
+  "_5l_sTpwH.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BCjVc-Ee.js",
+    "file": "5l_sTpwH.js",
     "name": "el-table",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_BXu5cEr2.js",
-      "_RWxI7A4n.js",
-      "_CrNqHnIA.js"
+      "_DLwdwnYS.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_DHePk_vs.js",
+      "_9w0u38DA.js",
+      "_BKlTDuv_.js"
     ],
     "css": [
       "el-table.CJiTj-Nr.css"
@@ -325,80 +235,46 @@ const client_manifest = {
     "prefetch": true,
     "preload": true
   },
-  "_BH5X3mOg.js": {
+  "_9w0u38DA.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BH5X3mOg.js",
-    "name": "el-menu",
+    "file": "9w0u38DA.js",
+    "name": "el-checkbox",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js"
+      "_D6s3CjGh.js"
     ],
     "css": [
-      "el-menu.CLA52Vu_.css"
+      "el-checkbox.D-TbOrpm.css"
     ]
   },
-  "el-menu.CLA52Vu_.css": {
-    "file": "el-menu.CLA52Vu_.css",
+  "el-checkbox.D-TbOrpm.css": {
+    "file": "el-checkbox.D-TbOrpm.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
   },
-  "_BJfVLwBV.js": {
+  "_AjIlcS2E.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BJfVLwBV.js",
-    "name": "line-chart3.vue",
-    "imports": [
-      "_KmHpE-QE.js",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_BKcV80TD.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "BKcV80TD.js",
-    "name": "resource",
-    "imports": [
-      "_DNr7aNYU.js",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CsVNYSYq.js"
-    ]
-  },
-  "_BLGj_uM8.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "BLGj_uM8.js",
-    "name": "my-container.vue",
+    "file": "AjIlcS2E.js",
+    "name": "index",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ]
   },
-  "_BNRa9cOZ.js": {
+  "_B4H1_oGk.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BNRa9cOZ.js",
-    "name": "generatePassword"
-  },
-  "_BQFSj7YO.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "BQFSj7YO.js",
+    "file": "B4H1_oGk.js",
     "name": "agent-banner",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
@@ -413,84 +289,164 @@ const client_manifest = {
     "prefetch": true,
     "mimeType": "image/png"
   },
-  "_BTVywwUE.js": {
+  "_B5PyjBbr.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BTVywwUE.js",
-    "name": "_initCloneObject",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BV2tyx5H.js"
-    ]
-  },
-  "_BUwA7MgK.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "BUwA7MgK.js",
-    "name": "MyContent.vue",
+    "file": "B5PyjBbr.js",
+    "name": "vue3-count-to.esm",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
-  "_BV2tyx5H.js": {
+  "_B6KIENAs.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BV2tyx5H.js",
-    "name": "_Uint8Array",
+    "file": "B6KIENAs.js",
+    "name": "index",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
-  "_BVH9yy9B.js": {
+  "_B8RPsLJD.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BVH9yy9B.js",
+    "file": "B8RPsLJD.js",
     "name": "index",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ]
   },
-  "_BXu5cEr2.js": {
+  "_BFfFwsQW.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BXu5cEr2.js",
-    "name": "debounce",
+    "file": "BFfFwsQW.js",
+    "name": "list.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js"
+    ],
+    "css": [
+      "el-tag.5TqU4q48.css"
+    ]
+  },
+  "el-tag.5TqU4q48.css": {
+    "file": "el-tag.5TqU4q48.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_BHnQrap3.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BHnQrap3.js",
+    "name": "index",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
-  "_B_oVwagc.js": {
+  "_BKeiQVh6.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "B_oVwagc.js",
-    "name": "my-container.vue",
+    "file": "BKeiQVh6.js",
+    "name": "line-chart.vue",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_DInYwTxS.js"
     ]
   },
-  "_BglEIrrI.js": {
+  "_BKlTDuv_.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BglEIrrI.js",
+    "file": "BKlTDuv_.js",
+    "name": "index",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_BNRa9cOZ.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BNRa9cOZ.js",
+    "name": "generatePassword"
+  },
+  "_BOwNNdFd.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BOwNNdFd.js",
+    "name": "el-image-viewer",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_CgJGHQEh.js"
+    ],
+    "css": [
+      "el-image-viewer.QZIh28kC.css"
+    ]
+  },
+  "el-image-viewer.QZIh28kC.css": {
+    "file": "el-image-viewer.QZIh28kC.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_BP_Z_ZBc.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BP_Z_ZBc.js",
+    "name": "el-select",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js"
+    ],
+    "css": [
+      "el-select.MZSSyEQ8.css"
+    ]
+  },
+  "el-select.MZSSyEQ8.css": {
+    "file": "el-select.MZSSyEQ8.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_BVbWQPUd.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BVbWQPUd.js",
     "name": "el-card",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
@@ -505,571 +461,46 @@ const client_manifest = {
     "prefetch": true,
     "preload": true
   },
-  "_BhwkKtSs.js": {
+  "_BaoPH3a7.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BhwkKtSs.js",
-    "name": "throttle",
-    "imports": [
-      "_BXu5cEr2.js",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_BjPImEXZ.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "BjPImEXZ.js",
-    "name": "useSM2Encrypt",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_Bm6V2_7W.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "Bm6V2_7W.js",
+    "file": "BaoPH3a7.js",
     "name": "index",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_CkhNqrpw.js"
     ]
   },
-  "_BoZYwDNy.js": {
+  "_BcuwSoiF.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BoZYwDNy.js",
-    "name": "el-input-number",
+    "file": "BcuwSoiF.js",
+    "name": "el-menu",
     "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js"
     ],
     "css": [
-      "el-input-number.BsIJA5VT.css"
+      "el-menu.CLA52Vu_.css"
     ]
   },
-  "el-input-number.BsIJA5VT.css": {
-    "file": "el-input-number.BsIJA5VT.css",
+  "el-menu.CLA52Vu_.css": {
+    "file": "el-menu.CLA52Vu_.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
   },
-  "_BtV6efFx.js": {
+  "_BdZLOF-f.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BtV6efFx.js",
-    "name": "my-container.vue",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
-    ]
-  },
-  "_C1VhSNea.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "C1VhSNea.js",
-    "name": "index.vue",
-    "imports": [
-      "pages/services/announcements-template/template1-modules/banner.vue",
-      "pages/services/announcements-template/template1-modules/my-container.vue",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_C4Gx61k9.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "C4Gx61k9.js",
-    "name": "index",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_C7s66Ffh.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "C7s66Ffh.js",
-    "name": "el-select",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js"
-    ],
-    "css": [
-      "el-select.MZSSyEQ8.css"
-    ]
-  },
-  "el-select.MZSSyEQ8.css": {
-    "file": "el-select.MZSSyEQ8.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_CMpsK-Tn.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "CMpsK-Tn.js",
-    "name": "el-pagination",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_C7s66Ffh.js",
-      "_Dt1S_npc.js"
-    ],
-    "css": [
-      "el-pagination.C49Sr6Bb.css"
-    ]
-  },
-  "el-pagination.C49Sr6Bb.css": {
-    "file": "el-pagination.C49Sr6Bb.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_CRppbCiC.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "CRppbCiC.js",
-    "name": "_baseClone",
-    "imports": [
-      "_BV2tyx5H.js",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BTVywwUE.js"
-    ]
-  },
-  "_CUVyWS_I.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "CUVyWS_I.js",
-    "name": "el-slider",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BoZYwDNy.js",
-      "_BXu5cEr2.js"
-    ],
-    "css": [
-      "el-slider.CnmVMuSd.css"
-    ]
-  },
-  "el-slider.CnmVMuSd.css": {
-    "file": "el-slider.CnmVMuSd.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_CWQvsBKt.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "CWQvsBKt.js",
-    "name": "el-avatar",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ],
-    "css": [
-      "el-avatar.Ca9gIz_i.css"
-    ]
-  },
-  "el-avatar.Ca9gIz_i.css": {
-    "file": "el-avatar.Ca9gIz_i.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_C_cQROZr.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "C_cQROZr.js",
-    "name": "my-container.vue",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
-    ]
-  },
-  "_Cp8hRH7I.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "Cp8hRH7I.js",
-    "name": "my-container.vue",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
-    ]
-  },
-  "_CrNqHnIA.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "CrNqHnIA.js",
-    "name": "index",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_CsVNYSYq.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "CsVNYSYq.js",
-    "name": "index",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_CsY0QrzQ.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "CsY0QrzQ.js",
-    "name": "index",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_XY12UdG1.js",
-      "_DG4LvDno.js"
-    ]
-  },
-  "_CsijP-9x.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "CsijP-9x.js",
-    "name": "Bandwidth-chart.vue",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_0y6F-msk.js",
-      "_EwoiPKY7.js"
-    ]
-  },
-  "_D146UMnI.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "D146UMnI.js",
-    "name": "useWindow",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_WvJJBv2D.js"
-    ],
-    "css": [
-      "useWindow.CoEb_xSs.css"
-    ],
-    "assets": [
-      "wxTips.D_Y4mqwz.png"
-    ]
-  },
-  "useWindow.CoEb_xSs.css": {
-    "file": "useWindow.CoEb_xSs.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "wxTips.D_Y4mqwz.png": {
-    "file": "wxTips.D_Y4mqwz.png",
-    "resourceType": "image",
-    "prefetch": true,
-    "mimeType": "image/png"
-  },
-  "_D2PeT1yO.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "D2PeT1yO.js",
-    "name": "el-scrollbar",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ],
-    "css": [
-      "el-scrollbar.DgVM_IK3.css"
-    ]
-  },
-  "el-scrollbar.DgVM_IK3.css": {
-    "file": "el-scrollbar.DgVM_IK3.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_D5FNqFy1.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "D5FNqFy1.js",
-    "name": "_baseIteratee",
-    "imports": [
-      "_BV2tyx5H.js",
-      "_Dt1S_npc.js",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_DFDiq-gn.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "DFDiq-gn.js",
-    "name": "list.vue",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_D2PeT1yO.js",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js"
-    ],
-    "css": [
-      "el-tag.5TqU4q48.css"
-    ]
-  },
-  "el-tag.5TqU4q48.css": {
-    "file": "el-tag.5TqU4q48.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_DG4LvDno.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "DG4LvDno.js",
-    "name": "index",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_DKfseULw.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "DKfseULw.js",
-    "name": "el-alert",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ],
-    "css": [
-      "el-alert.CGNjtr_4.css"
-    ]
-  },
-  "el-alert.CGNjtr_4.css": {
-    "file": "el-alert.CGNjtr_4.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_DNr7aNYU.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "DNr7aNYU.js",
-    "name": "index",
-    "imports": [
-      "_CsVNYSYq.js",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_Dc4pqNzn.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "Dc4pqNzn.js",
-    "name": "el-collapse",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_2J2JAjdM.js",
-      "_HtNIZos3.js"
-    ],
-    "css": [
-      "el-collapse.49iVlY31.css"
-    ]
-  },
-  "el-collapse.49iVlY31.css": {
-    "file": "el-collapse.49iVlY31.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_DcJd-35J.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "DcJd-35J.js",
-    "name": "web-deploy",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ],
-    "assets": [
-      "web-deploy.BsYY94xU.png"
-    ]
-  },
-  "web-deploy.BsYY94xU.png": {
-    "file": "web-deploy.BsYY94xU.png",
-    "resourceType": "image",
-    "prefetch": true,
-    "mimeType": "image/png"
-  },
-  "_DcaJP9yg.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "DcaJP9yg.js",
-    "name": "AppBanner",
-    "imports": [
-      "_Dovge3sG.js",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ],
-    "css": [
-      "AppBanner.2ApSzGrb.css"
-    ]
-  },
-  "AppBanner.2ApSzGrb.css": {
-    "file": "AppBanner.2ApSzGrb.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_Dovge3sG.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "Dovge3sG.js",
-    "name": "usePush",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_Dq7G7_z0.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "Dq7G7_z0.js",
-    "name": "index",
-    "isDynamicEntry": true,
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
-      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
-      "_DwsWfsEv.js",
-      "_BglEIrrI.js",
-      "_C7s66Ffh.js",
-      "_DrKQHc2z.js",
-      "_D2PeT1yO.js",
-      "_C4Gx61k9.js",
-      "_BoZYwDNy.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
-      "_Dovge3sG.js",
-      "_BjPImEXZ.js"
-    ],
-    "css": [
-      "index.BFjYuWBW.css",
-      "el-tag.5TqU4q48.css",
-      "el-form.C7mvLyhA.css"
-    ]
-  },
-  "index.BFjYuWBW.css": {
-    "file": "index.BFjYuWBW.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "el-form.C7mvLyhA.css": {
-    "file": "el-form.C7mvLyhA.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_DrKQHc2z.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "DrKQHc2z.js",
-    "name": "el-form-item",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js"
-    ]
-  },
-  "_Dt1S_npc.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "Dt1S_npc.js",
-    "name": "isEqual",
-    "imports": [
-      "_BV2tyx5H.js",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_DuFg_Rff.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "DuFg_Rff.js",
-    "name": "spherical-chart.vue",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_0y6F-msk.js",
-      "_EwoiPKY7.js"
-    ]
-  },
-  "_DwsWfsEv.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "DwsWfsEv.js",
+    "file": "BdZLOF-f.js",
     "name": "el-skeleton-item",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
@@ -1084,87 +515,166 @@ const client_manifest = {
     "prefetch": true,
     "preload": true
   },
-  "_EKrnp0c7.js": {
+  "_BlkHvYOY.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "EKrnp0c7.js",
-    "name": "vue3-count-to.esm",
+    "file": "BlkHvYOY.js",
+    "name": "useGenerateRandomStr"
+  },
+  "_BnsYwmbW.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BnsYwmbW.js",
+    "name": "web-deploy",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "assets": [
+      "web-deploy.BsYY94xU.png"
+    ]
+  },
+  "web-deploy.BsYY94xU.png": {
+    "file": "web-deploy.BsYY94xU.png",
+    "resourceType": "image",
+    "prefetch": true,
+    "mimeType": "image/png"
+  },
+  "_BrLk6sTo.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BrLk6sTo.js",
+    "name": "client-only",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
-  "_EwoiPKY7.js": {
+  "_Bs2f9Fdj.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "EwoiPKY7.js",
-    "name": "index",
+    "file": "Bs2f9Fdj.js",
+    "name": "index.vue",
+    "imports": [
+      "pages/services/announcements-template/template1-modules/banner.vue",
+      "pages/services/announcements-template/template1-modules/my-container.vue",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_BtRkKyXh.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BtRkKyXh.js",
+    "name": "el-alert",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "css": [
+      "el-alert.CGNjtr_4.css"
+    ]
+  },
+  "el-alert.CGNjtr_4.css": {
+    "file": "el-alert.CGNjtr_4.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_BteTVl4u.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BteTVl4u.js",
+    "name": "el-pagination",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_B1yhMz1y.js"
+      "_BP_Z_ZBc.js",
+      "_D6s3CjGh.js"
+    ],
+    "css": [
+      "el-pagination.C49Sr6Bb.css"
     ]
   },
-  "_HeCHLkIW.js": {
+  "el-pagination.C49Sr6Bb.css": {
+    "file": "el-pagination.C49Sr6Bb.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_BunH48gh.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "HeCHLkIW.js",
-    "name": "useSendCode",
+    "file": "BunH48gh.js",
+    "name": "strings",
     "imports": [
-      "_BVH9yy9B.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
-  "_HtNIZos3.js": {
+  "_BvYb6vF1.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "HtNIZos3.js",
+    "file": "BvYb6vF1.js",
+    "name": "order-top.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_C_mZp6Oi.js"
+    ]
+  },
+  "_BwraGdqd.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "BwraGdqd.js",
     "name": "index",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
-  "_KAnli3Jq.js": {
+  "_C-JqEbHY.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "KAnli3Jq.js",
-    "name": "line-chart.vue",
+    "file": "C-JqEbHY.js",
+    "name": "AppBanner",
     "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_KmHpE-QE.js"
-    ]
-  },
-  "_KmHpE-QE.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "KmHpE-QE.js",
-    "name": "echarts",
-    "imports": [
-      "_DNr7aNYU.js",
+      "_DMEIJmhJ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "css": [
+      "AppBanner.BQSOPAyb.css"
     ]
   },
-  "_MywVHrCt.js": {
+  "AppBanner.BQSOPAyb.css": {
+    "file": "AppBanner.BQSOPAyb.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_C384f4c8.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "MywVHrCt.js",
+    "file": "C384f4c8.js",
     "name": "el-carousel",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DG4LvDno.js",
-      "_BhwkKtSs.js"
+      "_BHnQrap3.js",
+      "_CgJGHQEh.js"
     ],
     "css": [
       "el-carousel.KSYmma1D.css"
@@ -1176,132 +686,38 @@ const client_manifest = {
     "prefetch": true,
     "preload": true
   },
-  "_Pfr-l5td.js": {
+  "_C79zDUv-.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Pfr-l5td.js",
-    "name": "el-dropdown",
+    "file": "C79zDUv-.js",
+    "name": "my-container.vue",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_2J2JAjdM.js"
-    ],
-    "css": [
-      "el-dropdown.DR0EaS2B.css"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ]
   },
-  "el-dropdown.DR0EaS2B.css": {
-    "file": "el-dropdown.DR0EaS2B.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_RWxI7A4n.js": {
+  "_CCWd0EW7.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "RWxI7A4n.js",
-    "name": "el-checkbox",
+    "file": "CCWd0EW7.js",
+    "name": "_baseClone",
     "imports": [
+      "_Dp4IFGd5.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Dt1S_npc.js"
-    ],
-    "css": [
-      "el-checkbox.D-TbOrpm.css"
+      "_DURMgFTP.js"
     ]
   },
-  "el-checkbox.D-TbOrpm.css": {
-    "file": "el-checkbox.D-TbOrpm.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_UkjGYQLS.js": {
+  "_CGqmHoNQ.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "UkjGYQLS.js",
-    "name": "line-chart2.vue",
-    "imports": [
-      "_KmHpE-QE.js",
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_WvJJBv2D.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "WvJJBv2D.js",
-    "name": "style",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ],
-    "css": [
-      "style.eeU_1Ohb.css"
-    ]
-  },
-  "style.eeU_1Ohb.css": {
-    "file": "style.eeU_1Ohb.css",
-    "resourceType": "style",
-    "prefetch": true,
-    "preload": true
-  },
-  "_XY12UdG1.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "XY12UdG1.js",
-    "name": "strings",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_XxtnzB7g.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "XxtnzB7g.js",
-    "name": "message-box.vue",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js"
-    ],
-    "css": [
-      "el-form.C7mvLyhA.css"
-    ]
-  },
-  "_dKHt1AI5.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "dKHt1AI5.js",
-    "name": "safesetting",
-    "imports": [
-      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
-    ]
-  },
-  "_l0sNRNKZ.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "l0sNRNKZ.js",
-    "name": "el-tooltip"
-  },
-  "_lDN-ct2m.js": {
-    "resourceType": "script",
-    "module": true,
-    "prefetch": true,
-    "preload": true,
-    "file": "lDN-ct2m.js",
+    "file": "CGqmHoNQ.js",
     "name": "useDynamicComponent",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
@@ -1393,43 +809,728 @@ const client_manifest = {
       "pages/services/support-template/template2.vue"
     ]
   },
-  "_lxvryp2e.js": {
+  "_CJfTkJcE.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "lxvryp2e.js",
-    "name": "el-image-viewer",
+    "file": "CJfTkJcE.js",
+    "name": "el-dropdown",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BhwkKtSs.js"
+      "_DLwdwnYS.js",
+      "_wULwqGJp.js"
     ],
     "css": [
-      "el-image-viewer.QZIh28kC.css"
+      "el-dropdown.DR0EaS2B.css"
     ]
   },
-  "el-image-viewer.QZIh28kC.css": {
-    "file": "el-image-viewer.QZIh28kC.css",
+  "el-dropdown.DR0EaS2B.css": {
+    "file": "el-dropdown.DR0EaS2B.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
   },
-  "_rPKcNqo-.js": {
+  "_COzINBRo.js": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "rPKcNqo-.js",
-    "name": "client-only",
+    "file": "COzINBRo.js",
+    "name": "style",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "css": [
+      "style.eeU_1Ohb.css"
+    ]
+  },
+  "style.eeU_1Ohb.css": {
+    "file": "style.eeU_1Ohb.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_CQMhKFIj.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CQMhKFIj.js",
+    "name": "line-chart3.vue",
+    "imports": [
+      "_DInYwTxS.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_CSP9hSPp.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CSP9hSPp.js",
+    "name": "index",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
+      "_BdZLOF-f.js",
+      "_BVbWQPUd.js",
+      "_BP_Z_ZBc.js",
+      "_CZPLPvn6.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_CkhNqrpw.js",
+      "_CfvBOUlg.js",
+      "_C_mZp6Oi.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
+      "_DMEIJmhJ.js",
+      "_DbpkbdcK.js"
+    ],
+    "css": [
+      "index.C3pcClCH.css",
+      "el-tag.5TqU4q48.css",
+      "el-form.C7mvLyhA.css"
+    ]
+  },
+  "index.C3pcClCH.css": {
+    "file": "index.C3pcClCH.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "el-form.C7mvLyhA.css": {
+    "file": "el-form.C7mvLyhA.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_CU2pstPA.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CU2pstPA.js",
+    "name": "index",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
+    ]
+  },
+  "_CZPLPvn6.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CZPLPvn6.js",
+    "name": "el-form-item",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js"
+    ]
+  },
+  "_C_F0QNgq.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "C_F0QNgq.js",
+    "name": "my-container.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
+    ]
+  },
+  "_C_mZp6Oi.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "C_mZp6Oi.js",
+    "name": "index",
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
-  "assets/font/AlimamaFangYuanTiVF-Thin.woff2": {
-    "resourceType": "font",
-    "mimeType": "font/woff2",
-    "file": "AlimamaFangYuanTiVF-Thin.DdtKdonJ.woff2",
-    "src": "assets/font/AlimamaFangYuanTiVF-Thin.woff2"
+  "_CfvBOUlg.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CfvBOUlg.js",
+    "name": "el-input-number",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "css": [
+      "el-input-number.BsIJA5VT.css"
+    ]
+  },
+  "el-input-number.BsIJA5VT.css": {
+    "file": "el-input-number.BsIJA5VT.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_CgJGHQEh.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CgJGHQEh.js",
+    "name": "throttle",
+    "imports": [
+      "_DHePk_vs.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_CghjT3iu.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CghjT3iu.js",
+    "name": "Bandwidth-chart.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_BVbWQPUd.js",
+      "_mOzPGqi7.js",
+      "_BaoPH3a7.js"
+    ]
+  },
+  "_CkhNqrpw.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CkhNqrpw.js",
+    "name": "useApi",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_CqPUqWV2.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CqPUqWV2.js",
+    "name": "line-chart2.vue",
+    "imports": [
+      "_DInYwTxS.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_D1VELi2B.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "D1VELi2B.js",
+    "name": "index",
+    "imports": [
+      "_C_mZp6Oi.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_D6s3CjGh.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "D6s3CjGh.js",
+    "name": "isEqual",
+    "imports": [
+      "_Dp4IFGd5.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_DDVNz-qj.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DDVNz-qj.js",
+    "name": "resource",
+    "imports": [
+      "_D1VELi2B.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_C_mZp6Oi.js"
+    ]
+  },
+  "_DHePk_vs.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DHePk_vs.js",
+    "name": "debounce",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_DInYwTxS.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DInYwTxS.js",
+    "name": "echarts",
+    "imports": [
+      "_D1VELi2B.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_DLwdwnYS.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DLwdwnYS.js",
+    "name": "el-scrollbar",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "css": [
+      "el-scrollbar.DgVM_IK3.css"
+    ]
+  },
+  "el-scrollbar.DgVM_IK3.css": {
+    "file": "el-scrollbar.DgVM_IK3.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_DMEIJmhJ.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DMEIJmhJ.js",
+    "name": "usePush",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_DSGZykLA.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DSGZykLA.js",
+    "name": "el-slider",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_CfvBOUlg.js",
+      "_DHePk_vs.js"
+    ],
+    "css": [
+      "el-slider.CnmVMuSd.css"
+    ]
+  },
+  "el-slider.CnmVMuSd.css": {
+    "file": "el-slider.CnmVMuSd.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_DURMgFTP.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DURMgFTP.js",
+    "name": "_initCloneObject",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_Dp4IFGd5.js"
+    ]
+  },
+  "_DbpkbdcK.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DbpkbdcK.js",
+    "name": "useSM2Encrypt",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_DcvgLZ1J.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DcvgLZ1J.js",
+    "name": "index",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_BunH48gh.js",
+      "_BHnQrap3.js"
+    ]
+  },
+  "_DeqjoOEo.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DeqjoOEo.js",
+    "name": "el-collapse",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_wULwqGJp.js",
+      "_BwraGdqd.js"
+    ],
+    "css": [
+      "el-collapse.49iVlY31.css"
+    ]
+  },
+  "el-collapse.49iVlY31.css": {
+    "file": "el-collapse.49iVlY31.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_DicvcEFL.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DicvcEFL.js",
+    "name": "Footer",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_BcuwSoiF.js",
+      "_l0sNRNKZ.js"
+    ],
+    "css": [
+      "Footer.DGHVi9_y.css"
+    ]
+  },
+  "Footer.DGHVi9_y.css": {
+    "file": "Footer.DGHVi9_y.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_DilAdUbg.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DilAdUbg.js",
+    "name": "el-progress",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_CCWd0EW7.js",
+      "_D6s3CjGh.js"
+    ],
+    "css": [
+      "el-progress.Dw77gSi3.css"
+    ]
+  },
+  "el-progress.Dw77gSi3.css": {
+    "file": "el-progress.Dw77gSi3.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_DmTItJXE.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DmTItJXE.js",
+    "name": "spherical-chart.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_mOzPGqi7.js",
+      "_BaoPH3a7.js"
+    ]
+  },
+  "_Dp4IFGd5.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "Dp4IFGd5.js",
+    "name": "_Uint8Array",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_DzYtuUt6.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "DzYtuUt6.js",
+    "name": "genarate-pwd.vue",
+    "imports": [
+      "_BdZLOF-f.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_CZPLPvn6.js",
+      "_B8RPsLJD.js",
+      "_BlkHvYOY.js",
+      "_C_mZp6Oi.js"
+    ],
+    "css": [
+      "el-form.C7mvLyhA.css"
+    ]
+  },
+  "_JEKPZxT-.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "JEKPZxT-.js",
+    "name": "el-radio",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "css": [
+      "el-radio.BdTlHqvI.css"
+    ]
+  },
+  "el-radio.BdTlHqvI.css": {
+    "file": "el-radio.BdTlHqvI.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_KOnxm0OL.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "KOnxm0OL.js",
+    "name": "message-box.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_CZPLPvn6.js"
+    ],
+    "css": [
+      "el-form.C7mvLyhA.css"
+    ]
+  },
+  "_NWBFbpe9.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "NWBFbpe9.js",
+    "name": "MyContent.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_bn2T4APo.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "bn2T4APo.js",
+    "name": "my-container.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
+    ]
+  },
+  "_fMSrXDBh.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "fMSrXDBh.js",
+    "name": "_baseIteratee",
+    "imports": [
+      "_Dp4IFGd5.js",
+      "_D6s3CjGh.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_i1P_aDwB.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "i1P_aDwB.js",
+    "name": "order-bottom.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_JEKPZxT-.js",
+      "_k7tEdxA4.js",
+      "_CkhNqrpw.js"
+    ]
+  },
+  "_jCpA-4Yq.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "jCpA-4Yq.js",
+    "name": "my-container.vue",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
+    ]
+  },
+  "_k7tEdxA4.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "k7tEdxA4.js",
+    "name": "useWindow",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_COzINBRo.js"
+    ],
+    "css": [
+      "useWindow.C7dESo7b.css"
+    ],
+    "assets": [
+      "wxTips.D_Y4mqwz.png"
+    ]
+  },
+  "useWindow.C7dESo7b.css": {
+    "file": "useWindow.C7dESo7b.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "wxTips.D_Y4mqwz.png": {
+    "file": "wxTips.D_Y4mqwz.png",
+    "resourceType": "image",
+    "prefetch": true,
+    "mimeType": "image/png"
+  },
+  "_kPQQb9rs.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "kPQQb9rs.js",
+    "name": "el-empty",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "css": [
+      "el-empty.BqhwQd7n.css"
+    ]
+  },
+  "el-empty.BqhwQd7n.css": {
+    "file": "el-empty.BqhwQd7n.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_kl19FgES.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "kl19FgES.js",
+    "name": "el-avatar",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "css": [
+      "el-avatar.Ca9gIz_i.css"
+    ]
+  },
+  "el-avatar.Ca9gIz_i.css": {
+    "file": "el-avatar.Ca9gIz_i.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_l0sNRNKZ.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "l0sNRNKZ.js",
+    "name": "el-tooltip"
+  },
+  "_lAzUtPd_.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "lAzUtPd_.js",
+    "name": "safesetting",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_lkpD1lGH.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "lkpD1lGH.js",
+    "name": "useSendCode",
+    "imports": [
+      "_CU2pstPA.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_mOzPGqi7.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "mOzPGqi7.js",
+    "name": "el-loading",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ],
+    "css": [
+      "el-loading.x7H6yciF.css"
+    ]
+  },
+  "el-loading.x7H6yciF.css": {
+    "file": "el-loading.x7H6yciF.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "_q8jfcT2f.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "q8jfcT2f.js",
+    "name": "useDevice",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
+  },
+  "_wULwqGJp.js": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "wULwqGJp.js",
+    "name": "castArray",
+    "imports": [
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
+    ]
   },
   "assets/img/PromotionalBackground.png": {
     "resourceType": "image",
@@ -1527,7 +1628,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "bqLkqQEd.js",
+    "file": "Bv1ZU37z.js",
     "name": "i18n.config",
     "src": "i18n.config.ts?hash=bffaebcb&config=1",
     "isDynamicEntry": true
@@ -1537,34 +1638,34 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CPkUCFT0.js",
+    "file": "OKf0XJf7.js",
     "name": "console",
     "src": "layouts/console.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_rPKcNqo-.js",
-      "_BH5X3mOg.js",
+      "_DLwdwnYS.js",
+      "_BrLk6sTo.js",
+      "_BcuwSoiF.js",
       "_l0sNRNKZ.js",
-      "_Dovge3sG.js",
-      "_DwsWfsEv.js",
-      "_lxvryp2e.js",
-      "_Pfr-l5td.js",
-      "_BVH9yy9B.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
-      "_BhwkKtSs.js",
-      "_BXu5cEr2.js",
-      "_2J2JAjdM.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_DMEIJmhJ.js",
+      "_BdZLOF-f.js",
+      "_BOwNNdFd.js",
+      "_CJfTkJcE.js",
+      "_CU2pstPA.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
+      "_CgJGHQEh.js",
+      "_DHePk_vs.js",
+      "_wULwqGJp.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
-  "console.CejtJUFf.css": {
-    "file": "console.CejtJUFf.css",
+  "console.zf6-7QgX.css": {
+    "file": "console.zf6-7QgX.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -1584,13 +1685,13 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Bo9LCoV5.js",
+    "file": "DQTcYEEz.js",
     "name": "wx.client",
     "src": "middleware/wx.client.ts",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_B1yhMz1y.js"
+      "_CkhNqrpw.js"
     ]
   },
   "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js": {
@@ -1598,17 +1699,17 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "rOTTrr17.js",
+    "file": "BniwWsdq.js",
     "name": "entry",
     "src": "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
     "isEntry": true,
     "dynamicImports": [
-      "_Dq7G7_z0.js",
-      "_Dq7G7_z0.js",
-      "_Dq7G7_z0.js",
-      "_Dq7G7_z0.js",
-      "_Dq7G7_z0.js",
-      "_Dq7G7_z0.js",
+      "_CSP9hSPp.js",
+      "_CSP9hSPp.js",
+      "_CSP9hSPp.js",
+      "_CSP9hSPp.js",
+      "_CSP9hSPp.js",
+      "_CSP9hSPp.js",
       "middleware/i18n.ts",
       "middleware/wx.client.ts",
       "layouts/console.vue",
@@ -1639,27 +1740,27 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dt19ZPRU.js",
+    "file": "zZgeVAkq.js",
     "name": "template1",
     "src": "pages/about/contact-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js"
     ]
   },
@@ -1668,7 +1769,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "sRYK2wCo.js",
+    "file": "DwUC6CLs.js",
     "name": "template2",
     "src": "pages/about/contact-template/template2.vue",
     "isDynamicEntry": true,
@@ -1681,12 +1782,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CsWq656n.js",
+    "file": "Ckxf9llC.js",
     "name": "contact",
     "src": "pages/about/contact.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -1695,12 +1796,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Cvfm8_3e.js",
+    "file": "O-9BpEfI.js",
     "name": "index",
     "src": "pages/about/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -1709,27 +1810,27 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BUUlASu7.js",
+    "file": "CzZC1lSM.js",
     "name": "template1",
     "src": "pages/about/intro-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js"
     ]
   },
@@ -1738,7 +1839,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BYp7Ol2J.js",
+    "file": "mgYDXku2.js",
     "name": "template2",
     "src": "pages/about/intro-template/template2.vue",
     "isDynamicEntry": true,
@@ -1751,12 +1852,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dwx0nP7w.js",
+    "file": "LhOUJpFl.js",
     "name": "intro",
     "src": "pages/about/intro.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -1765,35 +1866,35 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BDfeT9f6.js",
+    "file": "jIvv-fE_.js",
     "name": "template1",
     "src": "pages/about/links-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DwsWfsEv.js",
-      "_lxvryp2e.js",
-      "_DG4LvDno.js",
-      "_DNr7aNYU.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BdZLOF-f.js",
+      "_BOwNNdFd.js",
+      "_BHnQrap3.js",
+      "_D1VELi2B.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_BhwkKtSs.js",
-      "_BXu5cEr2.js",
-      "_CsVNYSYq.js"
+      "_CgJGHQEh.js",
+      "_DHePk_vs.js",
+      "_C_mZp6Oi.js"
     ],
     "css": [
       "template1.BvEXhGLu.css"
@@ -1810,7 +1911,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "JgbbgtY-.js",
+    "file": "BZBUAOqu.js",
     "name": "template2",
     "src": "pages/about/links-template/template2.vue",
     "isDynamicEntry": true,
@@ -1823,12 +1924,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D1XKf_VF.js",
+    "file": "CXWjkiH6.js",
     "name": "links",
     "src": "pages/about/links.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -1837,7 +1938,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DGp4cnYO.js",
+    "file": "CkCxyB1f.js",
     "name": "template1",
     "src": "pages/about/template/template1.vue",
     "isDynamicEntry": true,
@@ -1850,7 +1951,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "OUV2P6r_.js",
+    "file": "C7NoTd_a.js",
     "name": "template2",
     "src": "pages/about/template/template2.vue",
     "isDynamicEntry": true,
@@ -1863,25 +1964,25 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "B4azBbLR.js",
+    "file": "C04okLg-.js",
     "name": "userInfo",
     "src": "pages/console/baseInfo-template/template1-modules/userInfo.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_C7s66Ffh.js",
-      "_D2PeT1yO.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js"
+      "_CZPLPvn6.js",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js"
     ],
     "css": []
   },
@@ -1896,27 +1997,27 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BbbMPYrq.js",
+    "file": "DF2lE7IQ.js",
     "name": "template1",
     "src": "pages/console/baseInfo-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/baseInfo-template/template1-modules/userInfo.vue",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js"
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js"
     ],
     "css": []
   },
@@ -1931,7 +2032,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dur0aEoK.js",
+    "file": "C0DNdHpU.js",
     "name": "template2",
     "src": "pages/console/baseInfo-template/template2.vue",
     "isDynamicEntry": true,
@@ -1944,12 +2045,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BhFLFoVn.js",
+    "file": "BdBPsW64.js",
     "name": "baseInfo",
     "src": "pages/console/baseInfo.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -1958,12 +2059,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DZrBKBIB.js",
+    "file": "2I-pcACY.js",
     "name": "cloud-console",
     "src": "pages/console/cloud-console.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -1972,22 +2073,22 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CWraeYyn.js",
+    "file": "DBjvl9oc.js",
     "name": "addRemarkDialog",
     "src": "pages/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js"
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js"
     ],
     "css": []
   },
-  "addRemarkDialog.B62z7DUZ.css": {
-    "file": "addRemarkDialog.B62z7DUZ.css",
+  "addRemarkDialog.CjikyL3y.css": {
+    "file": "addRemarkDialog.CjikyL3y.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -1997,50 +2098,50 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "uSkM_4pu.js",
+    "file": "B1DWEaIq.js",
     "name": "server-table",
     "src": "pages/console/cloudConsole-template/template1-modules/server-table.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_C4Gx61k9.js",
-      "_Pfr-l5td.js",
-      "_CMpsK-Tn.js",
-      "_0y6F-msk.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_B6KIENAs.js",
+      "_CJfTkJcE.js",
+      "_BteTVl4u.js",
+      "_mOzPGqi7.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_C7s66Ffh.js",
-      "_Dq7G7_z0.js",
+      "_DLwdwnYS.js",
+      "_BP_Z_ZBc.js",
+      "_CSP9hSPp.js",
       "pages/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog.vue",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js",
-      "_2J2JAjdM.js",
-      "_XY12UdG1.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_wULwqGJp.js",
+      "_BunH48gh.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
-      "_DKfseULw.js",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
+      "_BtRkKyXh.js",
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
       "_BNRa9cOZ.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
-      "_DwsWfsEv.js",
-      "_BglEIrrI.js",
-      "_BoZYwDNy.js",
+      "_BdZLOF-f.js",
+      "_BVbWQPUd.js",
+      "_CfvBOUlg.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
-      "_BjPImEXZ.js"
+      "_DbpkbdcK.js"
     ],
     "css": []
   },
-  "server-table.D5rtQD3B.css": {
-    "file": "server-table.D5rtQD3B.css",
+  "server-table.CP1-kB2f.css": {
+    "file": "server-table.CP1-kB2f.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -2050,53 +2151,53 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DNef7XnG.js",
+    "file": "fIZKGKaA.js",
     "name": "template1",
     "src": "pages/console/cloudConsole-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CsY0QrzQ.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DcvgLZ1J.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/cloudConsole-template/template1-modules/server-table.vue",
-      "_XY12UdG1.js",
-      "_DG4LvDno.js",
-      "_BCjVc-Ee.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_RWxI7A4n.js",
-      "_CrNqHnIA.js",
-      "_C4Gx61k9.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_0y6F-msk.js",
+      "_BunH48gh.js",
+      "_BHnQrap3.js",
+      "_5l_sTpwH.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_9w0u38DA.js",
+      "_BKlTDuv_.js",
+      "_B6KIENAs.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_mOzPGqi7.js",
       "_l0sNRNKZ.js",
-      "_Dq7G7_z0.js",
+      "_CSP9hSPp.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
-      "_DKfseULw.js",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
+      "_BtRkKyXh.js",
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
       "_BNRa9cOZ.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
-      "_B1yhMz1y.js",
-      "_DwsWfsEv.js",
-      "_BoZYwDNy.js",
-      "_CsVNYSYq.js",
+      "_CkhNqrpw.js",
+      "_BdZLOF-f.js",
+      "_CfvBOUlg.js",
+      "_C_mZp6Oi.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
-      "_Dovge3sG.js",
-      "_BjPImEXZ.js",
+      "_DMEIJmhJ.js",
+      "_DbpkbdcK.js",
       "pages/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog.vue"
     ],
     "css": []
   },
-  "template1.DyJwlPwS.css": {
-    "file": "template1.DyJwlPwS.css",
+  "template1.BmZu2QUU.css": {
+    "file": "template1.BmZu2QUU.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -2112,7 +2213,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CXd_g8d0.js",
+    "file": "BnexUvQj.js",
     "name": "template2",
     "src": "pages/console/cloudConsole-template/template2.vue",
     "isDynamicEntry": true,
@@ -2125,35 +2226,35 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BfdJiF0L.js",
+    "file": "DDJuMjpX.js",
     "name": "template1",
     "src": "pages/console/enterprise-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/verified-template/template1-modules/enterprise.vue",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
-      "_BTVywwUE.js",
-      "_B8Mv0dzm.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
+      "_DURMgFTP.js",
+      "_DilAdUbg.js",
       "pages/console/verified-template/template1-modules/auth-dialog.vue",
-      "_WvJJBv2D.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_CsVNYSYq.js"
+      "_COzINBRo.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -2168,7 +2269,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "hlYyaAA4.js",
+    "file": "Bqy0uMTb.js",
     "name": "template2",
     "src": "pages/console/enterprise-template/template2.vue",
     "isDynamicEntry": true,
@@ -2181,12 +2282,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CRA2z3_C.js",
+    "file": "awwYOzih.js",
     "name": "enterprise",
     "src": "pages/console/enterprise.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2195,12 +2296,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Byy8y123.js",
+    "file": "D0FG7xGe.js",
     "name": "index",
     "src": "pages/console/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2209,35 +2310,35 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DIkD40oF.js",
+    "file": "DgTVMpBZ.js",
     "name": "table",
     "src": "pages/console/money-template/template1-modules/table.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_CMpsK-Tn.js",
-      "_0y6F-msk.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BteTVl4u.js",
+      "_mOzPGqi7.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_C7s66Ffh.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js"
+      "_DLwdwnYS.js",
+      "_BP_Z_ZBc.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js"
     ],
     "css": []
   },
-  "table.C8H04Ra6.css": {
-    "file": "table.C8H04Ra6.css",
+  "table.t8xEo2Ah.css": {
+    "file": "table.t8xEo2Ah.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -2247,32 +2348,32 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DxV6TdxC.js",
+    "file": "BDm2wAXk.js",
     "name": "template1",
     "src": "pages/console/money-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/money-template/template1-modules/table.vue",
-      "_BCjVc-Ee.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_RWxI7A4n.js",
-      "_CrNqHnIA.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_0y6F-msk.js",
+      "_5l_sTpwH.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_9w0u38DA.js",
+      "_BKlTDuv_.js",
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_mOzPGqi7.js",
       "_l0sNRNKZ.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -2287,7 +2388,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CtQdyEGy.js",
+    "file": "D81dRkEp.js",
     "name": "template2",
     "src": "pages/console/money-template/template2.vue",
     "isDynamicEntry": true,
@@ -2300,12 +2401,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BwZ9FtCZ.js",
+    "file": "BL1r7iaB.js",
     "name": "money",
     "src": "pages/console/money.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2314,36 +2415,36 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CUzANeYz.js",
+    "file": "Do2NEhIF.js",
     "name": "order-table",
     "src": "pages/console/order-template/template1-modules/order-table.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_C4Gx61k9.js",
-      "_CMpsK-Tn.js",
-      "_0y6F-msk.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BteTVl4u.js",
+      "_mOzPGqi7.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_C7s66Ffh.js",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js"
+      "_DLwdwnYS.js",
+      "_BP_Z_ZBc.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js"
     ],
     "css": []
   },
-  "order-table.Cc4A9zn5.css": {
-    "file": "order-table.Cc4A9zn5.css",
+  "order-table.bV2aj07X.css": {
+    "file": "order-table.bV2aj07X.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -2353,33 +2454,33 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Odzdo2wh.js",
+    "file": "DktPd1kd.js",
     "name": "template1",
     "src": "pages/console/order-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/order-template/template1-modules/order-table.vue",
-      "_BCjVc-Ee.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_RWxI7A4n.js",
-      "_CrNqHnIA.js",
-      "_C4Gx61k9.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_0y6F-msk.js",
+      "_5l_sTpwH.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_9w0u38DA.js",
+      "_BKlTDuv_.js",
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_mOzPGqi7.js",
       "_l0sNRNKZ.js",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -2394,7 +2495,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "4BBVO1fw.js",
+    "file": "CkP7wF6H.js",
     "name": "template2",
     "src": "pages/console/order-template/template2.vue",
     "isDynamicEntry": true,
@@ -2407,12 +2508,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "X2MYNync.js",
+    "file": "Dj56juta.js",
     "name": "order",
     "src": "pages/console/order.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2421,62 +2522,104 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BGr_ll7O.js",
+    "file": "DZ5a-xBT.js",
     "name": "order-detial",
     "src": "pages/console/orderDetail-template/template1-modules/order-detial.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_D146UMnI.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BVbWQPUd.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js",
-      "_WvJJBv2D.js"
+      "_DLwdwnYS.js",
+      "_BvYb6vF1.js",
+      "_i1P_aDwB.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_C_mZp6Oi.js",
+      "_JEKPZxT-.js",
+      "_k7tEdxA4.js",
+      "_COzINBRo.js"
     ],
     "css": []
   },
-  "order-detial.eNNMQgtn.css": {
-    "file": "order-detial.eNNMQgtn.css",
+  "order-detial.Cdj33cZH.css": {
+    "file": "order-detial.Cdj33cZH.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
+  },
+  "pages/console/orderDetail-template/template1-modules/templete1-modules/order-bottom.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "kjbhzgau.js",
+    "name": "order-bottom",
+    "src": "pages/console/orderDetail-template/template1-modules/templete1-modules/order-bottom.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_i1P_aDwB.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_JEKPZxT-.js",
+      "_k7tEdxA4.js",
+      "_COzINBRo.js",
+      "_CkhNqrpw.js"
+    ]
+  },
+  "pages/console/orderDetail-template/template1-modules/templete1-modules/order-top.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "Nb-r5chi.js",
+    "name": "order-top",
+    "src": "pages/console/orderDetail-template/template1-modules/templete1-modules/order-top.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_BvYb6vF1.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_C_mZp6Oi.js"
+    ]
   },
   "pages/console/orderDetail-template/template1.vue": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CbniLE66.js",
+    "file": "Cbu1whCC.js",
     "name": "template1",
     "src": "pages/console/orderDetail-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/orderDetail-template/template1-modules/order-detial.vue",
-      "_BCjVc-Ee.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_RWxI7A4n.js",
-      "_CrNqHnIA.js",
-      "_D146UMnI.js",
-      "_WvJJBv2D.js",
+      "_5l_sTpwH.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_9w0u38DA.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_BvYb6vF1.js",
+      "_C_mZp6Oi.js",
+      "_i1P_aDwB.js",
+      "_JEKPZxT-.js",
+      "_k7tEdxA4.js",
+      "_COzINBRo.js",
+      "_CkhNqrpw.js",
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
@@ -2491,7 +2634,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "PuvG0xt2.js",
+    "file": "DbpX0Zi4.js",
     "name": "template2",
     "src": "pages/console/orderDetail-template/template2.vue",
     "isDynamicEntry": true,
@@ -2504,12 +2647,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CXGaSxev.js",
+    "file": "DNDuPU6_.js",
     "name": "orderDetail",
     "src": "pages/console/orderDetail.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2518,15 +2661,16 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CS2foXdP.js",
+    "file": "DlXr-JcH.js",
     "name": "livePay",
     "src": "pages/console/payment-template/template1-modules/livePay.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D146UMnI.js",
-      "_B1yhMz1y.js",
-      "_WvJJBv2D.js"
+      "_JEKPZxT-.js",
+      "_k7tEdxA4.js",
+      "_CkhNqrpw.js",
+      "_COzINBRo.js"
     ],
     "css": []
   },
@@ -2541,35 +2685,35 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C0pH1Xm3.js",
+    "file": "DAY19zdv.js",
     "name": "livePayHistory",
     "src": "pages/console/payment-template/template1-modules/livePayHistory.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_CMpsK-Tn.js",
-      "_0y6F-msk.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BteTVl4u.js",
+      "_mOzPGqi7.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_C7s66Ffh.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js"
+      "_DLwdwnYS.js",
+      "_BP_Z_ZBc.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js"
     ],
     "css": []
   },
-  "livePayHistory.D9F1uKMv.css": {
-    "file": "livePayHistory.D9F1uKMv.css",
+  "livePayHistory.YaltyMEA.css": {
+    "file": "livePayHistory.YaltyMEA.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -2579,37 +2723,38 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DHoSPcdd.js",
+    "file": "CjRvYRNC.js",
     "name": "template1",
     "src": "pages/console/payment-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CsY0QrzQ.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DcvgLZ1J.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/payment-template/template1-modules/livePay.vue",
       "pages/console/payment-template/template1-modules/livePayHistory.vue",
-      "_XY12UdG1.js",
-      "_DG4LvDno.js",
-      "_D146UMnI.js",
-      "_WvJJBv2D.js",
-      "_B1yhMz1y.js",
-      "_BCjVc-Ee.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_RWxI7A4n.js",
-      "_CrNqHnIA.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_2J2JAjdM.js",
-      "_0y6F-msk.js",
+      "_BunH48gh.js",
+      "_BHnQrap3.js",
+      "_JEKPZxT-.js",
+      "_k7tEdxA4.js",
+      "_COzINBRo.js",
+      "_CkhNqrpw.js",
+      "_5l_sTpwH.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_9w0u38DA.js",
+      "_BKlTDuv_.js",
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_wULwqGJp.js",
+      "_mOzPGqi7.js",
       "_l0sNRNKZ.js",
-      "_CsVNYSYq.js"
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -2624,7 +2769,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "jk03mqKS.js",
+    "file": "BsicuSuR.js",
     "name": "template2",
     "src": "pages/console/payment-template/template2.vue",
     "isDynamicEntry": true,
@@ -2637,12 +2782,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "XK85KnEQ.js",
+    "file": "BsBjMzoT.js",
     "name": "payment",
     "src": "pages/console/payment.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2651,34 +2796,34 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CVNLSpby.js",
+    "file": "SlAU422N.js",
     "name": "template1",
     "src": "pages/console/personal-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/verified-template/template1-modules/personal.vue",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
-      "_BTVywwUE.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
+      "_DURMgFTP.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
       "pages/console/verified-template/template1-modules/auth-dialog.vue",
-      "_WvJJBv2D.js",
-      "_CsVNYSYq.js"
+      "_COzINBRo.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -2693,7 +2838,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DSXxU_XX.js",
+    "file": "KGkm7k2c.js",
     "name": "template2",
     "src": "pages/console/personal-template/template2.vue",
     "isDynamicEntry": true,
@@ -2706,12 +2851,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dr_DRdBo.js",
+    "file": "6EH48-ld.js",
     "name": "personal",
     "src": "pages/console/personal.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2720,18 +2865,18 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "ByOK6sc0.js",
+    "file": "DZB7cUKJ.js",
     "name": "message-box",
     "src": "pages/console/safesetting-template/template1-modules/module/message-box.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_XxtnzB7g.js",
+      "_KOnxm0OL.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js"
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js"
     ],
     "css": [
       "el-form.C7mvLyhA.css"
@@ -2742,25 +2887,25 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CFDqqKD2.js",
+    "file": "00_VBAaW.js",
     "name": "safe",
     "src": "pages/console/safesetting-template/template1-modules/safe.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CWQvsBKt.js",
-      "_XxtnzB7g.js",
-      "_BVH9yy9B.js",
-      "_dKHt1AI5.js",
-      "_BjPImEXZ.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_B9sx_CR4.js"
+      "_kl19FgES.js",
+      "_KOnxm0OL.js",
+      "_CU2pstPA.js",
+      "_lAzUtPd_.js",
+      "_DbpkbdcK.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -2775,28 +2920,28 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "nkFNNQ_c.js",
+    "file": "Csx2c1B7.js",
     "name": "template1",
     "src": "pages/console/safesetting-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/safesetting-template/template1-modules/safe.vue",
-      "_CWQvsBKt.js",
-      "_XxtnzB7g.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_dKHt1AI5.js",
-      "_CsVNYSYq.js"
+      "_kl19FgES.js",
+      "_KOnxm0OL.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_lAzUtPd_.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -2811,7 +2956,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dd1wxAs0.js",
+    "file": "DG-urGvR.js",
     "name": "template2",
     "src": "pages/console/safesetting-template/template2.vue",
     "isDynamicEntry": true,
@@ -2824,12 +2969,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "B6CEBRUZ.js",
+    "file": "2LnotniB.js",
     "name": "safesetting",
     "src": "pages/console/safesetting.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2838,17 +2983,17 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dc7dwFJW.js",
+    "file": "eLvAVsnn.js",
     "name": "Bandwidth-chart",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_CsijP-9x.js",
+      "_CghjT3iu.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_0y6F-msk.js",
-      "_EwoiPKY7.js",
-      "_B1yhMz1y.js"
+      "_BVbWQPUd.js",
+      "_mOzPGqi7.js",
+      "_BaoPH3a7.js",
+      "_CkhNqrpw.js"
     ]
   },
   "pages/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog.vue": {
@@ -2856,31 +3001,31 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "bTPYhkVZ.js",
+    "file": "DjL7EkUi.js",
     "name": "NetworkConfiguration-dialog",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_C7s66Ffh.js",
-      "_DrKQHc2z.js",
+      "_BP_Z_ZBc.js",
+      "_CZPLPvn6.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BoZYwDNy.js",
-      "_D2PeT1yO.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_CRppbCiC.js",
-      "_BTVywwUE.js"
+      "_CfvBOUlg.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CCWd0EW7.js",
+      "_DURMgFTP.js"
     ],
     "css": []
   },
-  "NetworkConfiguration-dialog.C8co6fxF.css": {
-    "file": "NetworkConfiguration-dialog.C8co6fxF.css",
+  "NetworkConfiguration-dialog.nBfTfLGM.css": {
+    "file": "NetworkConfiguration-dialog.nBfTfLGM.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -2890,16 +3035,16 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Bsp4oPIg.js",
+    "file": "CFjnwExM.js",
     "name": "line-chart",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_KAnli3Jq.js",
+      "_BKeiQVh6.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_KmHpE-QE.js",
-      "_DNr7aNYU.js",
-      "_CsVNYSYq.js"
+      "_DInYwTxS.js",
+      "_D1VELi2B.js",
+      "_C_mZp6Oi.js"
     ]
   },
   "pages/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2.vue": {
@@ -2907,15 +3052,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Bq-qzkvW.js",
+    "file": "Dx2FoNjG.js",
     "name": "line-chart2",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_UkjGYQLS.js",
-      "_KmHpE-QE.js",
-      "_DNr7aNYU.js",
-      "_CsVNYSYq.js",
+      "_CqPUqWV2.js",
+      "_DInYwTxS.js",
+      "_D1VELi2B.js",
+      "_C_mZp6Oi.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2924,15 +3069,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DaVkIy4g.js",
+    "file": "CHkVCCW-.js",
     "name": "line-chart3",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_BJfVLwBV.js",
-      "_KmHpE-QE.js",
-      "_DNr7aNYU.js",
-      "_CsVNYSYq.js",
+      "_CQMhKFIj.js",
+      "_DInYwTxS.js",
+      "_D1VELi2B.js",
+      "_C_mZp6Oi.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -2941,16 +3086,16 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BVjaqpnb.js",
+    "file": "Vdvf8fAG.js",
     "name": "spherical-chart",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_DuFg_Rff.js",
+      "_DmTItJXE.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_0y6F-msk.js",
-      "_EwoiPKY7.js",
-      "_B1yhMz1y.js"
+      "_mOzPGqi7.js",
+      "_BaoPH3a7.js",
+      "_CkhNqrpw.js"
     ]
   },
   "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort.vue": {
@@ -2958,18 +3103,18 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D2UNmoHW.js",
+    "file": "BO4mZ5qc.js",
     "name": "addPort",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_BglEIrrI.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js"
+      "_CZPLPvn6.js",
+      "_BVbWQPUd.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js"
     ],
     "css": []
   },
@@ -2984,33 +3129,33 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CXcQgsvg.js",
+    "file": "CSWjxb68.js",
     "name": "reinstall-server",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_DKfseULw.js",
-      "_DrKQHc2z.js",
-      "_C7s66Ffh.js",
+      "_BtRkKyXh.js",
+      "_CZPLPvn6.js",
+      "_BP_Z_ZBc.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
+      "_DLwdwnYS.js",
       "_BNRa9cOZ.js",
-      "_B1yhMz1y.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js"
+      "_CkhNqrpw.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js"
     ],
     "css": []
   },
-  "reinstall-server.BhvP3XGf.css": {
-    "file": "reinstall-server.BhvP3XGf.css",
+  "reinstall-server.G8tTtoyT.css": {
+    "file": "reinstall-server.G8tTtoyT.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -3020,24 +3165,24 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Ddzd9SYu.js",
+    "file": "9WH8YtfC.js",
     "name": "resetPws",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_DKfseULw.js",
+      "_BtRkKyXh.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
+      "_CZPLPvn6.js",
       "_BNRa9cOZ.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js"
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js"
     ],
     "css": []
   },
-  "resetPws.DkVs2CvQ.css": {
-    "file": "resetPws.DkVs2CvQ.css",
+  "resetPws.BovKW2es.css": {
+    "file": "resetPws.BovKW2es.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -3047,18 +3192,18 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C4BwyDfY.js",
+    "file": "DDDQminL.js",
     "name": "transferDialog",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_BglEIrrI.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js"
+      "_CZPLPvn6.js",
+      "_BVbWQPUd.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js"
     ],
     "css": []
   },
@@ -3068,49 +3213,221 @@ const client_manifest = {
     "prefetch": true,
     "preload": true
   },
+  "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "D6DakrtO.js",
+    "name": "BandwidthUpgradePanel",
+    "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_CSP9hSPp.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
+      "_BtRkKyXh.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_BNRa9cOZ.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js",
+      "_BdZLOF-f.js",
+      "_BVbWQPUd.js",
+      "_CfvBOUlg.js",
+      "_C_mZp6Oi.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
+      "_DMEIJmhJ.js",
+      "_DbpkbdcK.js"
+    ],
+    "css": [
+      "el-form.C7mvLyhA.css",
+      "el-tag.5TqU4q48.css"
+    ]
+  },
+  "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "B5AvRCe9.js",
+    "name": "ConfigUpgradePanel",
+    "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_CSP9hSPp.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
+      "_BtRkKyXh.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_BNRa9cOZ.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js",
+      "_BdZLOF-f.js",
+      "_BVbWQPUd.js",
+      "_CfvBOUlg.js",
+      "_C_mZp6Oi.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
+      "_DMEIJmhJ.js",
+      "_DbpkbdcK.js"
+    ],
+    "css": [
+      "el-form.C7mvLyhA.css",
+      "el-tag.5TqU4q48.css"
+    ]
+  },
+  "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "KeC7azkB.js",
+    "name": "DefenseUpgradePanel",
+    "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_CSP9hSPp.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
+      "_BtRkKyXh.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_BNRa9cOZ.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js",
+      "_BdZLOF-f.js",
+      "_BVbWQPUd.js",
+      "_CfvBOUlg.js",
+      "_C_mZp6Oi.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
+      "_DMEIJmhJ.js",
+      "_DbpkbdcK.js"
+    ],
+    "css": [
+      "el-form.C7mvLyhA.css",
+      "el-tag.5TqU4q48.css"
+    ]
+  },
+  "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "CJuNY10l.js",
+    "name": "DiskUpgradePanel",
+    "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_CSP9hSPp.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
+      "_BtRkKyXh.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_BNRa9cOZ.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js",
+      "_BdZLOF-f.js",
+      "_BVbWQPUd.js",
+      "_CfvBOUlg.js",
+      "_C_mZp6Oi.js",
+      "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
+      "_DMEIJmhJ.js",
+      "_DbpkbdcK.js"
+    ],
+    "css": [
+      "el-form.C7mvLyhA.css",
+      "el-tag.5TqU4q48.css"
+    ]
+  },
   "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m1.vue": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BZMrqm5k.js",
+    "file": "CpaWrejP.js",
     "name": "m1",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DNr7aNYU.js",
-      "_Dq7G7_z0.js",
-      "_CsVNYSYq.js",
+      "_D1VELi2B.js",
+      "_CSP9hSPp.js",
+      "_C_mZp6Oi.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
-      "_DKfseULw.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
+      "_BtRkKyXh.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
       "_BNRa9cOZ.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
-      "_C7s66Ffh.js",
-      "_D2PeT1yO.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_B1yhMz1y.js",
-      "_DwsWfsEv.js",
-      "_BglEIrrI.js",
-      "_BoZYwDNy.js",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js",
+      "_BdZLOF-f.js",
+      "_BVbWQPUd.js",
+      "_CfvBOUlg.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
-      "_Dovge3sG.js",
-      "_BjPImEXZ.js"
+      "_DMEIJmhJ.js",
+      "_DbpkbdcK.js"
     ],
     "css": []
   },
-  "m1.DzvmCsh-.css": {
-    "file": "m1.DzvmCsh-.css",
+  "m1.yTlHgGtw.css": {
+    "file": "m1.yTlHgGtw.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -3120,22 +3437,22 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DkSWzCX3.js",
+    "file": "D-OlChZm.js",
     "name": "m2",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m2.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_BglEIrrI.js",
+      "_BVbWQPUd.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_KAnli3Jq.js",
-      "_UkjGYQLS.js",
-      "_BJfVLwBV.js",
-      "_EwoiPKY7.js",
-      "_BKcV80TD.js",
-      "_KmHpE-QE.js",
-      "_DNr7aNYU.js",
-      "_CsVNYSYq.js",
-      "_B1yhMz1y.js"
+      "_BKeiQVh6.js",
+      "_CqPUqWV2.js",
+      "_CQMhKFIj.js",
+      "_BaoPH3a7.js",
+      "_DDVNz-qj.js",
+      "_DInYwTxS.js",
+      "_D1VELi2B.js",
+      "_C_mZp6Oi.js",
+      "_CkhNqrpw.js"
     ],
     "css": []
   },
@@ -3150,36 +3467,36 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "B3NdVnZm.js",
+    "file": "lrU73XN_.js",
     "name": "m3",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m3.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_CMpsK-Tn.js",
-      "_BglEIrrI.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BteTVl4u.js",
+      "_BVbWQPUd.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_C7s66Ffh.js",
-      "_B1yhMz1y.js",
-      "_BKcV80TD.js",
-      "_CsijP-9x.js",
-      "_DuFg_Rff.js",
-      "_EwoiPKY7.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_DNr7aNYU.js",
-      "_CsVNYSYq.js",
-      "_0y6F-msk.js"
+      "_DLwdwnYS.js",
+      "_BP_Z_ZBc.js",
+      "_CkhNqrpw.js",
+      "_DDVNz-qj.js",
+      "_CghjT3iu.js",
+      "_DmTItJXE.js",
+      "_BaoPH3a7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D1VELi2B.js",
+      "_C_mZp6Oi.js",
+      "_mOzPGqi7.js"
     ],
     "css": []
   },
@@ -3194,23 +3511,23 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "LB-GFbGJ.js",
+    "file": "trLqLdan.js",
     "name": "m4",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m4.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_C7s66Ffh.js",
-      "_BglEIrrI.js",
-      "_D2PeT1yO.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js"
+      "_BP_Z_ZBc.js",
+      "_BVbWQPUd.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js"
     ],
     "css": []
   },
@@ -3225,23 +3542,23 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "dKoiKbUJ.js",
+    "file": "DcoBUtlc.js",
     "name": "m5",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m5.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_BglEIrrI.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BVbWQPUd.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js"
+      "_DLwdwnYS.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js"
     ],
     "css": [
       "el-tag.5TqU4q48.css"
@@ -3252,23 +3569,23 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CNgEVI6F.js",
+    "file": "BOhzDbtz.js",
     "name": "m6",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m6.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_BglEIrrI.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BVbWQPUd.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js"
+      "_DLwdwnYS.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js"
     ],
     "css": [
       "el-tag.5TqU4q48.css"
@@ -3279,32 +3596,32 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DnOQexTw.js",
+    "file": "3ISwIwar.js",
     "name": "m7",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m7.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_C7s66Ffh.js",
-      "_BCjVc-Ee.js",
-      "_CMpsK-Tn.js",
-      "_BglEIrrI.js",
-      "_D2PeT1yO.js",
-      "_RWxI7A4n.js",
+      "_BP_Z_ZBc.js",
+      "_5l_sTpwH.js",
+      "_BteTVl4u.js",
+      "_BVbWQPUd.js",
+      "_DLwdwnYS.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog.vue",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_BTVywwUE.js",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
-      "_BoZYwDNy.js"
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_DURMgFTP.js",
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
+      "_CfvBOUlg.js"
     ],
     "css": []
   },
@@ -3319,28 +3636,28 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DW4saTin.js",
+    "file": "DAQuBDHx.js",
     "name": "m8",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m8.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_DKfseULw.js",
+      "_BtRkKyXh.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_CMpsK-Tn.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BteTVl4u.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_C7s66Ffh.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js"
+      "_DLwdwnYS.js",
+      "_BP_Z_ZBc.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js"
     ],
     "css": []
   },
@@ -3355,43 +3672,43 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "JNylrUzK.js",
+    "file": "wZkZHCWT.js",
     "name": "m9",
     "src": "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m9.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_CMpsK-Tn.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BteTVl4u.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_C7s66Ffh.js",
+      "_DLwdwnYS.js",
+      "_BP_Z_ZBc.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort.vue",
-      "_Dq7G7_z0.js",
-      "_B1yhMz1y.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
-      "_BglEIrrI.js",
+      "_CSP9hSPp.js",
+      "_CkhNqrpw.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
+      "_BVbWQPUd.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
-      "_DKfseULw.js",
+      "_BtRkKyXh.js",
       "_BNRa9cOZ.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
-      "_DwsWfsEv.js",
-      "_BoZYwDNy.js",
-      "_CsVNYSYq.js",
+      "_BdZLOF-f.js",
+      "_CfvBOUlg.js",
+      "_C_mZp6Oi.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
-      "_Dovge3sG.js",
-      "_BjPImEXZ.js"
+      "_DMEIJmhJ.js",
+      "_DbpkbdcK.js"
     ],
     "css": []
   },
@@ -3406,40 +3723,40 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "HFYmI1o-.js",
+    "file": "BUiNGY1z.js",
     "name": "template1",
     "src": "pages/console/server-admin-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CsY0QrzQ.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
-      "_Dq7G7_z0.js",
-      "_XY12UdG1.js",
-      "_DG4LvDno.js",
+      "_DcvgLZ1J.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
+      "_CSP9hSPp.js",
+      "_BunH48gh.js",
+      "_BHnQrap3.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws.vue",
-      "_DKfseULw.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
+      "_BtRkKyXh.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
       "_BNRa9cOZ.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server.vue",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_B1yhMz1y.js",
-      "_DwsWfsEv.js",
-      "_BoZYwDNy.js",
-      "_CsVNYSYq.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js",
+      "_BdZLOF-f.js",
+      "_CfvBOUlg.js",
+      "_C_mZp6Oi.js",
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue",
-      "_Dovge3sG.js",
-      "_BjPImEXZ.js"
+      "_DMEIJmhJ.js",
+      "_DbpkbdcK.js"
     ],
     "dynamicImports": [
       "pages/console/server-admin-template/template1-modules/server-admin-index-modules/m1.vue",
@@ -3454,8 +3771,8 @@ const client_manifest = {
     ],
     "css": []
   },
-  "template1.BGz9RISQ.css": {
-    "file": "template1.BGz9RISQ.css",
+  "template1.BMecg2n2.css": {
+    "file": "template1.BMecg2n2.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -3465,7 +3782,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "L_db688s.js",
+    "file": "RWq4OU0p.js",
     "name": "template2",
     "src": "pages/console/server-admin-template/template2.vue",
     "isDynamicEntry": true,
@@ -3478,12 +3795,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "ClEE6jUL.js",
+    "file": "HaiiHhGR.js",
     "name": "server-admin",
     "src": "pages/console/server-admin.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -3492,27 +3809,27 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CNgg0w77.js",
+    "file": "Ctv9keNQ.js",
     "name": "Workorder",
     "src": "pages/console/service-template/template1-modules/module/Workorder.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_C7s66Ffh.js",
-      "_DrKQHc2z.js",
+      "_BP_Z_ZBc.js",
+      "_CZPLPvn6.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_D2PeT1yO.js",
-      "_B1yhMz1y.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_CRppbCiC.js",
-      "_BTVywwUE.js"
+      "_BVbWQPUd.js",
+      "_DLwdwnYS.js",
+      "_CkhNqrpw.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CCWd0EW7.js",
+      "_DURMgFTP.js"
     ],
     "css": []
   },
@@ -3527,22 +3844,22 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Cilcli-P.js",
+    "file": "B0D1D0jE.js",
     "name": "msg-dialog",
     "src": "pages/console/service-template/template1-modules/module/msg-dialog.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_C4Gx61k9.js",
-      "_D2PeT1yO.js",
-      "_B8Mv0dzm.js",
-      "_BglEIrrI.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_Dt1S_npc.js"
+      "_B6KIENAs.js",
+      "_DLwdwnYS.js",
+      "_DilAdUbg.js",
+      "_BVbWQPUd.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_D6s3CjGh.js"
     ],
     "css": []
   },
@@ -3557,41 +3874,41 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "PWV1z8Ru.js",
+    "file": "CTweY0Ub.js",
     "name": "service-list-table",
     "src": "pages/console/service-template/template1-modules/service-list-table.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_C7s66Ffh.js",
+      "_BP_Z_ZBc.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BCjVc-Ee.js",
-      "_CMpsK-Tn.js",
-      "_0y6F-msk.js",
-      "_D2PeT1yO.js",
-      "_RWxI7A4n.js",
+      "_5l_sTpwH.js",
+      "_BteTVl4u.js",
+      "_mOzPGqi7.js",
+      "_DLwdwnYS.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
       "pages/console/service-template/template1-modules/module/msg-dialog.vue",
       "pages/console/service-template/template1-modules/module/Workorder.vue",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_BTVywwUE.js",
-      "_B8Mv0dzm.js",
-      "_CRppbCiC.js",
-      "_BglEIrrI.js",
-      "_DrKQHc2z.js"
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_DURMgFTP.js",
+      "_DilAdUbg.js",
+      "_CCWd0EW7.js",
+      "_BVbWQPUd.js",
+      "_CZPLPvn6.js"
     ],
     "css": []
   },
-  "service-list-table.D1dMBwO8.css": {
-    "file": "service-list-table.D1dMBwO8.css",
+  "service-list-table.D2M9Q_av.css": {
+    "file": "service-list-table.D2M9Q_av.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -3601,37 +3918,37 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "6ZJIg_kf.js",
+    "file": "N2UJNEPi.js",
     "name": "template1",
     "src": "pages/console/service-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/service-template/template1-modules/service-list-table.vue",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_BCjVc-Ee.js",
-      "_BTVywwUE.js",
-      "_RWxI7A4n.js",
-      "_CMpsK-Tn.js",
-      "_0y6F-msk.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_5l_sTpwH.js",
+      "_DURMgFTP.js",
+      "_9w0u38DA.js",
+      "_BteTVl4u.js",
+      "_mOzPGqi7.js",
       "_l0sNRNKZ.js",
       "pages/console/service-template/template1-modules/module/msg-dialog.vue",
-      "_B8Mv0dzm.js",
-      "_CRppbCiC.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
+      "_DilAdUbg.js",
+      "_CCWd0EW7.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
       "pages/console/service-template/template1-modules/module/Workorder.vue",
-      "_DrKQHc2z.js"
+      "_CZPLPvn6.js"
     ],
     "css": []
   },
@@ -3646,7 +3963,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "WsOP-M5e.js",
+    "file": "aDyCQgCQ.js",
     "name": "template2",
     "src": "pages/console/service-template/template2.vue",
     "isDynamicEntry": true,
@@ -3659,12 +3976,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "g12iVWfG.js",
+    "file": "zHggi1Uv.js",
     "name": "service",
     "src": "pages/console/service.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -3673,36 +3990,36 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BspAhq6R.js",
+    "file": "iocxcIJk.js",
     "name": "transferList",
     "src": "pages/console/supportService-template/template1-modules/transferList.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_BCjVc-Ee.js",
+      "_5l_sTpwH.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CMpsK-Tn.js",
-      "_0y6F-msk.js",
-      "_RWxI7A4n.js",
+      "_BteTVl4u.js",
+      "_mOzPGqi7.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_D2PeT1yO.js",
-      "_C7s66Ffh.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_CsVNYSYq.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_CrNqHnIA.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js"
+      "_DLwdwnYS.js",
+      "_BP_Z_ZBc.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_C_mZp6Oi.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js"
     ],
     "css": []
   },
-  "transferList.DoU8uSrK.css": {
-    "file": "transferList.DoU8uSrK.css",
+  "transferList.Bes8mHMu.css": {
+    "file": "transferList.Bes8mHMu.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -3712,33 +4029,33 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CiRZgZ_w.js",
+    "file": "BTE37Lzi.js",
     "name": "template1",
     "src": "pages/console/supportService-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/supportService-template/template1-modules/transferList.vue",
-      "_BCjVc-Ee.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_D5FNqFy1.js",
-      "_Dt1S_npc.js",
-      "_BXu5cEr2.js",
-      "_RWxI7A4n.js",
-      "_CrNqHnIA.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_0y6F-msk.js",
+      "_5l_sTpwH.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_9w0u38DA.js",
+      "_BKlTDuv_.js",
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_mOzPGqi7.js",
       "_l0sNRNKZ.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_CsVNYSYq.js"
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -3753,7 +4070,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dhie3_R0.js",
+    "file": "BrjMq0e-.js",
     "name": "template2",
     "src": "pages/console/supportService-template/template2.vue",
     "isDynamicEntry": true,
@@ -3766,15 +4083,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D06ubk4w.js",
+    "file": "DvXGEHAe.js",
     "name": "iHeader",
     "src": "pages/console/template/template1-modules/iHeader.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_CWQvsBKt.js",
+      "_kl19FgES.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
       "_l0sNRNKZ.js",
-      "_Dovge3sG.js"
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
@@ -3789,7 +4106,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BnxahllT.js",
+    "file": "CbpGRXzd.js",
     "name": "iMain",
     "src": "pages/console/template/template1-modules/iMain.vue",
     "isDynamicEntry": true,
@@ -3798,14 +4115,15 @@ const client_manifest = {
       "pages/console/template/template1-modules/main/mainM.vue",
       "pages/console/template/template1-modules/main/mainB.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_KmHpE-QE.js",
-      "_DNr7aNYU.js",
-      "_CsVNYSYq.js",
-      "_EKrnp0c7.js",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js",
-      "_DwsWfsEv.js",
-      "_D2PeT1yO.js"
+      "_kPQQb9rs.js",
+      "_DInYwTxS.js",
+      "_D1VELi2B.js",
+      "_C_mZp6Oi.js",
+      "_B5PyjBbr.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_BdZLOF-f.js",
+      "_DLwdwnYS.js"
     ],
     "css": []
   },
@@ -3820,17 +4138,17 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dfh_LSvR.js",
+    "file": "BR4pFw07.js",
     "name": "mainB",
     "src": "pages/console/template/template1-modules/main/mainB.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DwsWfsEv.js",
-      "_D2PeT1yO.js",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_BdZLOF-f.js",
+      "_DLwdwnYS.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -3845,13 +4163,13 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CA9u11mL.js",
+    "file": "DFDGxb62.js",
     "name": "mainM",
     "src": "pages/console/template/template1-modules/main/mainM.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_EKrnp0c7.js"
+      "_B5PyjBbr.js"
     ],
     "css": []
   },
@@ -3866,23 +4184,24 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BzejVuiH.js",
+    "file": "CMdwelhm.js",
     "name": "maintop",
     "src": "pages/console/template/template1-modules/main/maintop.vue",
     "isDynamicEntry": true,
     "imports": [
+      "_kPQQb9rs.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_KmHpE-QE.js",
-      "_EKrnp0c7.js",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js",
-      "_DNr7aNYU.js",
-      "_CsVNYSYq.js"
+      "_DInYwTxS.js",
+      "_B5PyjBbr.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_D1VELi2B.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
-  "maintop.DvoiuotK.css": {
-    "file": "maintop.DvoiuotK.css",
+  "maintop.4w-sHnUa.css": {
+    "file": "maintop.4w-sHnUa.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -3892,7 +4211,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DPUpU1GT.js",
+    "file": "CjLFuo2f.js",
     "name": "template1",
     "src": "pages/console/template/template1.vue",
     "isDynamicEntry": true,
@@ -3900,19 +4219,20 @@ const client_manifest = {
       "pages/console/template/template1-modules/iHeader.vue",
       "pages/console/template/template1-modules/iMain.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CWQvsBKt.js",
+      "_kl19FgES.js",
       "_l0sNRNKZ.js",
-      "_Dovge3sG.js",
+      "_DMEIJmhJ.js",
       "pages/console/template/template1-modules/main/maintop.vue",
-      "_KmHpE-QE.js",
-      "_DNr7aNYU.js",
-      "_CsVNYSYq.js",
-      "_EKrnp0c7.js",
-      "_B1yhMz1y.js",
+      "_kPQQb9rs.js",
+      "_DInYwTxS.js",
+      "_D1VELi2B.js",
+      "_C_mZp6Oi.js",
+      "_B5PyjBbr.js",
+      "_CkhNqrpw.js",
       "pages/console/template/template1-modules/main/mainM.vue",
       "pages/console/template/template1-modules/main/mainB.vue",
-      "_DwsWfsEv.js",
-      "_D2PeT1yO.js"
+      "_BdZLOF-f.js",
+      "_DLwdwnYS.js"
     ]
   },
   "pages/console/template/template2.vue": {
@@ -3920,7 +4240,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BXWngM1A.js",
+    "file": "D1Iwndr_.js",
     "name": "template2",
     "src": "pages/console/template/template2.vue",
     "isDynamicEntry": true,
@@ -3933,12 +4253,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DDV2l9uU.js",
+    "file": "B6sDNX2l.js",
     "name": "transferPlus",
     "src": "pages/console/transferPlus.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -3947,13 +4267,13 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "B1L414FW.js",
+    "file": "CzJeK_yA.js",
     "name": "auth-dialog",
     "src": "pages/console/verified-template/template1-modules/auth-dialog.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_WvJJBv2D.js"
+      "_COzINBRo.js"
     ],
     "css": []
   },
@@ -3968,19 +4288,19 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Daq0nVGq.js",
+    "file": "CTWZI_39.js",
     "name": "auth",
     "src": "pages/console/verified-template/template1-modules/auth.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_DKfseULw.js",
+      "_BtRkKyXh.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_dKHt1AI5.js",
-      "_BVH9yy9B.js",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_lAzUtPd_.js",
+      "_CU2pstPA.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -3995,38 +4315,38 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dew39qYw.js",
+    "file": "3-wJPUKC.js",
     "name": "enterprise",
     "src": "pages/console/verified-template/template1-modules/enterprise.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_C7s66Ffh.js",
-      "_DrKQHc2z.js",
+      "_BP_Z_ZBc.js",
+      "_CZPLPvn6.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_B8Mv0dzm.js",
-      "_D2PeT1yO.js",
+      "_DilAdUbg.js",
+      "_DLwdwnYS.js",
       "pages/console/verified-template/template1-modules/auth-dialog.vue",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_CRppbCiC.js",
-      "_BTVywwUE.js",
-      "_WvJJBv2D.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CCWd0EW7.js",
+      "_DURMgFTP.js",
+      "_COzINBRo.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
-  "enterprise.DhkJM09e.css": {
-    "file": "enterprise.DhkJM09e.css",
+  "enterprise.TtHEmuw-.css": {
+    "file": "enterprise.TtHEmuw-.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -4036,37 +4356,37 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CMh-OmPX.js",
+    "file": "BoJICz6M.js",
     "name": "personal",
     "src": "pages/console/verified-template/template1-modules/personal.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_C7s66Ffh.js",
-      "_DrKQHc2z.js",
+      "_BP_Z_ZBc.js",
+      "_CZPLPvn6.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BVH9yy9B.js",
+      "_DLwdwnYS.js",
+      "_CU2pstPA.js",
       "pages/console/verified-template/template1-modules/auth-dialog.vue",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_CRppbCiC.js",
-      "_BTVywwUE.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_WvJJBv2D.js"
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CCWd0EW7.js",
+      "_DURMgFTP.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_COzINBRo.js"
     ],
     "css": []
   },
-  "personal.CXZYoFip.css": {
-    "file": "personal.CXZYoFip.css",
+  "personal.B5aU7eMn.css": {
+    "file": "personal.B5aU7eMn.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -4076,22 +4396,22 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DXPZSEvQ.js",
+    "file": "DNDT17fu.js",
     "name": "template1",
     "src": "pages/console/verified-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_BglEIrrI.js",
+      "_DLwdwnYS.js",
+      "_BVbWQPUd.js",
       "pages/console/verified-template/template1-modules/auth.vue",
-      "_DKfseULw.js",
-      "_dKHt1AI5.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_Dovge3sG.js"
+      "_BtRkKyXh.js",
+      "_lAzUtPd_.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
@@ -4106,7 +4426,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BKKwAETS.js",
+    "file": "CEGYd310.js",
     "name": "template2",
     "src": "pages/console/verified-template/template2.vue",
     "isDynamicEntry": true,
@@ -4119,12 +4439,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DIzA2XQz.js",
+    "file": "B7enrmCi.js",
     "name": "verified",
     "src": "pages/console/verified.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -4133,12 +4453,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "fi7n_f4w.js",
+    "file": "V1KBMyUi.js",
     "name": "index",
     "src": "pages/forget-login/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -4147,7 +4467,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D5VMvvls.js",
+    "file": "DXOEH7rp.js",
     "name": "left-brand",
     "src": "pages/forget-login/template/template1-module/left-brand.vue",
     "isDynamicEntry": true,
@@ -4167,7 +4487,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "vDMfSjRH.js",
+    "file": "BdWuxwoS.js",
     "name": "get-pnone-code-dialog",
     "src": "pages/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog.vue",
     "isDynamicEntry": true,
@@ -4180,22 +4500,22 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Box6HIhy.js",
+    "file": "ghqwx9o3.js",
     "name": "login-by-phone",
     "src": "pages/forget-login/template/template1-module/login-form-module/login-by-phone.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_BVH9yy9B.js",
-      "_HeCHLkIW.js",
-      "_BjPImEXZ.js",
-      "_B1yhMz1y.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_B9sx_CR4.js"
+      "_CZPLPvn6.js",
+      "_CU2pstPA.js",
+      "_lkpD1lGH.js",
+      "_DbpkbdcK.js",
+      "_CkhNqrpw.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -4210,23 +4530,23 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DsiqVhil.js",
+    "file": "BigGpk1N.js",
     "name": "login-by-pwd",
     "src": "pages/forget-login/template/template1-module/login-form-module/login-by-pwd.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_RWxI7A4n.js",
-      "_BVH9yy9B.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_Dt1S_npc.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_CZPLPvn6.js",
+      "_9w0u38DA.js",
+      "_CU2pstPA.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_D6s3CjGh.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -4241,15 +4561,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D7F87TQY.js",
+    "file": "D2P8UCUp.js",
     "name": "login-by-wx",
     "src": "pages/forget-login/template/template1-module/login-form-module/login-by-wx.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_0y6F-msk.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_mOzPGqi7.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -4264,24 +4584,24 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D48XP9na.js",
+    "file": "CER9BKwg.js",
     "name": "login-form",
     "src": "pages/forget-login/template/template1-module/login-form.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
       "pages/forget-login/template/template1-module/login-form-module/login-by-phone.vue",
-      "_Dovge3sG.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_HeCHLkIW.js"
+      "_DMEIJmhJ.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_lkpD1lGH.js"
     ],
     "css": []
   },
@@ -4296,35 +4616,35 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BgYoUQFZ.js",
+    "file": "tI0jPCHN.js",
     "name": "template1",
     "src": "pages/forget-login/template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_rPKcNqo-.js",
+      "_DicvcEFL.js",
+      "_BrLk6sTo.js",
       "pages/forget-login/template/template1-module/left-brand.vue",
       "pages/forget-login/template/template1-module/login-form.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
       "pages/forget-login/template/template1-module/login-form-module/login-by-phone.vue",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_HeCHLkIW.js"
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_lkpD1lGH.js"
     ],
     "css": []
   },
@@ -4339,7 +4659,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DH3Jq6gU.js",
+    "file": "Be5YOxab.js",
     "name": "template2",
     "src": "pages/forget-login/template/template2.vue",
     "isDynamicEntry": true,
@@ -4352,12 +4672,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Bnf75eqf.js",
+    "file": "dHBVJ_oH.js",
     "name": "index",
     "src": "pages/index/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -4366,17 +4686,17 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BSUHbPvg.js",
+    "file": "CZQ_8tgi.js",
     "name": "banner",
     "src": "pages/index/template/template1-module/banner.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_MywVHrCt.js",
-      "_B9sx_CR4.js",
-      "_DG4LvDno.js",
-      "_BhwkKtSs.js",
-      "_BXu5cEr2.js"
+      "_C384f4c8.js",
+      "_q8jfcT2f.js",
+      "_BHnQrap3.js",
+      "_CgJGHQEh.js",
+      "_DHePk_vs.js"
     ],
     "css": []
   },
@@ -4391,17 +4711,17 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BRwRYoRh.js",
+    "file": "BKqwMrbs.js",
     "name": "content",
     "src": "pages/index/template/template1-module/content.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_MywVHrCt.js",
-      "_B9sx_CR4.js",
-      "_DG4LvDno.js",
-      "_BhwkKtSs.js",
-      "_BXu5cEr2.js"
+      "_C384f4c8.js",
+      "_q8jfcT2f.js",
+      "_BHnQrap3.js",
+      "_CgJGHQEh.js",
+      "_DHePk_vs.js"
     ],
     "css": []
   },
@@ -4416,33 +4736,33 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DEpM7jM0.js",
+    "file": "5ObWVG4A.js",
     "name": "template1",
     "src": "pages/index/template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
+      "_DicvcEFL.js",
       "pages/index/template/template1-module/banner.vue",
       "pages/index/template/template1-module/content.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_MywVHrCt.js",
-      "_DG4LvDno.js",
-      "_BhwkKtSs.js",
-      "_BXu5cEr2.js"
+      "_C384f4c8.js",
+      "_BHnQrap3.js",
+      "_CgJGHQEh.js",
+      "_DHePk_vs.js"
     ]
   },
   "pages/index/template/template2.vue": {
@@ -4450,7 +4770,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Cp4NUGsu.js",
+    "file": "CYpQO8N2.js",
     "name": "template2",
     "src": "pages/index/template/template2.vue",
     "isDynamicEntry": true,
@@ -4463,12 +4783,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "JjgLVFyY.js",
+    "file": "DeKM5AKI.js",
     "name": "index",
     "src": "pages/login/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -4477,7 +4797,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "95dE4VBr.js",
+    "file": "BXWTjiUR.js",
     "name": "left-brand",
     "src": "pages/login/template/template1-module/left-brand.vue",
     "isDynamicEntry": true,
@@ -4497,7 +4817,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "mJ5v5SUZ.js",
+    "file": "xI0xPhwl.js",
     "name": "get-pnone-code-dialog",
     "src": "pages/login/template/template1-module/login-form-module/get-pnone-code-dialog.vue",
     "isDynamicEntry": true,
@@ -4510,22 +4830,22 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CvSmTauJ.js",
+    "file": "Dc0hsg09.js",
     "name": "login-by-phone",
     "src": "pages/login/template/template1-module/login-form-module/login-by-phone.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_BVH9yy9B.js",
-      "_HeCHLkIW.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_CZPLPvn6.js",
+      "_CU2pstPA.js",
+      "_lkpD1lGH.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -4540,24 +4860,24 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "U8wdSkpa.js",
+    "file": "DPIE8Irr.js",
     "name": "login-by-pwd",
     "src": "pages/login/template/template1-module/login-form-module/login-by-pwd.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_RWxI7A4n.js",
-      "_BVH9yy9B.js",
-      "_Dovge3sG.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_Dt1S_npc.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_CZPLPvn6.js",
+      "_9w0u38DA.js",
+      "_CU2pstPA.js",
+      "_DMEIJmhJ.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_D6s3CjGh.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -4572,15 +4892,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CrBdqt23.js",
+    "file": "qULIJAay.js",
     "name": "login-by-wx",
     "src": "pages/login/template/template1-module/login-form-module/login-by-wx.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_0y6F-msk.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_mOzPGqi7.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -4595,7 +4915,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D61IyW2V.js",
+    "file": "CKb1ImUR.js",
     "name": "login-form",
     "src": "pages/login/template/template1-module/login-form.vue",
     "isDynamicEntry": true,
@@ -4604,21 +4924,21 @@ const client_manifest = {
       "pages/login/template/template1-module/login-form-module/login-by-pwd.vue",
       "pages/login/template/template1-module/login-form-module/login-by-phone.vue",
       "pages/login/template/template1-module/login-form-module/login-by-wx.vue",
-      "_Dovge3sG.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_RWxI7A4n.js",
-      "_Dt1S_npc.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_HeCHLkIW.js",
-      "_0y6F-msk.js",
-      "_CsVNYSYq.js"
+      "_DMEIJmhJ.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_9w0u38DA.js",
+      "_D6s3CjGh.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_lkpD1lGH.js",
+      "_mOzPGqi7.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -4633,41 +4953,41 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "1ZDGdezX.js",
+    "file": "DM5UGbWv.js",
     "name": "template1",
     "src": "pages/login/template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_rPKcNqo-.js",
+      "_DicvcEFL.js",
+      "_BrLk6sTo.js",
       "pages/login/template/template1-module/left-brand.vue",
       "pages/login/template/template1-module/login-form.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
       "pages/login/template/template1-module/login-form-module/login-by-pwd.vue",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_RWxI7A4n.js",
-      "_Dt1S_npc.js",
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_9w0u38DA.js",
+      "_D6s3CjGh.js",
       "pages/login/template/template1-module/login-form-module/login-by-phone.vue",
-      "_HeCHLkIW.js",
+      "_lkpD1lGH.js",
       "pages/login/template/template1-module/login-form-module/login-by-wx.vue",
-      "_0y6F-msk.js",
-      "_CsVNYSYq.js"
+      "_mOzPGqi7.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
@@ -4682,7 +5002,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BUhmuudB.js",
+    "file": "CIC6YZFk.js",
     "name": "template2",
     "src": "pages/login/template/template2.vue",
     "isDynamicEntry": true,
@@ -4695,12 +5015,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dlk8hIIf.js",
+    "file": "Dvkbrl9e.js",
     "name": "index",
     "src": "pages/newsDetail/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -4709,27 +5029,27 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C3MqOGeg.js",
+    "file": "BxPwlsR0.js",
     "name": "template1",
     "src": "pages/newsDetail/template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
+      "_DicvcEFL.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js"
     ]
   },
@@ -4738,7 +5058,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CNUYV6pT.js",
+    "file": "Bd5bF4Bw.js",
     "name": "template2",
     "src": "pages/newsDetail/template/template2.vue",
     "isDynamicEntry": true,
@@ -4751,15 +5071,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CUj6mfQR.js",
+    "file": "DQevkGre.js",
     "name": "MyContent",
     "src": "pages/partnerships/agent-template/template1-modules/MyContent.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Dc4pqNzn.js",
-      "_2J2JAjdM.js",
-      "_HtNIZos3.js"
+      "_DeqjoOEo.js",
+      "_wULwqGJp.js",
+      "_BwraGdqd.js"
     ],
     "assets": [
       "advantage-bg.BFCx5uDM.png",
@@ -4783,31 +5103,31 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Br_jlJKJ.js",
+    "file": "BjlQ2WFV.js",
     "name": "template1",
     "src": "pages/partnerships/agent-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BQFSj7YO.js",
+      "_B4H1_oGk.js",
       "pages/partnerships/agent-template/template1-modules/MyContent.vue",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_Dc4pqNzn.js"
+      "_DeqjoOEo.js"
     ]
   },
   "pages/partnerships/agent-template/template2.vue": {
@@ -4815,7 +5135,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D1Tsd2EO.js",
+    "file": "j81SB1zb.js",
     "name": "template2",
     "src": "pages/partnerships/agent-template/template2.vue",
     "isDynamicEntry": true,
@@ -4828,12 +5148,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BmTRtN0q.js",
+    "file": "D5Lo0bYS.js",
     "name": "agent",
     "src": "pages/partnerships/agent.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -4842,15 +5162,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CQj-nl77.js",
+    "file": "6-LLf1v0.js",
     "name": "MyContent",
     "src": "pages/partnerships/cps-template/template1-modules/MyContent.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Dc4pqNzn.js",
-      "_2J2JAjdM.js",
-      "_HtNIZos3.js"
+      "_DeqjoOEo.js",
+      "_wULwqGJp.js",
+      "_BwraGdqd.js"
     ],
     "assets": [
       "PromotionalBackground.F5k9AhmN.png"
@@ -4867,31 +5187,31 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "sChMdFL0.js",
+    "file": "CjF5key_.js",
     "name": "template1",
     "src": "pages/partnerships/cps-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BQFSj7YO.js",
+      "_B4H1_oGk.js",
       "pages/partnerships/cps-template/template1-modules/MyContent.vue",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_Dc4pqNzn.js"
+      "_DeqjoOEo.js"
     ]
   },
   "pages/partnerships/cps-template/template2.vue": {
@@ -4899,7 +5219,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DpAzCTMJ.js",
+    "file": "ChHSS47k.js",
     "name": "template2",
     "src": "pages/partnerships/cps-template/template2.vue",
     "isDynamicEntry": true,
@@ -4912,12 +5232,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CgL6q3UP.js",
+    "file": "CrJ4kjXT.js",
     "name": "cps",
     "src": "pages/partnerships/cps.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -4926,12 +5246,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CE8FhqF2.js",
+    "file": "DgCqD5qE.js",
     "name": "index",
     "src": "pages/partnerships/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -4940,7 +5260,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BhGQE1pL.js",
+    "file": "Cpk5GvWu.js",
     "name": "template1",
     "src": "pages/partnerships/template/template1.vue",
     "isDynamicEntry": true,
@@ -4953,7 +5273,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BSxElvBa.js",
+    "file": "DB3ykThZ.js",
     "name": "template2",
     "src": "pages/partnerships/template/template2.vue",
     "isDynamicEntry": true,
@@ -4966,7 +5286,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "XCHQw0Sd.js",
+    "file": "BQ7Qdwnk.js",
     "name": "banner",
     "src": "pages/products/cloud-server-buy-template/template1-modules/banner.vue",
     "isDynamicEntry": true,
@@ -4981,55 +5301,152 @@ const client_manifest = {
     "prefetch": true,
     "preload": true
   },
+  "pages/products/cloud-server-buy-template/template1-modules/config copy.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "Jld_gZ5j.js",
+    "name": "config copy",
+    "src": "pages/products/cloud-server-buy-template/template1-modules/config copy.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_BdZLOF-f.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_DSGZykLA.js",
+      "_CfvBOUlg.js",
+      "_l0sNRNKZ.js",
+      "_B8RPsLJD.js",
+      "_CkhNqrpw.js",
+      "_BlkHvYOY.js",
+      "_C_mZp6Oi.js",
+      "_DHePk_vs.js",
+      "_DMEIJmhJ.js"
+    ],
+    "css": []
+  },
+  "config copy.CbfXzUsu.css": {
+    "file": "config copy.CbfXzUsu.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
   "pages/products/cloud-server-buy-template/template1-modules/config.vue": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DAW3KVPM.js",
+    "file": "DSIu8M0L.js",
     "name": "config",
     "src": "pages/products/cloud-server-buy-template/template1-modules/config.vue",
     "isDynamicEntry": true,
     "imports": [
+      "_BdZLOF-f.js",
+      "_JEKPZxT-.js",
+      "_5l_sTpwH.js",
+      "_B6KIENAs.js",
+      "_BVbWQPUd.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CUVyWS_I.js",
-      "_BoZYwDNy.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_Aw2w9Kk6.js",
-      "_B1yhMz1y.js",
-      "_BXu5cEr2.js",
-      "_Dovge3sG.js",
-      "_CsVNYSYq.js"
+      "_DLwdwnYS.js",
+      "_B8RPsLJD.js",
+      "_C_mZp6Oi.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js"
     ],
     "css": []
   },
-  "config.BH80a3Xj.css": {
-    "file": "config.BH80a3Xj.css",
+  "config.BABKPev-.css": {
+    "file": "config.BABKPev-.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
+  },
+  "pages/products/cloud-server-buy-template/template1-modules/config2.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "C8xLqodx.js",
+    "name": "config2",
+    "src": "pages/products/cloud-server-buy-template/template1-modules/config2.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_BdZLOF-f.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_DSGZykLA.js",
+      "_CfvBOUlg.js",
+      "_l0sNRNKZ.js",
+      "_B8RPsLJD.js",
+      "_C_mZp6Oi.js",
+      "_DHePk_vs.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js"
+    ],
+    "css": []
+  },
+  "config2.c3GYu6ji.css": {
+    "file": "config2.c3GYu6ji.css",
+    "resourceType": "style",
+    "prefetch": true,
+    "preload": true
+  },
+  "pages/products/cloud-server-buy-template/template1-modules/genarate-pwd.vue": {
+    "resourceType": "script",
+    "module": true,
+    "prefetch": true,
+    "preload": true,
+    "file": "UhUBoylG.js",
+    "name": "genarate-pwd",
+    "src": "pages/products/cloud-server-buy-template/template1-modules/genarate-pwd.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_DzYtuUt6.js",
+      "_BdZLOF-f.js",
+      "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_B8RPsLJD.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_BlkHvYOY.js"
+    ],
+    "css": [
+      "el-form.C7mvLyhA.css"
+    ]
   },
   "pages/products/cloud-server-buy-template/template1-modules/region.vue": {
     "resourceType": "script",
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DKb6E4w1.js",
+    "file": "CaYgPyJt.js",
     "name": "region",
     "src": "pages/products/cloud-server-buy-template/template1-modules/region.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_DwsWfsEv.js",
+      "_BdZLOF-f.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Aw2w9Kk6.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js",
-      "_Dovge3sG.js"
+      "_B8RPsLJD.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
-  "region.CpdETT23.css": {
-    "file": "region.CpdETT23.css",
+  "region.Cxztg9AT.css": {
+    "file": "region.Cxztg9AT.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -5039,32 +5456,32 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "qX4npD5A.js",
+    "file": "BPeBM8kb.js",
     "name": "server-footer",
     "src": "pages/products/cloud-server-buy-template/template1-modules/server-footer.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_BoZYwDNy.js",
-      "_C7s66Ffh.js",
+      "_CfvBOUlg.js",
+      "_BP_Z_ZBc.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_Aw2w9Kk6.js",
-      "_Dovge3sG.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_DLwdwnYS.js",
+      "_B8RPsLJD.js",
+      "_DMEIJmhJ.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
-  "server-footer.PPURWD7Z.css": {
-    "file": "server-footer.PPURWD7Z.css",
+  "server-footer.Yt4BMye4.css": {
+    "file": "server-footer.Yt4BMye4.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -5074,21 +5491,29 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DU0fs2bp.js",
+    "file": "U1slWpc3.js",
     "name": "system",
     "src": "pages/products/cloud-server-buy-template/template1-modules/system.vue",
     "isDynamicEntry": true,
     "imports": [
+      "_BdZLOF-f.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Aw2w9Kk6.js",
-      "_B1yhMz1y.js",
-      "_Dovge3sG.js",
-      "_CsVNYSYq.js"
+      "_DzYtuUt6.js",
+      "_B8RPsLJD.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_BlkHvYOY.js",
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
-  "system.D53iyVK7.css": {
-    "file": "system.D53iyVK7.css",
+  "system.62K2wibD.css": {
+    "file": "system.62K2wibD.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -5098,49 +5523,59 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "8OrAqddw.js",
+    "file": "DR3KB09m.js",
     "name": "template1",
     "src": "pages/products/cloud-server-buy-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_rPKcNqo-.js",
+      "_BrLk6sTo.js",
       "pages/products/cloud-server-buy-template/template1-modules/banner.vue",
-      "_0_1ZaKT6.js",
+      "_DicvcEFL.js",
       "pages/products/cloud-server-buy-template/template1-modules/region.vue",
       "pages/products/cloud-server-buy-template/template1-modules/config.vue",
+      "pages/products/cloud-server-buy-template/template1-modules/config2.vue",
       "pages/products/cloud-server-buy-template/template1-modules/system.vue",
       "pages/products/cloud-server-buy-template/template1-modules/server-footer.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_DwsWfsEv.js",
-      "_Aw2w9Kk6.js",
-      "_CsVNYSYq.js",
-      "_CUVyWS_I.js",
-      "_BoZYwDNy.js",
-      "_BXu5cEr2.js",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_D5FNqFy1.js"
+      "_BdZLOF-f.js",
+      "_B8RPsLJD.js",
+      "_C_mZp6Oi.js",
+      "_JEKPZxT-.js",
+      "_5l_sTpwH.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_9w0u38DA.js",
+      "_B6KIENAs.js",
+      "_BVbWQPUd.js",
+      "_DSGZykLA.js",
+      "_CfvBOUlg.js",
+      "_DzYtuUt6.js",
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
+      "_BlkHvYOY.js",
+      "_BP_Z_ZBc.js",
+      "_BunH48gh.js"
     ],
     "css": []
   },
-  "template1.vFjIlSrx.css": {
-    "file": "template1.vFjIlSrx.css",
+  "template1.CxvBF7OR.css": {
+    "file": "template1.CxvBF7OR.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -5150,7 +5585,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "m-LzOVS6.js",
+    "file": "DhyPFXhz.js",
     "name": "template2",
     "src": "pages/products/cloud-server-buy-template/template2.vue",
     "isDynamicEntry": true,
@@ -5163,12 +5598,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Bk6-sBBX.js",
+    "file": "DKb5ZffN.js",
     "name": "cloud-server-buy",
     "src": "pages/products/cloud-server-buy.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -5177,12 +5612,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CHJCKVWt.js",
+    "file": "a0uDkxfb.js",
     "name": "cloud-server",
     "src": "pages/products/cloud-server.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -5191,13 +5626,13 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "B-imNlMK.js",
+    "file": "bsEvQ7xC.js",
     "name": "banner",
     "src": "pages/products/cloud_server-template/template1-modules/banner.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Dovge3sG.js"
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
@@ -5212,14 +5647,14 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "7DnfPs3B.js",
+    "file": "CyPuOY-o.js",
     "name": "cloud-introduce",
     "src": "pages/products/cloud_server-template/template1-modules/cloud-introduce.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
       "pages/products/cloud_server-template/template1-modules/banner.vue",
-      "_Dovge3sG.js"
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
@@ -5234,27 +5669,27 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CyWVAdxo.js",
+    "file": "DfBbO0qa.js",
     "name": "template1",
     "src": "pages/products/cloud_server-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
+      "_DicvcEFL.js",
       "pages/products/cloud_server-template/template1-modules/cloud-introduce.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
       "pages/products/cloud_server-template/template1-modules/banner.vue"
     ]
@@ -5264,7 +5699,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "COE7lg-m.js",
+    "file": "J5gc1orG.js",
     "name": "template2",
     "src": "pages/products/cloud_server-template/template2.vue",
     "isDynamicEntry": true,
@@ -5277,7 +5712,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BMKWf0VG.js",
+    "file": "DhCLEJWl.js",
     "name": "banner",
     "src": "pages/products/dedicatedCloudServer-buy-template/template1-modules/banner.vue",
     "isDynamicEntry": true,
@@ -5297,7 +5732,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DfW5diE-.js",
+    "file": "6s30qAqi.js",
     "name": "config",
     "src": "pages/products/dedicatedCloudServer-buy-template/template1-modules/config.vue",
     "isDynamicEntry": true,
@@ -5317,31 +5752,31 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BaSUhr22.js",
+    "file": "BGgsXR1e.js",
     "name": "footer",
     "src": "pages/products/dedicatedCloudServer-buy-template/template1-modules/footer.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_BoZYwDNy.js",
-      "_C7s66Ffh.js",
+      "_CfvBOUlg.js",
+      "_BP_Z_ZBc.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_Bm6V2_7W.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_DLwdwnYS.js",
+      "_AjIlcS2E.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
-  "footer.alx3ifP-.css": {
-    "file": "footer.alx3ifP-.css",
+  "footer.DCsW9691.css": {
+    "file": "footer.DCsW9691.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -5351,24 +5786,35 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Bl5HAhWz.js",
+    "file": "DCDnLThC.js",
     "name": "region",
     "src": "pages/products/dedicatedCloudServer-buy-template/template1-modules/region.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_CUVyWS_I.js",
+      "_JEKPZxT-.js",
+      "_5l_sTpwH.js",
+      "_B6KIENAs.js",
+      "_BVbWQPUd.js",
+      "_DSGZykLA.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BoZYwDNy.js",
+      "_9w0u38DA.js",
       "_l0sNRNKZ.js",
-      "_Bm6V2_7W.js",
-      "_BXu5cEr2.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_DLwdwnYS.js",
+      "_CfvBOUlg.js",
+      "_AjIlcS2E.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
-  "region.h2LHFsVA.css": {
-    "file": "region.h2LHFsVA.css",
+  "region.D41o7UOt.css": {
+    "file": "region.D41o7UOt.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -5378,20 +5824,20 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Da3XbIly.js",
+    "file": "B2dIgzZ9.js",
     "name": "system",
     "src": "pages/products/dedicatedCloudServer-buy-template/template1-modules/system.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Bm6V2_7W.js",
-      "_B1yhMz1y.js",
-      "_CsVNYSYq.js"
+      "_AjIlcS2E.js",
+      "_CkhNqrpw.js",
+      "_C_mZp6Oi.js"
     ],
     "css": []
   },
-  "system.C8LpkBeO.css": {
-    "file": "system.C8LpkBeO.css",
+  "system.tFtSIhSL.css": {
+    "file": "system.tFtSIhSL.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -5401,47 +5847,52 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "O7L_y5xE.js",
+    "file": "C264DfZS.js",
     "name": "template1",
     "src": "pages/products/dedicatedCloudServer-buy-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_rPKcNqo-.js",
+      "_BrLk6sTo.js",
       "pages/products/dedicatedCloudServer-buy-template/template1-modules/banner.vue",
-      "_0_1ZaKT6.js",
+      "_DicvcEFL.js",
       "pages/products/dedicatedCloudServer-buy-template/template1-modules/region.vue",
       "pages/products/dedicatedCloudServer-buy-template/template1-modules/system.vue",
       "pages/products/dedicatedCloudServer-buy-template/template1-modules/footer.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_CUVyWS_I.js",
-      "_BoZYwDNy.js",
-      "_BXu5cEr2.js",
-      "_Bm6V2_7W.js",
-      "_CsVNYSYq.js",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_D5FNqFy1.js"
+      "_JEKPZxT-.js",
+      "_5l_sTpwH.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_fMSrXDBh.js",
+      "_D6s3CjGh.js",
+      "_DHePk_vs.js",
+      "_9w0u38DA.js",
+      "_B6KIENAs.js",
+      "_BVbWQPUd.js",
+      "_DSGZykLA.js",
+      "_CfvBOUlg.js",
+      "_AjIlcS2E.js",
+      "_C_mZp6Oi.js",
+      "_BP_Z_ZBc.js",
+      "_BunH48gh.js"
     ],
     "css": []
   },
-  "template1.CeonsTSA.css": {
-    "file": "template1.CeonsTSA.css",
+  "template1.DOu0TEpe.css": {
+    "file": "template1.DOu0TEpe.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -5451,7 +5902,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C-d5ROKC.js",
+    "file": "BuxJuaV7.js",
     "name": "template2",
     "src": "pages/products/dedicatedCloudServer-buy-template/template2.vue",
     "isDynamicEntry": true,
@@ -5464,12 +5915,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DtfoVzSr.js",
+    "file": "B91Cmgdf.js",
     "name": "dedicatedCloudServer-buy",
     "src": "pages/products/dedicatedCloudServer-buy.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -5478,12 +5929,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BobxtoKG.js",
+    "file": "3JjnPD9l.js",
     "name": "dedicatedCloudServer",
     "src": "pages/products/dedicatedCloudServer.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -5492,13 +5943,13 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "OW4gvG8B.js",
+    "file": "BywalgPv.js",
     "name": "banner",
     "src": "pages/products/dedicatedCloudServer/template1-modules/banner.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Dovge3sG.js"
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
@@ -5513,14 +5964,14 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CiMC-r9Q.js",
+    "file": "CVGbCdUI.js",
     "name": "cloud-introduce",
     "src": "pages/products/dedicatedCloudServer/template1-modules/cloud-introduce.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
       "pages/products/dedicatedCloudServer/template1-modules/banner.vue",
-      "_Dovge3sG.js"
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
@@ -5535,27 +5986,27 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Bdbolz1D.js",
+    "file": "BMLuPpbj.js",
     "name": "template1",
     "src": "pages/products/dedicatedCloudServer/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
+      "_DicvcEFL.js",
       "pages/products/dedicatedCloudServer/template1-modules/cloud-introduce.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
       "pages/products/dedicatedCloudServer/template1-modules/banner.vue"
     ]
@@ -5565,7 +6016,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DD5PS145.js",
+    "file": "Igwgqxu-.js",
     "name": "template2",
     "src": "pages/products/dedicatedCloudServer/template2.vue",
     "isDynamicEntry": true,
@@ -5578,12 +6029,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "gxRauXSf.js",
+    "file": "BsYvKUIw.js",
     "name": "index",
     "src": "pages/products/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -5592,7 +6043,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "B2bO0I7N.js",
+    "file": "ClzVMDjs.js",
     "name": "template1",
     "src": "pages/products/template/template1.vue",
     "isDynamicEntry": true,
@@ -5605,7 +6056,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C2GZEVJ1.js",
+    "file": "HQ5fLFRd.js",
     "name": "template2",
     "src": "pages/products/template/template2.vue",
     "isDynamicEntry": true,
@@ -5618,12 +6069,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BM_IN1zC.js",
+    "file": "By71CXpR.js",
     "name": "index",
     "src": "pages/regist/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -5632,7 +6083,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "4KEHNijL.js",
+    "file": "Dhw1w6dW.js",
     "name": "left-brand",
     "src": "pages/regist/template/template1-module/left-brand.vue",
     "isDynamicEntry": true,
@@ -5652,7 +6103,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CHDa8xX9.js",
+    "file": "C9iU9-D0.js",
     "name": "get-pnone-code-dialog",
     "src": "pages/regist/template/template1-module/login-form-module/get-pnone-code-dialog.vue",
     "isDynamicEntry": true,
@@ -5665,22 +6116,22 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DUQ8bYNj.js",
+    "file": "C2AkkzjG.js",
     "name": "regist-form",
     "src": "pages/regist/template/template1-module/login-form-module/regist-form.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_HeCHLkIW.js",
-      "_B1yhMz1y.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_BVH9yy9B.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_CZPLPvn6.js",
+      "_lkpD1lGH.js",
+      "_CkhNqrpw.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_CU2pstPA.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -5695,24 +6146,24 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BRHY4Kv8.js",
+    "file": "CIB2HfjJ.js",
     "name": "regist-form",
     "src": "pages/regist/template/template1-module/regist-form.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
       "pages/regist/template/template1-module/login-form-module/regist-form.vue",
-      "_Dovge3sG.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_HeCHLkIW.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_DMEIJmhJ.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_lkpD1lGH.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -5727,35 +6178,35 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CeaU_xbs.js",
+    "file": "Dq2lDDub.js",
     "name": "template1",
     "src": "pages/regist/template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_rPKcNqo-.js",
+      "_DicvcEFL.js",
+      "_BrLk6sTo.js",
       "pages/regist/template/template1-module/left-brand.vue",
       "pages/regist/template/template1-module/regist-form.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
       "pages/regist/template/template1-module/login-form-module/regist-form.vue",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_HeCHLkIW.js"
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_lkpD1lGH.js"
     ],
     "css": []
   },
@@ -5770,7 +6221,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BpZlD7lu.js",
+    "file": "Du9Nhuxm.js",
     "name": "template2",
     "src": "pages/regist/template/template2.vue",
     "isDynamicEntry": true,
@@ -5783,12 +6234,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dz5WCf_C.js",
+    "file": "OuRzG8cD.js",
     "name": "index",
     "src": "pages/server/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -5797,7 +6248,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DL63mZQb.js",
+    "file": "CxWK8GaD.js",
     "name": "template1",
     "src": "pages/server/template/template1.vue",
     "isDynamicEntry": true,
@@ -5810,7 +6261,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BHa8I-gD.js",
+    "file": "C3y-9R8g.js",
     "name": "template2",
     "src": "pages/server/template/template2.vue",
     "isDynamicEntry": true,
@@ -5823,13 +6274,13 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "ClwtCopT.js",
+    "file": "DGIGv1Lp.js",
     "name": "banner",
     "src": "pages/services/announcements-template/template1-modules/banner.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Dovge3sG.js"
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
@@ -5844,31 +6295,32 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Cp4HLV7Q.js",
+    "file": "YXjyGi4y.js",
     "name": "index",
     "src": "pages/services/announcements-template/template1-modules/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_C1VhSNea.js",
+      "_Bs2f9Fdj.js",
       "pages/services/announcements-template/template1-modules/banner.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_Dovge3sG.js",
+      "_DMEIJmhJ.js",
       "pages/services/announcements-template/template1-modules/my-container.vue",
-      "_CsY0QrzQ.js",
-      "_XY12UdG1.js",
-      "_DG4LvDno.js",
-      "_DFDiq-gn.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_D2PeT1yO.js",
-      "_C4Gx61k9.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_B1yhMz1y.js"
+      "_DcvgLZ1J.js",
+      "_BunH48gh.js",
+      "_BHnQrap3.js",
+      "_kPQQb9rs.js",
+      "_BFfFwsQW.js",
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_CkhNqrpw.js"
     ],
     "css": [
       "el-tabs.D0xDbMlT.css",
@@ -5880,26 +6332,26 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "f6iSFC3H.js",
+    "file": "BG-gFymt.js",
     "name": "list",
     "src": "pages/services/announcements-template/template1-modules/list.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_DFDiq-gn.js",
+      "_BFfFwsQW.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_D2PeT1yO.js",
-      "_C4Gx61k9.js",
-      "_XY12UdG1.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_Dovge3sG.js",
-      "_B1yhMz1y.js"
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_BunH48gh.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_DMEIJmhJ.js",
+      "_CkhNqrpw.js"
     ],
     "css": [
       "el-tag.5TqU4q48.css"
@@ -5910,33 +6362,34 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dff7fzUG.js",
+    "file": "XXKb4uAz.js",
     "name": "my-container",
     "src": "pages/services/announcements-template/template1-modules/my-container.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_CsY0QrzQ.js",
-      "_DFDiq-gn.js",
-      "_B1yhMz1y.js",
-      "_XY12UdG1.js",
-      "_DG4LvDno.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_D2PeT1yO.js",
-      "_C4Gx61k9.js",
-      "_2J2JAjdM.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js",
-      "_CrNqHnIA.js",
-      "_Dovge3sG.js"
+      "_DcvgLZ1J.js",
+      "_kPQQb9rs.js",
+      "_BFfFwsQW.js",
+      "_CkhNqrpw.js",
+      "_BunH48gh.js",
+      "_BHnQrap3.js",
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_DLwdwnYS.js",
+      "_B6KIENAs.js",
+      "_wULwqGJp.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js",
+      "_BKlTDuv_.js",
+      "_DMEIJmhJ.js"
     ],
     "css": []
   },
-  "my-container.CJgP3uwg.css": {
-    "file": "my-container.CJgP3uwg.css",
+  "my-container.cQqeWkV6.css": {
+    "file": "my-container.cQqeWkV6.css",
     "resourceType": "style",
     "prefetch": true,
     "preload": true
@@ -5946,41 +6399,42 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CdxtSrQY.js",
+    "file": "B9Vq0P3g.js",
     "name": "template1",
     "src": "pages/services/announcements-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_C1VhSNea.js",
+      "_DicvcEFL.js",
+      "_Bs2f9Fdj.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
       "pages/services/announcements-template/template1-modules/banner.vue",
       "pages/services/announcements-template/template1-modules/my-container.vue",
-      "_CsY0QrzQ.js",
-      "_XY12UdG1.js",
-      "_DG4LvDno.js",
-      "_DFDiq-gn.js",
-      "_CMpsK-Tn.js",
-      "_C7s66Ffh.js",
-      "_C4Gx61k9.js",
-      "_Dt1S_npc.js",
-      "_BV2tyx5H.js",
-      "_BXu5cEr2.js",
-      "_D5FNqFy1.js"
+      "_DcvgLZ1J.js",
+      "_BunH48gh.js",
+      "_BHnQrap3.js",
+      "_kPQQb9rs.js",
+      "_BFfFwsQW.js",
+      "_BteTVl4u.js",
+      "_BP_Z_ZBc.js",
+      "_B6KIENAs.js",
+      "_D6s3CjGh.js",
+      "_Dp4IFGd5.js",
+      "_DHePk_vs.js",
+      "_fMSrXDBh.js"
     ],
     "css": [
       "el-tabs.D0xDbMlT.css",
@@ -5992,7 +6446,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "bvQzT8mk.js",
+    "file": "CAUX5Zgy.js",
     "name": "template2",
     "src": "pages/services/announcements-template/template2.vue",
     "isDynamicEntry": true,
@@ -6005,12 +6459,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Cp9U4_X8.js",
+    "file": "VffeG2Fu.js",
     "name": "announcements",
     "src": "pages/services/announcements.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6019,12 +6473,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D1TLgSx0.js",
+    "file": "C03SGSHm.js",
     "name": "index",
     "src": "pages/services/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6033,12 +6487,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CWv9NcU9.js",
+    "file": "DMcGV6yQ.js",
     "name": "MyContent",
     "src": "pages/services/support-template/template1-modules/MyContent.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_BUwA7MgK.js",
+      "_NWBFbpe9.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6047,28 +6501,28 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BePmABOq.js",
+    "file": "C5zZpQsI.js",
     "name": "template1",
     "src": "pages/services/support-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BUwA7MgK.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_NWBFbpe9.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js"
     ],
     "assets": [
@@ -6086,7 +6540,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BU4ANagB.js",
+    "file": "CcYt_G82.js",
     "name": "template2",
     "src": "pages/services/support-template/template2.vue",
     "isDynamicEntry": true,
@@ -6099,12 +6553,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C8yIwV5Z.js",
+    "file": "CpncIVck.js",
     "name": "support",
     "src": "pages/services/support.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6113,7 +6567,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BNOgJXxw.js",
+    "file": "Dd4pJMWX.js",
     "name": "template1",
     "src": "pages/services/template/template1.vue",
     "isDynamicEntry": true,
@@ -6126,7 +6580,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D2ycOOxT.js",
+    "file": "DBJDJdII.js",
     "name": "template2",
     "src": "pages/services/template/template2.vue",
     "isDynamicEntry": true,
@@ -6139,15 +6593,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DA_LpMgN.js",
+    "file": "D0vwP-t5.js",
     "name": "my-container",
     "src": "pages/solutions/ecommerce-template/template1-modules/my-container.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_BLGj_uM8.js",
+      "_bn2T4APo.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ]
   },
   "pages/solutions/ecommerce-template/template1.vue": {
@@ -6155,31 +6609,31 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Cq1bVBq0.js",
+    "file": "D8_90bqc.js",
     "name": "template1",
     "src": "pages/solutions/ecommerce-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
-      "_BLGj_uM8.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
+      "_bn2T4APo.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ],
     "assets": [
       "ecomm_banner-794c5f35.D1hAjOHA.jpg"
@@ -6196,7 +6650,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C-zQu0cC.js",
+    "file": "X9nNdy-2.js",
     "name": "template2",
     "src": "pages/solutions/ecommerce-template/template2.vue",
     "isDynamicEntry": true,
@@ -6209,12 +6663,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Dpq2lArj.js",
+    "file": "CKHFbOCv.js",
     "name": "ecommerce",
     "src": "pages/solutions/ecommerce.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6223,15 +6677,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BaIB6X8a.js",
+    "file": "BF8_U-ji.js",
     "name": "my-container",
     "src": "pages/solutions/finance-template/template1-modules/my-container.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_C_cQROZr.js",
+      "_C_F0QNgq.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ]
   },
   "pages/solutions/finance-template/template1.vue": {
@@ -6239,31 +6693,31 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BwOAgDsu.js",
+    "file": "C6ctsGru.js",
     "name": "template1",
     "src": "pages/solutions/finance-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
-      "_C_cQROZr.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
+      "_C_F0QNgq.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ],
     "assets": [
       "financial_banner-3823ba25.2FhnT5bZ.jpg"
@@ -6280,7 +6734,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BDo9f3Sl.js",
+    "file": "HGqf0BQx.js",
     "name": "template2",
     "src": "pages/solutions/finance-template/template2.vue",
     "isDynamicEntry": true,
@@ -6293,12 +6747,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "K3HvgrPs.js",
+    "file": "B8D1DWT7.js",
     "name": "finance",
     "src": "pages/solutions/finance.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6307,15 +6761,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "ruMlA8El.js",
+    "file": "D7Rmcx4A.js",
     "name": "my-container",
     "src": "pages/solutions/gaming-template/template1-modules/my-container.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_BtV6efFx.js",
+      "_jCpA-4Yq.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ]
   },
   "pages/solutions/gaming-template/template1.vue": {
@@ -6323,31 +6777,31 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "C1Ny47Bj.js",
+    "file": "Bia4-r2g.js",
     "name": "template1",
     "src": "pages/solutions/gaming-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
-      "_BtV6efFx.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
+      "_jCpA-4Yq.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ],
     "assets": [
       "game_banner-97cf5dc2.pV1cVMBu.jpg"
@@ -6364,7 +6818,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CTgs7Cat.js",
+    "file": "5p2OjDBT.js",
     "name": "template2",
     "src": "pages/solutions/gaming-template/template2.vue",
     "isDynamicEntry": true,
@@ -6377,12 +6831,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "B9m3WpKq.js",
+    "file": "BJVu3XHZ.js",
     "name": "gaming",
     "src": "pages/solutions/gaming.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6391,12 +6845,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "Ck0nA28W.js",
+    "file": "CVccUlWM.js",
     "name": "index",
     "src": "pages/solutions/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6405,15 +6859,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "4LSJrW9M.js",
+    "file": "0LrUGgGJ.js",
     "name": "my-container",
     "src": "pages/solutions/mobile-template/template1-modules/my-container.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_Cp8hRH7I.js",
+      "_-_EpmEeY.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ]
   },
   "pages/solutions/mobile-template/template1.vue": {
@@ -6421,31 +6875,31 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DNIdjQs6.js",
+    "file": "CI6xrMtJ.js",
     "name": "template1",
     "src": "pages/solutions/mobile-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
-      "_Cp8hRH7I.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
+      "_-_EpmEeY.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ],
     "assets": [
       "mobile_banner-d07c2edf.Dgy4Uf4P.jpg"
@@ -6462,7 +6916,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BgurrHO2.js",
+    "file": "BCaKLLgA.js",
     "name": "template2",
     "src": "pages/solutions/mobile-template/template2.vue",
     "isDynamicEntry": true,
@@ -6475,12 +6929,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "CdZzNJ5e.js",
+    "file": "D4qVvjO3.js",
     "name": "mobile",
     "src": "pages/solutions/mobile.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6489,7 +6943,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BR8vBFcI.js",
+    "file": "DBw3MN7Z.js",
     "name": "template1",
     "src": "pages/solutions/template/template1.vue",
     "isDynamicEntry": true,
@@ -6502,7 +6956,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "i8pbjfuU.js",
+    "file": "BHv6z99-.js",
     "name": "template2",
     "src": "pages/solutions/template/template2.vue",
     "isDynamicEntry": true,
@@ -6515,15 +6969,15 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D5W0Rsyi.js",
+    "file": "BBL3GpWy.js",
     "name": "my-container",
     "src": "pages/solutions/web-template/template1-modules/my-container.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_B_oVwagc.js",
+      "_C79zDUv-.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ]
   },
   "pages/solutions/web-template/template1.vue": {
@@ -6531,31 +6985,31 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DsMM808E.js",
+    "file": "CjddDkq6.js",
     "name": "template1",
     "src": "pages/solutions/web-template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
-      "_DcaJP9yg.js",
-      "_B_oVwagc.js",
+      "_DicvcEFL.js",
+      "_C-JqEbHY.js",
+      "_C79zDUv-.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_BglEIrrI.js",
-      "_DcJd-35J.js"
+      "_BVbWQPUd.js",
+      "_BnsYwmbW.js"
     ],
     "assets": [
       "web_banner-7f0fb408.BFfypcec.jpg"
@@ -6572,7 +7026,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BxEkOvGj.js",
+    "file": "CQnKA-la.js",
     "name": "template2",
     "src": "pages/solutions/web-template/template2.vue",
     "isDynamicEntry": true,
@@ -6585,12 +7039,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BBVAFmT6.js",
+    "file": "CyhwYFSJ.js",
     "name": "web",
     "src": "pages/solutions/web.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6599,12 +7053,12 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "VrVrGzsT.js",
+    "file": "DtjDOxOV.js",
     "name": "index",
     "src": "pages/wxloginbackup/index.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_lDN-ct2m.js",
+      "_CGqmHoNQ.js",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js"
     ]
   },
@@ -6613,28 +7067,28 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "BWoDfG3T.js",
+    "file": "w--oMH23.js",
     "name": "wx-callback",
     "src": "pages/wxloginbackup/template/template1-modules/wx-callback.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_CsY0QrzQ.js",
+      "_BrLk6sTo.js",
+      "_DcvgLZ1J.js",
       "pages/wxloginbackup/template/template1-modules/wx-login.vue",
       "pages/wxloginbackup/template/template1-modules/wx-register.vue",
-      "_XY12UdG1.js",
-      "_DG4LvDno.js",
-      "_DrKQHc2z.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_HeCHLkIW.js"
+      "_BunH48gh.js",
+      "_BHnQrap3.js",
+      "_CZPLPvn6.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_lkpD1lGH.js"
     ],
     "css": []
   },
@@ -6649,22 +7103,22 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DjUQbrL9.js",
+    "file": "T4MF9epl.js",
     "name": "wx-login",
     "src": "pages/wxloginbackup/template/template1-modules/wx-login.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_BVH9yy9B.js",
-      "_HeCHLkIW.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_CZPLPvn6.js",
+      "_CU2pstPA.js",
+      "_lkpD1lGH.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -6679,22 +7133,22 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "ChCjA5BS.js",
+    "file": "DZCWeKdF.js",
     "name": "wx-register",
     "src": "pages/wxloginbackup/template/template1-modules/wx-register.vue",
     "isDynamicEntry": true,
     "imports": [
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_DrKQHc2z.js",
-      "_BVH9yy9B.js",
-      "_HeCHLkIW.js",
-      "_B1yhMz1y.js",
-      "_2J2JAjdM.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js"
+      "_CZPLPvn6.js",
+      "_CU2pstPA.js",
+      "_lkpD1lGH.js",
+      "_CkhNqrpw.js",
+      "_wULwqGJp.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js"
     ],
     "css": []
   },
@@ -6709,37 +7163,37 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "DIUVh-fx.js",
+    "file": "D49_qZ-D.js",
     "name": "template1",
     "src": "pages/wxloginbackup/template/template1.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_0_1ZaKT6.js",
+      "_DicvcEFL.js",
       "pages/wxloginbackup/template/template1-modules/wx-callback.vue",
       "node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/app/entry.js",
-      "_rPKcNqo-.js",
-      "_D2PeT1yO.js",
-      "_Pfr-l5td.js",
-      "_2J2JAjdM.js",
-      "_CWQvsBKt.js",
-      "_Dovge3sG.js",
-      "_BVH9yy9B.js",
-      "_B1yhMz1y.js",
-      "_BjPImEXZ.js",
-      "_B9sx_CR4.js",
-      "_BH5X3mOg.js",
-      "_HtNIZos3.js",
-      "_CrNqHnIA.js",
+      "_BrLk6sTo.js",
+      "_DLwdwnYS.js",
+      "_CJfTkJcE.js",
+      "_wULwqGJp.js",
+      "_kl19FgES.js",
+      "_DMEIJmhJ.js",
+      "_CU2pstPA.js",
+      "_CkhNqrpw.js",
+      "_DbpkbdcK.js",
+      "_q8jfcT2f.js",
+      "_BcuwSoiF.js",
+      "_BwraGdqd.js",
+      "_BKlTDuv_.js",
       "_l0sNRNKZ.js",
-      "_CsY0QrzQ.js",
-      "_XY12UdG1.js",
-      "_DG4LvDno.js",
+      "_DcvgLZ1J.js",
+      "_BunH48gh.js",
+      "_BHnQrap3.js",
       "pages/wxloginbackup/template/template1-modules/wx-login.vue",
-      "_DrKQHc2z.js",
-      "_CRppbCiC.js",
-      "_BV2tyx5H.js",
-      "_BTVywwUE.js",
-      "_HeCHLkIW.js",
+      "_CZPLPvn6.js",
+      "_CCWd0EW7.js",
+      "_Dp4IFGd5.js",
+      "_DURMgFTP.js",
+      "_lkpD1lGH.js",
       "pages/wxloginbackup/template/template1-modules/wx-register.vue"
     ],
     "css": [
@@ -6751,7 +7205,7 @@ const client_manifest = {
     "module": true,
     "prefetch": true,
     "preload": true,
-    "file": "D6DNMRnM.js",
+    "file": "D8C3nhAS.js",
     "name": "template2",
     "src": "pages/wxloginbackup/template/template2.vue",
     "isDynamicEntry": true,

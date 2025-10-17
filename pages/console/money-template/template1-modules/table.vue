@@ -28,7 +28,7 @@
         :data="pageData.data"
         stripe
         border
-        class="w-full rounded-lg !max-w-[88vw] md:!max-w-[80vw]"
+        class="w-full rounded-lg !max-w-[88vw] md:!max-w-[99%]"
       >
         <el-table-column prop="id" :label="$t('ID')" />
         <el-table-column prop="orderNo" :label="$t('订单号')" />

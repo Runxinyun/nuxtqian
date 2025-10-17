@@ -1,7 +1,7 @@
 <template>
   <div class="server-table-container">
     <!-- 顶部操作区域 -->
-    <div class="table-top">
+    <div class="table-top pr-4">
       <div class="top-left">
         <el-button
           class="!bg-gradient-to-br !min-h-[36px] !from-[#409eff] !to-[#67c23a] !border-none !transition-all !duration-300 hover:!translate-y-0.5 hover:!shadow-[0_4px_12px_rgba(0,0,0,0.15)] !text-white !rounded-full !px-4 !py-2 !flex !items-center"
@@ -31,115 +31,114 @@
     <el-divider class="!my-4" />
 
     <!-- 表格主体 -->
-    <div class="table-main">
-      <el-table
-        v-loading="pageData.loading"
-        :data="pageData.data"
-        class="custom-table !max-w-[94vw] md:!max-w-[80vw]"
-        stripe
-      >
-        <el-table-column prop="hostname" :label="$t('server_list.hostname')" min-width="120px" />
-        <!-- <el-table-column prop="remark" label="备注" min-width="120px">
+    <el-table v-loading="pageData.loading" :data="pageData.data" stripe>
+      <el-table-column min-width="150px" prop="hostname" :label="$t('server_list.hostname')" />
+      <!-- <el-table-column prop="remark" label="备注" min-width="120px">
           <template #default="{ row }">
             <el-input @blur="blurRemark(row)" v-model="row.remark" placeholder="请输入备注"></el-input>
           </template>
         </el-table-column> -->
 
-        <el-table-column prop="remark" label="备注" min-width="150px">
-          <template #default="{ row }">
-            <div class="remark-wrapper flex items-center gap-2">
-              <!-- 管理员备注：使用 el-popover 展示完整内容 -->
-              <el-popover placement="top" trigger="hover" :content="row.remark" popper-class="NPopoverdefault">
-                <template #reference>
-                  <div class="remark-content">{{ row.remark || '暂无数据' }}</div>
-                </template>
-              </el-popover>
-
-              <!-- 图标按钮触发备注编辑弹窗 -->
-              <Icon name="twemoji:writing-hand" class="!mr-1 !text-xl cursor-pointer" @click="handleEditRemark(row)" />
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column prop="ip" label="IP" />
-        <el-table-column prop="lineName" :label="$t('server_list.cloud_line_name')" />
-        <el-table-column prop="system" :label="$t('server_list.system')">
-          <template #default="{ row }">
-            <el-tooltip :content="row.system.name" placement="right">
-              <el-button circle>
-                <Icon :name="row.system.icon" style="font-size: 23px" />
-              </el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
-        <el-table-column prop="config" :label="$t('server_list.configuration')">
-          <template #default="{ row }">
-            <ul>
-              <li style="color: var(--el-menu-active-color)" class="text-[13px]">
-                {{ $t('server_list.specifications') }}: {{ row.cpu || '------' }}核 {{ row.ram || '------' }}G
-              </li>
-              <li style="color: var(--el-menu-active-color)" class="text-[13px]">
-                {{ $t('server_list.bandwidth') }}: {{ row.bandwidth || '------' }}Mbps
-              </li>
-              <li style="color: var(--el-menu-active-color)" class="text-[13px]">
-                {{ $t('server_list.data_disk') }}: {{ row.hardDisks || '------' }}G
-              </li>
-            </ul>
-          </template>
-        </el-table-column>
-        <el-table-column prop="buyTime" :label="$t('server_list.purchase_time')" />
-        <el-table-column prop="endTime" :label="$t('server_list.expiration_time')" />
-
-        <!-- 业务状态 -->
-        <el-table-column :label="$t('server_list.business_status')">
-          <template #default="{ row }">
-            <el-tag :type="row.businessStatus.type">
-              {{ row.businessStatus.t }}
-            </el-tag>
-          </template>
-        </el-table-column>
-
-        <!-- 运行状态 -->
-        <el-table-column :label="$t('server_list.running_status')">
-          <template #default="{ row }">
-            <span :style="{ color: row.serverStatus().color }" class="status-text">
-              <Icon :name="row.serverStatus().icon" class="mr-1 text-xl" />
-              {{ row.serverStatus().t }}
-            </span>
-          </template>
-        </el-table-column>
-
-        <!-- 操作列 -->
-        <el-table-column :label="$t('server_list.operation')" width="180" fixed="right">
-          <template #default="{ row }">
-            <el-button type="text" @click="handleManage(row)">{{ $t('server_list.management') }}</el-button>
-            <el-dropdown trigger="click">
-              <el-button type="text" @click="openDropdown(row)">
-                {{ $t('server_list.more') }}
-                <Icon name="mdi:chevron-down" class="ml-1" />
-              </el-button>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item
-                    v-for="(item, index) in buttonStatuses"
-                    :key="index"
-                    :disabled="item.disabled"
-                    @click="HandleClickBtn(item.value, row)"
-                  >
-                    <Icon :name="item.icon" class="mr-1" />
-                    {{ item.label }}
-                  </el-dropdown-item>
-                </el-dropdown-menu>
+      <el-table-column prop="remark" label="备注" min-width="150px">
+        <template #default="{ row }">
+          <div class="remark-wrapper flex items-center gap-2">
+            <!-- 管理员备注：使用 el-popover 展示完整内容 -->
+            <el-popover
+              v-if="row.remark"
+              placement="top"
+              trigger="hover"
+              :content="row.remark"
+              popper-class="NPopoverdefault"
+            >
+              <template #reference>
+                <div class="remark-content">{{ row.remark || '暂无数据' }}</div>
               </template>
-            </el-dropdown>
-          </template>
-        </el-table-column>
-      </el-table>
-    </div>
+            </el-popover>
+
+            <span v-else>暂无数据</span>
+
+            <!-- 图标按钮触发备注编辑弹窗 -->
+            <Icon name="twemoji:writing-hand" class="!mr-1 !text-xl cursor-pointer" @click="handleEditRemark(row)" />
+          </div>
+        </template>
+      </el-table-column>
+      <el-table-column min-width="110px" prop="ip" label="IP" />
+      <el-table-column min-width="110px" prop="lineName" :label="$t('server_list.cloud_line_name')" />
+      <el-table-column prop="system" :label="$t('server_list.system')">
+        <template #default="{ row }">
+          <el-tooltip :content="row.system.name" placement="right">
+            <el-button circle>
+              <Icon :name="row.system.icon" style="font-size: 23px" />
+            </el-button>
+          </el-tooltip>
+        </template>
+      </el-table-column>
+      <el-table-column min-width="150px" prop="config" :label="$t('server_list.configuration')">
+        <template #default="{ row }">
+          <ul>
+            <li style="color: var(--el-menu-active-color)" class="text-[13px]">
+              {{ $t('server_list.specifications') }}: {{ row.cpu || '------' }}核 {{ row.ram || '------' }}G
+            </li>
+            <li style="color: var(--el-menu-active-color)" class="text-[13px]">
+              {{ $t('server_list.bandwidth') }}: {{ row.bandwidth || '------' }}Mbps
+            </li>
+            <li style="color: var(--el-menu-active-color)" class="text-[13px]">
+              {{ $t('server_list.data_disk') }}: {{ row.hardDisks || '------' }}G
+            </li>
+          </ul>
+        </template>
+      </el-table-column>
+      <el-table-column min-width="180px" prop="buyTime" :label="$t('server_list.purchase_time')" />
+      <el-table-column min-width="180px" prop="endTime" :label="$t('server_list.expiration_time')" />
+
+      <!-- 业务状态 -->
+      <el-table-column :label="$t('server_list.business_status')">
+        <template #default="{ row }">
+          <el-tag :type="row.businessStatus.type">
+            {{ row.businessStatus.t }}
+          </el-tag>
+        </template>
+      </el-table-column>
+
+      <!-- 运行状态 -->
+      <el-table-column min-width="130px" fixed="right" :label="$t('server_list.running_status')">
+        <template #default="{ row }">
+          <span :style="{ color: row.serverStatus().color }" class="flex items-center gap-1">
+            <Icon :name="row.serverStatus().icon" class="text-xl" />
+            <span> {{ row.serverStatus().t }}</span>
+          </span>
+        </template>
+      </el-table-column>
+
+      <!-- 操作列 -->
+      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" width="120" fixed="right">
+        <template #default="{ row }">
+          <el-button type="text" @click="handleManage(row)"> {{ $t('server_list.management') }}</el-button>
+          <el-dropdown trigger="click" style="z-index: 999999">
+            <el-button type="text" @click="openDropdown(row)">
+              {{ $t('server_list.more') }}
+              <Icon name="mdi:chevron-down" class="ml-1" />
+            </el-button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item
+                  v-for="(item, index) in buttonStatuses"
+                  :key="index"
+                  :disabled="item.disabled"
+                  @click="HandleClickBtn(item.value, row)"
+                >
+                  <Icon :name="item.icon" class="mr-1" />
+                  {{ item.label }}
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </template>
+      </el-table-column>
+    </el-table>
     <el-divider class="!my-4" />
     <el-pagination
       v-model:current-page="pageData.currentPage"
-      size="small"
-      :pager-count="3"
       v-model:page-size="pageData.pageSize"
       :page-sizes="[12, 24, 36, 48]"
       layout="total, sizes, prev, pager, next"
@@ -164,7 +163,7 @@ const router = useRouter();
 const route = useRoute();
 const props = defineProps({
   activeName: {
-    type: String,
+    type: Number,
     default: 1,
   },
 });
@@ -217,13 +216,13 @@ const initTableData = async () => {
     };
     pageData.data = res.data.records.map((item: any) => {
       console.log(item, 'item');
-      const icon = iconMap[item.osClass] || 'fa-globe'; // 默认使用 'logos:freebsd'
+      const icon = iconMap[item.systemClass] || 'fa-globe'; // 默认使用 'logos:freebsd'
       return {
         availableId: item.availableId,
         cpu: item.cpu,
         ram: item.ram,
         bandwidth: item.bandwidth,
-        hardDisks: item.hardDisks,
+        hardDisks: Array.isArray(item.dataDisks) ? item.dataDisks[0] : '0',
         lineId: item.lineId,
         defense: item.defense,
         orderNo: item.orderNo,
@@ -235,9 +234,14 @@ const initTableData = async () => {
         lineName: item.lineName || '暂无数据',
         system: {
           icon: icon,
-          name: item.osClass,
+          name: item.systemClass,
         },
-        config: { cpu: item.cpu, ram: item.ram, bandwidth: item.bandwidth, hardDisks: item.hardDisks },
+        config: {
+          cpu: item.cpu,
+          ram: item.ram,
+          bandwidth: item.bandwidth,
+          hardDisks: Array.isArray(item.dataDisks) ? item.dataDisks[0] : '0',
+        },
 
         memberNo: item.memberNo || '暂无数据',
         buyTime: item.buyTime ? useDateFormat(item.buyTime, 'YYYY-MM-DD HH:mm:ss') : '暂无数据',
@@ -251,61 +255,63 @@ const initTableData = async () => {
             ? { t: '删除', type: 'danger' }
             : { t: '未知状态', type: 'danger' },
         // 创建中 运行中 关机 锁定
+        // 创建中 运行中 关机 锁定 等状态的图标（使用 mdi 系列，Iconify 稳定可用）
         serverStatus: () => {
-          if (item.serverStatus === 'CREATING') {
-            return {
-              t: '创建中',
-              icon: 'mdi:progress-wrench', // 图标表示创建或构建中的状态
-              color: '#FFA500', // 橙色，代表进度中或进行中
-            };
-          } else if (item.serverStatus === 'RUNNING') {
-            return {
-              t: '运行中',
-              icon: 'mdi:server', // 图标表示正常运行的服务器
-              color: '#1AC45D', // 绿色，代表健康状态和正常运行
-            };
-          } else if (item.serverStatus === 'STOP') {
-            return {
-              t: '已关机',
-              icon: 'mdi:progress-close', // 图标表示关机过程中的操作
-              color: '#FF6347', // 番茄红，表示关机过程
-            };
-          } else if (item.serverStatus === 'LOCKED') {
-            return {
-              t: '锁定',
-              icon: 'mdi:lock', // 锁图标表示锁定状态
-              color: '#808080', // 灰色，表示不可用或受限制状态
-            };
-          } else if (item.serverStatus === 'REINSTALLING') {
-            return {
-              t: '系统重装中',
-              icon: 'mdi:desktop-classic', // 表示系统相关操作的图标
-              color: '#FFD700', // 金色，表示正在进行重大系统更改
-            };
-          } else if (item.serverStatus === 'REBUILDING') {
-            return {
-              t: '重建中',
-              icon: 'tabler-refresh-dot', // 锁图标表示锁定状态
-              color: '#007bff', // 灰色，表示不可用或受限制状态
-            };
-          } else if (item.serverStatus === 'DELETING') {
-            return {
-              t: '删除中',
-              icon: 'mdi-delete', // 表示系统相关操作的图标
-              color: '#dc3545', // 金色，表示正在进行重大系统更改
-            };
-          } else if (item.serverStatus === 'UPGRADE') {
-            return {
-              t: '升级中',
-              icon: 'mdi-progress-wrench', // 表示系统相关操作的图标
-              color: '#ffc107', // 金色，表示正在进行重大系统更改
-            };
-          } else {
-            return {
-              t: '异常',
-              icon: 'mdi:alert-circle', // 警告图标表示异常状态
-              color: '#FF0000', // 红色，代表错误或异常情况
-            };
+          switch (item.serverStatus) {
+            case 'CREATING':
+              return {
+                t: '创建中',
+                icon: 'mdi:clock-outline',
+                color: '#f59e0b', // amber-500
+              };
+            case 'RUNNING':
+              return {
+                t: '运行中',
+                icon: 'mdi:server',
+                color: '#16a34a', // green-600
+              };
+            case 'STOP':
+              return {
+                t: '已关机',
+                icon: 'mdi:power',
+                color: '#6b7280', // gray-500
+              };
+            case 'LOCKED':
+              return {
+                t: '锁定',
+                icon: 'mdi:lock-outline',
+                color: '#6b7280', // gray-500
+              };
+            case 'REINSTALLING':
+              return {
+                t: '系统重装中',
+                icon: 'mdi:download-outline',
+                color: '#3b82f6', // blue-500
+              };
+            case 'REBUILDING':
+              return {
+                t: '重建中',
+                icon: 'mdi:database-cog-outline',
+                color: '#3b82f6', // blue-500
+              };
+            case 'DELETING':
+              return {
+                t: '删除中',
+                icon: 'mdi:trash-can-outline',
+                color: '#ef4444', // red-500
+              };
+            case 'UPGRADE':
+              return {
+                t: '升级中',
+                icon: 'mdi:arrow-up-bold',
+                color: '#6366f1', // indigo-500
+              };
+            default:
+              return {
+                t: '异常',
+                icon: 'mdi:alert-circle-outline',
+                color: '#dc2626', // red-600
+              };
           }
         },
         osClass: item.osClass || '暂无数据',
@@ -313,13 +319,13 @@ const initTableData = async () => {
     });
   }
 };
-initTableData();
 watch(
   () => props.activeName,
   () => {
+    console.log(props.activeName);
     initTableData();
   },
-  { immediate: false } // 不立即执行，仅在 activeName 变化时触发
+  { immediate: true } // 不立即执行，仅在 activeName 变化时触发
 );
 const handleSizeChange = (val: number) => {
   console.log(`${val} items per page`);
@@ -500,12 +506,6 @@ const handleEditRemark = (row: any) => {
         color: #303133;
         font-weight: 600;
       }
-    }
-
-    .status-text {
-      display: flex;
-      align-items: center;
-      font-weight: 500;
     }
   }
 }

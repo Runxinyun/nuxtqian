@@ -181,7 +181,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
                       instance.message.component.exposed.isAuth.value = false;
                     }
                   }
-                }, 3000);
+                }, 1000);
               }
             } else {
               done();

@@ -1,0 +1,1 @@
+import{u as o}from"./CGqmHoNQ.js";import{d as a,a as s,u as e,o as t,c,r,b as m}from"./BniwWsdq.js";const f=a({__name:"index",setup(_){const{component:n}=o("console");return s({title:"控制台-首页",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(p,i)=>(t(),c(r(m(n))))}});export{f as default};

@@ -47,7 +47,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, reactive, ref, defineExpose, computed, inject } from 'vue';
+import { onMounted, reactive, ref,  computed, inject } from 'vue';
 import type { ComponentSize, FormInstance, FormRules } from 'element-plus';
 const { generatePassword } = useGeneratePassword();
 

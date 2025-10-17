@@ -57,7 +57,7 @@
         <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ $t(child.name) }}</h3>
         <p class="text-gray-600 text-sm mb-4">{{ $t(child.description) || $t('default_child_description') }}</p>
         <div class="flex flex-col sm:flex-row gap-2">
-          <NuxtLink
+          <!-- <NuxtLink
             @click="myPush(child.path)"
             class="text-blue-600 font-semibold hover:text-indigo-600 transition-colors duration-300 text-sm"
           >
@@ -68,12 +68,13 @@
             class="text-blue-600 font-semibold hover:text-indigo-600 transition-colors duration-300 text-sm"
           >
             {{ $t('help_docs') }}
-          </NuxtLink>
+          </NuxtLink> -->
           <NuxtLink
             @click="myPush(child.path)"
             class="bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-indigo-600 transition-colors duration-300 text-sm text-center"
           >
-            {{ $t('console') }}
+            <!-- {{ $t('console') }} -->
+            立即购买
           </NuxtLink>
         </div>
       </div>
