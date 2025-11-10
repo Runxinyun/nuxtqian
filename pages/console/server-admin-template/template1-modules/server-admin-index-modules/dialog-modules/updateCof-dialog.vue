@@ -1,10 +1,6 @@
 <template>
   <div class="dialog1 flex-col w-[300px] sm:w-[440px] md:w-[600px]">
-    <el-card shadow="never" v-if="!ready">
-      <el-skeleton :rows="5" animated />
-    </el-card>
-
-    <el-card v-else shadow="never">
+    <el-card shadow="never">
       <div v-if="!isLastStep" class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <el-card
           shadow="never"
@@ -99,7 +95,7 @@ let isLastStep = ref(false);
 
 // 监听是否是下一步进行查询线路详情
 watchEffect(async () => {
-  if (route.query.lineId || route.query.orderNo) {
+  if (isLastStep.value) {
     // 初始化线路
     await upCpu.getLineDetail(
       route.query.lineId || route.query.orderNo,

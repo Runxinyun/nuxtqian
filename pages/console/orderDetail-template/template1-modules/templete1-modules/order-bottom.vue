@@ -88,8 +88,15 @@ const paymentMethods = computed(() => {
     },
   ];
 });
+
 const totalAmount = computed(() => {
-  return props.detail?.memberServerConfig.payPrice;
+  if (props.detail) {
+    if (props.detail?.productType === 2) {
+      return props.detail?.memberIndependentOrderServerConfig.payPrice;
+    } else {
+      return props.detail?.memberServerConfig.payPrice;
+    }
+  }
 });
 </script>
 

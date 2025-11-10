@@ -40,7 +40,9 @@ export type Pages =
   | 'transferPlus'
   | 'cps'
   | 'agent'
-  | 'support';
+  | 'support'
+  | 'dedcloudServer'
+  | 'dedserver-admin';
 
 // 定义支持的模板名称
 export type TemplateName = 'template1' | 'template2'; // 可以根据需要扩展

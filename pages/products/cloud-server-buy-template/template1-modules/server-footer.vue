@@ -182,7 +182,6 @@ const serverInfo = computed(() => {
 
 // 价格计算
 const unitPrice = 99; // 单价（示例）
-const originalUnitPrice = 129; // 原价（示例）
 const totalPrice = computed(() => `¥${(quantity.value * duration.value * unitPrice).toFixed(2)}`);
 const quantity = ref(1); // 默认数量 1
 const duration = ref(1); // 默认时长 1个月
@@ -221,19 +220,6 @@ const handlePurchase = () => {
     window.$message.warning('请先登录');
     myPush('/login');
   }
-
-  // ElMessageBox({
-  //   title: '提示',
-  //   message: h(confirmDialog),
-  //   showCancelButton: false,
-  //   showConfirmButton: false,
-  // }).then((action) => {
-  //   ElMessage({
-  //     type: 'info',
-  //     message: `action: ${action}`,
-  //   })
-  // })
-  // 创建订单
 };
 
 // 移动端特定状态

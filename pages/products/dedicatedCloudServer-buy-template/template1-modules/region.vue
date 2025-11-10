@@ -143,7 +143,10 @@
         </div>
       </div>
       <!-- 带宽 -->
-      <div class="select-options flex flex-col md:flex-row gap-4 mb-6" v-else-if="group.key === 'bandwidth'">
+      <div
+        class="select-options flex flex-col md:flex-row gap-4 mb-6"
+        v-else-if="group.key === 'bandwidth' && group.flag"
+      >
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
 
         <div class="option-items grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
@@ -169,7 +172,7 @@
       </div>
       <!-- 独立IP -->
 
-      <div class="select-options flex flex-col md:flex-row gap-4 mb-6" v-else-if="group.key === 'ip'">
+      <div class="select-options flex flex-col md:flex-row gap-4 mb-6" v-else-if="group.key === 'ip' && group.flag">
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
 
         <div class="option-items grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
@@ -196,8 +199,7 @@
 
       <!-- 防御峰值 -->
 
-      <!-- 其他 -->
-      <div v-else-if="group.key === 'defen'">
+      <div v-else-if="group.key === 'defen' && group.options.length !== 0">
         <div class="select-options flex flex-col md:flex-row gap-4" v-if="group.options.length !== 0">
           <!-- <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div> -->
 
@@ -232,11 +234,40 @@
         </div>
       </div>
 
+      <!-- 自动化 -->
+      <div v-else-if="group.key === 'auto'">
+        <div class="select-options flex flex-col md:flex-row gap-4" v-if="group.options.length !== 0">
+          <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
+          <div class="option-items grid grid-cols-2 md:!grid-cols-6 gap-3 w-full">
+            <div
+              v-for="(item, index) in group.options"
+              :key="index"
+              :class="[
+                item.active ? 'isactive' : '',
+                'select-item flex-1 p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
+                'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
+              ]"
+            >
+              <div class="item-content flex items-center gap-3">
+                <div class="item-main flex items-center gap-3 flex-1">
+                  <div class="item-info flex flex-col gap-1">
+                    <span class="item-name text-sm font-medium text-[#1e293b]">{{ item.name }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 其他 -->
       <div v-else>
         <div class="select-options flex flex-col md:flex-row gap-4" v-if="group.options.length !== 0">
           <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
-          <div class="option-items grid grid-cols-2 md:grid-cols-8 gap-3 w-full">
+          <div
+            class="option-items grid grid-cols-2 md:grid-cols-8 gap-3 w-full"
+            :class="group.key === 'auto' ? 'md:!grid-cols-6' : ''"
+          >
             <div
               v-for="(item, index) in group.options"
               :key="index"

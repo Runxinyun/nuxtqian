@@ -23,11 +23,7 @@
               <div class="w-2 h-2 rounded-full bg-[#0066ff] shadow-[0_0_0_4px_rgba(0,102,255,0.1)]"></div>
               <span class="text-sm font-medium text-[#1e293b]">已启用自动生成密码 (点击自定义密码)</span>
             </div>
-            <p
-              class="pl-5 text-sm text-[#64748b] relative before:absolute before:left-0.5 before:top-2 before:w-0.5 before:h-[calc(100%-1rem)] before:bg-gradient-to-b before:from-[#0066ff] before:to-[rgba(0,102,255,0.1)] before:rounded"
-            >
-              系统将生成符合安全标准的强密码，并通过站内信发送
-            </p>
+            <p class="pl-5 text-sm text-[#64748b] relative">系统将生成符合安全标准的强密码，并通过站内信发送</p>
           </div>
 
           <!-- 自定义密码卡片 -->

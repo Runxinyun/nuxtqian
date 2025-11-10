@@ -14,6 +14,13 @@ export const NAV_DATA = [
         path: '/console/cloud-console',
         list1: [],
       },
+
+      {
+        icon: 'tabler:cloud', // 云服务器 - 服务器与网络组合
+        t0: 'dedcloudServer',
+        path: '/console/dedcloudServer',
+        list1: [],
+      },
     ],
   },
   {

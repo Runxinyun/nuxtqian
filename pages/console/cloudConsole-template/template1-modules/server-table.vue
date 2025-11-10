@@ -92,16 +92,16 @@
       <el-table-column min-width="180px" prop="endTime" :label="$t('server_list.expiration_time')" />
 
       <!-- 业务状态 -->
-      <el-table-column :label="$t('server_list.business_status')">
+      <el-table-column min-width="90px" fixed="right" :label="$t('server_list.business_status')">
         <template #default="{ row }">
-          <el-tag :type="row.businessStatus.type">
+          <el-button text :type="row.businessStatus.type">
             {{ row.businessStatus.t }}
-          </el-tag>
+          </el-button>
         </template>
       </el-table-column>
 
       <!-- 运行状态 -->
-      <el-table-column min-width="130px" fixed="right" :label="$t('server_list.running_status')">
+      <el-table-column min-width="90px" fixed="right" :label="$t('server_list.running_status')">
         <template #default="{ row }">
           <span :style="{ color: row.serverStatus().color }" class="flex items-center gap-1">
             <Icon :name="row.serverStatus().icon" class="text-xl" />
@@ -234,7 +234,7 @@ const initTableData = async () => {
         lineName: item.lineName || '暂无数据',
         system: {
           icon: icon,
-          name: item.systemClass,
+          name: item.systemName,
         },
         config: {
           cpu: item.cpu,
@@ -256,61 +256,140 @@ const initTableData = async () => {
             : { t: '未知状态', type: 'danger' },
         // 创建中 运行中 关机 锁定
         // 创建中 运行中 关机 锁定 等状态的图标（使用 mdi 系列，Iconify 稳定可用）
+
         serverStatus: () => {
           switch (item.serverStatus) {
             case 'CREATING':
               return {
                 t: '创建中',
-                icon: 'mdi:clock-outline',
-                color: '#f59e0b', // amber-500
+                icon: 'mdi:progress-wrench',
+                color: '#FFA500',
+              };
+            case 'STARTING':
+              return {
+                t: '启动中',
+                icon: 'mdi:play-circle-outline',
+                color: '#17a2b8',
               };
             case 'RUNNING':
               return {
                 t: '运行中',
                 icon: 'mdi:server',
-                color: '#16a34a', // green-600
+                color: '#1AC45D',
+              };
+            case 'STOPPING':
+              return {
+                t: '关机中',
+                icon: 'mdi:progress-close',
+                color: '#FF8C00',
               };
             case 'STOP':
               return {
                 t: '已关机',
                 icon: 'mdi:power',
-                color: '#6b7280', // gray-500
+                color: '#FF6347',
+              };
+            case 'LOCKING':
+              return {
+                t: '锁定中',
+                icon: 'mdi:lock-clock',
+                color: '#A9A9A9',
               };
             case 'LOCKED':
               return {
                 t: '锁定',
-                icon: 'mdi:lock-outline',
-                color: '#6b7280', // gray-500
+                icon: 'mdi:lock',
+                color: '#808080',
+              };
+            case 'UNLOCKING':
+              return {
+                t: '解锁中',
+                icon: 'mdi:lock-open-variant-outline',
+                color: '#6c757d',
+              };
+            case 'UNLOCK':
+              return {
+                t: '已解锁',
+                icon: 'mdi:lock-open-variant',
+                color: '#20c997',
               };
             case 'REINSTALLING':
               return {
                 t: '系统重装中',
-                icon: 'mdi:download-outline',
-                color: '#3b82f6', // blue-500
+                icon: 'mdi:desktop-classic',
+                color: '#FFD700',
               };
             case 'REBUILDING':
               return {
                 t: '重建中',
-                icon: 'mdi:database-cog-outline',
-                color: '#3b82f6', // blue-500
+                icon: 'tabler-refresh-dot',
+                color: '#007bff',
               };
             case 'DELETING':
               return {
                 t: '删除中',
-                icon: 'mdi:trash-can-outline',
-                color: '#ef4444', // red-500
+                icon: 'mdi-delete',
+                color: '#dc3545',
               };
             case 'UPGRADE':
               return {
                 t: '升级中',
-                icon: 'mdi:arrow-up-bold',
-                color: '#6366f1', // indigo-500
+                icon: 'mdi:progress-wrench',
+                color: '#ffc107',
+              };
+            case 'REBOOTING':
+              return {
+                t: '重启中',
+                icon: 'mdi:restart',
+                color: '#6f42c1',
+              };
+            case 'POWERING':
+              return {
+                t: '断电中',
+                icon: 'mdi:flash-alert',
+                color: '#fd7e14',
+              };
+            case 'POWER':
+              return {
+                t: '已断电',
+                icon: 'mdi:flash-off',
+                color: '#343a40',
+              };
+            case 'DISCONNECTING':
+              return {
+                t: '断网中',
+                icon: 'mdi:lan-disconnect',
+                color: '#ff4757',
+              };
+            case 'DISCONNECT':
+              return {
+                t: '已断网',
+                icon: 'mdi:lan-disconnect',
+                color: '#e74c3c',
+              };
+            case 'CONNECTING':
+              return {
+                t: '断网恢复中',
+                icon: 'mdi:lan-connect',
+                color: '#00b894',
+              };
+            case 'CONNECT':
+              return {
+                t: '断网恢复',
+                icon: 'mdi:lan-check',
+                color: '#1e90ff',
+              };
+            case 'UNKNOWN':
+              return {
+                t: '未知状态',
+                icon: 'mdi:help-circle-outline',
+                color: '#adb5bd',
               };
             default:
               return {
                 t: '异常',
-                icon: 'mdi:alert-circle-outline',
-                color: '#dc2626', // red-600
+                icon: 'mdi:alert-circle',
+                color: '#FF0000',
               };
           }
         },
@@ -342,14 +421,10 @@ const handleCurrentChange = (val: number) => {
 const dropdownData = ref([
   { label: '开机', value: '开机', icon: 'mdi:power' },
   { label: '关机', value: '关机', icon: 'mdi:power-off' },
-  // { label: '重设密码', value: '重设密码', icon: 'mdi:lock-reset' },
   { label: '重启', value: '重启', icon: 'mdi:restart' },
-  // { label: 'VNC连接', value: 'VNC连接', icon: 'mdi:monitor-eye' },
-  // { label: '重装系统', value: '重装系统', icon: 'mdi:desktop-classic' },
   { label: '断开电源', value: '断开电源', icon: 'mdi:power-plug-off' },
   { label: '同步', value: '同步', icon: 'mdi:sync' },
   { label: '续费', value: '续费', icon: 'mdi:wallet-plus-outline' },
-  // { label: '升级', value: '升级', icon: 'mdi:arrow-up-bold-circle-outline' },
   { label: 'Plus过户', value: 'Plus过户', icon: 'mdi-transfer' },
 ]);
 
@@ -370,17 +445,30 @@ const inputH = () => {
 // 状态规则映射表
 const stateRules: any = {
   正常: {
+    // 所有 “xxx中” 统一只有【同步】
+    创建中: ['同步'],
+    启动中: ['同步'],
+    关机中: ['同步'],
     系统重装中: ['同步'],
     重建中: ['同步'],
-    创建中: ['同步'],
+    升级中: ['同步'],
+    锁定中: ['同步'],
+    解锁中: ['同步'],
+    删除中: ['同步'],
+    重启中: ['同步'],
+    断电中: ['同步'],
+    断网中: ['同步'],
+    断网恢复中: ['同步'],
+
+    // 非 “中” 状态，保留原来逻辑
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     锁定: ['同步'],
-    升级中: ['同步'],
     运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
   },
 
   过期: {
     已关机: ['续费', '同步'],
+    // 如果以后有 “xxx中” 的过期状态，同样只给 ['同步'] 就行
   },
 };
 function computeButtonStatus(businessStatus: string, runStatus: string) {

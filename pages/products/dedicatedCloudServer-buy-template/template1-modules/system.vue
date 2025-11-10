@@ -44,34 +44,13 @@
     </div>
   </section>
 
-  <section class="login-select p-6 bg-white rounded-xl shadow-sm">
-    <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">登录方式</h2>
-    <div class="login-container mt-6">
-      <div class="login-row flex flex-col md:flex-row gap-10">
-        <div class="row-label min-w-[80px] text-sm text-[#475569] font-medium pt-6">密码设置</div>
-        <div class="login-content flex-1">
-          <div
-            class="password-card p-6 bg-gradient-to-br from-[#f8fafc] to-white border border-[#e2e8f0]/80 rounded-xl shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-[#0066ff]/10"
-          >
-            <div class="password-header flex items-center gap-3 mb-3">
-              <div class="status-dot w-2 h-2 rounded-full bg-[#0066ff] shadow-[0_0_0_4px_rgba(0,102,255,0.1)]"></div>
-              <span class="status-text text-sm font-medium text-[#1e293b]">已启用自动生成密码</span>
-            </div>
-            <div
-              class="password-desc relative pl-5 text-sm text-[#64748b] before:content-[''] before:absolute before:left-0.5 before:top-2 before:w-0.5 before:h-[calc(100%-1rem)] before:bg-gradient-to-b before:from-[#0066ff] before:to-[rgba(0,102,255,0.1)] before:rounded"
-            >
-              系统将生成符合安全标准的强密码，并通过站内信发送
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <GenaratePwd />
 </template>
 
 <script lang="ts" setup>
 import { ref, computed, watchEffect, watch } from 'vue';
 import { independentStore } from '@/store/modules/independent/index';
+import GenaratePwd from '@/pages/products/cloud-server-buy-template/template1-modules/genarate-pwd.vue';
 
 const independent = independentStore();
 // 图标映射
@@ -98,12 +77,6 @@ const iconMap: any = {
   freebsd: 'logos:freebsd', // FreeBSD
 };
 
-// 操作系统版本数据
-const osVersions: any = ref([]);
-
-// independent.osTypes = osTypes.value;
-// independent.osVersions = osVersions.value;
-
 const setActive = async (selectedIndex: number, arr: any, type: string) => {
   if (type === 'os') {
     console.log('根据操作系统类型获取操作系统版本数据');
@@ -111,8 +84,12 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
     console.log(firstActiveId, 'activeIds666666');
     getOsVersion(arr[selectedIndex].id, firstActiveId);
   } else {
+    // const firstActiveId = independent.selectGroups[1].options.find((item) => item.active === true)?.id;
+
     console.log('选择操作系统版本');
-    // getOsVersion(arr[selectedIndex].id, arr[selectedIndex].lineId);
+    console.log(independent.osVersions, 'CCCCCCCCCCCCCCCCCCCCCCCC');
+
+    // getOsVersion(arr[selectedIndex].id, firstActiveId);
   }
   // 选中当前项目
   arr.forEach((item: any, index: any) => {
@@ -137,11 +114,8 @@ const init = async () => {
     } else {
       independent.osTypes = res.data.map((item: any, index: number) => {
         if (index === 0) {
-          console.log(22222222);
           if (independent.selectGroups[1].options.length > 0) {
-            console.log(8888888);
             const firstActiveId = independent.selectGroups[1].options.find((item) => item.active === true)?.id;
-            console.log(firstActiveId, 'activeIds666666');
 
             getOsVersion(item.id, firstActiveId);
             return { name: item.osClassName, icon: iconMap[item.osClassName], active: true, id: item.id };
@@ -170,7 +144,7 @@ const getOsVersion = async (id: string, lineId: string) => {
 
   const { data: res } = await useApiFetch(`/member/independent/os/version/osList/${id}/${lineId}`);
   if (res.code === 200) {
-    console.log(res, '初始化操作系统版本');
+    console.log(res, '初始化操作系统版本8888888888888888', res.data);
     if (res.data.length === 0) {
       independent.osVersions = [];
     } else {
@@ -181,6 +155,7 @@ const getOsVersion = async (id: string, lineId: string) => {
           return { name: item.osName, active: false, id: item.id };
         }
       });
+      console.log(independent.osVersions, 'CCCCCCCCCCCCCCCCCCCCCCCC');
     }
   }
 };

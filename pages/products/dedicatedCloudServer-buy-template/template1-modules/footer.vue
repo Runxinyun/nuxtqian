@@ -16,7 +16,7 @@
       <div class="purchase-options flex flex-col sm:flex-row gap-6 w-full lg:w-auto">
         <div class="quantity-select flex items-center gap-3">
           <span class="option-label text-sm text-[#64748b] whitespace-nowrap">购买数量</span>
-          <el-input-number v-model="quantity" :min="1" :max="10">
+          <el-input-number v-model="independent.number" :min="1" :max="10">
             <template #suffix>
               <span>台</span>
             </template>
@@ -25,7 +25,7 @@
 
         <div class="duration-select flex items-center gap-3">
           <span class="option-label text-sm text-[#64748b] whitespace-nowrap">购买时长</span>
-          <el-select v-model="duration" class="duration-input min-w-[100px]" placeholder="请选择时长">
+          <el-select v-model="independent.months" class="duration-input min-w-[100px]" placeholder="请选择时长">
             <el-option
               v-for="option in durationOptions"
               :key="option.value"
@@ -158,7 +158,10 @@
 import { ref, computed } from 'vue';
 import { independentStore } from '@/store/modules/independent/index';
 import { useRouter, useRoute } from 'vue-router';
+import { serverBuyStore } from '@/store/modules/server-buy/index';
 
+const serverBuy = serverBuyStore();
+const { myPush } = useLocaleRouter();
 const router = useRouter();
 const route = useRoute();
 const independent = independentStore();
@@ -174,19 +177,22 @@ const serverInfo = ref([
 watch(
   () => independent.userSelectData2,
   () => {
-    console.log(independent.userSelectData2.region, 'independent.userSelectData2.region');
+    console.log(independent.userSelectData2, 'MMMMMM');
     serverInfo.value[0].value = independent.userSelectData2.region as any;
     serverInfo.value[1].value = independent.userSelectData2.line as any;
     serverInfo.value[2].value = independent.userSelectData2.bandwidth as any;
     serverInfo.value[3].value = independent.userSelectData2.defense as any;
     serverInfo.value[4].value = independent.userSelectData2.os() as any;
     serverInfo.value[5].value = independent.userSelectData2.machine as any;
+
+    console.log(independent.userSelectData2.os(), 'MMMMMMM');
+  },
+  {
+    immediate: true,
+    deep: true,
   }
 );
 
-// 数量与时长
-const quantity = ref(1);
-const duration = ref(1);
 const durationOptions = ref([
   { label: '1个月', value: 1 },
   { label: '3个月', value: 3 },
@@ -194,14 +200,32 @@ const durationOptions = ref([
   { label: '12个月', value: 12 },
 ]);
 
-// 总价计算
-const unitPrice = 99;
-const originalUnitPrice = 129;
-const totalPrice = computed(() => (quantity.value * duration.value * unitPrice).toFixed(2));
-
-// 模拟购买行为
+// 购买
 const handlePurchase = () => {
-  alert(`购买 ${quantity.value} 台，${duration.value} 个月，总价 ¥${totalPrice.value}`);
+  // 这里可以添加实际的购买逻辑
+  // router.push({ name: 'orderdetail' })
+  // 先判断是否登录
+  if (useCookie('token').value !== '') {
+    window.$messagebox.confirm('确定创建该订单', '提示', {
+      confirmButtonText: '确认创建',
+      cancelButtonText: '取消',
+      type: 'warning',
+      callback: (action: any) => {
+        if (action === 'confirm') {
+          console.log(serverBuy.collectConfig.loginPassword, serverBuy.collectConfig.loginPassword2, '8888888888888');
+          if (serverBuy.collectConfig.loginPassword !== '' && serverBuy.collectConfig.loginPassword2 !== '') {
+            independent.createOrderD();
+          } else {
+            window.$message.warning('自定义密码格式不正确,请检查');
+          }
+          // this.createOrderH();
+        }
+      },
+    });
+  } else {
+    window.$message.warning('请先登录');
+    myPush('/login');
+  }
 };
 
 // 移动端折叠控制

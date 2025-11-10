@@ -43,7 +43,7 @@
             </el-sub-menu>
 
             <!-- 无三级菜单的二级菜单 -->
-            <el-menu-item v-else :index="subItem.path" @click="navigateTo(subItem.path)">
+            <el-menu-item v-else :index="subItem.path" @click="navigateTo(subItem.path as string)">
               <Icon :name="subItem.icon" class="mr-2 text-lg" />
               <span> {{ $t(`console_index.${subItem.t0}`) }}</span>
             </el-menu-item>

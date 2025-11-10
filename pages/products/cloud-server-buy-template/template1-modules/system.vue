@@ -53,31 +53,6 @@
     </div>
   </section>
 
-  <!-- 登录方式选择 -->
-  <!-- <section class="login-select p-6 bg-white rounded-xl shadow-sm">
-    <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">登录方式</h2>
-    <div class="login-container mt-6">
-      <div class="login-row flex flex-col md:flex-row gap-10">
-        <div class="row-label min-w-[80px] text-sm text-[#475569] font-medium pt-6">密码设置</div>
-        <div class="login-content flex-1">
-          <div
-            class="password-card p-6 bg-gradient-to-br from-[#f8fafc] to-white border border-[#e2e8f0]/80 rounded-xl shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-[#0066ff]/10"
-          >
-            <div class="password-header flex items-center gap-3 mb-3">
-              <div class="status-dot w-2 h-2 rounded-full bg-[#0066ff] shadow-[0_0_0_4px_rgba(0,102,255,0.1)]"></div>
-              <span class="status-text text-sm font-medium text-[#1e293b]">已启用自动生成密码</span>
-            </div>
-            <div
-              class="password-desc relative pl-5 text-sm text-[#64748b] before:content-[''] before:absolute before:left-0.5 before:top-2 before:w-0.5 before:h-[calc(100%-1rem)] before:bg-gradient-to-b before:from-[#0066ff] before:to-[rgba(0,102,255,0.1)] before:rounded"
-            >
-              系统将生成符合安全标准的强密码，并通过站内信发送
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
   <GenaratePwd />
 </template>
 

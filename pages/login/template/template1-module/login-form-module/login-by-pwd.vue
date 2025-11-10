@@ -128,7 +128,7 @@ const handleLogin = () => {
 :deep(.el-checkbox) {
   .el-checkbox__input {
     .el-checkbox__inner {
-      @apply h-4 w-4 rounded;
+      @apply rounded;
     }
   }
 }

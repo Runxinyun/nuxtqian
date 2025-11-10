@@ -114,47 +114,112 @@ const serverStatusData = computed(() => {
   const statusMap: Record<string, { label: string; icon: string; color: string }> = {
     CREATING: {
       label: '创建中',
-      icon: 'mdi:clock-outline',
-      color: 'text-amber-600',
+      icon: 'mdi:progress-wrench',
+      color: 'text-amber-500',
+    },
+    STARTING: {
+      label: '启动中',
+      icon: 'mdi:play-circle-outline',
+      color: 'text-sky-500',
     },
     RUNNING: {
       label: '运行中',
       icon: 'mdi:server',
       color: 'text-green-600',
     },
+    STOPPING: {
+      label: '关机中',
+      icon: 'mdi:progress-close',
+      color: 'text-orange-500',
+    },
     STOP: {
       label: '已关机',
       icon: 'mdi:power',
       color: 'text-gray-500',
     },
+    LOCKING: {
+      label: '锁定中',
+      icon: 'mdi:lock-clock',
+      color: 'text-gray-400',
+    },
     LOCKED: {
       label: '锁定',
-      icon: 'mdi:lock-outline',
+      icon: 'mdi:lock',
       color: 'text-gray-500',
+    },
+    UNLOCKING: {
+      label: '解锁中',
+      icon: 'mdi:lock-open-variant-outline',
+      color: 'text-gray-400',
+    },
+    UNLOCK: {
+      label: '已解锁',
+      icon: 'mdi:lock-open-variant',
+      color: 'text-emerald-500',
     },
     REINSTALLING: {
       label: '系统重装中',
-      icon: 'mdi:download-outline',
-      color: 'text-blue-500',
+      icon: 'mdi:desktop-classic',
+      color: 'text-yellow-400',
     },
     REBUILDING: {
       label: '重建中',
-      icon: 'mdi:database-cog-outline',
+      icon: 'tabler-refresh-dot',
       color: 'text-blue-500',
     },
     DELETING: {
       label: '删除中',
-      icon: 'mdi:trash-can-outline',
+      icon: 'mdi:delete',
       color: 'text-red-500',
     },
     UPGRADE: {
       label: '升级中',
-      icon: 'mdi:arrow-up-bold',
-      color: 'text-indigo-500',
+      icon: 'mdi:progress-wrench',
+      color: 'text-amber-400',
+    },
+    REBOOTING: {
+      label: '重启中',
+      icon: 'mdi:restart',
+      color: 'text-purple-500',
+    },
+    POWERING: {
+      label: '断电中',
+      icon: 'mdi:flash-alert',
+      color: 'text-orange-500',
+    },
+    POWER: {
+      label: '已断电',
+      icon: 'mdi:flash-off',
+      color: 'text-gray-700',
+    },
+    DISCONNECTING: {
+      label: '断网中',
+      icon: 'mdi:lan-disconnect',
+      color: 'text-red-500',
+    },
+    DISCONNECT: {
+      label: '已断网',
+      icon: 'mdi:lan-disconnect',
+      color: 'text-red-600',
+    },
+    CONNECTING: {
+      label: '断网恢复中',
+      icon: 'mdi:lan-connect',
+      color: 'text-emerald-500',
+    },
+    CONNECT: {
+      label: '断网恢复',
+      icon: 'mdi:lan-check',
+      color: 'text-sky-500',
+    },
+    UNKNOWN: {
+      label: '未知状态',
+      icon: 'mdi:help-circle-outline',
+      color: 'text-gray-400',
     },
     DEFAULT: {
       label: '异常',
-      icon: 'mdi:alert-circle-outline',
+      icon: 'mdi:alert-circle',
       color: 'text-red-600',
     },
   };
@@ -185,17 +250,30 @@ const actions: any = ref([
 // 状态规则映射表
 const stateRules: any = {
   正常: {
+    // 所有 “xxx中” 统一只有【同步】
+    创建中: ['同步'],
+    启动中: ['同步'],
+    关机中: ['同步'],
     系统重装中: ['同步'],
     重建中: ['同步'],
-    创建中: ['同步'],
-    已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     升级中: ['同步'],
+    锁定中: ['同步'],
+    解锁中: ['同步'],
+    删除中: ['同步'],
+    重启中: ['同步'],
+    断电中: ['同步'],
+    断网中: ['同步'],
+    断网恢复中: ['同步'],
+
+    // 非 “中” 状态，保留原来逻辑
+    已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     锁定: ['同步'],
     运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
   },
 
   过期: {
     已关机: ['续费', '同步'],
+    // 如果以后有 “xxx中” 的过期状态，同样只给 ['同步'] 就行
   },
 };
 function computeButtonStatus(businessStatus: string, runStatus: string) {
@@ -244,16 +322,28 @@ const basicInfo = computed(() => {
       {
         label: t('server_main.host_status'),
         value: (() => {
-          if (!server.serverDetail?.serverStatus) return '暂无数据';
-          switch (server.serverDetail?.serverStatus) {
+          const s = server.serverDetail?.serverStatus;
+          if (!s) return '暂无数据';
+
+          switch (s) {
             case 'CREATING':
               return t('server_main.creating');
+            case 'STARTING':
+              return t('server_main.starting');
             case 'RUNNING':
               return t('server_main.running');
+            case 'STOPPING':
+              return t('server_main.stopping');
             case 'STOP':
               return t('server_main.stopped');
+            case 'LOCKING':
+              return t('server_main.locking');
             case 'LOCKED':
               return t('server_main.locked');
+            case 'UNLOCKING':
+              return t('server_main.unlocking');
+            case 'UNLOCK':
+              return t('server_main.unlocked');
             case 'REINSTALLING':
               return t('server_main.reinstalling');
             case 'REBUILDING':
@@ -262,29 +352,73 @@ const basicInfo = computed(() => {
               return t('server_main.deleting');
             case 'UPGRADE':
               return t('server_main.upgrading');
+            case 'REBOOTING':
+              return t('server_main.rebooting');
+            case 'POWERING':
+              return t('server_main.powering');
+            case 'POWER':
+              return t('server_main.power');
+            case 'DISCONNECTING':
+              return t('server_main.disconnecting');
+            case 'DISCONNECT':
+              return t('server_main.disconnected');
+            case 'CONNECTING':
+              return t('server_main.connecting');
+            case 'CONNECT':
+              return t('server_main.connected');
+            case 'UNKNOWN':
+              return t('server_main.unknown');
             default:
               return t('server_main.abnormal');
           }
         })(),
         icon: (() => {
-          if (!server.serverDetail?.serverStatus) return 'mdi:shield-check';
-          switch (server.serverDetail?.serverStatus) {
+          const s = server.serverDetail?.serverStatus;
+          if (!s) return 'mdi:shield-check';
+
+          switch (s) {
             case 'CREATING':
               return 'mdi:progress-wrench';
+            case 'STARTING':
+              return 'mdi:play-circle-outline';
             case 'RUNNING':
               return 'mdi:server';
-            case 'STOP':
+            case 'STOPPING':
               return 'mdi:progress-close';
+            case 'STOP':
+              return 'mdi:power';
+            case 'LOCKING':
+              return 'mdi:lock-clock';
             case 'LOCKED':
               return 'mdi:lock';
+            case 'UNLOCKING':
+              return 'mdi:lock-open-variant-outline';
+            case 'UNLOCK':
+              return 'mdi:lock-open-variant';
             case 'REINSTALLING':
               return 'mdi:desktop-classic';
             case 'REBUILDING':
               return 'tabler-refresh-dot';
             case 'DELETING':
-              return 'tabler-refresh-dot';
+              return 'mdi:delete';
             case 'UPGRADE':
               return 'mdi:progress-wrench';
+            case 'REBOOTING':
+              return 'mdi:restart';
+            case 'POWERING':
+              return 'mdi:flash-alert';
+            case 'POWER':
+              return 'mdi:flash-off';
+            case 'DISCONNECTING':
+              return 'mdi:lan-disconnect';
+            case 'DISCONNECT':
+              return 'mdi:lan-disconnect';
+            case 'CONNECTING':
+              return 'mdi:lan-connect';
+            case 'CONNECT':
+              return 'mdi:lan-check';
+            case 'UNKNOWN':
+              return 'mdi:help-circle-outline';
             default:
               return 'mdi:alert-circle';
           }

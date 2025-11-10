@@ -31,7 +31,6 @@
 
 <script lang="ts" setup>
 import { ref, defineAsyncComponent } from 'vue';
-import { serverStore } from '@/store/modules/server/index';
 const m1 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m1.vue'));
 const m2 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m2.vue'));
 const m3 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m3.vue'));
@@ -43,7 +42,6 @@ const m8 = defineAsyncComponent(() => import('./template1-modules/server-admin-i
 const m9 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m9.vue'));
 const { t } = useI18n();
 const activeName = ref(t('server_main.server_overview'));
-const server = serverStore();
 
 const route = useRoute();
 const handleClick = (tab: any, event: Event) => {

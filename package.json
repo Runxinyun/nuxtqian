@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
+    "build": "increase-memory-limit && nuxt build",
     "dev": "nuxt dev --open",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -29,6 +29,7 @@
     "fs-extra": "^11.3.0",
     "nuxt": "^3.13.2",
     "pinia": "^2.2.4",
+    "pinia-plugin-persistedstate": "^4.5.0",
     "sm-crypto": "^0.3.13",
     "swiper": "^11.2.6",
     "ua-parser-js": "^2.0.3",

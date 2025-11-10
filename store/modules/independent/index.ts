@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import { serverBuyStore } from '@/store/modules/server-buy/index';
 
 interface SelectItem {
   name: string;
@@ -6,6 +7,7 @@ interface SelectItem {
   specs?: any;
   id?: any;
   v?: any;
+  lineId?: any;
 }
 
 interface SelectGroup {
@@ -17,9 +19,13 @@ interface SelectGroup {
   bandwidthMaxSize?: number;
   defense?: any;
   ipQuantity?: any;
+  flag?: boolean;
 }
 
 export const independentStore = defineStore('independent', () => {
+  const serverBuy = serverBuyStore();
+  const { myPush } = useLocaleRouter();
+
   // 使用统一结构管理所有选项组
   const selectGroups = ref<SelectGroup[]>([
     {
@@ -41,10 +47,7 @@ export const independentStore = defineStore('independent', () => {
     {
       label: '自动化',
       key: 'auto',
-      options: [
-        { name: '支持', active: true },
-        { name: '不支持', active: false },
-      ],
+      options: [],
     },
     {
       label: '机型规格',
@@ -80,6 +83,7 @@ export const independentStore = defineStore('independent', () => {
       key: 'ip',
       options: [],
       bandwidth: 0,
+      flag: false,
       bandwidthMinSize: 1,
       bandwidthMaxSize: 100,
     },
@@ -87,15 +91,13 @@ export const independentStore = defineStore('independent', () => {
       label: '防御峰值',
       key: 'defen',
       defense: 0,
-      options: [
-        { name: `${88}G`, active: true },
-        { name: `${88}G`, active: false },
-      ],
+      options: [],
     },
     {
       label: '带宽',
       key: 'bandwidth',
       options: [],
+      flag: false,
       bandwidth: 0,
       bandwidthMinSize: 1,
       bandwidthMaxSize: 100,
@@ -105,6 +107,7 @@ export const independentStore = defineStore('independent', () => {
   let number = ref(1);
   let osTypes: any = ref([]);
   let osVersions: any = ref([]);
+  const requiredFields = ['regionId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
 
   // 设置激活项
   const setActive = (selectedIndex: number, groupIndex: number, key: string, item: any) => {
@@ -188,7 +191,9 @@ export const independentStore = defineStore('independent', () => {
               specs: {
                 core: item.cpuInfo,
                 memory: item.ramInfo + 'G',
-                disk: item.disksInfo || '---',
+                disk: item.disksInfo
+                  ? `${item.disksInfo.split(':')[1]}G ${item.disksInfo.split(':')[2]}*${item.disksInfo.split(':')[0]}`
+                  : '---',
                 cpu: item.ipFreeSize + '个',
                 monthlyPrice: item.machineMonthPrice,
               },
@@ -201,7 +206,9 @@ export const independentStore = defineStore('independent', () => {
               specs: {
                 core: item.cpuInfo,
                 memory: item.ramInfo + 'G',
-                disk: item.disksInfo || '---',
+                disk: item.disksInfo
+                  ? `${item.disksInfo.split(':')[1]}G ${item.disksInfo.split(':')[2]}*${item.disksInfo.split(':')[0]}`
+                  : '---',
                 cpu: item.ipFreeSize + '个',
                 monthlyPrice: item.machineMonthPrice,
               },
@@ -218,12 +225,27 @@ export const independentStore = defineStore('independent', () => {
   const getMachineDetail = async (id: string) => {
     const { data: res } = await useApiFetch(`/member/independent/machine/detail?id=${id}`);
     if (res.code === 200) {
-      console.log(res, '根据机型规格查询机型详情');
+      console.log(res, '根据机型规格查询机型详情WWWWWWWWWWWWWWWWWWWWWWWWWWWw');
+      // 设置自动化
+      if (res.data.automation === 0) {
+        selectGroups.value[2].options = [
+          { name: '库存自动化', active: true },
+          { name: '无库存人工服务机型', active: false },
+        ];
+      } else {
+        selectGroups.value[2].options = [
+          { name: '库存自动化', active: false },
+          { name: '无库存人工服务机型', active: true },
+        ];
+      }
       // 设置带宽
+      selectGroups.value[6].flag = true;
       selectGroups.value[6].bandwidth = res.data.bandwidthFreeSize;
       selectGroups.value[6].bandwidthMinSize = res.data.bandwidthMinSize;
       selectGroups.value[6].bandwidthMaxSize = res.data.bandwidthMaxSize;
       // 设置IP
+      selectGroups.value[4].flag = true;
+
       selectGroups.value[4].bandwidth = res.data.ipFreeSize;
       selectGroups.value[4].bandwidthMinSize = res.data.ipMinSize;
       selectGroups.value[4].bandwidthMaxSize = res.data.ipMaxSize;
@@ -274,6 +296,8 @@ export const independentStore = defineStore('independent', () => {
     };
   });
   const userSelectData2 = computed(() => {
+    console.log(osVersions.value, '8888888888888888888888888WWWWWWWWWWWWWWWWWWWWWWW');
+
     return {
       // 地域id
       region: selectGroups.value[0].options.find((item) => item.active === true)?.name || '暂无数据',
@@ -336,7 +360,6 @@ export const independentStore = defineStore('independent', () => {
     () => userSelectData.value,
     async () => {
       isLoading.value = true;
-      const requiredFields = ['regionId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
       const isValid = isFieldsTruthy(userSelectData.value, requiredFields);
       console.log(selectGroups.value, 'isValid', userSelectData.value);
       if (isValid) {
@@ -346,6 +369,40 @@ export const independentStore = defineStore('independent', () => {
     },
     { deep: true, immediate: true }
   );
+
+  // 创建订单-独立云服务器
+  const createOrderD = async () => {
+    const isValid = isFieldsTruthy(userSelectData.value, requiredFields);
+    console.log(selectGroups.value[1].options.find((item: any) => item.active === true)?.id);
+
+    const obj = {
+      billingMode: 1,
+      lineId: selectGroups.value[1].options.find((item: any) => item.active === true)?.id,
+      machineId: userSelectData.value.machineId,
+      bandwidth: userSelectData.value.bandwidth,
+      defense: userSelectData.value.defense,
+      ipSize: userSelectData.value.ipQuantity,
+      unit: 'm',
+      duration: userSelectData.value.months,
+      number: userSelectData.value.number,
+      loginPassword: serverBuy.collectConfig.loginPassword,
+      loginPassword2: serverBuy.collectConfig.loginPassword2,
+      systemClassId: osTypes.value.find((item: any) => item.active === true)?.id,
+      systemId: osVersions.value.find((item: any) => item.active === true)?.id,
+      regionId: selectGroups.value[0].options.find((item: any) => item.active === true)?.id,
+    };
+    console.log(obj, '88888888');
+    if (isValid) {
+      // 创建订单
+      const { data: res } = await useApiFetch('/member/independent/order/create', { method: 'post', body: obj });
+      if (res.code === 200) {
+        window.$message.success('创建订单成功');
+
+        console.log(res, '创建订单成功');
+        myPush(`/console/orderDetail?id=${res.data.orderNo}`);
+      }
+    }
+  };
 
   return {
     selectGroups,
@@ -360,5 +417,6 @@ export const independentStore = defineStore('independent', () => {
     osVersions,
     isLoading,
     priceDada,
+    createOrderD,
   };
 });

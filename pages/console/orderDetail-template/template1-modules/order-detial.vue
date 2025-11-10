@@ -4,7 +4,7 @@
     <OrderTop :detail="detail" :orderTypeMap="orderTypeMap" :payStatusValue="payStatusValue" />
     <h2 class="text-gray-800 flex items-center my-4">
       <Icon name="mdi:server-network" class="w-6 h-6 mr-3 text-blue-500" />
-      {{ $t('order_detail.cloud_server_config') }}
+      {{ detail?.productType === 2 ? '裸金属服务器' : $t('order_detail.cloud_server_config') }}
     </h2>
     <!-- 云服务器配置 -->
     <el-card shadow="never">
@@ -64,9 +64,7 @@
         <el-divider v-if="index !== orderArr.length - 1" />
       </div>
       <!-- 总支付 -->
-      <div class="text-green-600 font-bold text-[17px] text-right mt-4">
-        订单实付： {{ detail?.memberServerConfig.payPrice }}元
-      </div>
+      <div class="text-green-600 font-bold text-[17px] text-right mt-4">订单实付： {{ payPrice }}元</div>
     </el-card>
 
     <OrderBottom :isShowOrder="isShowOrder" :detail="detail" />
@@ -169,42 +167,88 @@ const upgradeItemMap = {
   4: '升级磁盘',
 };
 
+// 计算当前的表格数据
+const tableData = computed(() => {
+  if (detail.value) {
+    if (detail.value?.productType === 2) {
+      return detail.value?.memberIndependentOrderServerConfig;
+    } else {
+      return detail.value?.memberServerConfig;
+    }
+  }
+});
+
+// 计算当前价格
+const payPrice = computed(() => {
+  if (detail.value) {
+    if (detail.value?.productType === 2) {
+      return detail.value?.memberIndependentOrderServerConfig?.payPrice;
+    } else {
+      return detail.value?.memberServerConfig?.payPrice;
+    }
+  }
+});
+
 // 渲染几个表格
 watchEffect(async () => {
   if (detail.value) {
-    console.log(Object.keys(detail.value?.memberServerConfig?.serverMap), 'HHHHHHHHHHH');
-    orderArr.value = [
-      {
-        productName: t('cloud_server'),
-        type: orderTypeMap[detail.value?.orderType],
-        spec: `${t('order_detail.network_line')} : ${detail.value?.memberServerConfig.lineName} <br />
-CPU : ${detail.value?.memberServerConfig.cpu}核 <br />
-${t('order_detail.memory')} : ${detail.value?.memberServerConfig.ram}G<br />
-${t('order_detail.bandwidth')} : ${detail.value?.memberServerConfig.bandwidth}M<br />
-${t('order_detail.defense')} : ${detail.value?.memberServerConfig.defense}G<br />
-${t('order_detail.system_disk')} : ${detail.value?.memberServerConfig.systemDisk}G<br />
-${t('order_detail.data_disk')} : ${
-          Array.isArray(detail.value?.memberServerConfig.dataDisks)
-            ? detail.value?.memberServerConfig.dataDisks[0]
-            : '0'
-        }G<br />
+    if (detail.value?.productType === 2) {
+      console.log('渲染几个表格');
+      orderArr.value = [
+        {
+          productName: '裸金属服务器',
+          type: orderTypeMap[detail.value?.orderType],
+          spec: `
+线路: ${tableData.value.lineName} <br />
+机型名称: ${tableData.value.lineName} <br />
+CPU: ${tableData.value.cpuInfo} <br />
+内存: ${tableData.value.ramInfo}<br />
+带宽: ${tableData.value.bandwidth}M<br />
+防御: ${tableData.value.defense}G<br />
+ip数量: ${tableData.value.ipSize}个<br />
+硬盘规格:${tableData.value.disksInfo.split(':')[1]}G ${tableData.value.disksInfo.split(':')[2]}*${
+            tableData.value.disksInfo.split(':')[0]
+          }
 `,
-        duration: (detail.value?.memberServerConfig.duration || 0) + unitMap[detail.value?.memberServerConfig.unit],
-        quantity: detail.value?.memberServerConfig.number || 0,
-        price: detail.value?.memberServerConfig.payPrice,
-        renewPrice: detail.value?.memberServerConfig.renewPrice || '暂无数据',
-        hostName: Object.values(detail.value?.memberServerConfig?.serverMap) || [],
-        serverIds: Object.keys(detail.value?.memberServerConfig?.serverMap) || [],
-        upgradeItem: upgradeItemMap[detail.value?.memberServerConfig.upgradeItem] || null,
-      },
-    ];
+          duration: (tableData.value.duration || 0) + unitMap[tableData.value.unit],
+          quantity: tableData.value.number || 0,
+          price: tableData.value.payPrice,
+          renewPrice: tableData.value.renewPrice || '暂无数据',
+          hostName: Object.values(tableData.value?.serverMap) || [],
+          serverIds: Object.keys(tableData.value?.serverMap) || [],
+          upgradeItem: upgradeItemMap[tableData.value.upgradeItem] || null,
+        },
+      ];
+    } else {
+      orderArr.value = [
+        {
+          productName: t('cloud_server'),
+          type: orderTypeMap[detail.value?.orderType],
+          spec: `${t('order_detail.network_line')} : ${tableData.value.lineName} <br />
+CPU : ${tableData.value.cpu}核 <br />
+${t('order_detail.memory')} : ${tableData.value.ram}G<br />
+${t('order_detail.bandwidth')} : ${tableData.value.bandwidth}M<br />
+${t('order_detail.defense')} : ${tableData.value.defense}G<br />
+${t('order_detail.system_disk')} : ${tableData.value.systemDisk}G<br />
+${t('order_detail.data_disk')} : ${Array.isArray(tableData.value.dataDisks) ? tableData.value.dataDisks[0] : '0'}G<br />
+`,
+          duration: (tableData.value.duration || 0) + unitMap[tableData.value.unit],
+          quantity: tableData.value.number || 0,
+          price: tableData.value.payPrice,
+          renewPrice: tableData.value.renewPrice || '暂无数据',
+          hostName: Object.values(tableData.value?.serverMap) || [],
+          serverIds: Object.keys(tableData.value?.serverMap) || [],
+          upgradeItem: upgradeItemMap[tableData.value.upgradeItem] || null,
+        },
+      ];
+    }
   }
 });
 
 // 跳转到云服务器详情
 const goServerDetail = async (id) => {
   // myPush(`/console/server-admin?id=${id}`);
-  const serverIds = Object.keys(detail.value?.memberServerConfig?.serverMap);
+  const serverIds = Object.keys(tableData.value?.serverMap);
   const { data: res } = await useApiFetch('/member/cloud/server/list', {
     method: 'post',
     body: { serverIds },

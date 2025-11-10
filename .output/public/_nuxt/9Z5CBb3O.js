@@ -1,0 +1,1 @@
+import{u as t}from"./NjwXsgST.js";import{d as o,a as s,u as e,o as a,c,r,b as m}from"./s4BXX_zz.js";const S=o({__name:"safesetting",setup(_){const{component:n}=t("safesetting");return s({title:"控制台-安全设置",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(i,p)=>(a(),c(r(m(n))))}});export{S as default};

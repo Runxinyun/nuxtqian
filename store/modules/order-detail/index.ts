@@ -5,7 +5,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
   // 点击支付函数
   const clickPay = async (data: any, t?: any) => {
     console.log(data, '点击支付函数点击支付函数');
-
+    const productType = data.productType === 2;
     // 允许支付
     // 第一个data是创建订单时候的传参。
     // 第二个orderObj是订单详情响应结果
@@ -58,7 +58,9 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 body: {
                   orderNo: data.orderNo,
                   actionType: '1',
-                  renewAuto: data.memberServerConfig.renewAuto || 1,
+                  renewAuto: productType
+                    ? data.memberIndependentOrderServerConfig.renewAuto
+                    : data.memberServerConfig.renewAuto,
                   payType: data.type,
                   platform,
                 },
@@ -76,7 +78,9 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 body: {
                   orderNo: data.orderNo,
                   actionType: '1',
-                  renewAuto: data.memberServerConfig.renewAuto || 1,
+                  renewAuto: productType
+                    ? data.memberIndependentOrderServerConfig.renewAuto
+                    : data.memberServerConfig.renewAuto,
                   payType: data.type,
                   platform,
                 },
@@ -113,7 +117,9 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 body: {
                   orderNo: data.orderNo,
                   actionType: '1',
-                  renewAuto: data.memberServerConfig.renewAuto || 1,
+                  renewAuto: productType
+                    ? data.memberIndependentOrderServerConfig.renewAuto
+                    : data.memberServerConfig.renewAuto,
                   payType: data.type,
                   platform,
                 },
@@ -133,7 +139,9 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 body: {
                   orderNo: data.orderNo,
                   actionType: '1',
-                  renewAuto: data.memberServerConfig.renewAuto || 1,
+                  renewAuto: productType
+                    ? data.memberIndependentOrderServerConfig.renewAuto
+                    : data.memberServerConfig.renewAuto,
                   payType: data.type,
                   platform,
                 },
@@ -156,7 +164,9 @@ export const orderDetailStore = defineStore('orderDetail', () => {
               body: {
                 orderNo: data.orderNo,
                 actionType: '4',
-                renewAuto: data.memberServerConfig.renewAuto || 1,
+                renewAuto: productType
+                  ? data.memberIndependentOrderServerConfig.renewAuto
+                  : data.memberServerConfig.renewAuto,
                 payType: data.type,
                 platform,
               },

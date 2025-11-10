@@ -173,6 +173,14 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
     template1: defineAsyncComponent(() => import('@/pages/services/support-template/template1.vue')),
     template2: defineAsyncComponent(() => import('@/pages/services/support-template/template2.vue')),
   },
+  dedcloudServer: {
+    template1: defineAsyncComponent(() => import('@/pages/console/dedcloudServer-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/dedcloudServer-template/template2.vue')),
+  },
+  'dedserver-admin': {
+    template1: defineAsyncComponent(() => import('@/pages/console/dedserver-admin-template/template1.vue')),
+    template2: defineAsyncComponent(() => import('@/pages/console/dedserver-admin-template/template2.vue')),
+  },
 };
 
 export function useDynamicPageComponent(pageType: Pages) {

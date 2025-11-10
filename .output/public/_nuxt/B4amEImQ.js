@@ -1,0 +1,1 @@
+import{u as o}from"./NjwXsgST.js";import{d as s,a,u as e,o as t,c,r,b as m}from"./s4BXX_zz.js";const S=s({__name:"service",setup(_){const{component:n}=o("service");return a({title:"控制台-工单列表",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(i,p)=>(t(),c(r(m(n))))}});export{S as default};

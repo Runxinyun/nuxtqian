@@ -1,0 +1,125 @@
+<template>
+  <div class="c">
+    <el-form
+      ref="ruleFormRef"
+      :model="ruleForm"
+      :rules="rules"
+      label-width="auto"
+      class="demo-ruleForm"
+      :size="formSize"
+      status-icon
+      label-position="top"
+      style="width: 100%"
+    >
+      <el-form-item label="规则方向" prop="v0">
+        <el-select v-model="ruleForm.v0" placeholder="请选择规则方向">
+          <el-option :label="item.label" :value="item.value" v-for="(item, index) in ruleForm.v1Options" :key="index" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="授权策略" prop="v1">
+        <el-select v-model="ruleForm.v1" placeholder="请选择授权策略">
+          <el-option :label="item.label" :value="item.value" v-for="(item, index) in ruleForm.v2Options" :key="index" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="协议类型" prop="v2">
+        <el-select v-model="ruleForm.v2" placeholder="请选择协议类型">
+          <el-option :label="item.label" :value="item.value" v-for="(item, index) in ruleForm.v3Options" :key="index" />
+        </el-select>
+      </el-form-item>
+
+      <el-form-item label="IP" prop="v3">
+        <el-input v-model="ruleForm.v3" placeholder="请输入IP" />
+      </el-form-item>
+      <el-form-item label="优先级" prop="v4">
+        <el-input-number v-model="ruleForm.v4" :min="1" :max="1000" placeholder="请输入优先级" />
+      </el-form-item>
+      <el-form-item label="端口" prop="v5">
+        <el-input-number v-model="ruleForm.v5" :min="-1" :max="10" placeholder="请输入端口" />
+      </el-form-item>
+    </el-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue';
+import type { ComponentSize, FormInstance, FormRules } from 'element-plus';
+
+const formSize = ref<ComponentSize>('default');
+const ruleFormRef = ref<FormInstance>();
+const ruleForm: any = reactive({
+  v0: null,
+  v1: null,
+  v2: null,
+  v3: '',
+  v4: null,
+  v5: null,
+  v1Options: [
+    {
+      label: '出',
+      value: '出',
+    },
+    {
+      label: '入',
+      value: '入',
+    },
+  ],
+  v2Options: [
+    {
+      label: '允许',
+      value: '允许',
+    },
+    {
+      label: '拒绝',
+      value: '拒绝',
+    },
+  ],
+  v3Options: [
+    {
+      label: '全部协议',
+      value: '全部协议',
+    },
+    {
+      label: 'TCP',
+      value: 'TCP',
+    },
+    {
+      label: 'UDP',
+      value: 'UDP',
+    },
+    {
+      label: 'ICMP',
+      value: 'ICMP',
+    },
+  ],
+});
+
+const rules = reactive({
+  v0: [{ required: true, message: '请选择规则方向', trigger: 'change' }],
+  v1: [{ required: true, message: '请选择授权策略', trigger: 'change' }],
+  v2: [{ required: true, message: '请选择协议类型', trigger: 'change' }],
+  v3: [{ required: true, message: '请输入IP', trigger: 'blur' }],
+  v4: [{ required: true, message: '请输入优先级', trigger: 'blur' }],
+  v5: [{ required: true, message: '请输入端口', trigger: 'blur' }],
+});
+
+defineExpose({
+  ruleFormRef,
+  ruleForm,
+});
+</script>
+
+<style lang="scss" scoped>
+.c {
+  width: 600px;
+  padding: 10px 15px;
+  :deep(.el-input-number) {
+    width: 60%;
+  }
+  :deep(.el-select) {
+    width: 90%;
+  }
+  :deep(.el-input) {
+    width: 90%;
+  }
+}
+</style>

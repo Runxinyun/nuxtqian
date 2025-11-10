@@ -140,7 +140,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     checkCollectConfigAll(collectConfig);
   });
 
-  // 创建订单
+  // 创建订单-云服务器
   const createOrderH = async () => {
     console.log(checkCollectConfigAll(collectConfig), '?????');
     if (checkCollectConfigAll(collectConfig).length === 0) {
