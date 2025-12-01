@@ -6,8 +6,8 @@
       <!-- 服务器信息 -->
       <div class="info-group flex flex-wrap gap-5">
         <div v-for="(item, index) in serverInfo" :key="index" class="info-item flex flex-col gap-1">
-          <span class="info-label text-[13px] text-[#64748b]">{{ item.label }}</span>
-          <span class="info-value text-[13px] text-[#1e293b] font-medium">{{ item.value }}</span>
+          <span class="info-label text-xs text-[#64748b]">{{ item.label }}</span>
+          <span class="info-value text-xs text-[#1e293b] font-medium">{{ item.value }}</span>
         </div>
       </div>
 
@@ -171,12 +171,23 @@ const { myPush } = useLocaleRouter();
 // 购买信息数据
 const serverInfo = computed(() => {
   return [
-    { label: '地域', value: `${serverBuy.userServerConf.region}-${serverBuy.userServerConf.available}` },
+    { label: '地域', value: serverBuy.userServerConf.region || '--' },
+    { label: '可用区', value: serverBuy.userServerConf.available || '--' },
+    { label: '线路', value: serverBuy.collectConfig.lineName || '--' },
+    { label: '系统盘', value: `${serverBuy.collectConfig.systemDiskSize || 0}G` },
+    { label: '数据盘', value: `${serverBuy.collectConfig.dataDiskFreeSize || 0}G` },
+    { label: '防御', value: `${serverBuy.defenses.find((item: any) => item.active === true)?.v || 0}G` },
+
     {
       label: '配置',
-      value: `${serverBuy.userServerConf.cpu}核${serverBuy.userServerConf.ram}GB |  ${serverBuy.userServerConf.bandWidth}Mbps带宽`,
+      value: `${serverBuy.userServerConf.cpu}核${serverBuy.userServerConf.ram}GB |  ${serverBuy.collectConfig.bandwidth}Mbps带宽`,
     },
-    { label: '系统', value: `${serverBuy.userServerConf.os}-${serverBuy.userServerConf.version}` },
+    {
+      label: '系统',
+      value: `${serverBuy.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
+        serverBuy.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
+      }`,
+    },
   ];
 });
 

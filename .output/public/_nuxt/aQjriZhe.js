@@ -1,1 +1,0 @@
-import{u as n}from"./NjwXsgST.js";import{d as a,a as t,u as e,o as s,c as r,r as c,b as m}from"./s4BXX_zz.js";const f=a({__name:"order",setup(_){const{component:o}=n("order");return t({title:"控制台-订单管理",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(p,i)=>(s(),r(c(m(o))))}});export{f as default};

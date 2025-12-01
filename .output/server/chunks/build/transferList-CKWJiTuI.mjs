@@ -5,7 +5,7 @@ import { v as vLoading } from './el-loading-Bp6PaQIz.mjs';
 import { useSSRContext, defineComponent, computed, reactive, mergeProps, withCtx, createVNode, toDisplayString, createTextVNode } from 'vue';
 import { ssrRenderAttrs, ssrRenderComponent, ssrGetDirectiveProps, ssrInterpolate, ssrRenderClass } from 'vue/server-renderer';
 import { u as useSM2Encrypt } from './useSM2Encrypt-Q0Lfle1K.mjs';
-import { a as useDateFormat } from './index-BX8I2q4p.mjs';
+import { f as useDateFormat } from './index-BX8I2q4p.mjs';
 import './index-DkhcRogv.mjs';
 import './_Uint8Array-C7FRi0l3.mjs';
 import './_initCloneObject-VMQKJv05.mjs';

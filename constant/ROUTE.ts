@@ -9,14 +9,14 @@ export const NAV_DATA = [
     t: 'console',
     list: [
       {
-        icon: 'mdi:server-network', // 云服务器 - 服务器与网络组合
+        icon: 'tabler:cloud', // 云服务器
         t0: 'cloudServer',
         path: '/console/cloud-console',
         list1: [],
       },
 
       {
-        icon: 'tabler:cloud', // 云服务器 - 服务器与网络组合
+        icon: 'mdi:server-network', // 独立服务器
         t0: 'dedcloudServer',
         path: '/console/dedcloudServer',
         list1: [],

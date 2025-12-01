@@ -47,7 +47,7 @@
               { 'text-teal-300': index === 2 },
             ]"
           />
-          <h3 class="text-xl font-semibold mb-2 animate-pulse relative z-10">{{ $t(card.title) }}</h3>
+          <h3 class="text-xl font-semibold mb-2 relative z-10">{{ $t(card.title) }}</h3>
           <div class="space-y-2">
             <p
               v-for="(desc, descIndex) in card.descriptions"
@@ -102,7 +102,7 @@
           <!-- 图标 -->
           <icon
             :name="item.icon"
-            class="text-4xl mb-2"
+            class="text-4xl"
             :class="[
               { 'text-blue-500': index % 3 === 0 },
               { 'text-purple-500': index % 3 === 1 },
@@ -110,9 +110,9 @@
             ]"
           />
           <!-- 标题 -->
-          <h3 class="text-lg font-semibold mb-2 animate-pulse">{{ $t(item.title) }}</h3>
+          <h3 class="text-lg text-blue-500 font-semibold mb-2">{{ $t(item.title) }}</h3>
           <!-- 介绍 -->
-          <p class="text-sm mb-4 flex flex-col gap-1">
+          <p class="text-sm mb-4 flex flex-col gap-1 md:min-h-[120px]">
             <span
               v-for="(line, lineIndex) in item.description.split('\n')"
               :key="lineIndex"

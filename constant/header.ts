@@ -64,16 +64,16 @@ export const menuData = [
         path: '/services/support',
         description: 'support_description', // 翻译键
       },
-      {
-        name: 'docs',
-        path: '/services/docs',
-        description: 'docs_description', // 翻译键
-      },
-      {
-        name: 'tickets',
-        path: '/services/tickets',
-        description: 'tickets_description', // 翻译键
-      },
+      // {
+      //   name: 'docs',
+      //   path: '/services/docs',
+      //   description: 'docs_description', // 翻译键
+      // },
+      // {
+      //   name: 'tickets',
+      //   path: '/services/tickets',
+      //   description: 'tickets_description', // 翻译键
+      // },
       {
         name: 'announcements',
         path: '/services/announcements',

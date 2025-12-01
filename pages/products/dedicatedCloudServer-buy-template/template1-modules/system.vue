@@ -1,5 +1,5 @@
 <template>
-  <section class="os-select p-6 bg-white rounded-xl shadow-sm">
+  <section class="os-select p-6 bg-white rounded-xl shadow-sm" id="os-selectx">
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择操作系统</h2>
     <div class="os-container mt-5">
       <el-divider content-position="left">操作系统</el-divider>
@@ -7,7 +7,7 @@
         <el-button
           v-for="(osType, index) in independent.osTypes"
           :key="index"
-          @click="setActive(index, independent.osTypes, 'os')"
+          @click="setActive(index, independent.osTypes, 'os', osType)"
           :class="[
             osType.active ? 'isactive' : '',
             'min-h-[39px]',
@@ -27,7 +27,7 @@
         <div
           v-for="(version, index) in independent.osVersions"
           :key="index"
-          @click="setActive(index, independent.osVersions, 'version')"
+          @click="setActive(index, independent.osVersions, 'version', version)"
           :class="[
             version.active ? 'isactive' : '',
             'version-card flex items-center gap-4 p-4 border border-[#e2e8f0] bg-white rounded-lg cursor-pointer transition-all',
@@ -77,24 +77,16 @@ const iconMap: any = {
   freebsd: 'logos:freebsd', // FreeBSD
 };
 
-const setActive = async (selectedIndex: number, arr: any, type: string) => {
-  if (type === 'os') {
-    console.log('根据操作系统类型获取操作系统版本数据');
-    const firstActiveId = independent.selectGroups[1].options.find((item) => item.active === true)?.id;
-    console.log(firstActiveId, 'activeIds666666');
-    getOsVersion(arr[selectedIndex].id, firstActiveId);
-  } else {
-    // const firstActiveId = independent.selectGroups[1].options.find((item) => item.active === true)?.id;
-
-    console.log('选择操作系统版本');
-    console.log(independent.osVersions, 'CCCCCCCCCCCCCCCCCCCCCCCC');
-
-    // getOsVersion(arr[selectedIndex].id, firstActiveId);
-  }
+const setActive = async (selectedIndex: number, arr: any, type: string, itemCurrent: any) => {
   // 选中当前项目
   arr.forEach((item: any, index: any) => {
     item.active = index === selectedIndex;
   });
+  if (type === 'os') {
+    console.log('根据操作系统类型获取操作系统版本数据', itemCurrent.id);
+    const firstActiveId = independent.selectGroups[1].options.find((item) => item.active === true)?.id; //线路id
+    getOsVersion(itemCurrent.id, firstActiveId);
+  }
 };
 
 const getIcon = computed(() => {
@@ -104,6 +96,8 @@ const getIcon = computed(() => {
 
 // 初始化操作系统
 const init = async () => {
+  independent.osVersions = [];
+  independent.osTypes = [];
   const { data: res } = await useApiFetch(`/member/independent/os/class/osTypeList`, {
     params: { current: 1, size: 999 },
   });
@@ -113,40 +107,23 @@ const init = async () => {
       independent.osTypes = [];
     } else {
       independent.osTypes = res.data.map((item: any, index: number) => {
-        if (index === 0) {
-          if (independent.selectGroups[1].options.length > 0) {
-            const firstActiveId = independent.selectGroups[1].options.find((item) => item.active === true)?.id;
-
-            getOsVersion(item.id, firstActiveId);
-            return { name: item.osClassName, icon: iconMap[item.osClassName], active: true, id: item.id };
-          }
-        } else {
-          return { name: item.osClassName, icon: iconMap[item.osClassName], active: false, id: item.id };
-        }
+        console.log(item, '操作系统');
+        return { name: item.osClassName, icon: iconMap[item.osClassName], active: false, id: item.id };
       });
     }
   }
 };
 
-watch(
-  () => independent.selectGroups[1].options,
-  (newValue) => {
-    if (newValue.length > 0) {
-      init();
-    }
-  },
-  { immediate: true }
-);
+init();
 
 // 根据操作系统类型获取操作系统版本
 const getOsVersion = async (id: string, lineId: string) => {
-  // { id: '1-1', name: 'Windows Server 2019', arch: 'x64', active: false },
-
   const { data: res } = await useApiFetch(`/member/independent/os/version/osList/${id}/${lineId}`);
   if (res.code === 200) {
     console.log(res, '初始化操作系统版本8888888888888888', res.data);
     if (res.data.length === 0) {
       independent.osVersions = [];
+      window.$message.warning('当前操作系统没有可用的操作系统版本');
     } else {
       independent.osVersions = res.data.map((item: any, index: number) => {
         if (index === 0) {
@@ -155,7 +132,6 @@ const getOsVersion = async (id: string, lineId: string) => {
           return { name: item.osName, active: false, id: item.id };
         }
       });
-      console.log(independent.osVersions, 'CCCCCCCCCCCCCCCCCCCCCCCC');
     }
   }
 };

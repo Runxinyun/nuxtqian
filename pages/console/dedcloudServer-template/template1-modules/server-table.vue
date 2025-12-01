@@ -429,9 +429,7 @@ const dropdownData = ref([
 ]);
 
 const handleManage = (row: any) => {
-  myPush(
-    `/console/dedserver-admin?id=${row.id}&shareIp=${row.shareIp}&lineId=${row.lineId}&availableId=${row.availableId}`
-  );
+  myPush(`/console/dedserver-admin?id=${row.id}&lineId=${row.lineId}`);
 };
 
 const debouncedFn = useDebounceFn(() => {
@@ -462,6 +460,7 @@ const stateRules: any = {
 
     // 非 “中” 状态，保留原来逻辑
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
+    已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     锁定: ['同步'],
     运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
   },

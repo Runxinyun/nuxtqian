@@ -5,10 +5,18 @@
   >
     <div class="purchase-info max-w-7xl mx-auto px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-6">
       <!-- 服务器信息展示 -->
-      <div class="info-group grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-y-3 gap-x-8 w-full">
+      <div class="info-group grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-y-3 gap-x-8 w-full">
         <div v-for="(item, index) in serverInfo" :key="index" class="info-item flex flex-col">
-          <span class="info-label text-sm text-[#64748b] whitespace-nowrap">{{ item.label }}</span>
-          <span class="info-value text-sm text-[#1e293b] font-medium break-all">{{ item.value }}</span>
+          <span class="info-label text-xs text-[#64748b] whitespace-nowrap">{{ item.label }}</span>
+          <span class="info-value text-xs text-[#1e293b] font-medium break-all">
+            <span v-if="item.label === '操作系统'">{{
+              `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
+                independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
+              }`
+            }}</span>
+
+            <span v-else>{{ item.value }}</span>
+          </span>
         </div>
       </div>
 
@@ -98,7 +106,15 @@
         <div v-if="mobileInfoExpanded" class="grid grid-cols-1 gap-y-2">
           <div v-for="(item, index) in serverInfo" :key="index" class="flex justify-between items-center text-sm">
             <span class="text-[#64748b]">{{ item.label }}</span>
-            <span class="text-[#1e293b] font-medium">{{ item.value }}</span>
+            <span class="text-[#1e293b] font-medium">
+              <span v-if="item.label === '操作系统'">{{
+                `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
+                  independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
+                }`
+              }}</span>
+
+              <span v-else>{{ item.value }}</span>
+            </span>
           </div>
         </div>
       </transition>
@@ -171,21 +187,24 @@ const serverInfo = ref([
   { label: '线路', value: 'BGP' },
   { label: '公网带宽', value: '2个' },
   { label: '防御峰值', value: '2G' },
-  { label: '操作系统', value: 'CentOS 7.9' },
+  { label: '操作系统', value: '--' },
   { label: '规格名称', value: 'BGP' },
+  { label: ' ip 数量', value: '0' },
 ]);
 watch(
   () => independent.userSelectData2,
   () => {
-    console.log(independent.userSelectData2, 'MMMMMM');
     serverInfo.value[0].value = independent.userSelectData2.region as any;
     serverInfo.value[1].value = independent.userSelectData2.line as any;
     serverInfo.value[2].value = independent.userSelectData2.bandwidth as any;
     serverInfo.value[3].value = independent.userSelectData2.defense as any;
-    serverInfo.value[4].value = independent.userSelectData2.os() as any;
+    // serverInfo.value[4].value = `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
+    //   independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
+    // }`;
     serverInfo.value[5].value = independent.userSelectData2.machine as any;
+    serverInfo.value[6].value = independent.userSelectData2.ipQuantity as any;
 
-    console.log(independent.userSelectData2.os(), 'MMMMMMM');
+    // console.log(independent.userSelectData2.os(), 'MMMMMMM');
   },
   {
     immediate: true,

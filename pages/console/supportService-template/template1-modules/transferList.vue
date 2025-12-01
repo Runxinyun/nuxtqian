@@ -84,8 +84,8 @@
     <el-pagination
       v-model:current-page="workorderData.current"
       v-model:page-size="workorderData.size"
-      :page-sizes="[100, 200, 300, 400]"
-      layout="total, sizes, prev, pager, next, jumper"
+      :page-sizes="[12, 24, 36, 48]"
+      layout="total, sizes, prev, pager, next"
       :total="workorderData.total"
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
@@ -115,6 +115,8 @@ const initPageData = async () => {
   });
   if (res.code === 200) {
     console.log(res, 'res');
+    workorderData.total = res.data.total;
+
     workorderData.tableData = res.data.records.map((item: any) => {
       console.log(item.status, 'item.statusitem.statusitem.statusitem.status');
       return {

@@ -1,42 +1,21 @@
 <template>
   <div
-    class="!max-h-fit login-container flex-[1] lg:flex-[0.6] flex items-center justify-center p-4 lg:p-10 animate-slideInRight"
+    class="!max-h-fit login-container flex-[1] lg:flex-[0.6] flex items-center justify-center animate-slideInRight"
     data-aos="slide-right"
     data-aos-duration="1000"
   >
     <div
-      class="login-box w-full max-w-md bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-lg"
+      class="login-box w-full max-w-md bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl p-6 shadow-lg"
     >
       <div class="login-header text-center mb-8">
         <h1
-          class="brand-title text-3xl sm:text-4xl font-bold my-2 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
+          class="brand-title text-3xl font-bold bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
         >
           {{ useSysBaseConfig('RUNXIN_SYS_NAME') }}
         </h1>
-        <p class="subtitle text-base text-gray-500">{{ t('reset_password_by_phone') }}</p>
       </div>
 
-      <div class="login-content">
-        <LoginByPhone />
-
-        <div class="other-login mt-6 text-center">
-          <div class="divider relative my-5">
-            <span class="bg-white px-4 text-sm text-gray-500">{{ $t('other_login') }}</span>
-            <div class="absolute top-1/2 left-0 w-[calc(50%-70px)] h-px bg-gray-200"></div>
-            <div class="absolute top-1/2 right-0 w-[calc(50%-70px)] h-px bg-gray-200"></div>
-          </div>
-          <div class="social-login flex justify-center gap-6 mt-5">
-            <div
-              v-for="(icon, index) in socialIcons"
-              :key="index"
-              @click="changeTab(index)"
-              class="social-icon w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-xl cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:bg-gray-200"
-            >
-              {{ icon }}
-            </div>
-          </div>
-        </div>
-      </div>
+      <LoginByPhone />
 
       <div class="login-footer mt-6 text-center">
         <p class="text-sm text-gray-500">

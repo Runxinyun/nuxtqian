@@ -149,13 +149,17 @@ const formRules = {
 };
 
 const handleSendCode = async () => {
-  const rs = await sendCode(formData.value.phone, async () => {
-    return new Promise((resolve) => {
-      formRef.value?.validateField('phone', (valid: boolean) => {
-        resolve(valid);
+  const rs: any = await sendCode(
+    formData.value.phone,
+    async () => {
+      return new Promise((resolve) => {
+        formRef.value?.validateField('phone', (valid: boolean) => {
+          resolve(valid);
+        });
       });
-    });
-  });
+    },
+    0
+  );
   console.log(rs, 'PPPPPPPP');
   if (rs) {
     formData.value.validCodeReqNo = rs.data;

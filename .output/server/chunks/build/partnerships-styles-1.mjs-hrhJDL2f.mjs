@@ -1,0 +1,4 @@
+const partnerships_vue_vue_type_style_index_0_scoped_256aae31_lang = "@keyframes fade-in-down-256aae31{0%{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}@keyframes fade-in-up-256aae31{0%{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes slide-in-right-256aae31{0%{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}.animate-fade-in-down[data-v-256aae31]{animation:fade-in-down-256aae31 .5s ease-in-out forwards}.animate-fade-in-up[data-v-256aae31]{animation:fade-in-up-256aae31 .5s ease-in-out forwards}.animate-slide-in-right[data-v-256aae31]{animation:slide-in-right-256aae31 .5s ease-in-out forwards}.delay-200[data-v-256aae31]{animation-delay:.2s}.delay-400[data-v-256aae31]{animation-delay:.4s}";
+
+export { partnerships_vue_vue_type_style_index_0_scoped_256aae31_lang as p };
+//# sourceMappingURL=partnerships-styles-1.mjs-hrhJDL2f.mjs.map

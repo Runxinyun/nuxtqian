@@ -43,7 +43,7 @@
               show-input
               :disabled="serverBuy.lineDetail ? false : true"
             />
-            <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
+            <p class="bg-[#f8fafc] text-[#1e293b] text-sm p-1">
               已选择：
               <el-button type="primary" text size="small">{{ serverBuy.collectConfig.systemDiskSize }}G</el-button>
               最大可选择
@@ -70,7 +70,7 @@
               :step="serverBuy.lineDetail?.dataDiskStep"
               :disabled="serverBuy.lineDetail ? false : true"
             />
-            <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
+            <p class="bg-[#f8fafc] text-[#1e293b] text-sm p-1">
               已选择：
               <el-button type="primary" text size="small">{{ serverBuy.collectConfig.dataDiskFreeSize }}G</el-button>
               最大可选择
@@ -91,13 +91,13 @@
     <!-- 防御峰值选择 -->
     <div class="config-row flex mb-6 items-center">
       <div class="row-label w-[80px] md:w-[100px] text-sm text-[#1e293b]">防御峰值：</div>
-      <div class="row-content flex-1">
+      <div class="row-content flex-1 flex flex-col gap-3">
         <div class="grid grid-cols-2 md:grid-cols-10 gap-3 w-full">
           <el-button
             v-if="serverBuy.lineDetail"
-            v-for="(defense, index) in defenses"
+            v-for="(defense, index) in serverBuy.defenses"
             :key="index"
-            @click="setActive(index, defenses, 'defense')"
+            @click="setActive(index)"
             :class="[
               defense.active ? 'isactive' : '',
               'option-btn min-h-[39px] px-5 py-2 text-sm border border-[#e2e8f0]/80 bg-gradient-to-b from-white to-[#f8fafc] text-[#64748b] rounded-lg transition-all',
@@ -118,6 +118,10 @@
             暂无数据
           </el-button>
         </div>
+        <p class="bg-[#f8fafc] text-[#1e293b] text-sm p-1">
+          赠送防御：
+          <el-button type="primary" text size="small">{{ serverBuy.lineDetail?.defenseFreeSize }}G</el-button>
+        </p>
       </div>
     </div>
     <!-- 带宽选择 -->
@@ -133,7 +137,7 @@
               show-input
               :disabled="serverBuy.lineDetail ? false : true"
             />
-            <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
+            <p class="bg-[#f8fafc] text-[#1e293b] text-sm p-1">
               已选择：
               <el-button type="primary" text size="small">{{ serverBuy.collectConfig.bandwidth }}Mbps</el-button>
               最大可选择
@@ -169,40 +173,35 @@ const { isPending, start, stop } = useTimeoutFn(() => {
 }, 1000);
 const serverBuy = serverBuyStore();
 
-const defenses = ref<any[]>([]);
 const defensesInitialized = ref(false);
 
-watch(
-  () => serverBuy.lineDetail?.defenseSize,
-  (val) => {
-    if (val && !defensesInitialized.value) {
-      defenses.value = val.split(',').map((item: any, index: number) => ({
-        name: item + 'G',
-        active: index === 0,
-        v: Number(item),
-      }));
-
-      // 默认选中第一个
-      serverBuy.collectConfig.defense = defenses.value[0].v;
-      defensesInitialized.value = true;
-    }
-    serverBuy.collectConfig.systemDiskSize = serverBuy.lineDetail?.systemDiskMinSize || 0;
-  },
-  { immediate: true }
-);
-
 // 设置选中
-const setActive = async (selectedIndex: number, arr: any, type: string) => {
-  console.log(arr, 'OOOOOOOO');
-
+const setActive = async (selectedIndex: number) => {
   // 选择防御
-  defenses.value.forEach((item: any, index: any) => {
+  serverBuy.defenses.forEach((item: any, index: any) => {
     item.active = index === selectedIndex;
     if (item.active) {
       serverBuy.collectConfig.defense = item.v;
     }
   });
 };
+watch(
+  () => serverBuy.lineDetail?.defenseSize,
+  (val) => {
+    if (val) {
+      console.log(val, 'UUUUUUUUUUUUUUUUUUUUUU');
+      serverBuy.defenses = val.split(',').map((item: any, index: number) => ({
+        name: item + 'G',
+        active: Number(item) === serverBuy.lineDetail?.defenseFreeSize ? true : false,
+        v: Number(item),
+      }));
+
+      defensesInitialized.value = true;
+    }
+    serverBuy.collectConfig.systemDiskSize = serverBuy.lineDetail?.systemDiskMinSize || 0;
+  },
+  { immediate: true }
+);
 </script>
 
 <style lang="scss" scoped>
@@ -225,6 +224,12 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
 :deep(.el-input-number__increase) {
   background-color: #f0f7ff !important;
   border-radius: 0 !important;
+}
+
+@media screen and (max-width: 768px) {
+  :deep(.el-input-number) {
+    width: 100px !important;
+  }
 }
 </style>
 <style>

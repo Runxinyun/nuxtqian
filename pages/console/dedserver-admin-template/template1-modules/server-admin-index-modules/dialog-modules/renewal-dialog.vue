@@ -27,9 +27,9 @@
                 </el-option>
               </el-select> </el-form-item
           ></el-col>
-          <el-col :span="24">
+          <!-- <el-col :span="24">
             <el-form-item label="IP地址："> {{ server.serverDetail?.publicIp || '暂无数据' }} </el-form-item></el-col
-          >
+          > -->
           <el-col :span="24">
             <el-form-item label="到期时间：">
               <p class="text-black font-medium mb-3">
@@ -76,8 +76,57 @@ const ruleFormRef = ref<FormInstance>();
 
 // 续费弹窗的表单
 const formData: any = reactive({
-  optionV1: '1',
-  option1: [],
+  optionV1: 1,
+  option1: [
+    {
+      label: '1个月',
+      value: 1,
+    },
+    {
+      label: '2个月',
+      value: 2,
+    },
+    {
+      label: '3个月',
+      value: 3,
+    },
+    {
+      label: '4个月',
+      value: 4,
+    },
+    {
+      label: '5个月',
+      value: 5,
+    },
+    {
+      label: '6个月',
+      value: 6,
+    },
+    {
+      label: '7个月',
+      value: 7,
+    },
+    {
+      label: '8个月',
+      value: 8,
+    },
+    {
+      label: '9个月',
+      value: 9,
+    },
+    {
+      label: '10个月',
+      value: 10,
+    },
+    {
+      label: '11个月',
+      value: 11,
+    },
+    {
+      label: '12个月',
+      value: 12,
+    },
+  ],
   // 到期时间
   orderExpiresTime: '' as any,
   orderOriginalPrice: 0,
@@ -85,13 +134,12 @@ const formData: any = reactive({
 });
 
 // 初始化续费
-const MyrenewalApiH = async (v = 1) => {
+const MyrenewalApiH = async () => {
   // 初始化续费价格
-  const { data: res } = await useApiFetch('/member/calculate/renew', {
+  const { data: res } = await useApiFetch('/member/independent/calculate/renew', {
     method: 'post',
     body: {
-      orderNo: route.query.orderNo,
-      duration: formData.optionV1,
+      duration: formData.optionV1 || 1,
       serverId: route.query.id,
     },
   });
@@ -109,23 +157,11 @@ const MyrenewalApiH = async (v = 1) => {
 };
 
 onMounted(async () => {
-  // 初始化线路详情
-
-  const { data: res } = await useApiFetch('/member/line/detail', { params: { id: route.query.lineId } });
-
-  if (res.code === 200) {
-    formData.option1 = res.data.purchaseDurations.map((item: any) => {
-      return {
-        value: item,
-        label: item + '个月',
-      };
-    });
-  }
   MyrenewalApiH();
 });
 const changeH0 = (v: any) => {
   console.log(v);
-  MyrenewalApiH(v);
+  MyrenewalApiH();
 };
 const validator0 = (rule: any, value: any, callback: any) => {
   if (value === null || value === undefined) {

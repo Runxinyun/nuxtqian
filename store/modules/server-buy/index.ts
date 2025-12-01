@@ -11,6 +11,13 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
   // 计算的价格数据
   const priceData: any = ref(null);
 
+  // 操作系统
+  const osTypes: any = ref([]);
+  const osVersions: any = ref([]);
+
+  // 防御峰值
+  const defenses = ref<any[]>([]);
+
   // 收集配置数据
   const collectConfig = reactive({
     billingMode: 1,
@@ -21,7 +28,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     ram: null,
     dataDiskFreeSize: 0,
     bandwidth: 0,
-    defense: null,
+    defense: 0,
     systemVersionId: null,
     systemClassId: null,
     loginPassword: '',
@@ -31,6 +38,8 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     unit: 'm',
     // 新增系统盘
     systemDiskSize: 0,
+    // 线路
+    lineName: '',
   });
 
   // 使用示例：
@@ -49,15 +58,13 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     if (!config.lineId) errors.push('请选择线路');
     if (!config.cpu) errors.push('请选择 cpu');
     if (!config.ram) errors.push('请选择内存');
-    if (!config.systemClassId) errors.push('请选择操作系统');
-    if (!config.systemVersionId) errors.push('请选择操作系统版本');
     if (config.number === 0) errors.push('请选择购买数量');
     if (config.months === 0) errors.push('请选择购买月数');
     return errors;
   }
 
   const isValidValue = (value: any, key: string) => {
-    if (['regionId', 'availableId', 'lineId', 'cpu', 'ram', 'systemVersionId', 'systemClassId'].includes(key)) {
+    if (['regionId', 'availableId', 'lineId', 'cpu', 'ram'].includes(key)) {
       return value !== null && value !== undefined;
     }
     if (['bandwidth', 'number', 'months'].includes(key)) {
@@ -89,13 +96,13 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         )
       );
 
-      console.log('xxxxxxxxxxxxxxxxxxxxxxxxxxxxx', lineDetail); // 调试：确认防抖执行
       const { data: res } = await useApiFetch('/member/server/calculate', {
         body: {
           ...restConfig,
           dataDisks: [collectConfig.dataDiskFreeSize],
           duration: collectConfig.months,
           systemDisk: collectConfig.systemDiskSize,
+          defense: defenses.value.find((item: any) => item.active === true)?.v || 0,
         },
         method: 'POST',
       });
@@ -122,6 +129,12 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     region: '',
     // 可用区
     available: '',
+    // 线路
+    lineName: '',
+    // 防御
+    defense: 0,
+    // 系统盘
+    systemDisk: 0,
     cpu: '',
     ram: '',
     ssd: 0,
@@ -131,18 +144,20 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
   });
 
   watchEffect(() => {
-    if (collectConfig.dataDiskFreeSize !== 0) {
-      userServerConf.ssd = collectConfig.dataDiskFreeSize;
-    }
-    if (collectConfig.bandwidth !== 0) {
-      userServerConf.bandWidth = collectConfig.bandwidth;
-    }
     checkCollectConfigAll(collectConfig);
   });
 
   // 创建订单-云服务器
   const createOrderH = async () => {
-    console.log(checkCollectConfigAll(collectConfig), '?????');
+    console.log(osVersions.value.find((item: any) => item.active === true)?.id, '创建订单');
+
+    if (!osVersions.value.find((item: any) => item.active === true)?.id) {
+      window.$message.warning('请选择操作系统');
+      const { scrollIntoView } = useScrollIntoView();
+      scrollIntoView('os-selectx2');
+
+      return false;
+    }
     if (checkCollectConfigAll(collectConfig).length === 0) {
       let obj = {
         billingMode: 1,
@@ -161,10 +176,10 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         //  公网带宽
         bandwidth: collectConfig.bandwidth,
         // 防御峰值
-        defense: collectConfig.defense,
+        defense: defenses.value.find((item: any) => item.active === true)?.v || 0,
         // 系统版本
-        systemClassId: collectConfig.systemVersionId,
-        systemId: collectConfig.systemClassId,
+        systemClassId: osTypes.value.find((item: any) => item.active === true)?.id,
+        systemId: osVersions.value.find((item: any) => item.active === true)?.id,
         // 登录密码
         loginPassword: collectConfig.loginPassword,
         // 确认密码
@@ -179,15 +194,22 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
 
       const { data: res } = await useApiFetch('/member/order/create', { method: 'post', body: obj });
       if (res.code === 200) {
-        console.log(res, '787878');
         window.$message.success('创建订单成功');
-
         myPush(`/console/orderDetail?id=${res.data.orderNo}`);
       }
-    } else {
-      window.$message.warning('请选择配置');
     }
   };
 
-  return { lineDetail, collectConfig, userServerConf, priceData, errors, createOrderH, isLoading };
+  return {
+    lineDetail,
+    collectConfig,
+    userServerConf,
+    priceData,
+    errors,
+    createOrderH,
+    isLoading,
+    osTypes,
+    osVersions,
+    defenses,
+  };
 });

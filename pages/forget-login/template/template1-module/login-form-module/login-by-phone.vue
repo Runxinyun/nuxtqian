@@ -150,13 +150,17 @@ const phoneRules = {
 };
 
 const handleSendCode = async () => {
-  const rs: any = await sendCode(phoneForm.value.phone, async () => {
-    return new Promise((resolve) => {
-      phoneFormRef.value?.validateField('phone', (valid: boolean) => {
-        resolve(valid);
+  const rs: any = await sendCode(
+    phoneForm.value.phone,
+    async () => {
+      return new Promise((resolve) => {
+        phoneFormRef.value?.validateField('phone', (valid: boolean) => {
+          resolve(valid);
+        });
       });
-    });
-  });
+    },
+    2
+  );
   if (rs) {
     phoneForm.value.validCodeReqNo = rs.data;
   }

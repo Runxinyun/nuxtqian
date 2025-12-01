@@ -34,7 +34,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column prop="productName" label="产品类型" min-width="120">
+      <el-table-column prop="productName" label="产品类型" min-width="150">
         <template #default="{ row }">
           <div class="product-cell">
             <Icon name="mdi:package-variant" class="product-icon" />

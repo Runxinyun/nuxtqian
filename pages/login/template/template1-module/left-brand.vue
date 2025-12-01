@@ -1,14 +1,14 @@
 <template>
   <div
-    class="brand-section hidden lg:flex flex-[0.6] relative overflow-hidden pt-10 animate-slideInLeft"
+    class="brand-section hidden lg:flex flex-[0.6] relative overflow-hidden animate-slideInLeft"
     data-aos="slide-left"
     data-aos-duration="1000"
   >
     <div
-      class="brand-bg-pattern absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(59,130,246,0.1)_0%,transparent_50%)] opacity-50 animate-patternFloat"
-    ></div>
-    <div class="brand-content relative z-10 max-w-[500px] mx-auto text-gray-800">
-      <div class="brand-logo text-center mb-8">
+      class="brand-content relative z-10 max-w-[500px] mx-auto text-gray-800 flex flex-col justify-between md:!min-h-[260.25px]"
+    >
+      <!-- 标题
+    <div class="brand-logo text-center mb-6">
         <div class="logo-container relative inline-block">
           <div
             class="logo-glow absolute inset-[-15px] bg-[radial-gradient(circle,rgba(59,130,246,0.2)_0%,transparent_70%)] animate-glowPulse"
@@ -20,99 +20,60 @@
         >
           {{ $t('brand_subtitle') }}
         </h1>
-      </div>
+      </div> -->
 
-      <div class="brand-features mb-8">
+      <!-- 特性列表：数据驱动 -->
+      <div class="brand-features mb-7">
         <div
-          class="feature-item flex items-start mb-4 p-4 bg-gray-100 rounded-xl shadow-md transition-all duration-300 hover:bg-blue-50 hover:shadow-lg"
+          v-for="item in featureList"
+          :key="item.titleKey"
+          class="feature-item flex items-start mb-6 p-4 bg-gray-100 rounded-xl shadow-md transition-all duration-300 hover:bg-blue-50 hover:shadow-lg"
           data-aos="fade-up"
-          data-aos-delay="100"
+          :data-aos-delay="item.delay"
         >
-          <div class="feature-icon relative w-10 h-10 mr-4 flex items-center justify-center bg-blue-100 rounded-lg">
-            <i class="icon text-xl z-10">⚡</i>
-            <div
-              class="icon-glow absolute inset-0 bg-[radial-gradient(circle,rgba(59,130,246,0.3)_0%,transparent_70%)] animate-iconGlow"
-            ></div>
+          <div
+            class="feature-icon relative w-10 h-10 mr-4 flex items-center justify-center rounded-lg"
+            :class="item.iconBgClass"
+          >
+            <i class="icon text-xl z-10">{{ item.icon }}</i>
+            <div class="icon-glow absolute inset-0 animate-iconGlow" :class="item.glowBgClass"></div>
           </div>
           <div class="feature-text">
             <h3 class="text-base sm:text-lg font-semibold mb-1 text-gray-900">
-              {{ $t('feature_high_performance_title') }}
+              {{ $t(item.titleKey) }}
             </h3>
             <p class="text-sm opacity-80 leading-relaxed text-gray-600">
-              {{ $t('feature_high_performance_desc') }}
+              {{ $t(item.descKey) }}
             </p>
           </div>
         </div>
-        <div
-          class="feature-item flex items-start mb-4 p-4 bg-gray-100 rounded-xl shadow-md transition-all duration-300 hover:bg-blue-50 hover:shadow-lg"
-          data-aos="fade-up"
-          data-aos-delay="200"
-        >
-          <div class="feature-icon relative w-10 h-10 mr-4 flex items-center justify-center bg-green-100 rounded-lg">
-            <i class="icon text-xl z-10">🛡️</i>
-            <div
-              class="icon-glow absolute inset-0 bg-[radial-gradient(circle,rgba(34,197,94,0.3)_0%,transparent_70%)] animate-iconGlow"
-            ></div>
-          </div>
-          <div class="feature-text">
-            <h3 class="text-base sm:text-lg font-semibold mb-1 text-gray-900">
-              {{ $t('feature_security_title') }}
-            </h3>
-            <p class="text-sm opacity-80 leading-relaxed text-gray-600">{{ $t('feature_security_desc') }}</p>
-          </div>
-        </div>
-        <div
-          class="feature-item flex items-start mb-4 p-4 bg-gray-100 rounded-xl shadow-md transition-all duration-300 hover:bg-blue-50 hover:shadow-lg"
-          data-aos="fade-up"
-          data-aos-delay="300"
-        >
-          <div class="feature-icon relative w-10 h-10 mr-4 flex items-center justify-center bg-yellow-100 rounded-lg">
-            <i class="icon text-xl z-10">🔄</i>
-            <div
-              class="icon-glow absolute inset-0 bg-[radial-gradient(circle,rgba(234,179,8,0.3)_0%,transparent_70%)] animate-iconGlow"
-            ></div>
-          </div>
-          <div class="feature-text">
-            <h3 class="text-base sm:text-lg font-semibold mb-1 text-gray-900">
-              {{ $t('feature_scalability_title') }}
-            </h3>
-            <p class="text-sm opacity-80 leading-relaxed text-gray-600">{{ $t('feature_scalability_desc') }}</p>
-          </div>
-        </div>
       </div>
 
+      <!-- 统计数据：数据驱动 -->
       <div class="brand-stats grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
-        <div class="stat-item text-center p-4 bg-gray-200 rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="400">
+        <div
+          v-for="stat in statList"
+          :key="stat.labelKey"
+          class="stat-item text-center p-4 bg-gray-200 rounded-xl shadow-md"
+          data-aos="zoom-in"
+          :data-aos-delay="stat.delay"
+        >
           <div class="stat-value text-2xl sm:text-3xl font-bold mb-1 flex items-center justify-center text-gray-900">
-            99.99<span class="percent text-lg sm:text-xl ml-1 text-blue-600">%</span>
+            <span>{{ stat.value }}</span>
+            <span v-if="stat.suffix" class="text-lg sm:text-xl ml-1" :class="stat.suffixClass">
+              {{ stat.suffix }}
+            </span>
           </div>
-          <div class="stat-label text-sm opacity-80 mb-2 text-gray-700">{{ $t('stat_availability') }}</div>
+
+          <div class="stat-label text-sm opacity-80 mb-2 text-gray-700">
+            {{ $t(stat.labelKey) }}
+          </div>
+
           <div class="stat-bar h-1 bg-gray-300 rounded-full overflow-hidden">
             <div
-              class="stat-progress h-full bg-blue-600 rounded-full transition-all duration-1000"
-              style="width: 99.99%"
-            ></div>
-          </div>
-        </div>
-        <div class="stat-item text-center p-4 bg-gray-200 rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="500">
-          <div class="stat-value text-2xl sm:text-3xl font-bold mb-1 flex items-center justify-center text-gray-900">
-            1000<span class="plus text-lg sm:text-xl ml-1 text-green-600">+</span>
-          </div>
-          <div class="stat-label text-sm opacity-80 mb-2 text-gray-700">{{ $t('stat_users') }}</div>
-          <div class="stat-bar h-1 bg-gray-300 rounded-full overflow-hidden">
-            <div
-              class="stat-progress h-full bg-green-600 rounded-full transition-all duration-1000"
-              style="width: 85%"
-            ></div>
-          </div>
-        </div>
-        <div class="stat-item text-center p-4 bg-gray-200 rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="600">
-          <div class="stat-value text-2xl sm:text-3xl font-bold mb-1 text-gray-900">24/7</div>
-          <div class="stat-label text-sm opacity-80 mb-2 text-gray-700">{{ $t('stat_support') }}</div>
-          <div class="stat-bar h-1 bg-gray-300 rounded-full overflow-hidden">
-            <div
-              class="stat-progress h-full bg-yellow-600 rounded-full transition-all duration-1000"
-              style="width: 100%"
+              class="stat-progress h-full rounded-full transition-all duration-1000"
+              :class="stat.barColorClass"
+              :style="{ width: stat.progressWidth }"
             ></div>
           </div>
         </div>
@@ -122,7 +83,81 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+interface FeatureItem {
+  icon: string;
+  iconBgClass: string;
+  glowBgClass: string;
+  titleKey: string;
+  descKey: string;
+  delay: number;
+}
+
+interface StatItem {
+  value: string;
+  suffix?: string;
+  suffixClass?: string;
+  labelKey: string;
+  progressWidth: string;
+  barColorClass: string;
+  delay: number;
+}
+
+// 特性数据
+const featureList: FeatureItem[] = [
+  {
+    icon: '⚡',
+    iconBgClass: 'bg-blue-100',
+    glowBgClass: 'bg-[radial-gradient(circle,rgba(59,130,246,0.3)_0%,transparent_70%)]',
+    titleKey: 'feature_high_performance_title',
+    descKey: 'feature_high_performance_desc',
+    delay: 100,
+  },
+  {
+    icon: '🛡️',
+    iconBgClass: 'bg-green-100',
+    glowBgClass: 'bg-[radial-gradient(circle,rgba(34,197,94,0.3)_0%,transparent_70%)]',
+    titleKey: 'feature_security_title',
+    descKey: 'feature_security_desc',
+    delay: 200,
+  },
+  {
+    icon: '🔄',
+    iconBgClass: 'bg-yellow-100',
+    glowBgClass: 'bg-[radial-gradient(circle,rgba(234,179,8,0.3)_0%,transparent_70%)]',
+    titleKey: 'feature_scalability_title',
+    descKey: 'feature_scalability_desc',
+    delay: 300,
+  },
+];
+
+// 统计数据
+const statList: StatItem[] = [
+  {
+    value: '99.99',
+    suffix: '%',
+    suffixClass: 'text-blue-600',
+    labelKey: 'stat_availability',
+    progressWidth: '99.99%',
+    barColorClass: 'bg-blue-600',
+    delay: 400,
+  },
+  {
+    value: '1000',
+    suffix: '+',
+    suffixClass: 'text-green-600',
+    labelKey: 'stat_users',
+    progressWidth: '85%',
+    barColorClass: 'bg-green-600',
+    delay: 500,
+  },
+  {
+    value: '24/7',
+    labelKey: 'stat_support',
+    progressWidth: '100%',
+    barColorClass: 'bg-yellow-600',
+    delay: 600,
+  },
+];
 </script>
 
 <style lang="scss" scoped>
@@ -159,6 +194,7 @@ import { ref } from 'vue';
     transform: translateY(-50%);
   }
 }
+
 @keyframes slideInLeft {
   0% {
     transform: translateX(-100%);
@@ -169,6 +205,7 @@ import { ref } from 'vue';
     opacity: 1;
   }
 }
+
 .animate-slideInLeft {
   animation: slideInLeft 1.2s ease-out forwards;
 }

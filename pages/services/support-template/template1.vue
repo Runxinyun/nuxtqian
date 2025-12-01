@@ -12,8 +12,6 @@
     />
 
     <div class="px-4 md:px-16 py-12 mb-24">
-      <!-- <CaptchaButton /> -->
-
       <MyContent />
     </div>
   </div>

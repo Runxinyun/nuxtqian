@@ -39,7 +39,7 @@
           </template>
         </el-table-column> -->
 
-      <el-table-column prop="remark" label="备注" min-width="150px">
+      <el-table-column prop="remark" label="备注" min-width="120px">
         <template #default="{ row }">
           <div class="remark-wrapper flex items-center gap-2">
             <!-- 管理员备注：使用 el-popover 展示完整内容 -->
@@ -62,7 +62,11 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="110px" prop="ip" label="IP" />
+      <el-table-column min-width="120px" prop="ip" label="IP">
+        <template #default="{ row }">
+          <span class="text-primary-500">{{ row.ip || '------' }}</span>
+        </template>
+      </el-table-column>
       <el-table-column min-width="110px" prop="lineName" :label="$t('server_list.cloud_line_name')" />
       <el-table-column prop="system" :label="$t('server_list.system')">
         <template #default="{ row }">
@@ -462,6 +466,8 @@ const stateRules: any = {
 
     // 非 “中” 状态，保留原来逻辑
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
+    已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
+
     锁定: ['同步'],
     运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
   },

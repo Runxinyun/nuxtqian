@@ -1,6 +1,6 @@
 <template>
   <el-card shadow="never">
-    <el-form ref="ruleFormRef" :model="form" :rules="rules" label-width="100px">
+    <el-form ref="ruleFormRef" :model="form" :rules="rules" class="md:min-w-[330px]">
       <!-- 目标会员编号 -->
       <el-form-item label="会员编号" prop="memberId">
         <el-input v-model="form.memberId" placeholder="请输入目标会员编号" clearable />
@@ -55,9 +55,3 @@ defineExpose({
   form,
 });
 </script>
-
-<style lang="scss" scoped>
-.add-port-container {
-  width: 400px;
-}
-</style>

@@ -1,63 +1,47 @@
 <template>
   <div
-    class="login-container flex-[1] lg:flex-[0.6] flex justify-center p-4 lg:p-10 animate-slideInRight"
+    class="login-container flex-[1] lg:flex-[0.6] flex justify-center animate-slideInRight"
     data-aos="slide-right"
     data-aos-duration="1000"
   >
     <div
-      class="login-box w-full !max-h-fit max-w-md bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-lg"
+      class="login-box w-full !max-h-fit max-w-md bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl p-6 shadow-lg flex flex-col gap-1.5"
     >
-      <div class="login-header text-center mb-8">
+      <div class="login-header text-center mb-2">
         <h1
-          class="brand-title text-3xl sm:text-4xl font-bold my-2 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
+          class="brand-title text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
         >
           {{ useSysBaseConfig('RUNXIN_SYS_NAME') }}
         </h1>
-        <p class="subtitle text-base text-gray-500">{{ $t('login_subtitle') }}</p>
       </div>
 
       <div class="login-content">
         <div class="login-tabs flex justify-around mb-6">
           <div
-            v-for="tab in ['account', 'phone', 'wechat']"
-            :key="tab"
-            class="tab-item relative flex flex-col items-center gap-2 p-3 cursor-pointer transition-all duration-300"
-            :class="{ 'text-blue-600': activeTab === tab }"
-            @click="activeTab = tab"
+            v-for="tab in [
+              { key: 'account', icon: account },
+              { key: 'phone', icon: code },
+              { key: 'wechat', icon: wx },
+            ]"
+            :key="tab.key"
+            class="tab-item relative flex flex-col items-center gap-1.5 p-3 cursor-pointer transition-all duration-300"
+            :class="{ 'text-blue-600': activeTab === tab.key }"
+            @click="activeTab = tab.key"
           >
-            <i class="tab-icon text-2xl" :class="activeTab === tab ? 'opacity-100' : 'opacity-50'">{{
-              getTabIcon(tab)
-            }}</i>
-            <span class="text-sm">{{ getTabLabel(tab) }}</span>
+            <img class="w-7" :src="tab.icon" alt="" />
+
+            <span class="text-xs md:text-sm">{{ getTabLabel(tab.key) }}</span>
             <div
-              class="tab-line absolute bottom-0 left-1/2 transform -translate-x-1/2 h-1 bg-blue-600 rounded-t"
-              :class="activeTab === tab ? 'w-5' : 'w-0'"
+              class="tab-line absolute bottom-0 left-1/2 transform -translate-x-1/2 h-1 bg-blue-600 rounded-lg"
+              :class="activeTab === tab.key ? 'w-5' : 'w-0'"
             ></div>
           </div>
         </div>
 
         <component :is="getTabComponent()" />
-
-        <div class="other-login mt-6 text-center">
-          <div class="divider relative my-5">
-            <span class="bg-white px-4 text-sm text-gray-500">{{ $t('other_login') }}</span>
-            <div class="absolute top-1/2 left-0 w-[calc(50%-70px)] h-px bg-gray-200"></div>
-            <div class="absolute top-1/2 right-0 w-[calc(50%-70px)] h-px bg-gray-200"></div>
-          </div>
-          <div class="social-login flex justify-center gap-6 mt-5">
-            <div
-              v-for="(icon, index) in socialIcons"
-              :key="index"
-              @click="changeTab(index)"
-              class="social-icon w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-xl cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:bg-gray-200"
-            >
-              {{ icon }}
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div class="login-footer mt-6 text-center">
+      <div class="login-footer mt-3 text-center">
         <p class="text-sm text-gray-500">
           {{ $t('no_account') }}
           <span @click="myPush('/regist')" class="cursor-pointer register-link text-blue-600 hover:underline">{{
@@ -78,10 +62,10 @@ import LoginByPhone from './login-form-module/login-by-phone.vue';
 import LoginByWx from './login-form-module/login-by-wx.vue';
 const { myPush } = useLocaleRouter();
 const activeTab = ref('account');
+import account from '@/assets/svg/account-login.svg';
+import code from '@/assets/svg/code-login.svg';
+import wx from '@/assets/svg/wx-login.svg';
 
-const changeTab = (index: number) => {
-  activeTab.value = ['account', 'phone', 'wechat'][index];
-};
 // 根据tab返回组件
 const getTabComponent = () => {
   if (activeTab.value === 'account') {
@@ -91,17 +75,6 @@ const getTabComponent = () => {
   } else if (activeTab.value === 'wechat') {
     return LoginByWx;
   }
-};
-
-const socialIcons = ['🔑', '📱', '💻'];
-
-const getTabIcon = (tab: any) => {
-  const icons: any = {
-    account: '👤',
-    phone: '📱',
-    wechat: '💬',
-  };
-  return icons[tab] as any;
 };
 
 const getTabLabel = (tab: any) => {

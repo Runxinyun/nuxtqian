@@ -71,13 +71,13 @@
           <!-- 底部按钮 -->
           <div class="flex justify-center gap-3 md:gap-4">
             <button
-              class="px-4 py-2 text-white font-semibold text-xs md:text-sm rounded-lg bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-lg"
+              class="px-4 py-2 text-white font-semibold text-xs md:text-sm rounded-lg bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center"
             >
               <icon name="mdi:chat-outline" class="w-4 h-4 mr-1 md:mr-2 text-white" />
               {{ $t('homePage.online_consultation') }}
             </button>
             <button
-              class="px-4 py-2 text-white font-semibold text-xs md:text-sm rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-lg"
+              class="px-4 py-2 text-white font-semibold text-xs md:text-sm rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center"
             >
               <icon name="mdi:information-outline" class="w-4 h-4 mr-1 md:mr-2 text-white" />
               {{ $t(part4Data[activeIndex].t) }}{{ $t('homePage.details') }}

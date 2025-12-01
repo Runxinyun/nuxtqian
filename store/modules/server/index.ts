@@ -160,13 +160,13 @@ export const serverStore = defineStore('server', () => {
                     body: {
                       id,
                       hostName: serverDetail.value?.hostName,
-                      osClassId: instance.message.component.exposed.ruleForm.optionObj.optionV1,
+                      systemClassId: instance.message.component.exposed.ruleForm.optionObj.optionV1,
 
-                      osVersionId: instance.message.component.exposed.ruleForm.optionObj.optionV2,
+                      systemId: instance.message.component.exposed.ruleForm.optionObj.optionV2,
 
-                      osName: instance.message.component.exposed.ruleForm.optionObj.option2.filter(
+                      systemName: instance.message.component.exposed.ruleForm.optionObj.option2.filter(
                         (item: any) => item.value === instance.message.component.exposed.ruleForm.optionObj.optionV2
-                      )[0].osName,
+                      )[0].label,
                       osPassword: instance.message.component.exposed.ruleForm.inputValue,
                     },
                   });

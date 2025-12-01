@@ -1,8 +1,9 @@
-import { d as defineEventHandler, g as getHeader, p as parseCookies } from '../routes/api/index.mjs';
+import { d as defineEventHandler, h as getHeader, i as parseCookies } from '../routes/api/index.mjs';
 import 'node:http';
 import 'node:https';
 import 'node:fs';
 import 'node:path';
+import 'vue';
 import 'node:url';
 import '@iconify/utils';
 import 'consola/core';

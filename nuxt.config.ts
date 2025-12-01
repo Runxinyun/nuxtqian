@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@nuxtjs/i18n',
     '@nuxtjs/device',
+    '@nuxtjs/sitemap',
   ],
   routeRules: {
     '/console/**': { ssr: false }, // 匹配 /console 及其所有子路由

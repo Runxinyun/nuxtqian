@@ -32,19 +32,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 const { t } = useI18n();
-useHead({
-  title: `${useSysBaseConfig('RUNXIN_SYS_NAME')}-联系我们`,
-  meta: [
-    {
-      name: 'description',
-      content: useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'),
-    },
-    {
-      name: 'keywords',
-      content: useSysBaseConfig('RUNXIN_SYS_KEYWORDS'),
-    },
-  ],
-});
 
 // 联系方式数据
 const contactData = computed(() => {

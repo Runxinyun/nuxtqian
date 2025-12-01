@@ -121,6 +121,8 @@ const currentSpec = computed(() => {
   if (serverBuy.lineDetail && serverBuy.lineDetail.serverLineSkuList.length !== 0) {
     const matchedItem = serverBuy.lineDetail.serverLineSkuList.find((item: any) => item.id === selectedSpec.value);
     if (matchedItem) {
+      serverBuy.userServerConf.cpu = matchedItem.cpu;
+      serverBuy.userServerConf.ram = matchedItem.ram;
       return `${matchedItem.name} (${matchedItem.cpu}vCPU  ${matchedItem.ram}GB)`;
     }
   }
@@ -130,7 +132,7 @@ const currentSpec = computed(() => {
 watch(
   () => serverBuy.lineDetail,
   (val) => {
-    if (val && val.serverLineSkuList && val.serverLineSkuList.length > 0 && !selectedSpec.value) {
+    if (val && val.serverLineSkuList) {
       selectedSpec.value = val.serverLineSkuList[0].id;
     }
   },

@@ -9,13 +9,13 @@ import { upCpuStore } from '../update/cpu';
 export const serverStore = defineStore('dedserver', () => {
   const { myPush } = useLocaleRouter();
 
-  // 云服务器详情
+  // 独立服务器详情
   let serverDetail: any = ref(null);
   // 控制刷新组件
   let cKey = ref(0);
   const { t } = useI18n();
 
-  // 获取云服务器详情
+  // 获取独立服务器详情
   const getServerDetail = async (id: string) => {
     const { data: res } = await useApiFetch('/member/independent/detail', { params: { id } });
     if (res.code === 200) {
@@ -43,7 +43,7 @@ export const serverStore = defineStore('dedserver', () => {
 
   // 服务器重启
   const restartServerH = async (id: string) => {
-    const { data: res } = await await useApiFetch('/member/cloud/server/restart', { method: 'post', body: { id } });
+    const { data: res } = await await useApiFetch('/member/independent/restart', { method: 'post', body: { id } });
     if (res.code === 200) {
       window.$message.success(res.msg);
       getServerDetail(id);
@@ -51,7 +51,7 @@ export const serverStore = defineStore('dedserver', () => {
   };
   //断开电源
   const powerOffServerH = async (id: string) => {
-    const { data: res } = await await useApiFetch('/member/cloud/server/power', { method: 'post', body: { id } });
+    const { data: res } = await await useApiFetch('/member/independent/power', { method: 'post', body: { id } });
     if (res.code === 200) {
       window.$message.success(res.msg);
       getServerDetail(id);
@@ -67,7 +67,7 @@ export const serverStore = defineStore('dedserver', () => {
   };
 
   /**
-   * @description 同步云服务器状态
+   * @description 同步独立服务器状态
    * @param id
    */
   const syncServerStatusH = async (id: string) => {
@@ -204,7 +204,7 @@ export const serverStore = defineStore('dedserver', () => {
   const renewServerH = async (id: string, appContext: any) => {
     window.$messagebox(
       {
-        title: '云服务器续费',
+        title: '独立服务器续费',
 
         message: h(renewalDialog),
         confirmButtonText: '确认续费',
@@ -218,7 +218,7 @@ export const serverStore = defineStore('dedserver', () => {
                 instance.confirmButtonLoading = true;
                 instance.confirmButtonText = 'Loading...';
 
-                const { data: res } = await useApiFetch('/member/order/renew', {
+                const { data: res } = await useApiFetch('/member/independent/order/renew', {
                   method: 'post',
                   body: {
                     duration: instance.message.component.exposed.formData.optionV1,
@@ -322,14 +322,15 @@ export const serverStore = defineStore('dedserver', () => {
                 instance.confirmButtonLoading = true;
                 instance.confirmButtonText = 'Loading...';
                 const { encryptMessage } = useSM2Encrypt();
-
-                const { data: res } = await useApiFetch('/member/cloud/server/plus', {
+                console.log(serverDetail.value, 'KKKKK');
+                const { data: res } = await useApiFetch('/member/independent/plus', {
                   method: 'post',
                   body: {
-                    hostName: serverDetail.value?.hostName,
+                    hostName: serverDetail.value?.serverName,
                     targetMemberNo: instance.message.component.exposed.form.memberId,
                     payAmount: instance.message.component.exposed.form.amount,
                     memberPassword: encryptMessage(instance.message.component.exposed.form.pwd),
+                    productType: 2,
                   },
                 });
                 if (res.code === 200) {
@@ -354,7 +355,7 @@ export const serverStore = defineStore('dedserver', () => {
     );
   };
 
-  // 根据按钮进行不同云服务器操作
+  // 根据按钮进行不同独立服务器操作
   const btnClick = async (str: any, id: any, appContext: any) => {
     // 弹出框信息
     let t = '';

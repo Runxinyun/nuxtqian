@@ -24,8 +24,20 @@ export const loginStore = defineStore('login', () => {
   };
 
   // 发送手机验证码
-  const sendPhoneCode = async (params: any) => {
-    return await useApiFetch('/member/auth/c/getPhoneValidCode', {
+  const sendPhoneCode = async (params: any, flag?: number) => {
+    // 用户注册时候调用获取手机号验证码接口为:/member/auth/c/getPhoneValidCode
+    // 用户登陆时候调用获取手机号验证码接口为:/member/auth/c/getLoginValidCode
+    // 用户找回密码时候调用获取手机号验证码为:/member/auth/c/getLoginValidCode
+    // flag: 0-用户注册 1-用户登陆 2-用户找回
+
+    let flagStr =
+      flag === 0
+        ? '/member/auth/c/getPhoneValidCode'
+        : flag === 1
+        ? '/member/auth/c/getLoginValidCode'
+        : '/member/auth/c/getLoginValidCode';
+
+    return await useApiFetch(flagStr, {
       params,
     });
   };

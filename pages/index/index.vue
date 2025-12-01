@@ -8,7 +8,6 @@ import { useDynamicPageComponent } from '@/composables/common/useDynamicComponen
 import { appStore } from '@/store/index';
 const app = appStore();
 const { component } = useDynamicPageComponent('index');
-console.log(useSysBaseConfig('RUNXIN_SYS_TITLE'), 'PPPPPPP');
 useHead({
   title: `${useSysBaseConfig('RUNXIN_SYS_TITLE')}`,
   meta: [

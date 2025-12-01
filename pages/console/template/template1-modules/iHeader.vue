@@ -4,7 +4,7 @@
       <el-avatar fit="cover" size="large" src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png" />
       <span class="span0 hidden md:block mr-3">{{ $t('console_index.welcomeBack') }}</span>
       <span class="span1 font-bold text-[16px] md:text-[21px]" style="color: var(--el-color-primary)">{{
-        userInfo?.account
+        userInfo.value?.account
       }}</span>
     </div>
 
@@ -15,7 +15,7 @@
             <div class="flex">
               <span :class="item.isSuccess ? 'successx' : 'infox'">{{ item.t }}</span>
               <span
-                @click="myPush('/console/safesetting')"
+                @click="myPush(item.url)"
                 class="text-primary-500 underline cursor-pointer"
                 v-if="!item.isSuccess"
                 type="primary"
@@ -45,28 +45,39 @@ interface IconDataT {
   t: string;
   isSuccess: boolean;
   color: string;
+  url: string;
 }
 // icondata
-
 const iconData = computed<IconDataT[]>(() => {
+  const verified = userInfo.value?.realNameVerified === '1';
+  const hasPhone = !!userInfo.value?.phone;
+  const hasEmail = !!userInfo.value?.email;
+
   return [
+    // 1. 实名认证
     {
-      icon: userInfo?.realNameVerified === '1' ? 'ri:user-received-2-line' : 'ri:user-forbid-line',
-      t: userInfo?.realNameVerified === '1' ? t('console_index.authVerified') : t('console_index.authPending'),
-      isSuccess: userInfo?.realNameVerified === '1' ? true : false,
-      color: userInfo?.realNameVerified === '1' ? '#28a745' : '#6c757d', // 绿色 / 灰色
+      icon: verified ? 'solar:user-check-bold-duotone' : 'solar:user-cross-bold-duotone',
+      t: verified ? t('console_index.authVerified') : t('console_index.authPending'),
+      isSuccess: verified,
+      // 通过用绿色，未通过/未实名用橙色或灰色，看你产品风格
+      color: verified ? '#28a745' : '#ffc107',
+      url: '/console/verified',
     },
+    // 2. 绑定手机
     {
-      icon: userInfo?.phone ? 'ri:cellphone-line' : 'ri:cellphone-fill',
-      t: userInfo?.phone ? t('console_index.mobileLinked') : t('console_index.mobileUnlinked'),
-      isSuccess: userInfo?.phone ? true : false,
-      color: userInfo?.phone ? '#28a745' : '#6c757d', // 绿色 / 灰色
+      icon: hasPhone ? 'solar:phone-calling-rounded-bold-duotone' : 'solar:phone-rounded-bold-duotone',
+      t: hasPhone ? t('console_index.mobileLinked') : t('console_index.mobileUnlinked'),
+      isSuccess: hasPhone,
+      color: hasPhone ? '#28a745' : '#6c757d',
+      url: '/console/safesetting',
     },
+    // 3. 绑定邮箱
     {
-      icon: userInfo?.email ? 'ri:mail-line' : 'ri:mail-close-line',
-      t: userInfo?.email ? t('console_index.mailAttached') : t('console_index.mailDetached'),
-      isSuccess: userInfo?.email ? true : false,
-      color: userInfo?.email ? '#28a745' : '#6c757d', // 绿色 / 灰色
+      icon: hasEmail ? 'solar:letter-opened-bold-duotone' : 'solar:letter-unread-bold-duotone',
+      t: hasEmail ? t('console_index.mailAttached') : t('console_index.mailDetached'),
+      isSuccess: hasEmail,
+      color: hasEmail ? '#28a745' : '#6c757d',
+      url: '/console/safesetting',
     },
   ];
 });

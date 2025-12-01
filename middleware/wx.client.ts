@@ -2,6 +2,7 @@
 import { defineNuxtRouteMiddleware, navigateTo } from 'nuxt/app';
 
 export default defineNuxtRouteMiddleware(async (to, from) => {
+  const { myPush } = useLocaleRouter();
   // 获取 token 从 Cookie
   if (to.path.includes('wxloginbackup') && process.client) {
     // 如果是微信扫码并且是客户端
@@ -9,7 +10,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     console.log('微信回调鉴权');
 
     if (params.size > 0) {
-      const res: any = await $fetch('https://runxinyun.com/member-api/member/auth/third/callback', {
+      const res: any = await $fetch('https://template.reckonkvm.com/member-api/member/auth/third/callback', {
         method: 'GET',
         params: {
           code: params.get('code'),
@@ -47,7 +48,9 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
           duration: 3000, // 持续 3 秒
           position: 'top-left',
         });
-        return navigateTo('/');
+        // 先刷新再跳转
+        window.location.reload();
+        myPush('/console');
       } else {
         const wxUser = useState('wxUser');
         wxUser.value = res.data;

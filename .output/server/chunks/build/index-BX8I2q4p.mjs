@@ -304,5 +304,5 @@ function watchImmediate(source, cb, options) {
   );
 }
 
-export { useDateFormat as a, useTimeoutFn as b, tryOnScopeDispose as c, tryOnMounted as d, createSingletonPromise as e, useIntervalFn as f, useTimeout as g, isObject as i, toArray as t, useDebounceFn as u, watchImmediate as w };
+export { tryOnScopeDispose as a, tryOnMounted as b, createSingletonPromise as c, useIntervalFn as d, useDebounceFn as e, useDateFormat as f, useTimeout as g, isObject as i, toArray as t, useTimeoutFn as u, watchImmediate as w };
 //# sourceMappingURL=index-BX8I2q4p.mjs.map

@@ -48,6 +48,7 @@ export const upCpuStore: any = defineStore('dedupCpu', () => {
         ruleForm.bandwidth = server.serverDetail?.bandwidth || 0;
         ruleForm.defense = server.serverDetail?.defense || 0;
         ruleForm.ipFreeSize = server.serverDetail?.ipSize || 0;
+        ruleForm.bandwidthMaxSize = res.data?.bandwidthMaxSize || 0;
       }
     }
   };

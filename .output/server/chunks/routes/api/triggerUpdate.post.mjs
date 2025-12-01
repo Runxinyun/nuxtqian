@@ -8,6 +8,7 @@ import 'node:http';
 import 'node:https';
 import 'node:fs';
 import 'node:path';
+import 'vue';
 import 'node:url';
 import '@iconify/utils';
 import 'consola/core';

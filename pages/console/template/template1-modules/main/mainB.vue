@@ -4,7 +4,13 @@
       <div class="m1T">{{ $t('console_index.activatedProducts') }}</div>
       <div class="itembox grid grid-cols-1 md:grid-cols-3">
         <div class="item" v-for="(item, index) in cardData" :key="index">
-          <div class="li" :class="item1.close ? 'close' : ''" v-for="(item1, index1) in item.list" :key="index1">
+          <div
+            class="li"
+            @click="item1.h"
+            :class="item1.close ? 'close' : ''"
+            v-for="(item1, index1) in item.list"
+            :key="index1"
+          >
             <div class="l1">
               <Icon :name="item1.icon1" class="text-[32px]" />
             </div>
@@ -55,6 +61,19 @@ let cardData = ref([
         text: t('console_index.cloudServerDesc'),
         icon2: 'mdi:chevron-down',
         close: false,
+        h: () => {
+          myPush('/console/cloud-console');
+        },
+      },
+      {
+        icon1: 'mdi:server-security',
+        title: t('console_index.dedicatedServer'),
+        text: t('console_index.dedicatedServerDesc'),
+        icon2: 'mdi:chevron-right',
+        close: false,
+        h: () => {
+          myPush('/console/dedcloudServer');
+        },
       },
       {
         icon1: 'mdi:cloud-braces',
@@ -62,13 +81,7 @@ let cardData = ref([
         text: t('console_index.virtualHostDesc'),
         icon2: 'mdi:chevron-right',
         close: true,
-      },
-      {
-        icon1: 'mdi:server-security',
-        title: t('console_index.dedicatedServer'),
-        text: t('console_index.dedicatedServerDesc'),
-        icon2: 'mdi:chevron-right',
-        close: true,
+        h: () => {},
       },
     ],
   },
@@ -80,6 +93,7 @@ let cardData = ref([
         text: t('console_index.managedServerDesc'),
         icon2: 'mdi:chevron-right',
         close: true,
+        h: () => {},
       },
       {
         icon1: 'mdi:certificate',
@@ -87,6 +101,7 @@ let cardData = ref([
         text: t('console_index.sslCertificateDesc'),
         icon2: 'mdi:chevron-right',
         close: true,
+        h: () => {},
       },
       {
         icon1: 'mdi:domain',
@@ -94,6 +109,7 @@ let cardData = ref([
         text: t('console_index.domainRegistrationDesc'),
         icon2: 'mdi:chevron-right',
         close: true,
+        h: () => {},
       },
     ],
   },
@@ -105,6 +121,7 @@ let cardData = ref([
         text: t('console_index.cloudDatabaseDesc'),
         icon2: 'mdi:chevron-right',
         close: true,
+        h: () => {},
       },
       {
         icon1: 'mdi:shield-check',
@@ -112,6 +129,7 @@ let cardData = ref([
         text: t('console_index.trademarkServiceDesc'),
         icon2: 'mdi:chevron-right',
         close: true,
+        h: () => {},
       },
       {
         icon1: 'mdi:chat-processing',
@@ -119,6 +137,7 @@ let cardData = ref([
         text: t('console_index.smsServiceDesc'),
         icon2: 'mdi:chevron-right',
         close: true,
+        h: () => {},
       },
     ],
   },

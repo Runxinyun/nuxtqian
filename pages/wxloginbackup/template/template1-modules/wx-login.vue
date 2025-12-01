@@ -82,13 +82,17 @@ const phoneRules = {
 };
 
 const handleSendCode = async () => {
-  const rs = await sendCode(phoneForm.value.phone, async () => {
-    return new Promise((resolve) => {
-      phoneFormRef.value?.validateField('phone', (valid: boolean) => {
-        resolve(valid);
+  const rs: any = await sendCode(
+    phoneForm.value.phone,
+    async () => {
+      return new Promise((resolve) => {
+        phoneFormRef.value?.validateField('phone', (valid: boolean) => {
+          resolve(valid);
+        });
       });
-    });
-  });
+    },
+    1
+  );
   if (rs) {
     phoneForm.value.validCodeReqNo = rs.data;
   }

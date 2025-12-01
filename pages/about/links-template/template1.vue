@@ -138,19 +138,7 @@ import { Codemirror } from 'vue-codemirror';
 import { javascript } from '@codemirror/lang-javascript';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { useClipboard } from '@vueuse/core';
-useHead({
-  title: `${useSysBaseConfig('RUNXIN_SYS_NAME')}-友情链接`,
-  meta: [
-    {
-      name: 'description',
-      content: useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'),
-    },
-    {
-      name: 'keywords',
-      content: useSysBaseConfig('RUNXIN_SYS_KEYWORDS'),
-    },
-  ],
-});
+
 const code = computed(() => {
   return `<a target="_blank" href="${useSysBaseConfig('RUNXIN_SYS_HOME_URL')}">${useSysBaseConfig(
     'RUNXIN_SYS_NAME'

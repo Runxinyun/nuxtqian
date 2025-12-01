@@ -267,6 +267,8 @@ const stateRules: any = {
 
     // 非 “中” 状态，保留原来逻辑
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
+    已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
+
     锁定: ['同步'],
     运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
   },
@@ -320,56 +322,56 @@ const basicInfo = computed(() => {
         icon: 'mdi:windows',
       },
       {
-        label: t('server_main.host_status'),
+        label: '主机状态',
         value: (() => {
           const s = server.serverDetail?.serverStatus;
           if (!s) return '暂无数据';
 
           switch (s) {
             case 'CREATING':
-              return t('server_main.creating');
+              return '创建中';
             case 'STARTING':
-              return t('server_main.starting');
+              return '启动中';
             case 'RUNNING':
-              return t('server_main.running');
+              return '运行中';
             case 'STOPPING':
-              return t('server_main.stopping');
+              return '关机中';
             case 'STOP':
-              return t('server_main.stopped');
+              return '已关机';
             case 'LOCKING':
-              return t('server_main.locking');
+              return '锁定中';
             case 'LOCKED':
-              return t('server_main.locked');
+              return '锁定';
             case 'UNLOCKING':
-              return t('server_main.unlocking');
+              return '解锁中';
             case 'UNLOCK':
-              return t('server_main.unlocked');
+              return '已解锁';
             case 'REINSTALLING':
-              return t('server_main.reinstalling');
+              return '系统重装中';
             case 'REBUILDING':
-              return t('server_main.rebuilding');
+              return '重建中';
             case 'DELETING':
-              return t('server_main.deleting');
+              return '删除中';
             case 'UPGRADE':
-              return t('server_main.upgrading');
+              return '升级中';
             case 'REBOOTING':
-              return t('server_main.rebooting');
+              return '重启中';
             case 'POWERING':
-              return t('server_main.powering');
+              return '断电中';
             case 'POWER':
-              return t('server_main.power');
+              return '已断电';
             case 'DISCONNECTING':
-              return t('server_main.disconnecting');
+              return '断网中';
             case 'DISCONNECT':
-              return t('server_main.disconnected');
+              return '已断网';
             case 'CONNECTING':
-              return t('server_main.connecting');
+              return '断网恢复中';
             case 'CONNECT':
-              return t('server_main.connected');
+              return '断网恢复';
             case 'UNKNOWN':
-              return t('server_main.unknown');
+              return '未知状态';
             default:
-              return t('server_main.abnormal');
+              return '异常';
           }
         })(),
         icon: (() => {
@@ -451,6 +453,11 @@ const configInfo = computed(() => {
       {
         label: t('server_main.data_disk'),
         value: Array.isArray(server.serverDetail?.dataDisks) ? `${server.serverDetail?.dataDisks[0]}GB` : '暂无数据',
+        icon: 'mdi:harddisk',
+      },
+      {
+        label: '系统盘',
+        value: server.serverDetail.systemDisk ? `${server.serverDetail.systemDisk}GB` : '暂无数据',
         icon: 'mdi:harddisk',
       },
       {

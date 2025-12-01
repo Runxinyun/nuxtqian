@@ -1,7 +1,7 @@
 import { defineComponent, computed, mergeProps, unref, useSSRContext } from 'vue';
 import { ssrRenderAttrs, ssrRenderList, ssrRenderClass, ssrInterpolate } from 'vue/server-renderer';
 import { b as useI18n } from './server.mjs';
-import { a as useDateFormat } from './index-BX8I2q4p.mjs';
+import { f as useDateFormat } from './index-BX8I2q4p.mjs';
 import 'node:http';
 import 'node:https';
 import 'node:zlib';

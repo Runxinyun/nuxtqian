@@ -1,19 +1,18 @@
 <template>
   <div
-    class="login-container flex-[1] lg:flex-[0.6] flex items-center justify-center p-4 lg:p-10 animate-slideInRight"
+    class="login-container flex-[1] lg:flex-[0.6] flex items-center justify-center animate-slideInRight"
     data-aos="slide-right"
     data-aos-duration="1000"
   >
     <div
-      class="login-box w-full max-w-md bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-lg"
+      class="login-box w-full max-w-md bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl p-6 shadow-lg"
     >
       <div class="login-header text-center mb-8">
         <h1
-          class="brand-title text-3xl sm:text-4xl font-bold mb-2 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
+          class="brand-title text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
         >
           {{ useSysBaseConfig('RUNXIN_SYS_NAME') }}
         </h1>
-        <p class="subtitle text-base text-gray-500">{{ $t('register-to-start-your-cloud-service-journey') }}</p>
       </div>
 
       <div class="login-content">

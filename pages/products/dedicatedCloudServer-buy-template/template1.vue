@@ -32,7 +32,7 @@ import MySystem from './template1-modules/system.vue';
 import MyFooter from './template1-modules/footer.vue';
 </script>
 
-<style>
+<style scoped>
 /* 自定义 Element Plus 组件样式 */
 /* 滑块样式 */
 .el-slider__runway {

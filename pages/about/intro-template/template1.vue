@@ -153,19 +153,6 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue';
-useHead({
-  title: `${useSysBaseConfig('RUNXIN_SYS_NAME')}-公司简介`,
-  meta: [
-    {
-      name: 'description',
-      content: useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'),
-    },
-    {
-      name: 'keywords',
-      content: useSysBaseConfig('RUNXIN_SYS_KEYWORDS'),
-    },
-  ],
-});
 </script>
 
 <style lang="scss" scoped></style>

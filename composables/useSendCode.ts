@@ -69,7 +69,8 @@ export function useSendCode(options = { countdownTime: 60 }) {
     });
   };
 
-  const sendCode = async (phone: string, validateFn?: () => Promise<boolean>) => {
+  // flag: 0-用户注册 1-用户登陆 2-用户找回
+  const sendCode = async (phone: string, validateFn?: () => Promise<boolean>, flag?: number) => {
     if (useSysBaseConfig('RUNXIN_SYS_DEFAULT_CAPTCHA_TYPE') === 'LOCAL') {
       try {
         isSending.value = true;
@@ -89,11 +90,14 @@ export function useSendCode(options = { countdownTime: 60 }) {
 
         await showCaptchaDialog();
 
-        const { data: res } = await login.sendPhoneCode({
-          phone: phone,
-          validCode: GetPhoneCodeDialogData.validCode,
-          validCodeReqNo: GetPhoneCodeDialogData.validCodeReqNo,
-        });
+        const { data: res } = await login.sendPhoneCode(
+          {
+            phone: phone,
+            validCode: GetPhoneCodeDialogData.validCode,
+            validCodeReqNo: GetPhoneCodeDialogData.validCodeReqNo,
+          },
+          flag
+        );
 
         if (res.code === 200) {
           window.$message?.success(t('code_sent_success'));
@@ -119,11 +123,14 @@ export function useSendCode(options = { countdownTime: 60 }) {
           const res2 = await CaptchaButton.showCaptcha(); // 等待用户拖动验证码
           isSending.value = true;
 
-          const { data: res } = await login.sendPhoneCode({
-            phone: phone,
-            validCode: res2.ticket,
-            validCodeReqNo: res2.randstr,
-          });
+          const { data: res } = await login.sendPhoneCode(
+            {
+              phone: phone,
+              validCode: res2.ticket,
+              validCodeReqNo: res2.randstr,
+            },
+            flag
+          );
 
           if (res.code === 200) {
             window.$message?.success(t('code_sent_success'));

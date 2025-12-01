@@ -1,4 +1,4 @@
-import { b as useTimeoutFn, t as toArray, w as watchImmediate, c as tryOnScopeDispose, d as tryOnMounted, i as isObject, e as createSingletonPromise, f as useIntervalFn } from './index-BX8I2q4p.mjs';
+import { u as useTimeoutFn, t as toArray, w as watchImmediate, a as tryOnScopeDispose, b as tryOnMounted, i as isObject, c as createSingletonPromise, d as useIntervalFn } from './index-BX8I2q4p.mjs';
 import { computed, shallowRef, toValue, watch, unref, getCurrentInstance, ref, readonly, toRaw } from 'vue';
 
 const defaultWindow = void 0;

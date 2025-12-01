@@ -199,7 +199,7 @@
 
       <!-- 防御峰值 -->
 
-      <div v-else-if="group.key === 'defen' && group.options.length !== 0">
+      <div v-else-if="group.key === 'defen' && group.options.length !== 0 && group.flag">
         <div class="select-options flex flex-col md:flex-row gap-4" v-if="group.options.length !== 0">
           <!-- <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div> -->
 
@@ -280,8 +280,8 @@
             >
               <div class="item-content flex items-center gap-3">
                 <div class="item-main flex items-center gap-3 flex-1">
-                  <div class="item-info flex flex-col gap-1">
-                    <span class="item-name text-sm font-medium text-[#1e293b]">{{ item.name }}</span>
+                  <div class="item-info w-full flex flex-col gap-1">
+                    <span class="text-center item-name text-sm font-medium text-[#1e293b]">{{ item.name }}</span>
                   </div>
                 </div>
               </div>
@@ -313,6 +313,11 @@ independent.getRegion();
 
 :deep(.el-button + .el-button) {
   margin-left: 0;
+}
+@media screen and (max-width: 768px) {
+  :deep(.el-input-number) {
+    width: 100px !important;
+  }
 }
 </style>
 <style>

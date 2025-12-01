@@ -1,12 +1,13 @@
 declare global {
-  const __buildAssetsURL: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/core/runtime/nitro/paths')['buildAssetsURL']
-  const __publicAssetsURL: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/core/runtime/nitro/paths')['publicAssetsURL']
+  const __buildAssetsURL: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/core/runtime/nitro/paths')['buildAssetsURL']
+  const __publicAssetsURL: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/core/runtime/nitro/paths')['publicAssetsURL']
   const appendCorsHeaders: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['appendCorsHeaders']
   const appendCorsPreflightHeaders: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['appendCorsPreflightHeaders']
   const appendHeader: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['appendHeader']
   const appendHeaders: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['appendHeaders']
   const appendResponseHeader: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['appendResponseHeader']
   const appendResponseHeaders: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['appendResponseHeaders']
+  const asSitemapUrl: typeof import('../../node_modules/.pnpm/@nuxtjs+sitemap@7.4.7_h3@1._396b1a0c93f274173ebf84273e9c73dd/node_modules/@nuxtjs/sitemap/dist/runtime/server/composables/asSitemapUrl')['asSitemapUrl']
   const assertMethod: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['assertMethod']
   const cachedEventHandler: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['cachedEventHandler']
   const cachedFunction: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['cachedFunction']
@@ -19,13 +20,14 @@ declare global {
   const createEvent: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['createEvent']
   const createEventStream: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['createEventStream']
   const createRouter: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['createRouter']
+  const createSitePathResolver: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/utils')['createSitePathResolver']
   const defaultContentType: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['defaultContentType']
-  const defineAppConfig: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/core/runtime/nitro/config')['defineAppConfig']
+  const defineAppConfig: typeof import('../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/core/runtime/nitro/config')['defineAppConfig']
   const defineCachedEventHandler: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['defineCachedEventHandler']
   const defineCachedFunction: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['defineCachedFunction']
   const defineEventHandler: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['defineEventHandler']
-  const defineI18nConfig: typeof import('../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_c379d2069c2ae1bff06ca337733c4f5f/node_modules/@nuxtjs/i18n/dist/runtime/composables/shared')['defineI18nConfig']
-  const defineI18nLocale: typeof import('../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_c379d2069c2ae1bff06ca337733c4f5f/node_modules/@nuxtjs/i18n/dist/runtime/composables/shared')['defineI18nLocale']
+  const defineI18nConfig: typeof import('../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_ae18512ba8319c4ae1b4b6aaefcbe150/node_modules/@nuxtjs/i18n/dist/runtime/composables/shared')['defineI18nConfig']
+  const defineI18nLocale: typeof import('../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_ae18512ba8319c4ae1b4b6aaefcbe150/node_modules/@nuxtjs/i18n/dist/runtime/composables/shared')['defineI18nLocale']
   const defineLazyEventHandler: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['defineLazyEventHandler']
   const defineNitroErrorHandler: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['defineNitroErrorHandler']
   const defineNitroPlugin: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['defineNitroPlugin']
@@ -34,6 +36,7 @@ declare global {
   const defineRenderHandler: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['defineRenderHandler']
   const defineRequestMiddleware: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['defineRequestMiddleware']
   const defineResponseMiddleware: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['defineResponseMiddleware']
+  const defineSitemapEventHandler: typeof import('../../node_modules/.pnpm/@nuxtjs+sitemap@7.4.7_h3@1._396b1a0c93f274173ebf84273e9c73dd/node_modules/@nuxtjs/sitemap/dist/runtime/server/composables/defineSitemapEventHandler')['defineSitemapEventHandler']
   const defineTask: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['defineTask']
   const defineWebSocket: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['defineWebSocket']
   const defineWebSocketHandler: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['defineWebSocketHandler']
@@ -48,6 +51,8 @@ declare global {
   const getHeader: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getHeader']
   const getHeaders: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getHeaders']
   const getMethod: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getMethod']
+  const getNitroOrigin: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/getNitroOrigin')['getNitroOrigin']
+  const getPathRobotConfig: typeof import('../../node_modules/.pnpm/@nuxtjs+sitemap@7.4.7_h3@1._396b1a0c93f274173ebf84273e9c73dd/node_modules/@nuxtjs/sitemap/dist/runtime/server/robots-polyfill/getPathRobotConfig')['getPathRobotConfig']
   const getProxyRequestHeaders: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getProxyRequestHeaders']
   const getQuery: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getQuery']
   const getRequestFingerprint: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getRequestFingerprint']
@@ -67,6 +72,8 @@ declare global {
   const getRouterParam: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getRouterParam']
   const getRouterParams: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getRouterParams']
   const getSession: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getSession']
+  const getSiteConfig: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/getSiteConfig')['getSiteConfig']
+  const getSiteIndexable: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/getSiteIndexable')['getSiteIndexable']
   const getValidatedQuery: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getValidatedQuery']
   const getValidatedRouterParams: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['getValidatedRouterParams']
   const handleCacheHeaders: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['handleCacheHeaders']
@@ -117,17 +124,32 @@ declare global {
   const toWebRequest: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['toWebRequest']
   const unsealSession: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['unsealSession']
   const updateSession: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['updateSession']
+  const updateSiteConfig: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/updateSiteConfig')['updateSiteConfig']
   const useAppConfig: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['useAppConfig']
   const useBase: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['useBase']
   const useEvent: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['useEvent']
   const useNitroApp: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['useNitroApp']
+  const useNitroOrigin: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/useNitroOrigin')['useNitroOrigin']
   const useRuntimeConfig: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['useRuntimeConfig']
   const useSession: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['useSession']
+  const useSiteConfig: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/useSiteConfig')['useSiteConfig']
   const useStorage: typeof import('../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime')['useStorage']
+  const withSiteTrailingSlash: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/utils')['withSiteTrailingSlash']
+  const withSiteUrl: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/utils')['withSiteUrl']
   const writeEarlyHints: typeof import('../../node_modules/.pnpm/h3@1.13.0/node_modules/h3')['writeEarlyHints']
 }
 export { defineCachedFunction, defineCachedEventHandler, cachedFunction, cachedEventHandler, useRuntimeConfig, useStorage, useNitroApp, defineNitroPlugin, nitroPlugin, defineRenderHandler, getRouteRules, useAppConfig, useEvent, defineTask, runTask, defineNitroErrorHandler } from '../../node_modules/.pnpm/nitropack@2.9.7_magicast@0.3.5/node_modules/nitropack/dist/runtime';
 export { appendCorsHeaders, appendCorsPreflightHeaders, appendHeader, appendHeaders, appendResponseHeader, appendResponseHeaders, assertMethod, callNodeListener, clearResponseHeaders, clearSession, createApp, createAppEventHandler, createError, createEvent, createEventStream, createRouter, defaultContentType, defineEventHandler, defineLazyEventHandler, defineNodeListener, defineNodeMiddleware, defineRequestMiddleware, defineResponseMiddleware, defineWebSocket, defineWebSocketHandler, deleteCookie, dynamicEventHandler, eventHandler, fetchWithEvent, fromNodeMiddleware, fromPlainHandler, fromWebHandler, getCookie, getHeader, getHeaders, getMethod, getProxyRequestHeaders, getQuery, getRequestFingerprint, getRequestHeader, getRequestHeaders, getRequestHost, getRequestIP, getRequestPath, getRequestProtocol, getRequestURL, getRequestWebStream, getResponseHeader, getResponseHeaders, getResponseStatus, getResponseStatusText, getRouterParam, getRouterParams, getSession, getValidatedQuery, getValidatedRouterParams, handleCacheHeaders, handleCors, isCorsOriginAllowed, isError, isEvent, isEventHandler, isMethod, isPreflightRequest, isStream, isWebResponse, lazyEventHandler, parseCookies, promisifyNodeListener, proxyRequest, readBody, readFormData, readMultipartFormData, readRawBody, readValidatedBody, removeResponseHeader, sanitizeStatusCode, sanitizeStatusMessage, sealSession, send, sendError, sendIterable, sendNoContent, sendProxy, sendRedirect, sendStream, sendWebResponse, serveStatic, setCookie, setHeader, setHeaders, setResponseHeader, setResponseHeaders, setResponseStatus, splitCookiesString, toEventHandler, toNodeListener, toPlainHandler, toWebHandler, toWebRequest, unsealSession, updateSession, useBase, useSession, writeEarlyHints } from 'h3';
-export { buildAssetsURL as __buildAssetsURL, publicAssetsURL as __publicAssetsURL } from '../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/core/runtime/nitro/paths';
-export { defineAppConfig } from '../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_deeba78486c8f3580908ee589a93d27e/node_modules/nuxt/dist/core/runtime/nitro/config';
-export { defineI18nLocale, defineI18nConfig } from '../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_c379d2069c2ae1bff06ca337733c4f5f/node_modules/@nuxtjs/i18n/dist/runtime/composables/shared';
+export { buildAssetsURL as __buildAssetsURL, publicAssetsURL as __publicAssetsURL } from '../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/core/runtime/nitro/paths';
+export { defineAppConfig } from '../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/core/runtime/nitro/config';
+export { defineI18nLocale, defineI18nConfig } from '../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_ae18512ba8319c4ae1b4b6aaefcbe150/node_modules/@nuxtjs/i18n/dist/runtime/composables/shared';
+export { defineSitemapEventHandler } from '../../node_modules/.pnpm/@nuxtjs+sitemap@7.4.7_h3@1._396b1a0c93f274173ebf84273e9c73dd/node_modules/@nuxtjs/sitemap/dist/runtime/server/composables/defineSitemapEventHandler';
+export { asSitemapUrl } from '../../node_modules/.pnpm/@nuxtjs+sitemap@7.4.7_h3@1._396b1a0c93f274173ebf84273e9c73dd/node_modules/@nuxtjs/sitemap/dist/runtime/server/composables/asSitemapUrl';
+export { getPathRobotConfig } from '../../node_modules/.pnpm/@nuxtjs+sitemap@7.4.7_h3@1._396b1a0c93f274173ebf84273e9c73dd/node_modules/@nuxtjs/sitemap/dist/runtime/server/robots-polyfill/getPathRobotConfig';
+export { getNitroOrigin } from '../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/getNitroOrigin';
+export { getSiteConfig } from '../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/getSiteConfig';
+export { getSiteIndexable } from '../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/getSiteIndexable';
+export { updateSiteConfig } from '../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/updateSiteConfig';
+export { useNitroOrigin } from '../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/useNitroOrigin';
+export { useSiteConfig } from '../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/useSiteConfig';
+export { createSitePathResolver, withSiteTrailingSlash, withSiteUrl } from '../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/server/composables/utils';

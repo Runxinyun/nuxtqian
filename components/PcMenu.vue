@@ -4,14 +4,19 @@
     <div class="left flex-[5.4] relative">
       <ul class="grid grid-cols-6 gap-2">
         <li v-for="(item, index) in menuData" :key="index" class="menu-item relative group">
-          <NuxtLink to="/" class="menu-link font-bold text-[16px] text-[#000] hover:text-blue-500">
+          <NuxtLink
+            to="/"
+            class="menu-link font-bold text-[16px] text-[#000] hover:text-blue-500"
+            :aria-label="`导航至 ${$t(item.name)}`"
+          >
             {{ $t(item.name) }}
           </NuxtLink>
 
           <!-- 下拉盒子 -->
           <div
             v-if="item.children && item.children.length > 0"
-            class="dropdown-box cursor-pointer fixed left-0 bg-gray-400/30 backdrop-blur-lg shadow-lg rounded-b-lg overflow-hidden z-50"
+            class="dropdown-box cursor-pointer fixed left-0 rounded-b-lg overflow-hidden z-50"
+            :aria-labelledby="`submenu-${index}`"
           >
             <div class="dropdown-content p-4">
               <el-scrollbar height="410px" class="px-4 md:px-16">
@@ -26,33 +31,34 @@
     <!-- 右侧按钮 -->
     <div class="right flex-[2] flex justify-end gap-x-6 items-center">
       <!-- 语言切换下拉菜单 -->
-      <el-dropdown trigger="click" class="relative">
+      <el-dropdown trigger="click" class="relative" aria-label="语言选择菜单">
+        <!-- 增加 aria-label -->
         <span
           class="el-dropdown-link text-[16px] font-bold text-gray-800 cursor-pointer px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-all duration-300 flex items-center gap-1.5 shadow-sm"
         >
           {{ $t('language') }}
-
-          <ClientOnly>
-            <Icon name="mdi:chevron-down" class="w-4 h-4 text-gray-600" />
-          </ClientOnly>
+          <Icon name="mdi:chevron-down" class="w-4 h-4 text-gray-600" />
         </span>
         <template #dropdown>
           <el-dropdown-menu class="mt-2 p-1 bg-white shadow-md rounded-lg border border-gray-100">
             <el-dropdown-item
               @click="switchLocale('zh')"
               class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
+              :aria-label="'切换到简体中文'"
             >
               简体中文
             </el-dropdown-item>
             <el-dropdown-item
               @click="switchLocale('zh-TW')"
               class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
+              :aria-label="'切换到繁體中文'"
             >
               繁體中文
             </el-dropdown-item>
             <el-dropdown-item
               @click="switchLocale('en')"
               class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
+              :aria-label="'Switch to English'"
             >
               English
             </el-dropdown-item>
@@ -61,26 +67,34 @@
       </el-dropdown>
 
       <!-- 现有按钮 -->
-      <ElButton @click="toConsole" link class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500">{{
-        $t('console')
-      }}</ElButton>
+      <ElButton
+        @click="toConsole"
+        link
+        class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500"
+        aria-label="访问控制台"
+      >
+        {{ $t('console') }}
+      </ElButton>
+
       <!-- 个人中心下拉菜单 -->
-      <el-dropdown v-if="useCookie('token').value !== ''" class="relative" trigger="click">
+      <el-dropdown v-if="useCookie('token').value !== ''" class="relative" trigger="click" aria-label="用户菜单">
+        <!-- 增加 aria-label -->
         <!-- 触发器：头像和用户名 -->
         <div class="flex items-center gap-2 cursor-pointer p-2 hover:bg-gray-100 rounded">
-          <el-avatar :size="36" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" />
+          <el-avatar :size="36" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" alt="用户头像" />
+          <!-- 增加 alt 属性 -->
           <span class="text-sm font-medium text-gray-700">{{ userInfo?.account }}</span>
-          <ClientOnly>
-            <Icon name="mdi:chevron-down" class="text-gray-500" />
-          </ClientOnly>
+          <Icon name="mdi:chevron-down" class="text-gray-500" />
         </div>
 
         <!-- 下拉菜单 -->
         <template #dropdown>
           <el-dropdown-menu class="w-64 p-2 bg-white shadow-lg rounded-md">
             <!-- 用户信息 -->
-            <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50">
-              <el-avatar :size="40" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" />
+            <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50" :aria-label="'用户信息'">
+              <!-- 增加 aria-label -->
+              <el-avatar :size="40" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" alt="用户头像" />
+              <!-- 增加 alt 属性 -->
               <div class="flex flex-col">
                 <span class="text-sm font-semibold text-gray-800">{{ userInfo?.name }}</span>
                 <span class="text-xs text-gray-500">电话号码：{{ userInfo?.phone || '未绑定' }}</span>
@@ -92,32 +106,42 @@
 
             <!-- 账户信息 -->
             <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50">
-              <ClientOnly>
-                <Icon name="mdi:account" class="text-gray-600" />
-                <span class="text-sm text-gray-700">
-                  账户信息：{{ userInfo?.realNameVerified === '1' ? '已实名' : '未实名' }}</span
-                >
-              </ClientOnly>
+              <Icon name="mdi:account" class="text-gray-600" />
+              <span class="text-sm text-gray-700">
+                账户信息：{{ userInfo?.realNameVerified === '1' ? '已实名' : '未实名' }}
+              </span>
             </el-dropdown-item>
 
             <!-- 退出登录 -->
-            <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50" @click="login.logout">
-              <ClientOnly>
-                <Icon name="mdi:logout" class="text-red-500" />
-                <span class="text-sm text-red-500">{{ $t('logout') }}</span>
-              </ClientOnly>
+            <el-dropdown-item
+              class="flex items-center gap-2 p-2 hover:bg-gray-50"
+              @click="login.logout"
+              aria-label="退出登录"
+            >
+              <Icon name="mdi:logout" class="text-red-500" />
+              <span class="text-sm text-red-500">{{ $t('logout') }}</span>
             </el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>
+
       <ElButton
         v-if="useCookie('token').value === ''"
         @click="myPush('/login')"
         link
         class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500"
-        >{{ $t('login') }}</ElButton
+        aria-label="登录"
       >
-      <ElButton @click="myPush('/regist')" v-if="useCookie('token').value === ''" type="primary" class="min-h-[36px]">
+        {{ $t('login') }}
+      </ElButton>
+
+      <ElButton
+        @click="myPush('/regist')"
+        v-if="useCookie('token').value === ''"
+        type="primary"
+        class="min-h-[36px]"
+        aria-label="注册"
+      >
         <span class="!text-[16px] font-bold">{{ $t('register') }}</span>
       </ElButton>
     </div>

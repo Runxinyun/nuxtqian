@@ -90,6 +90,7 @@ export const independentStore = defineStore('independent', () => {
     {
       label: '防御峰值',
       key: 'defen',
+      flag: false,
       defense: 0,
       options: [],
     },
@@ -107,12 +108,18 @@ export const independentStore = defineStore('independent', () => {
   let number = ref(1);
   let osTypes: any = ref([]);
   let osVersions: any = ref([]);
+  // 下单
   const requiredFields = ['regionId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
+  // 计算
+
+  const requiredFields1 = ['regionId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
 
   // 设置激活项
   const setActive = (selectedIndex: number, groupIndex: number, key: string, item: any) => {
     console.log(key, 'keykeykey');
     const group = selectGroups.value[groupIndex];
+
+    console.log(group, '防御峰值888');
     group.options.forEach((item, idx) => {
       item.active = idx === selectedIndex;
     });
@@ -124,6 +131,14 @@ export const independentStore = defineStore('independent', () => {
     } else if (key === 'line') {
       console.log(item, '选择的当前线路');
       getLineDetail(item.id);
+      // 重置操作系统和操作系统版本
+      osTypes.value.forEach((item: any) => {
+        item.active = false;
+      });
+      osVersions.value.forEach((item: any) => {
+        item.active = false;
+      });
+      osVersions.value = [];
     } else if (key === 'conf') {
       console.log(item, '选择的当前机型规格');
       getMachineDetail(item.id);
@@ -158,6 +173,10 @@ export const independentStore = defineStore('independent', () => {
       if (res.data.length === 0) {
         selectGroups.value[1].options = [];
         selectGroups.value[3].options = [];
+        selectGroups.value[4].flag = false;
+        selectGroups.value[5].options = [];
+        selectGroups.value[6].flag = false;
+        window.$message.warning('当前线路没有可用的线路');
       } else {
         selectGroups.value[1].options = res.data.map((item: any, index: number) => {
           if (index === 0) {
@@ -217,6 +236,11 @@ export const independentStore = defineStore('independent', () => {
         });
       } else {
         selectGroups.value[3].options = [];
+
+        selectGroups.value[4].flag = false;
+        selectGroups.value[5].options = [];
+        selectGroups.value[6].flag = false;
+        window.$message.warning('当前线路没有可用的机型规格');
       }
     }
   };
@@ -240,20 +264,27 @@ export const independentStore = defineStore('independent', () => {
       }
       // 设置带宽
       selectGroups.value[6].flag = true;
-      selectGroups.value[6].bandwidth = res.data.bandwidthFreeSize;
+      selectGroups.value[6].bandwidth = res.data.bandwidthMinSize;
       selectGroups.value[6].bandwidthMinSize = res.data.bandwidthMinSize;
       selectGroups.value[6].bandwidthMaxSize = res.data.bandwidthMaxSize;
       // 设置IP
       selectGroups.value[4].flag = true;
 
-      selectGroups.value[4].bandwidth = res.data.ipFreeSize;
+      selectGroups.value[4].bandwidth = res.data.ipMinSize;
       selectGroups.value[4].bandwidthMinSize = res.data.ipMinSize;
       selectGroups.value[4].bandwidthMaxSize = res.data.ipMaxSize;
       // 设置防御峰值
+      selectGroups.value[5].flag = true;
       selectGroups.value[5].defense = res.data.defenseFreeSize;
       if (res.data.length !== 0) {
         selectGroups.value[5].options = res.data.defenseMaxSize.split(',').map((item: any, index: number) => {
-          if (index === 0) {
+          // if (index === 0) {
+          //   return { name: `${item}G`, active: false, v: item };
+          // } else {
+          //   return { name: `${item}G`, active: false, v: item };
+          // }
+          // 找到和selectGroups.value[5].defense相等的设置active
+          if (Number(item) === selectGroups.value[5].defense) {
             return { name: `${item}G`, active: true, v: item };
           } else {
             return { name: `${item}G`, active: false, v: item };
@@ -296,8 +327,6 @@ export const independentStore = defineStore('independent', () => {
     };
   });
   const userSelectData2 = computed(() => {
-    console.log(osVersions.value, '8888888888888888888888888WWWWWWWWWWWWWWWWWWWWWWW');
-
     return {
       // 地域id
       region: selectGroups.value[0].options.find((item) => item.active === true)?.name || '暂无数据',
@@ -316,6 +345,7 @@ export const independentStore = defineStore('independent', () => {
       number: number.value,
       // 操作系统
       os: () => {
+        console.log(osTypes.value, osVersions.value, '操作系统');
         let str1 = osTypes.value.find((item: any) => item.active === true)?.name || '暂无数据';
         let str2 = osVersions.value.find((item: any) => item.active === true)?.name || '暂无数据';
 
@@ -327,13 +357,20 @@ export const independentStore = defineStore('independent', () => {
   // 计算价格
   let isLoading = ref(false);
   let priceDada: any = ref(null);
-  function isFieldsTruthy(data: Record<string, any>, requiredFields: string[]): boolean {
-    return requiredFields.every((field) => Boolean(data[field]));
+
+  function isFieldsTruthy(data: Record<string, any>, requiredFields: string[], isShowMessage = false): boolean {
+    return requiredFields.every((field) => {
+      // else if (field === 'systemId') {
+      //   window.$message.warning('请选择操作系统版本');
+      //   goSection('os-select');
+      // }
+      return Boolean(data[field]);
+    });
   }
 
   // 定义防抖函数
   const debouncedCalculate = useDebounceFn(async () => {
-    console.log(userSelectData.value, 'userSelectDatauserSelectData', selectGroups.value);
+    console.log(selectGroups.value[1].options.find((item) => item.active === true)?.id, '88888888');
 
     const body = {
       billingMode: 1,
@@ -344,6 +381,8 @@ export const independentStore = defineStore('independent', () => {
       unit: 'm',
       duration: userSelectData.value.months,
       number: userSelectData.value.number,
+      regionId: selectGroups.value[0].options.find((item) => item.active === true)?.id,
+      lineId: selectGroups.value[1].options.find((item) => item.active === true)?.id,
     };
     const { data: res } = await useApiFetch('/member/independent/server/calculate', {
       body,
@@ -360,7 +399,7 @@ export const independentStore = defineStore('independent', () => {
     () => userSelectData.value,
     async () => {
       isLoading.value = true;
-      const isValid = isFieldsTruthy(userSelectData.value, requiredFields);
+      const isValid = isFieldsTruthy(userSelectData.value, requiredFields1, false);
       console.log(selectGroups.value, 'isValid', userSelectData.value);
       if (isValid) {
         console.log('watchEffect triggered with config:'); // 调试：确认 watchEffect 触发
@@ -372,7 +411,16 @@ export const independentStore = defineStore('independent', () => {
 
   // 创建订单-独立云服务器
   const createOrderD = async () => {
-    const isValid = isFieldsTruthy(userSelectData.value, requiredFields);
+    console.log(osVersions.value.find((item: any) => item.active === true)?.id, '创建订单');
+
+    if (!osVersions.value.find((item: any) => item.active === true)?.id) {
+      window.$message.warning('请选择操作系统');
+      const { scrollIntoView } = useScrollIntoView();
+      scrollIntoView('os-selectx');
+
+      return false;
+    }
+    const isValid = isFieldsTruthy(userSelectData.value, requiredFields, true);
     console.log(selectGroups.value[1].options.find((item: any) => item.active === true)?.id);
 
     const obj = {

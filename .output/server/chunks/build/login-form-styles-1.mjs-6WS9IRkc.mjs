@@ -1,0 +1,4 @@
+const loginForm_vue_vue_type_style_index_0_scoped_672e8f0e_lang = "@keyframes slideInRight-672e8f0e{0%{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}.animate-slideInRight[data-v-672e8f0e]{animation:slideInRight-672e8f0e 1s ease-out forwards}@keyframes rotate-672e8f0e{to{transform:rotate(1turn)}}@keyframes dash-672e8f0e{0%{stroke-dasharray:1,150;stroke-dashoffset:0}50%{stroke-dasharray:90,150;stroke-dashoffset:-35}to{stroke-dasharray:90,150;stroke-dashoffset:-124}}.animate-rotate[data-v-672e8f0e]{animation:rotate-672e8f0e 2s linear infinite}.animate-dash[data-v-672e8f0e]{animation:dash-672e8f0e 1.5s ease-in-out infinite}[data-v-672e8f0e] .el-input__inner{margin-left:.5rem;margin-right:.5rem}";
+
+export { loginForm_vue_vue_type_style_index_0_scoped_672e8f0e_lang as l };
+//# sourceMappingURL=login-form-styles-1.mjs-6WS9IRkc.mjs.map

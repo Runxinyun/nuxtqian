@@ -22,14 +22,14 @@
             @click="setActive(index, regions, 'region')"
             :class="[
               region.active ? 'isactive' : '',
-              'select-item flex-1  p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
+              'select-item flex-1 p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
             ]"
           >
             <div class="item-content flex items-center gap-3">
               <div class="item-main flex items-center gap-3 flex-1">
-                <div class="item-info flex flex-col gap-1 justify-center items-center w-full">
-                  <span class="item-name text-sm font-medium text-[#1e293b]">{{ region.name }}</span>
+                <div class="item-info w-full flex flex-col gap-1 justify-center items-center w-full">
+                  <span class="item-name w-full text-center text-sm font-medium text-[#1e293b]">{{ region.name }}</span>
                   <span v-if="region.tag" class="item-tag px-2 py-1 text-xs text-white bg-[#0066ff] rounded">{{
                     region.tag
                   }}</span>
@@ -115,6 +115,21 @@ const zones: any = ref([]);
 
 const lines: any = ref([]);
 
+// 点击切换线路的时候清除操作系统数据
+const clearOS = () => {
+  console.log(serverBuy.osVersions, serverBuy.osTypes, '点击切换线路的时候清除操作系统数据');
+  serverBuy.collectConfig.systemVersionId = null;
+  serverBuy.collectConfig.systemClassId = null;
+
+  if (serverBuy.osTypes.length !== 0) {
+    serverBuy.osTypes.forEach((item: any) => {
+      item.active = false;
+    });
+  }
+  serverBuy.osVersions = [];
+  console.log(serverBuy.osVersions, serverBuy.osTypes, '点击切换线路的时候清除操作系统数据');
+};
+
 const setActive = async (selectedIndex: number, arr: any, type: string) => {
   console.log(arr);
 
@@ -152,14 +167,25 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
   } else if (type === 'line') {
     // 点击线路
     await getLineDetail(lines.value[selectedIndex].id);
+
+    console.log('8888888888888888888888888888');
     lines.value.forEach((item: any, index: any) => {
       item.active = index === selectedIndex;
       if (item.active) {
         serverBuy.collectConfig.lineId = item.id;
+        serverBuy.collectConfig.lineName = item.name;
       }
     });
-    serverBuy.collectConfig.bandwidth = serverBuy.lineDetail.bandwidthFreeSize;
+    serverBuy.collectConfig.bandwidth = serverBuy.lineDetail.bandwidthMinSize;
     console.log(lines.value, '点击后');
+    clearOS();
+    serverBuy.collectConfig.defense = serverBuy.lineDetail?.defenseFreeSize;
+
+    serverBuy.collectConfig.dataDiskFreeSize = serverBuy.lineDetail.dataDiskMinSize;
+    serverBuy.collectConfig.systemDiskSize = serverBuy.lineDetail.systemDiskMinSize;
+
+    serverBuy.userServerConf.os = '暂无数据';
+    serverBuy.userServerConf.version = '暂无数据';
   }
 };
 
@@ -200,16 +226,18 @@ const getRightRegion = async (regionId: string) => {
       serverBuy.lineDetail = null;
       serverBuy.collectConfig.availableId = null;
       serverBuy.collectConfig.lineId = null;
-      serverBuy.collectConfig.availableId = null;
       serverBuy.collectConfig.harddisks = 0;
       serverBuy.collectConfig.bandwidth = 0;
-      serverBuy.userServerConf.bandWidth = 0;
       serverBuy.userServerConf.ssd = 0;
       serverBuy.userServerConf.cpu = '0';
       serverBuy.userServerConf.ram = '0';
       serverBuy.userServerConf.available = '';
       serverBuy.priceData = null;
 
+      serverBuy.collectConfig.lineName = '--';
+      serverBuy.collectConfig.systemDiskSize = 0;
+      serverBuy.collectConfig.dataDiskFreeSize = 0;
+      // serverBuy.collectConfig.defense = 0;
       zones.value = [];
       lines.value = [];
     } else {
@@ -288,10 +316,11 @@ const initData = async () => {
     lines.value.forEach((item: any) => {
       if (item.active) {
         serverBuy.collectConfig.lineId = item.id;
+        serverBuy.collectConfig.lineName = item.name;
       }
     });
-    serverBuy.collectConfig.dataDiskFreeSize = serverBuy.lineDetail.dataDiskFreeSize;
-    serverBuy.collectConfig.systemDiskSize = serverBuy.lineDetail.systemDiskFreeSize;
+    serverBuy.collectConfig.dataDiskFreeSize = serverBuy.lineDetail.dataDiskMinSize;
+    serverBuy.collectConfig.systemDiskSize = serverBuy.lineDetail.systemDiskMinSize;
   }
 
   console.log(lines.value, 'lines.value');

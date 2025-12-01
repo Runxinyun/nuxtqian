@@ -231,7 +231,7 @@ const handlerConfirm = async () => {
     // 增加IP计算价格
     console.log('增加IP计算价格');
     const res = await upCpu.uphardDisksH({
-      dataDisks: upCpu.ruleForm.ipFreeSize,
+      ipSize: upCpu.ruleForm.ipFreeSize,
       serverId: route.query.id,
     });
     return res;

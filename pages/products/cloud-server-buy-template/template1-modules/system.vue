@@ -6,16 +6,16 @@
     v-if="isPending"
     animated
   />
-  <section v-else class="os-select p-6 bg-white rounded-xl shadow-sm">
+  <section v-else class="os-select p-6 bg-white rounded-xl shadow-sm" id="os-selectx2">
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择操作系统</h2>
-    <div class="os-container mt-5">
+    <div class="os-container mt-5" v-if="serverBuy.lineDetail">
       <el-divider content-position="left">操作系统</el-divider>
       <!-- 系统类型选择 -->
       <div class="os-types flex flex-col sm:flex-row gap-4 mb-6 pb-5 border-b border-[#e2e8f0]">
         <el-button
-          v-for="(osType, index) in osTypes"
+          v-for="(osType, index) in serverBuy.osTypes"
           :key="index"
-          @click="setActive(index, osTypes, 'os')"
+          @click="setActive(index, serverBuy.osTypes, 'os')"
           :class="[
             osType.active ? 'isactive' : '',
             'min-h-[39px]',
@@ -34,9 +34,9 @@
       <el-divider content-position="left">操作系统版本</el-divider>
       <div class="os-versions grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div
-          v-for="(version, index) in osVersions"
+          v-for="(version, index) in serverBuy.osVersions"
           :key="index"
-          @click="setActive(index, osVersions, 'version')"
+          @click="setActive(index, serverBuy.osVersions, 'version')"
           :class="[
             version.active ? 'isactive' : '',
             'version-card flex items-center gap-4 p-4 border border-[#e2e8f0] bg-white rounded-lg cursor-pointer transition-all',
@@ -61,8 +61,10 @@ import { ref } from 'vue';
 import GenaratePwd from './genarate-pwd.vue';
 import { useTimeoutFn } from '@vueuse/core';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
+import { upCpuStore } from '@/store/modules/update/cpu';
 
 const serverBuy = serverBuyStore();
+const upCpu = upCpuStore();
 const { isPending, start, stop } = useTimeoutFn(() => {
   /* ... */
 }, 1000);
@@ -89,38 +91,53 @@ const iconMap: any = {
   solaris: 'logos:solarwinds', // Solaris (尝试使用 logos 库中的 sun 图标)
   freebsd: 'logos:freebsd', // FreeBSD
 };
-// 操作系统选择数据
-const osTypes: any = ref([]);
 
-const osVersions: any = ref([]);
 const setActive = async (selectedIndex: number, arr: any, type: string) => {
-  console.log(type);
+  // 选中当前项目
+  arr.forEach((item: any, index: any) => {
+    item.active = index === selectedIndex;
+  });
+
   if (type === 'os') {
-    osTypes.value.forEach((item: any, index: any) => {
-      item.active = index === selectedIndex;
-      serverBuy.userServerConf.os = item.name;
-    });
-    await getOsVersion(osTypes.value[selectedIndex].id);
-    if (osVersions.value.length !== 0) {
-      osVersions.value[0].active = true;
-    }
-    console.log(osTypes.value, 'MM');
-    serverBuy.collectConfig.systemVersionId = osTypes.value[selectedIndex].id;
-    serverBuy.userServerConf.os = osTypes.value[selectedIndex].name;
+    await getOsVersion(serverBuy.osTypes[selectedIndex].id);
+    // if (serverBuy.osVersions.length !== 0) {
+    //   serverBuy.osVersions[0].active = true;
+    //   console.log(serverBuy.osTypes, 'MM');
+    //   serverBuy.collectConfig.systemVersionId = serverBuy.osTypes[selectedIndex].id;
+    //   serverBuy.userServerConf.os = serverBuy.osTypes[selectedIndex].name;
+    // } else {
+    //   serverBuy.collectConfig.systemVersionId = null;
+    //   serverBuy.osVersions.forEach((item: any) => {
+    //     item.active = false;
+    //     console.log(item.active);
+    //   });
+    // }
 
-    console.log(serverBuy.userServerConf, 'zxzxzx');
-  } else {
-    osVersions.value.forEach((item: any, index: any) => {
-      item.active = index === selectedIndex;
-      serverBuy.userServerConf.version = item.name;
-
-      serverBuy.collectConfig.systemClassId = osVersions.value[selectedIndex].id;
-      serverBuy.userServerConf.version = osVersions.value[selectedIndex].name;
-    });
+    // console.log(serverBuy.userServerConf, 'zxzxzx');
   }
+  // else {
+  //   if (serverBuy.osVersions.length !== 0) {
+  //     serverBuy.osVersions.forEach((item: any, index: any) => {
+  //       item.active = index === selectedIndex;
+  //       serverBuy.userServerConf.version = item.name;
+
+  //       serverBuy.collectConfig.systemClassId = serverBuy.osVersions[selectedIndex].id;
+  //       serverBuy.userServerConf.version = serverBuy.osVersions[selectedIndex].name;
+  //     });
+  //   } else {
+  //     serverBuy.collectConfig.systemClassId = null;
+  //     serverBuy.osTypes.forEach((item: any) => {
+  //       item.active = false;
+  //       console.log(item.active);
+  //     });
+  //   }
+  // }
 };
 // 初始化操作系统数据
 const getOsPage = async () => {
+  serverBuy.osTypes = [];
+  serverBuy.osVersions = [];
+
   const { data: res } = await useApiFetch('/member/os/class/page', {
     params: {
       current: 1,
@@ -129,12 +146,12 @@ const getOsPage = async () => {
   });
   if (res.code === 200) {
     if (res.data.records.length === 0) {
-      osTypes.value = [];
+      serverBuy.osTypes = [];
     } else {
-      osTypes.value = res.data.records.map((item: any) => {
+      serverBuy.osTypes = res.data.records.map((item: any) => {
         return { name: item.osClassName, icon: iconMap[item.osClassName], active: false, id: item.id };
       });
-      console.log(osTypes.value, 'osTypes.value');
+      console.log(serverBuy.osTypes, 'serverBuy.osTypes');
     }
   }
 };
@@ -152,10 +169,14 @@ const getOsVersion = async (id: string) => {
   if (res.code === 200) {
     console.log(res, 'UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU');
     if (res.data.records.length === 0) {
-      osVersions.value = [];
+      serverBuy.osVersions = [];
     } else {
-      osVersions.value = res.data.records.map((item: any) => {
-        return { name: item.osName, active: false, id: item.id };
+      serverBuy.osVersions = res.data.records.map((item: any, index: number) => {
+        if (index === 0) {
+          return { name: item.osName, active: true, id: item.id };
+        } else {
+          return { name: item.osName, active: false, id: item.id };
+        }
       });
     }
   }
@@ -163,50 +184,26 @@ const getOsVersion = async (id: string) => {
 
 // 计算版图标
 const getIcon = computed(() => {
-  if (osTypes.value.length !== 0) {
-    const rs = osTypes.value.find((item: any) => item.active);
-    console.log(rs);
-    return rs?.icon;
+  if (serverBuy.osTypes.length !== 0) {
+    const rs = serverBuy.osTypes.find((item: any) => item.active);
+    console.log(rs, '计算版图标');
+    if (rs) {
+      console.log(rs);
+      return rs?.icon;
+    } else {
+      return '';
+    }
   } else {
     return '';
   }
 });
+getOsPage();
 
-// 初始化数据
-const init = async () => {
-  await getOsPage();
-
-  if (osTypes.value.length !== 0) {
-    osTypes.value[0].active = true;
-    // 选择操作系统
-    osTypes.value.forEach((item: any) => {
-      if (item.active) {
-        serverBuy.collectConfig.systemVersionId = item.id;
-        serverBuy.userServerConf.os = item.name;
-      }
-    });
-    await getOsVersion(osTypes.value[0].id);
-    if (osVersions.value.length !== 0) {
-      osVersions.value[0].active = true;
-      // 选择操作系统版本
-      console.log('选择操作系统版本KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK', osVersions.value);
-      // 选择操作系统
-      osVersions.value.forEach((item: any) => {
-        if (item.active) {
-          serverBuy.collectConfig.systemClassId = item.id;
-          serverBuy.userServerConf.version = item.name;
-        }
-      });
-    } else {
-      osVersions.value = [];
-    }
-  }
-};
 watch(
-  () => osVersions.value,
+  () => serverBuy.osVersions,
   () => {
     // 选择操作系统
-    osVersions.value.forEach((item: any) => {
+    serverBuy.osVersions.forEach((item: any) => {
       if (item.active) {
         serverBuy.collectConfig.systemClassId = item.id;
         serverBuy.userServerConf.version = item.name;
@@ -216,10 +213,6 @@ watch(
   },
   { deep: true }
 );
-
-watchEffect(() => {
-  init();
-});
 </script>
 
 <style lang="scss" scoped>

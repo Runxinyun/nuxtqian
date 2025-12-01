@@ -52,9 +52,9 @@ onMounted(() => {
 const tabs = computed(() => {
   return [
     { name: t('server_main.server_overview'), vc: m1 },
-    { name: t('server_main.resource_monitoring'), vc: m2 },
+    // { name: t('server_main.resource_monitoring'), vc: m2 },
     { name: t('server_main.network_configuration'), vc: m3 },
-    { name: t('server_main.firewall_policy'), vc: m7 },
+    // { name: t('server_main.firewall_policy'), vc: m7 },
     { name: t('server_main.operation_log'), vc: m8 },
     ...(route.query.shareIp === '1' ? [{ name: t('server_main.port_mapping'), vc: m9 }] : []),
   ];

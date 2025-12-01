@@ -1,42 +1,43 @@
 <template>
-  <div class="login-form" data-aos="fade-up">
+  <div class="login-form md:!min-h-[220.25px]" data-aos="fade-up">
     <el-form :model="phoneForm" ref="phoneFormRef" :rules="phoneRules">
-      <el-form-item prop="phone" class="mb-5">
-        <el-input
-          v-model="phoneForm.phone"
-          :placeholder="$t('placeholder_phone')"
-          class="w-full"
-          maxlength="11"
-          clearable
-        >
-          <template #prefix>
-            <i class="text-xl text-gray-500">📱</i>
-          </template>
-        </el-input>
-      </el-form-item>
-
-      <el-form-item prop="code" class="mb-5">
-        <div class="input-wrapper code-wrapper flex items-center">
+      <div class="flex flex-col gap-2">
+        <el-form-item prop="phone" class="mb-5">
           <el-input
-            v-model="phoneForm.code"
-            :placeholder="$t('placeholder_code')"
-            class="flex-1"
-            maxlength="6"
+            v-model="phoneForm.phone"
+            :placeholder="$t('placeholder_phone')"
+            class="w-full"
+            maxlength="11"
             clearable
           >
             <template #prefix>
-              <i class="text-xl text-gray-500">🔑</i>
+              <i class="text-xl text-gray-500">📱</i>
             </template>
           </el-input>
-          <button
-            type="button"
-            class="verify-btn h-12 px-4 bg-blue-600 text-white border-none rounded-xl transition-all duration-300 flex items-center ml-2"
-            :class="{ 'bg-gray-200 cursor-not-allowed': countdown > 0 || !isValidPhone || isSending }"
-            :disabled="countdown > 0 || !isValidPhone || isSending"
-            @click="handleSendCode"
-          >
-            <span class="btn-text relative z-10">{{ countdown > 0 ? `${countdown}s` : $t('get_code') }}</span>
-            <!-- <div class="btn-loading absolute inset-0 flex items-center justify-center" v-if="countdown > 0">
+        </el-form-item>
+
+        <el-form-item prop="code" class="mb-5">
+          <div class="input-wrapper code-wrapper flex items-center">
+            <el-input
+              v-model="phoneForm.code"
+              :placeholder="$t('placeholder_code')"
+              class="flex-1"
+              maxlength="6"
+              clearable
+            >
+              <template #prefix>
+                <i class="text-xl text-gray-500">🔑</i>
+              </template>
+            </el-input>
+            <button
+              type="button"
+              class="verify-btn h-12 px-4 bg-blue-600 text-white border-none rounded-xl transition-all duration-300 flex items-center ml-2"
+              :class="{ 'bg-gray-200 cursor-not-allowed': countdown > 0 || !isValidPhone || isSending }"
+              :disabled="countdown > 0 || !isValidPhone || isSending"
+              @click="handleSendCode"
+            >
+              <span class="btn-text relative z-10">{{ countdown > 0 ? `${countdown}s` : $t('get_code') }}</span>
+              <!-- <div class="btn-loading absolute inset-0 flex items-center justify-center" v-if="countdown > 0">
               <svg class="loading-circle w-5 h-5 animate-rotate" viewBox="0 0 50 50">
                 <circle
                   cx="25"
@@ -49,18 +50,19 @@
                 ></circle>
               </svg>
             </div> -->
-          </button>
-        </div>
-      </el-form-item>
+            </button>
+          </div>
+        </el-form-item>
 
-      <el-button
-        :loading="phoneForm.loading"
-        :disabled="phoneForm.loading"
-        class="!login-btn !w-full !h-12 !bg-gradient-to-br !from-blue-600 !to-[#0052cc] !text-white !border-none !rounded-xl !text-base hover:!from-blue-700 hover:!to-[#003d99] hover:!shadow-lg !font-semibold !transition-all !duration-300 !flex !items-center !justify-center !gap-2"
-        @click="handleLogin"
-      >
-        <span class="!btn-text">{{ $t('login') }}</span>
-      </el-button>
+        <el-button
+          :loading="phoneForm.loading"
+          :disabled="phoneForm.loading"
+          class="!login-btn !w-full !h-12 !bg-gradient-to-br !from-blue-600 !to-[#0052cc] !text-white !border-none !rounded-xl !text-base hover:!from-blue-700 hover:!to-[#003d99] hover:!shadow-lg !font-semibold !transition-all !duration-300 !flex !items-center !justify-center !gap-2"
+          @click="handleLogin"
+        >
+          <span class="!btn-text">{{ $t('login') }}</span>
+        </el-button>
+      </div>
     </el-form>
   </div>
 </template>
@@ -95,13 +97,17 @@ const phoneRules = {
 };
 
 const handleSendCode = async () => {
-  const rs: any = await sendCode(phoneForm.value.phone, async () => {
-    return new Promise((resolve) => {
-      phoneFormRef.value?.validateField('phone', (valid: boolean) => {
-        resolve(valid);
+  const rs: any = await sendCode(
+    phoneForm.value.phone,
+    async () => {
+      return new Promise((resolve) => {
+        phoneFormRef.value?.validateField('phone', (valid: boolean) => {
+          resolve(valid);
+        });
       });
-    });
-  });
+    },
+    1
+  );
 
   console.log(rs, '验证码发送结果');
 

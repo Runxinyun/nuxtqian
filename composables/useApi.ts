@@ -50,7 +50,7 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
               console.log(response, 'responseresponse');
               if (response._data.code === 401) {
                 console.log('HHHHHHHHHHHHHHHHHHHHHH');
-                window.location.reload();
+                // window.location.reload();
                 navigateTo('/login');
               }
             }
