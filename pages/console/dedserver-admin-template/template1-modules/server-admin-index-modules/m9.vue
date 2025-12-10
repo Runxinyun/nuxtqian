@@ -97,7 +97,7 @@ const headerClass = () => 'bg-gray-50 text-gray-700';
 
 // 初始化分页数据
 const getPortPageH = async () => {
-  const { data: res } = await useApiFetch('/member/cloud/port/page', {
+  const { data: res } = await useApiFetch('/cloud/port/page', {
     params: {
       serverId: route.query.id,
       current: pageObj.currentPage,
@@ -138,7 +138,7 @@ const handleAddPort = () => {
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
           console.log(instance.message.component.exposed);
-          const { data: res } = await useApiFetch('/member/cloud/port/add', {
+          const { data: res } = await useApiFetch('/cloud/port/add', {
             method: 'post',
             body: {
               portName: instance.message.component.exposed.form.serviceName,
@@ -184,7 +184,7 @@ const handleDelete = (row: any) => {
         instance.confirmButtonLoading = true;
         instance.confirmButtonText = 'Loading...';
 
-        const { data: res } = await useApiFetch('/member/cloud/port/delete', {
+        const { data: res } = await useApiFetch('/cloud/port/delete', {
           method: 'post',
           body: [
             {

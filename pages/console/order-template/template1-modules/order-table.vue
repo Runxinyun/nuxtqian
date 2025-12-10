@@ -153,7 +153,7 @@ const map2: any = {
 };
 const getOrderPage = async () => {
   pageData.loading = true;
-  const { data: res } = await useApiFetch('/member/order/page', {
+  const { data: res } = await useApiFetch('/order/page', {
     params: { current: pageData.currentPage, size: pageData.pageSize, searchKey: pageData.searchKey },
   });
   pageData.loading = false;

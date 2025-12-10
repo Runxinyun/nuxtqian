@@ -95,7 +95,6 @@ const cloudServerIntro = ref({
   dataCenterIcon: img,
   cloudIcon: img,
 });
-const { myPush } = useLocaleRouter();
 </script>
 
 <style lang="scss" scoped>

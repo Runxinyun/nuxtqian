@@ -129,7 +129,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
             instance.confirmButtonLoading = true;
             instance.confirmButtonText = 'Loading...';
             // 新增认证
-            const { data: res0 } = await useApiFetch('/member/real/personal/add', {
+            const { data: res0 } = await useApiFetch('/real/personal/add', {
               method: 'post',
               body: {
                 name: ruleForm.value1,

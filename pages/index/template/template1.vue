@@ -2,7 +2,6 @@
   <Header />
   <div class="body pt-[60px] xl:pt-[67.8px]">
     <Banner :key="bannerKey" />
-    <!-- <h1 class="text-3xl font-bold text-primary-500">我是新版本88888888</h1> -->
     <!-- 内容 -->
     <MyContent />
     <!-- footer -->

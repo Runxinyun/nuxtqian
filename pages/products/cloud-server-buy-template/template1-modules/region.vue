@@ -28,7 +28,7 @@
           >
             <div class="item-content flex items-center gap-3">
               <div class="item-main flex items-center gap-3 flex-1">
-                <div class="item-info w-full flex flex-col gap-1 justify-center items-center w-full">
+                <div class="item-info w-full flex flex-col gap-1 justify-center items-center">
                   <span class="item-name w-full text-center text-sm font-medium text-[#1e293b]">{{ region.name }}</span>
                   <span v-if="region.tag" class="item-tag px-2 py-1 text-xs text-white bg-[#0066ff] rounded">{{
                     region.tag
@@ -191,7 +191,7 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
 
 // 获取地域数据
 const getRegion = async () => {
-  const { data: res } = await useApiFetch('/member/region/page', {
+  const { data: res } = await useApiFetch('/region/page', {
     params: {
       current: 1,
       size: 999999,
@@ -215,7 +215,7 @@ const getRegion = async () => {
 
 // 获取可用区数据
 const getRightRegion = async (regionId: string) => {
-  const { data: res } = await useApiFetch('/member/available/region', {
+  const { data: res } = await useApiFetch('/available/region', {
     params: {
       regionId,
     },
@@ -255,7 +255,7 @@ const getRightRegion = async (regionId: string) => {
 
 // 获取线路数据
 const getLine = async (availableId: string) => {
-  const { data: res } = await useApiFetch('/member/line/available', {
+  const { data: res } = await useApiFetch('/line/available', {
     params: {
       availableId,
     },
@@ -276,7 +276,7 @@ const getLine = async (availableId: string) => {
 
 // 查询线路详情
 const getLineDetail = async (id: string) => {
-  const { data: res } = await useApiFetch('/member/line/detail', {
+  const { data: res } = await useApiFetch('/line/detail', {
     params: {
       id,
     },

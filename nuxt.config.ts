@@ -9,12 +9,19 @@ export default defineNuxtConfig({
     '@nuxtjs/device',
     '@nuxtjs/sitemap',
   ],
+
   routeRules: {
     '/console/**': { ssr: false }, // 匹配 /console 及其所有子路由
   },
-  // elementPlus: {
-  //   defaultLocale: 'zh-cn', // 强制默认中文
-  // },
+  sitemap: {
+    autoI18n: true, // 是否自动生成多语言 sitemap（结合 @nuxtjs/i18n 使用）
+    enabled: true, // 是否启用 sitemap 模块
+    include: ['/**'], // 包含的路径规则
+    exclude: ['/console/**'], // 排除的路径规则
+    runtimeCacheStorage: false, // 是否开启运行时缓存
+    xsl: false, // 是否生成 .xsl 样式文件
+    autoLastmod: true, // 是否自动生成 <lastmod>
+  },
   i18n: {
     // 移除 lazy，因为语言包已内嵌
     locales: [

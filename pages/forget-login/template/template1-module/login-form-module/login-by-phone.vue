@@ -178,7 +178,7 @@ const handleLogin = () => {
       // });
       const { encryptMessage } = useSM2Encrypt();
 
-      const { data: res } = await useApiFetch('/member/auth/c/resetPassword', {
+      const { data: res } = await useApiFetch('/auth/c/resetPassword', {
         method: 'POST',
         body: {
           phone: phoneForm.value.phone,

@@ -69,7 +69,7 @@ const pageData = reactive({
 const initRechargeRecords = async () => {
   pageData.loading = true;
 
-  const { data: res } = await useApiFetch('/member/pay/page', {
+  const { data: res } = await useApiFetch('/pay/page', {
     params: {
       current: pageData.currentPage,
       size: pageData.pageSize,

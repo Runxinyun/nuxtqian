@@ -65,20 +65,25 @@
           </div>
         </div>
         <div class="hero-buttons flex flex-col sm:flex-row gap-4">
-          <button
-            @click="myPush('/products/cloud-server-buy')"
+          <NuxtLink
+            :to="localePath('/products/cloud-server-buy')"
             class="primary-button flex items-center justify-center gap-2 px-8 py-4 bg-white text-blue-800 font-semibold rounded-xl shadow-md hover:bg-gray-100 hover:shadow-lg transition-all duration-300"
           >
-            {{ $t('cloudServerIntroPrimaryButton') }}
-            <span class="button-icon text-lg transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </button>
-          <button
-            @click="myPush('/products/cloud-server-buy')"
+            <button>
+              {{ $t('cloudServerIntroPrimaryButton') }}
+              <span class="button-icon text-lg transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
+          </NuxtLink>
+
+          <NuxtLink
+            :to="localePath('/products/cloud-server-buy')"
             class="outline-button flex items-center justify-center gap-2 px-8 py-4 bg-transparent text-white border-2 border-white/50 rounded-xl hover:border-white hover:bg-white/10 transition-all duration-300"
           >
-            {{ $t('cloudServerIntroOutlineButton') }}
-            <span class="button-icon text-lg transition-transform duration-300 group-hover:translate-y-1">↓</span>
-          </button>
+            <button>
+              {{ $t('cloudServerIntroOutlineButton') }}
+              <span class="button-icon text-lg transition-transform duration-300 group-hover:translate-y-1">↓</span>
+            </button>
+          </NuxtLink>
         </div>
       </div>
       <div class="hero-right relative w-full max-w-md aspect-[4/3] mx-auto hidden md:block">
@@ -113,7 +118,9 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue';
-const { router } = useLocaleRouter();
+
+const { myPush } = useLocaleRouter();
+const localePath = useLocalePath();
 // 静态数据，图标等保持不变
 const cloudServerIntro = ref({
   features: [
@@ -124,7 +131,6 @@ const cloudServerIntro = ref({
   dataCenterIcon: 'https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Cloudflare-Dark.svg',
   cloudIcon: 'https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Azure-Dark.svg',
 });
-const { myPush } = useLocaleRouter();
 </script>
 
 <style lang="scss" scoped>

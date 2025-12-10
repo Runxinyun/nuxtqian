@@ -294,11 +294,6 @@ const _inlineRuntimeConfig = {
       "/console/**": {
         "ssr": false
       },
-      "/__sitemap__/style.xsl": {
-        "headers": {
-          "Content-Type": "application/xslt+xml"
-        }
-      },
       "/sitemap.xml": {
         "redirect": {
           "to": "/sitemap_index.xml",
@@ -384,7 +379,7 @@ const _inlineRuntimeConfig = {
     "isMultiSitemap": true,
     "excludeAppSources": [],
     "cacheMaxAgeSeconds": 0,
-    "autoLastmod": false,
+    "autoLastmod": true,
     "defaultSitemapsChunkSize": 1000,
     "minify": false,
     "sortEntries": true,
@@ -393,7 +388,7 @@ const _inlineRuntimeConfig = {
     "discoverVideos": true,
     "sitemapsPathPrefix": "/__sitemap__/",
     "isNuxtContentDocumentDriven": false,
-    "xsl": "/__sitemap__/style.xsl",
+    "xsl": false,
     "xslTips": true,
     "xslColumns": [
       {
@@ -422,8 +417,17 @@ const _inlineRuntimeConfig = {
         "exclude": []
       },
       "zh-CN": {
-        "include": [],
+        "include": [
+          "/**",
+          "/zh/**",
+          "/zh-TW/**",
+          "/en/**"
+        ],
         "exclude": [
+          "/console/**",
+          "/zh/console/**",
+          "/zh-TW/console/**",
+          "/en/console/**",
           "/_**",
           "/_nuxt/**"
         ],
@@ -432,8 +436,17 @@ const _inlineRuntimeConfig = {
         "_route": "/__sitemap__/zh-CN.xml"
       },
       "zh-TW": {
-        "include": [],
+        "include": [
+          "/**",
+          "/zh/**",
+          "/zh-TW/**",
+          "/en/**"
+        ],
         "exclude": [
+          "/console/**",
+          "/zh/console/**",
+          "/zh-TW/console/**",
+          "/en/console/**",
           "/_**",
           "/_nuxt/**"
         ],
@@ -442,8 +455,17 @@ const _inlineRuntimeConfig = {
         "_route": "/__sitemap__/zh-TW.xml"
       },
       "en-US": {
-        "include": [],
+        "include": [
+          "/**",
+          "/zh/**",
+          "/zh-TW/**",
+          "/en/**"
+        ],
         "exclude": [
+          "/console/**",
+          "/zh/console/**",
+          "/zh-TW/console/**",
+          "/en/console/**",
           "/_**",
           "/_nuxt/**"
         ],
@@ -2587,257 +2609,6 @@ const _Ov62AL = defineEventHandler(async (e) => {
   };
 });
 
-const _RayDc2 = defineEventHandler(async (e) => {
-  const fixPath = createSitePathResolver(e, { absolute: false, withBase: true });
-  const { sitemapName: fallbackSitemapName, cacheMaxAgeSeconds, version, xslColumns, xslTips } = useSitemapRuntimeConfig();
-  setHeader(e, "Content-Type", "application/xslt+xml");
-  if (cacheMaxAgeSeconds)
-    setHeader(e, "Cache-Control", `public, max-age=${cacheMaxAgeSeconds}, must-revalidate`);
-  else
-    setHeader(e, "Cache-Control", `no-cache, no-store`);
-  const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="icon" style="margin-right: 4px; font-size: 25px;" width="1em" height="1em" viewBox="0 0 32 32"><path fill="#93c5fd" d="M4 26h4v4H4zm10 0h4v4h-4zm10 0h4v4h-4zm1-10h-8v-2h-2v2H7a2.002 2.002 0 0 0-2 2v6h2v-6h8v6h2v-6h8v6h2v-6a2.002 2.002 0 0 0-2-2zM9 2v10h14V2zm2 2h2v6h-2zm10 6h-6V4h6z"></path></svg>`;
-  const creditName = `<a href="https://github.com/nuxt-modules/sitemap" style="color: black; display: flex; align-items: center; font-weight: 500;" target="_blank" rel="noopener">${svgIcon} Nuxt Sitemap v${version}</a>`;
-  const { name: siteName, url: siteUrl } = useSiteConfig(e);
-  const referrer = getHeader(e, "Referer") || "/";
-  const referrerPath = parseURL(referrer).pathname;
-  const isNotIndexButHasIndex = referrerPath !== "/sitemap.xml" && referrerPath !== "/sitemap_index.xml" && referrerPath.endsWith(".xml");
-  const sitemapName = parseURL(referrer).pathname.split("/").pop()?.split("-sitemap")[0] || fallbackSitemapName;
-  const title = `${siteName}${sitemapName !== "sitemap.xml" ? ` - ${sitemapName === "sitemap_index.xml" ? "index" : sitemapName}` : ""}`.replace(/&/g, "&amp;");
-  const canonicalQuery = getQuery(referrer).canonical;
-  const isShowingCanonical = typeof canonicalQuery !== "undefined" && canonicalQuery !== "false";
-  const conditionalTips = [
-    'You are looking at a <a href="https://developer.mozilla.org/en-US/docs/Web/XSLT/Transforming_XML_with_XSLT/An_Overview" style="color: #398465" target="_blank">XML stylesheet</a>. Read the <a href="https://nuxtseo.com/sitemap/guides/customising-ui" style="color: #398465" target="_blank">docs</a> to learn how to customize it. View the page source to see the raw XML.',
-    `URLs missing? Check Nuxt Devtools Sitemap tab (or the <a href="${xmlEscape(withQuery("/__sitemap__/debug.json", { sitemap: sitemapName }))}" style="color: #398465" target="_blank">debug endpoint</a>).`
-  ];
-  const fetchErrors = [];
-  const xslQuery = getQuery$1(e);
-  if (xslQuery.error_messages) {
-    const errorMessages = xslQuery.error_messages;
-    const errorUrls = xslQuery.error_urls;
-    if (errorMessages) {
-      const messages = Array.isArray(errorMessages) ? errorMessages : [errorMessages];
-      const urls = Array.isArray(errorUrls) ? errorUrls : errorUrls ? [errorUrls] : [];
-      messages.forEach((msg, i) => {
-        const errorParts = [xmlEscape(msg)];
-        if (urls[i]) {
-          errorParts.push(xmlEscape(urls[i]));
-        }
-        fetchErrors.push(`<strong style="color: #dc2626;">Error ${i + 1}:</strong> ${errorParts.join(" - ")}`);
-      });
-    }
-  }
-  if (!isShowingCanonical) {
-    const canonicalPreviewUrl = withQuery(referrer, { canonical: "" });
-    conditionalTips.push(`Your canonical site URL is <strong>${xmlEscape(siteUrl)}</strong>.`);
-    conditionalTips.push(`You can preview your canonical sitemap by visiting <a href="${xmlEscape(canonicalPreviewUrl)}" style="color: #398465; white-space: nowrap;">${xmlEscape(fixPath(canonicalPreviewUrl))}?canonical</a>`);
-  } else {
-    conditionalTips.push(`You are viewing the canonical sitemap. You can switch to using the request origin: <a href="${xmlEscape(fixPath(referrer))}" style="color: #398465; white-space: nowrap ">${xmlEscape(fixPath(referrer))}</a>`);
-  }
-  const hasRuntimeErrors = fetchErrors.length > 0;
-  const showDevTips = xslTips !== false;
-  const showSidebar = showDevTips || hasRuntimeErrors;
-  const devTips = showDevTips ? conditionalTips.map((t) => `<li><p>${t}</p></li>`).join("\n") : "";
-  const runtimeErrors = hasRuntimeErrors ? fetchErrors.map((t) => `<li><p>${t}</p></li>`).join("\n") : "";
-  let columns = [...xslColumns];
-  if (!columns.length) {
-    columns = [
-      { label: "URL", width: "50%" },
-      { label: "Images", width: "25%", select: "count(image:image)" },
-      { label: "Last Updated", width: "25%", select: "concat(substring(sitemap:lastmod,0,11),concat(' ', substring(sitemap:lastmod,12,5)),concat(' ', substring(sitemap:lastmod,20,6)))" }
-    ];
-  }
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="2.0"
-                xmlns:html="http://www.w3.org/TR/REC-html40"
-                xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-                xmlns:sitemap="http://www.sitemaps.org/schemas/sitemap/0.9"
-                xmlns:xhtml="http://www.w3.org/1999/xhtml"
-                xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
-                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-  <xsl:output method="html" version="1.0" encoding="UTF-8" indent="yes"/>
-  <xsl:template match="/">
-    <html xmlns="http://www.w3.org/1999/xhtml">
-      <head>
-        <title>XML Sitemap</title>
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-        <style type="text/css">
-          body {
-            font-family: Inter, Helvetica, Arial, sans-serif;
-            font-size: 14px;
-            color: #333;
-          }
-
-          table {
-            border: none;
-            border-collapse: collapse;
-          }
-
-          .bg-yellow-200 {
-            background-color: #fef9c3;
-          }
-
-          .p-5 {
-            padding: 1.25rem;
-          }
-
-          .rounded {
-            border-radius: 4px;
-            }
-
-          .shadow {
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-          }
-
-          #sitemap tr:nth-child(odd) td {
-            background-color: #f8f8f8 !important;
-          }
-
-          #sitemap tbody tr:hover td {
-            background-color: #fff;
-          }
-
-          #sitemap tbody tr:hover td, #sitemap tbody tr:hover td a {
-            color: #000;
-          }
-
-          .expl a {
-            color: #398465;
-            font-weight: 600;
-          }
-
-          .expl a:visited {
-            color: #398465;
-          }
-
-          a {
-            color: #000;
-            text-decoration: none;
-          }
-
-          a:visited {
-            color: #777;
-          }
-
-          a:hover {
-            text-decoration: underline;
-          }
-
-          td {
-            font-size: 12px;
-          }
-
-          .text-2xl {
-            font-size: 2rem;
-            font-weight: 600;
-            line-height: 1.25;
-          }
-
-          th {
-            text-align: left;
-            padding-right: 30px;
-            font-size: 12px;
-          }
-
-          thead th {
-            border-bottom: 1px solid #000;
-          }
-          .fixed { position: fixed; }
-          .right-2 { right: 2rem; }
-          .top-2 { top: 2rem; }
-          .w-30 { width: 30rem; }
-          p { margin: 0; }
-          li { padding-bottom: 0.5rem; line-height: 1.5; }
-          h1 { margin: 0; }
-          .mb-5 { margin-bottom: 1.25rem; }
-          .mb-3 { margin-bottom: 0.75rem; }
-        </style>
-      </head>
-      <body>
-        <div style="grid-template-columns: 1fr 1fr; display: grid; margin: 3rem;">
-            <div>
-             <div id="content">
-          <h1 class="text-2xl mb-3">XML Sitemap</h1>
-          <h2>${xmlEscape(title)}</h2>
-          ${isNotIndexButHasIndex ? `<p style="font-size: 12px; margin-bottom: 1rem;"><a href="${xmlEscape(fixPath("/sitemap_index.xml"))}">${xmlEscape(fixPath("/sitemap_index.xml"))}</a></p>` : ""}
-          <xsl:if test="count(sitemap:sitemapindex/sitemap:sitemap) &gt; 0">
-            <p class="expl" style="margin-bottom: 1rem;">
-              This XML Sitemap Index file contains
-              <xsl:value-of select="count(sitemap:sitemapindex/sitemap:sitemap)"/> sitemaps.
-            </p>
-            <table id="sitemap" cellpadding="3">
-              <thead>
-                <tr>
-                  <th width="75%">Sitemap</th>
-                  <th width="25%">Last Modified</th>
-                </tr>
-              </thead>
-              <tbody>
-                <xsl:for-each select="sitemap:sitemapindex/sitemap:sitemap">
-                  <xsl:variable name="sitemapURL">
-                    <xsl:value-of select="sitemap:loc"/>
-                  </xsl:variable>
-                  <tr>
-                    <td>
-                      <a href="{$sitemapURL}">
-                        <xsl:value-of select="sitemap:loc"/>
-                      </a>
-                    </td>
-                    <td>
-                      <xsl:value-of
-                        select="concat(substring(sitemap:lastmod,0,11),concat(' ', substring(sitemap:lastmod,12,5)),concat(' ', substring(sitemap:lastmod,20,6)))"/>
-                    </td>
-                  </tr>
-                </xsl:for-each>
-              </tbody>
-            </table>
-          </xsl:if>
-          <xsl:if test="count(sitemap:sitemapindex/sitemap:sitemap) &lt; 1">
-            <p class="expl" style="margin-bottom: 1rem;">
-              This XML Sitemap contains
-              <xsl:value-of select="count(sitemap:urlset/sitemap:url)"/> URLs.
-            </p>
-            <table id="sitemap" cellpadding="3">
-              <thead>
-                <tr>
-                  ${columns.map((c) => `<th width="${c.width}">${c.label}</th>`).join("\n")}
-                </tr>
-              </thead>
-              <tbody>
-                <xsl:variable name="lower" select="'abcdefghijklmnopqrstuvwxyz'"/>
-                <xsl:variable name="upper" select="'ABCDEFGHIJKLMNOPQRSTUVWXYZ'"/>
-                <xsl:for-each select="sitemap:urlset/sitemap:url">
-                  <tr>
-                    <td>
-                      <xsl:variable name="itemURL">
-                        <xsl:value-of select="sitemap:loc"/>
-                      </xsl:variable>
-                      <a href="{$itemURL}">
-                        <xsl:value-of select="sitemap:loc"/>
-                      </a>
-                    </td>
-                    ${columns.filter((c) => c.label !== "URL").map((c) => `<td>
-<xsl:value-of select="${c.select}"/>
-</td>`).join("\n")}
-                  </tr>
-                </xsl:for-each>
-              </tbody>
-            </table>
-          </xsl:if>
-        </div>
-        </div>
-                    ${showSidebar ? `<div class="w-30 top-2 shadow rounded p-5 right-2" style="margin: 0 auto;">
-                      ${showDevTips ? `<div><p><strong>Development Tips</strong></p><ul style="margin: 1rem 0; padding: 0;">${devTips}</ul></div>` : ""}
-                      ${hasRuntimeErrors ? `<div${showDevTips ? ' style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;"' : ""}><p><strong style="color: #dc2626;">Runtime Errors</strong></p><ul style="margin: 1rem 0; padding: 0;">${runtimeErrors}</ul></div>` : ""}
-                      ${showDevTips ? `<p style="margin-top: 1rem;">${creditName}</p>` : ""}
-                    </div>` : ""}
-        </div>
-      </body>
-    </html>
-  </xsl:template>
-</xsl:stylesheet>
-`;
-});
-
 function withoutQuery(path) {
   return path.split("?")[0];
 }
@@ -3628,6 +3399,7 @@ const _0vhVvK = defineEventHandler(async (e) => {
 const _lazy_DK6SKF = () => Promise.resolve().then(function () { return index$1; });
 const _lazy_3V7y3o = () => Promise.resolve().then(function () { return index; });
 const _lazy_XJlt51 = () => Promise.resolve().then(function () { return triggerUpdate_post$1; });
+const _lazy_DeLIF9 = () => Promise.resolve().then(function () { return robots_txt$1; });
 const _lazy_WtRaky = () => Promise.resolve().then(function () { return renderer$1; });
 const _lazy_NI9fvj = () => Promise.resolve().then(function () { return sitemap_index_xml$1; });
 const _lazy_v8tUoP = () => Promise.resolve().then(function () { return _sitemap__xml$1; });
@@ -3636,6 +3408,7 @@ const handlers = [
   { route: '/api/app', handler: _lazy_DK6SKF, lazy: true, middleware: false, method: undefined },
   { route: '/api/login', handler: _lazy_3V7y3o, lazy: true, middleware: false, method: undefined },
   { route: '/api/triggerUpdate', handler: _lazy_XJlt51, lazy: true, middleware: false, method: "post" },
+  { route: '/robots.txt', handler: _lazy_DeLIF9, lazy: true, middleware: false, method: undefined },
   { route: '/__nuxt_error', handler: _lazy_WtRaky, lazy: true, middleware: false, method: undefined },
   { route: '/api/_nuxt_icon/:collection', handler: _qR4s7o, lazy: false, middleware: false, method: undefined },
   { route: '', handler: _tZFfTb, lazy: false, middleware: true, method: undefined },
@@ -3644,7 +3417,6 @@ const handlers = [
   { route: '/__sitemap__/**:sitemap', handler: _lazy_v8tUoP, lazy: true, middleware: false, method: undefined },
   { route: '/__sitemap__/debug.json', handler: _Ov62AL, lazy: false, middleware: false, method: undefined },
   { route: '/__sitemap__/**:sitemap', handler: _lazy_v8tUoP, lazy: true, middleware: true, method: undefined },
-  { route: '/__sitemap__/style.xsl', handler: _RayDc2, lazy: false, middleware: false, method: undefined },
   { route: '/sitemap.xml', handler: _0vhVvK, lazy: false, middleware: false, method: undefined },
   { route: '/**', handler: _lazy_WtRaky, lazy: true, middleware: false, method: undefined }
 ];
@@ -3861,10 +3633,12 @@ const sources$1 = [
         "urls": [
             {
                 "loc": "/sitemap.xml",
+                "lastmod": "2025-02-28T12:05:47.151Z",
                 "_sitemap": "zh-CN"
             },
             {
                 "loc": "/zh/about/contact-template/template1",
+                "lastmod": "2025-11-21T03:04:49.480Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -3887,6 +3661,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/contact-template/template1",
+                "lastmod": "2025-11-21T03:04:49.480Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -3909,6 +3684,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/contact-template/template1",
+                "lastmod": "2025-11-21T03:04:49.480Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -3931,6 +3707,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/contact-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -3953,6 +3730,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/contact-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -3975,6 +3753,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/contact-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -3997,6 +3776,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/contact",
+                "lastmod": "2025-11-21T03:04:45.965Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4019,6 +3799,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/contact",
+                "lastmod": "2025-11-21T03:04:45.965Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4041,6 +3822,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/contact",
+                "lastmod": "2025-11-21T03:04:45.965Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4063,6 +3845,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about",
+                "lastmod": "2025-03-04T07:20:51.651Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4085,6 +3868,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about",
+                "lastmod": "2025-03-04T07:20:51.651Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4107,6 +3891,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about",
+                "lastmod": "2025-03-04T07:20:51.651Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4129,6 +3914,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/intro-template/template1",
+                "lastmod": "2025-11-21T03:05:15.463Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4151,6 +3937,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/intro-template/template1",
+                "lastmod": "2025-11-21T03:05:15.463Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4173,6 +3960,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/intro-template/template1",
+                "lastmod": "2025-11-21T03:05:15.463Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4195,6 +3983,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/intro-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4217,6 +4006,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/intro-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4239,6 +4029,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/intro-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4261,6 +4052,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/intro",
+                "lastmod": "2025-11-21T03:05:23.119Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4283,6 +4075,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/intro",
+                "lastmod": "2025-11-21T03:05:23.119Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4305,6 +4098,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/intro",
+                "lastmod": "2025-11-21T03:05:23.119Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4327,6 +4121,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/links-template/template1",
+                "lastmod": "2025-11-21T03:05:39.813Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4349,6 +4144,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/links-template/template1",
+                "lastmod": "2025-11-21T03:05:39.813Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4371,6 +4167,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/links-template/template1",
+                "lastmod": "2025-11-21T03:05:39.813Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4393,6 +4190,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/links-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4415,6 +4213,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/links-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4437,6 +4236,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/links-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4459,6 +4259,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/links",
+                "lastmod": "2025-11-21T03:05:49.851Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4481,6 +4282,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/links",
+                "lastmod": "2025-11-21T03:05:49.851Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4503,6 +4305,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/links",
+                "lastmod": "2025-11-21T03:05:49.851Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4525,6 +4328,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/template/template1",
+                "lastmod": "2025-04-27T05:59:17.315Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4547,6 +4351,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/template/template1",
+                "lastmod": "2025-04-27T05:59:17.315Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4569,6 +4374,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/template/template1",
+                "lastmod": "2025-04-27T05:59:17.315Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4591,6 +4397,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/about/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4613,6 +4420,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/about/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4635,6 +4443,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/about/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4657,6 +4466,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/baseInfo-template/template1-modules/userInfo",
+                "lastmod": "2025-04-21T02:44:19.909Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4679,6 +4489,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/baseInfo-template/template1-modules/userInfo",
+                "lastmod": "2025-04-21T02:44:19.909Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4701,6 +4512,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/baseInfo-template/template1-modules/userInfo",
+                "lastmod": "2025-04-21T02:44:19.909Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4723,6 +4535,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/baseInfo-template/template1",
+                "lastmod": "2025-04-21T02:34:02.597Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4745,6 +4558,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/baseInfo-template/template1",
+                "lastmod": "2025-04-21T02:34:02.597Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4767,6 +4581,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/baseInfo-template/template1",
+                "lastmod": "2025-04-21T02:34:02.597Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4789,6 +4604,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/baseInfo-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4811,6 +4627,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/baseInfo-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4833,6 +4650,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/baseInfo-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4855,6 +4673,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/baseInfo",
+                "lastmod": "2025-05-23T05:09:36.801Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4877,6 +4696,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/baseInfo",
+                "lastmod": "2025-05-23T05:09:36.801Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4899,6 +4719,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/baseInfo",
+                "lastmod": "2025-05-23T05:09:36.801Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4921,6 +4742,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/cloud-console",
+                "lastmod": "2025-05-23T05:03:44.426Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -4943,6 +4765,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/cloud-console",
+                "lastmod": "2025-05-23T05:03:44.426Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -4965,6 +4788,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/cloud-console",
+                "lastmod": "2025-05-23T05:03:44.426Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -4987,6 +4811,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog",
+                "lastmod": "2025-12-08T08:06:10.588Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5009,6 +4834,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog",
+                "lastmod": "2025-12-08T08:06:10.588Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5031,6 +4857,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog",
+                "lastmod": "2025-12-08T08:06:10.588Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5053,6 +4880,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/cloudConsole-template/template1-modules/server-table",
+                "lastmod": "2025-12-08T08:05:37.555Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5075,6 +4903,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/cloudConsole-template/template1-modules/server-table",
+                "lastmod": "2025-12-08T08:05:37.555Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5097,6 +4926,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/cloudConsole-template/template1-modules/server-table",
+                "lastmod": "2025-12-08T08:05:37.555Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5119,6 +4949,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/cloudConsole-template/template1",
+                "lastmod": "2025-09-11T07:07:01.888Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5141,6 +4972,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/cloudConsole-template/template1",
+                "lastmod": "2025-09-11T07:07:01.888Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5163,6 +4995,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/cloudConsole-template/template1",
+                "lastmod": "2025-09-11T07:07:01.888Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5185,6 +5018,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/cloudConsole-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5207,6 +5041,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/cloudConsole-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5229,6 +5064,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/cloudConsole-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5251,6 +5087,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog",
+                "lastmod": "2025-10-13T06:27:33.527Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5273,6 +5110,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog",
+                "lastmod": "2025-10-13T06:27:33.527Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5295,6 +5133,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog",
+                "lastmod": "2025-10-13T06:27:33.527Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5317,6 +5156,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedcloudServer-template/template1-modules/server-table",
+                "lastmod": "2025-12-09T03:33:17.103Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5339,6 +5179,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedcloudServer-template/template1-modules/server-table",
+                "lastmod": "2025-12-09T03:33:17.103Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5361,6 +5202,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedcloudServer-template/template1-modules/server-table",
+                "lastmod": "2025-12-09T03:33:17.103Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5383,6 +5225,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedcloudServer-template/template1",
+                "lastmod": "2025-10-28T07:03:46.070Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5405,6 +5248,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedcloudServer-template/template1",
+                "lastmod": "2025-10-28T07:03:46.070Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5427,6 +5271,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedcloudServer-template/template1",
+                "lastmod": "2025-10-28T07:03:46.070Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5449,6 +5294,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedcloudServer-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5471,6 +5317,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedcloudServer-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5493,6 +5340,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedcloudServer-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5515,6 +5363,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedcloudServer",
+                "lastmod": "2025-10-27T09:53:27.860Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5537,6 +5386,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedcloudServer",
+                "lastmod": "2025-10-27T09:53:27.860Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5559,6 +5409,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedcloudServer",
+                "lastmod": "2025-10-27T09:53:27.860Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5581,6 +5432,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+                "lastmod": "2025-04-17T02:53:25.356Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5603,6 +5455,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+                "lastmod": "2025-04-17T02:53:25.356Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5625,6 +5478,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+                "lastmod": "2025-04-17T02:53:25.356Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5647,6 +5501,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+                "lastmod": "2025-04-17T02:19:56.424Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5669,6 +5524,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+                "lastmod": "2025-04-17T02:19:56.424Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5691,6 +5547,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+                "lastmod": "2025-04-17T02:19:56.424Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5713,6 +5570,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+                "lastmod": "2025-04-17T02:20:19.476Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5735,6 +5593,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+                "lastmod": "2025-04-17T02:20:19.476Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5757,6 +5616,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+                "lastmod": "2025-04-17T02:20:19.476Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5779,6 +5639,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+                "lastmod": "2025-04-17T02:20:29.884Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5801,6 +5662,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+                "lastmod": "2025-04-17T02:20:29.884Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5823,6 +5685,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+                "lastmod": "2025-04-17T02:20:29.884Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5845,6 +5708,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+                "lastmod": "2025-10-13T06:27:38.326Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5867,6 +5731,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+                "lastmod": "2025-10-13T06:27:38.326Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5889,6 +5754,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+                "lastmod": "2025-10-13T06:27:38.326Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5911,6 +5777,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+                "lastmod": "2025-04-17T02:48:16.788Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5933,6 +5800,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+                "lastmod": "2025-04-17T02:48:16.788Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -5955,6 +5823,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+                "lastmod": "2025-04-17T02:48:16.788Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -5977,6 +5846,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+                "lastmod": "2025-04-18T02:54:42.375Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -5999,6 +5869,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+                "lastmod": "2025-04-18T02:54:42.375Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6021,6 +5892,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+                "lastmod": "2025-04-18T02:54:42.375Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6043,6 +5915,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+                "lastmod": "2025-12-04T07:24:36.047Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6065,6 +5938,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+                "lastmod": "2025-12-04T07:24:36.047Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6087,6 +5961,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+                "lastmod": "2025-12-04T07:24:36.047Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6109,6 +5984,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+                "lastmod": "2025-12-04T07:19:52.695Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6131,6 +6007,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+                "lastmod": "2025-12-04T07:19:52.695Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6153,6 +6030,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+                "lastmod": "2025-12-04T07:19:52.695Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6175,6 +6053,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+                "lastmod": "2025-10-13T06:28:03.390Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6197,6 +6076,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+                "lastmod": "2025-10-13T06:28:03.390Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6219,6 +6099,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+                "lastmod": "2025-10-13T06:28:03.390Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6241,6 +6122,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
+                "lastmod": "2025-11-12T02:29:30.392Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6263,6 +6145,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
+                "lastmod": "2025-11-12T02:29:30.392Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6285,6 +6168,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
+                "lastmod": "2025-11-12T02:29:30.392Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6307,6 +6191,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel",
+                "lastmod": "2025-11-07T08:09:29.681Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6329,6 +6214,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel",
+                "lastmod": "2025-11-07T08:09:29.681Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6351,6 +6237,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel",
+                "lastmod": "2025-11-07T08:09:29.681Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6373,6 +6260,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
+                "lastmod": "2025-11-07T08:08:39.071Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6395,6 +6283,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
+                "lastmod": "2025-11-07T08:08:39.071Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6417,6 +6306,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
+                "lastmod": "2025-11-07T08:08:39.071Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6439,6 +6329,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
+                "lastmod": "2025-11-07T08:05:09.325Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6461,6 +6352,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
+                "lastmod": "2025-11-07T08:05:09.325Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6483,6 +6375,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
+                "lastmod": "2025-11-07T08:05:09.325Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6505,6 +6398,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+                "lastmod": "2025-11-10T07:34:56.678Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6527,6 +6421,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+                "lastmod": "2025-11-10T07:34:56.678Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6549,6 +6444,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+                "lastmod": "2025-11-10T07:34:56.678Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6571,6 +6467,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1",
+                "lastmod": "2025-11-19T07:45:15.197Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6593,6 +6490,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1",
+                "lastmod": "2025-11-19T07:45:15.197Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6615,6 +6513,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1",
+                "lastmod": "2025-11-19T07:45:15.197Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6637,6 +6536,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2",
+                "lastmod": "2025-04-21T03:10:26.210Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6659,6 +6559,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2",
+                "lastmod": "2025-04-21T03:10:26.210Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6681,6 +6582,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2",
+                "lastmod": "2025-04-21T03:10:26.210Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6703,6 +6605,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3",
+                "lastmod": "2025-12-04T07:19:52.454Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6725,6 +6628,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3",
+                "lastmod": "2025-12-04T07:19:52.454Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6747,6 +6651,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3",
+                "lastmod": "2025-12-04T07:19:52.454Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6769,6 +6674,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4",
+                "lastmod": "2025-04-21T03:17:47.131Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6791,6 +6697,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4",
+                "lastmod": "2025-04-21T03:17:47.131Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6813,6 +6720,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4",
+                "lastmod": "2025-04-21T03:17:47.131Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6835,6 +6743,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5",
+                "lastmod": "2025-04-21T03:22:53.132Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6857,6 +6766,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5",
+                "lastmod": "2025-04-21T03:22:53.132Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6879,6 +6789,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5",
+                "lastmod": "2025-04-21T03:22:53.132Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6901,6 +6812,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6",
+                "lastmod": "2025-04-21T03:25:13.124Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6923,6 +6835,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6",
+                "lastmod": "2025-04-21T03:25:13.124Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -6945,6 +6858,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6",
+                "lastmod": "2025-04-21T03:25:13.124Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -6967,6 +6881,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7",
+                "lastmod": "2025-04-21T03:27:26.554Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -6989,6 +6904,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7",
+                "lastmod": "2025-04-21T03:27:26.554Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7011,6 +6927,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7",
+                "lastmod": "2025-04-21T03:27:26.554Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7033,6 +6950,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8",
+                "lastmod": "2025-04-21T03:28:54.435Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7055,6 +6973,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8",
+                "lastmod": "2025-04-21T03:28:54.435Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7077,6 +6996,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8",
+                "lastmod": "2025-04-21T03:28:54.435Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7099,6 +7019,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9",
+                "lastmod": "2025-12-04T07:19:52.282Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7121,6 +7042,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9",
+                "lastmod": "2025-12-04T07:19:52.282Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7143,6 +7065,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9",
+                "lastmod": "2025-12-04T07:19:52.282Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7165,6 +7088,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template1",
+                "lastmod": "2025-11-13T02:14:28.596Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7187,6 +7111,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1",
+                "lastmod": "2025-11-13T02:14:28.596Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7209,6 +7134,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1",
+                "lastmod": "2025-11-13T02:14:28.596Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7231,6 +7157,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7253,6 +7180,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7275,6 +7203,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7297,6 +7226,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/dedserver-admin",
+                "lastmod": "2025-10-27T10:15:58.695Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7319,6 +7249,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin",
+                "lastmod": "2025-10-27T10:15:58.695Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7341,6 +7272,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/dedserver-admin",
+                "lastmod": "2025-10-27T10:15:58.695Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7363,6 +7295,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/enterprise-template/template1",
+                "lastmod": "2025-04-14T13:39:11.545Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7385,6 +7318,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/enterprise-template/template1",
+                "lastmod": "2025-04-14T13:39:11.545Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7407,6 +7341,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/enterprise-template/template1",
+                "lastmod": "2025-04-14T13:39:11.545Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7429,6 +7364,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/enterprise-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7451,6 +7387,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/enterprise-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7473,6 +7410,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/enterprise-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7495,6 +7433,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/enterprise",
+                "lastmod": "2025-04-14T13:32:14.838Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7517,6 +7456,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/enterprise",
+                "lastmod": "2025-04-14T13:32:14.838Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7539,6 +7479,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/enterprise",
+                "lastmod": "2025-04-14T13:32:14.838Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7561,6 +7502,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console",
+                "lastmod": "2025-05-23T05:03:04.158Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7583,6 +7525,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console",
+                "lastmod": "2025-05-23T05:03:04.158Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7605,6 +7548,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console",
+                "lastmod": "2025-05-23T05:03:04.158Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7627,6 +7571,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/money-template/template1-modules/table",
+                "lastmod": "2025-12-04T07:19:49.983Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7649,6 +7594,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/money-template/template1-modules/table",
+                "lastmod": "2025-12-04T07:19:49.983Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7671,6 +7617,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/money-template/template1-modules/table",
+                "lastmod": "2025-12-04T07:19:49.983Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7693,6 +7640,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/money-template/template1",
+                "lastmod": "2025-05-21T12:18:25.735Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7715,6 +7663,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/money-template/template1",
+                "lastmod": "2025-05-21T12:18:25.735Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7737,6 +7686,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/money-template/template1",
+                "lastmod": "2025-05-21T12:18:25.735Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7759,6 +7709,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/money-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7781,6 +7732,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/money-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7803,6 +7755,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/money-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7825,6 +7778,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/money",
+                "lastmod": "2025-05-23T05:07:22.563Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7847,6 +7801,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/money",
+                "lastmod": "2025-05-23T05:07:22.563Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7869,6 +7824,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/money",
+                "lastmod": "2025-05-23T05:07:22.563Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7891,6 +7847,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/order-template/template1-modules/order-table",
+                "lastmod": "2025-12-04T07:19:49.749Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7913,6 +7870,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/order-template/template1-modules/order-table",
+                "lastmod": "2025-12-04T07:19:49.749Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -7935,6 +7893,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/order-template/template1-modules/order-table",
+                "lastmod": "2025-12-04T07:19:49.749Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -7957,6 +7916,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/order-template/template1",
+                "lastmod": "2025-04-08T13:36:21.890Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -7979,6 +7939,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/order-template/template1",
+                "lastmod": "2025-04-08T13:36:21.890Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8001,6 +7962,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/order-template/template1",
+                "lastmod": "2025-04-08T13:36:21.890Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8023,6 +7985,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/order-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8045,6 +8008,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/order-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8067,6 +8031,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/order-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8089,6 +8054,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/order",
+                "lastmod": "2025-05-23T05:07:40.474Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8111,6 +8077,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/order",
+                "lastmod": "2025-05-23T05:07:40.474Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8133,6 +8100,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/order",
+                "lastmod": "2025-05-23T05:07:40.474Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8155,6 +8123,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/orderDetail-template/template1-modules/order-detial",
+                "lastmod": "2025-12-04T07:19:49.164Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8177,6 +8146,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/orderDetail-template/template1-modules/order-detial",
+                "lastmod": "2025-12-04T07:19:49.164Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8199,6 +8169,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/orderDetail-template/template1-modules/order-detial",
+                "lastmod": "2025-12-04T07:19:49.164Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8221,6 +8192,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-bottom",
+                "lastmod": "2025-12-04T14:05:58.154Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8243,6 +8215,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/orderDetail-template/template1-modules/templete1-modules/order-bottom",
+                "lastmod": "2025-12-04T14:05:58.154Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8265,6 +8238,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/orderDetail-template/template1-modules/templete1-modules/order-bottom",
+                "lastmod": "2025-12-04T14:05:58.154Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8287,6 +8261,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-top",
+                "lastmod": "2025-09-04T07:54:25.637Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8309,6 +8284,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/orderDetail-template/template1-modules/templete1-modules/order-top",
+                "lastmod": "2025-09-04T07:54:25.637Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8331,6 +8307,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/orderDetail-template/template1-modules/templete1-modules/order-top",
+                "lastmod": "2025-09-04T07:54:25.637Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8353,6 +8330,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/orderDetail-template/template1",
+                "lastmod": "2025-04-08T13:43:33.210Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8375,6 +8353,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/orderDetail-template/template1",
+                "lastmod": "2025-04-08T13:43:33.210Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8397,6 +8376,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/orderDetail-template/template1",
+                "lastmod": "2025-04-08T13:43:33.210Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8419,6 +8399,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/orderDetail-template/template2",
+                "lastmod": "2025-04-07T11:52:36.326Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8441,6 +8422,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/orderDetail-template/template2",
+                "lastmod": "2025-04-07T11:52:36.326Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8463,6 +8445,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/orderDetail-template/template2",
+                "lastmod": "2025-04-07T11:52:36.326Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8485,6 +8468,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/orderDetail",
+                "lastmod": "2025-04-07T11:53:23.552Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8507,6 +8491,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/orderDetail",
+                "lastmod": "2025-04-07T11:53:23.552Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8529,6 +8514,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/orderDetail",
+                "lastmod": "2025-04-07T11:53:23.552Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8551,6 +8537,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/payment-template/template1-modules/livePay",
+                "lastmod": "2025-12-04T14:06:03.876Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8573,6 +8560,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/payment-template/template1-modules/livePay",
+                "lastmod": "2025-12-04T14:06:03.876Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8595,6 +8583,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/payment-template/template1-modules/livePay",
+                "lastmod": "2025-12-04T14:06:03.876Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8617,6 +8606,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/payment-template/template1-modules/livePayHistory",
+                "lastmod": "2025-12-04T07:19:49.163Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8639,6 +8629,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/payment-template/template1-modules/livePayHistory",
+                "lastmod": "2025-12-04T07:19:49.163Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8661,6 +8652,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/payment-template/template1-modules/livePayHistory",
+                "lastmod": "2025-12-04T07:19:49.163Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8683,6 +8675,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/payment-template/template1",
+                "lastmod": "2025-04-10T09:03:50.921Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8705,6 +8698,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/payment-template/template1",
+                "lastmod": "2025-04-10T09:03:50.921Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8727,6 +8721,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/payment-template/template1",
+                "lastmod": "2025-04-10T09:03:50.921Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8749,6 +8744,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/payment-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8771,6 +8767,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/payment-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8793,6 +8790,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/payment-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8815,6 +8813,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/payment",
+                "lastmod": "2025-05-23T05:05:22.849Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8837,6 +8836,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/payment",
+                "lastmod": "2025-05-23T05:05:22.849Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8859,6 +8859,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/payment",
+                "lastmod": "2025-05-23T05:05:22.849Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8881,6 +8882,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/personal-template/template1",
+                "lastmod": "2025-04-14T13:38:45.075Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8903,6 +8905,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/personal-template/template1",
+                "lastmod": "2025-04-14T13:38:45.075Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8925,6 +8928,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/personal-template/template1",
+                "lastmod": "2025-04-14T13:38:45.075Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -8947,6 +8951,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/personal-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -8969,6 +8974,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/personal-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -8991,6 +8997,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/personal-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9013,6 +9020,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/personal",
+                "lastmod": "2025-04-14T13:32:05.564Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9035,6 +9043,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/personal",
+                "lastmod": "2025-04-14T13:32:05.564Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9057,6 +9066,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/personal",
+                "lastmod": "2025-04-14T13:32:05.564Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9079,6 +9089,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/safesetting-template/template1-modules/module/message-box",
+                "lastmod": "2025-04-22T03:58:55.473Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9101,6 +9112,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/safesetting-template/template1-modules/module/message-box",
+                "lastmod": "2025-04-22T03:58:55.473Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9123,6 +9135,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/safesetting-template/template1-modules/module/message-box",
+                "lastmod": "2025-04-22T03:58:55.473Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9145,6 +9158,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/safesetting-template/template1-modules/safe",
+                "lastmod": "2025-12-04T07:19:49.519Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9167,6 +9181,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/safesetting-template/template1-modules/safe",
+                "lastmod": "2025-12-04T07:19:49.519Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9189,6 +9204,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/safesetting-template/template1-modules/safe",
+                "lastmod": "2025-12-04T07:19:49.519Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9211,6 +9227,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/safesetting-template/template1",
+                "lastmod": "2025-04-21T02:56:59.957Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9233,6 +9250,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/safesetting-template/template1",
+                "lastmod": "2025-04-21T02:56:59.957Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9255,6 +9273,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/safesetting-template/template1",
+                "lastmod": "2025-04-21T02:56:59.957Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9277,6 +9296,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/safesetting-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9299,6 +9319,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/safesetting-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9321,6 +9342,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/safesetting-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9343,6 +9365,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/safesetting",
+                "lastmod": "2025-05-23T05:08:06.606Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9365,6 +9388,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/safesetting",
+                "lastmod": "2025-05-23T05:08:06.606Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9387,6 +9411,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/safesetting",
+                "lastmod": "2025-05-23T05:08:06.606Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9409,6 +9434,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+                "lastmod": "2025-04-17T02:53:25.356Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9431,6 +9457,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+                "lastmod": "2025-04-17T02:53:25.356Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9453,6 +9480,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+                "lastmod": "2025-04-17T02:53:25.356Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9475,6 +9503,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+                "lastmod": "2025-04-17T02:19:56.424Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9497,6 +9526,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+                "lastmod": "2025-04-17T02:19:56.424Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9519,6 +9549,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+                "lastmod": "2025-04-17T02:19:56.424Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9541,6 +9572,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+                "lastmod": "2025-04-17T02:20:19.476Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9563,6 +9595,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+                "lastmod": "2025-04-17T02:20:19.476Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9585,6 +9618,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+                "lastmod": "2025-04-17T02:20:19.476Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9607,6 +9641,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+                "lastmod": "2025-04-17T02:20:29.884Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9629,6 +9664,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+                "lastmod": "2025-04-17T02:20:29.884Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9651,6 +9687,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+                "lastmod": "2025-04-17T02:20:29.884Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9673,6 +9710,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+                "lastmod": "2025-10-13T06:27:38.326Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9695,6 +9733,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+                "lastmod": "2025-10-13T06:27:38.326Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9717,6 +9756,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+                "lastmod": "2025-10-13T06:27:38.326Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9739,6 +9779,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+                "lastmod": "2025-04-17T02:48:16.788Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9761,6 +9802,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+                "lastmod": "2025-04-17T02:48:16.788Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9783,6 +9825,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+                "lastmod": "2025-04-17T02:48:16.788Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9805,6 +9848,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+                "lastmod": "2025-04-18T02:54:42.375Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9827,6 +9871,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+                "lastmod": "2025-04-18T02:54:42.375Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9849,6 +9894,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+                "lastmod": "2025-04-18T02:54:42.375Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9871,6 +9917,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+                "lastmod": "2025-12-04T07:19:52.873Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9893,6 +9940,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+                "lastmod": "2025-12-04T07:19:52.873Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9915,6 +9963,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+                "lastmod": "2025-12-04T07:19:52.873Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -9937,6 +9986,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+                "lastmod": "2025-12-04T07:19:53.138Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -9959,6 +10009,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+                "lastmod": "2025-12-04T07:19:53.138Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -9981,6 +10032,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+                "lastmod": "2025-12-04T07:19:53.138Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10003,6 +10055,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+                "lastmod": "2025-10-13T06:28:03.390Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10025,6 +10078,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+                "lastmod": "2025-10-13T06:28:03.390Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10047,6 +10101,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+                "lastmod": "2025-10-13T06:28:03.390Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10069,6 +10124,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
+                "lastmod": "2025-11-12T02:30:05.494Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10091,6 +10147,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
+                "lastmod": "2025-11-12T02:30:05.494Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10113,6 +10170,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
+                "lastmod": "2025-11-12T02:30:05.494Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10135,6 +10193,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
+                "lastmod": "2025-09-04T07:53:31.155Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10157,6 +10216,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
+                "lastmod": "2025-09-04T07:53:31.155Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10179,6 +10239,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
+                "lastmod": "2025-09-04T07:53:31.155Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10201,6 +10262,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel",
+                "lastmod": "2025-09-01T07:50:06.664Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10223,6 +10285,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel",
+                "lastmod": "2025-09-01T07:50:06.664Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10245,6 +10308,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel",
+                "lastmod": "2025-09-01T07:50:06.664Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10267,6 +10331,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
+                "lastmod": "2025-09-03T09:59:26.586Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10289,6 +10354,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
+                "lastmod": "2025-09-03T09:59:26.586Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10311,6 +10377,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
+                "lastmod": "2025-09-03T09:59:26.586Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10333,6 +10400,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel",
+                "lastmod": "2025-09-04T07:35:01.329Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10355,6 +10423,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel",
+                "lastmod": "2025-09-04T07:35:01.329Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10377,6 +10446,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel",
+                "lastmod": "2025-09-04T07:35:01.329Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10399,6 +10469,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+                "lastmod": "2025-11-07T06:03:40.256Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10421,6 +10492,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+                "lastmod": "2025-11-07T06:03:40.256Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10443,6 +10515,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+                "lastmod": "2025-11-07T06:03:40.256Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10465,6 +10538,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
+                "lastmod": "2025-11-21T07:55:40.063Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10487,6 +10561,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
+                "lastmod": "2025-11-21T07:55:40.063Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10509,6 +10584,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
+                "lastmod": "2025-11-21T07:55:40.063Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10531,6 +10607,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
+                "lastmod": "2025-04-21T03:10:26.210Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10553,6 +10630,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
+                "lastmod": "2025-04-21T03:10:26.210Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10575,6 +10653,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
+                "lastmod": "2025-04-21T03:10:26.210Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10597,6 +10676,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
+                "lastmod": "2025-04-21T03:13:13.978Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10619,6 +10699,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
+                "lastmod": "2025-04-21T03:13:13.978Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10641,6 +10722,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
+                "lastmod": "2025-04-21T03:13:13.978Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10663,6 +10745,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
+                "lastmod": "2025-04-21T03:17:47.131Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10685,6 +10768,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
+                "lastmod": "2025-04-21T03:17:47.131Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10707,6 +10791,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
+                "lastmod": "2025-04-21T03:17:47.131Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10729,6 +10814,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
+                "lastmod": "2025-04-21T03:22:53.132Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10751,6 +10837,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
+                "lastmod": "2025-04-21T03:22:53.132Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10773,6 +10860,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
+                "lastmod": "2025-04-21T03:22:53.132Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10795,6 +10883,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
+                "lastmod": "2025-04-21T03:25:13.124Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10817,6 +10906,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
+                "lastmod": "2025-04-21T03:25:13.124Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10839,6 +10929,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
+                "lastmod": "2025-04-21T03:25:13.124Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10861,6 +10952,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
+                "lastmod": "2025-04-21T03:27:26.554Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10883,6 +10975,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
+                "lastmod": "2025-04-21T03:27:26.554Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10905,6 +10998,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
+                "lastmod": "2025-04-21T03:27:26.554Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10927,6 +11021,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
+                "lastmod": "2025-04-21T03:28:54.435Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -10949,6 +11044,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
+                "lastmod": "2025-04-21T03:28:54.435Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -10971,6 +11067,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
+                "lastmod": "2025-04-21T03:28:54.435Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -10993,6 +11090,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
+                "lastmod": "2025-12-04T07:19:52.050Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11015,6 +11113,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
+                "lastmod": "2025-12-04T07:19:52.050Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11037,6 +11136,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
+                "lastmod": "2025-12-04T07:19:52.050Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11059,6 +11159,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template1",
+                "lastmod": "2025-10-27T10:09:05.911Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11081,6 +11182,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1",
+                "lastmod": "2025-10-27T10:09:05.911Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11103,6 +11205,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template1",
+                "lastmod": "2025-10-27T10:09:05.911Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11125,6 +11228,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11147,6 +11251,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11169,6 +11274,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11191,6 +11297,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/server-admin",
+                "lastmod": "2025-10-27T10:15:47.910Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11213,6 +11320,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/server-admin",
+                "lastmod": "2025-10-27T10:15:47.910Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11235,6 +11343,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/server-admin",
+                "lastmod": "2025-10-27T10:15:47.910Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11257,6 +11366,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/service-template/template1-modules/module/msg-dialog",
+                "lastmod": "2025-12-04T07:24:39.756Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11279,6 +11389,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/service-template/template1-modules/module/msg-dialog",
+                "lastmod": "2025-12-04T07:24:39.756Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11301,6 +11412,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/service-template/template1-modules/module/msg-dialog",
+                "lastmod": "2025-12-04T07:24:39.756Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11323,6 +11435,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/service-template/template1-modules/module/Workorder",
+                "lastmod": "2025-12-04T07:19:49.171Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11345,6 +11458,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/service-template/template1-modules/module/Workorder",
+                "lastmod": "2025-12-04T07:19:49.171Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11367,6 +11481,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/service-template/template1-modules/module/Workorder",
+                "lastmod": "2025-12-04T07:19:49.171Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11389,6 +11504,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/service-template/template1-modules/service-list-table",
+                "lastmod": "2025-12-04T07:19:49.165Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11411,6 +11527,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/service-template/template1-modules/service-list-table",
+                "lastmod": "2025-12-04T07:19:49.165Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11433,6 +11550,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/service-template/template1-modules/service-list-table",
+                "lastmod": "2025-12-04T07:19:49.165Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11455,6 +11573,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/service-template/template1",
+                "lastmod": "2025-04-22T02:19:11.120Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11477,6 +11596,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/service-template/template1",
+                "lastmod": "2025-04-22T02:19:11.120Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11499,6 +11619,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/service-template/template1",
+                "lastmod": "2025-04-22T02:19:11.120Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11521,6 +11642,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/service-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11543,6 +11665,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/service-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11565,6 +11688,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/service-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11587,6 +11711,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/service",
+                "lastmod": "2025-05-23T05:10:48.306Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11609,6 +11734,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/service",
+                "lastmod": "2025-05-23T05:10:48.306Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11631,6 +11757,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/service",
+                "lastmod": "2025-05-23T05:10:48.306Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11653,6 +11780,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/supportService-template/template1-modules/transferList",
+                "lastmod": "2025-12-04T07:19:49.218Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11675,6 +11803,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/supportService-template/template1-modules/transferList",
+                "lastmod": "2025-12-04T07:19:49.218Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11697,6 +11826,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/supportService-template/template1-modules/transferList",
+                "lastmod": "2025-12-04T07:19:49.218Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11719,6 +11849,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/supportService-template/template1",
+                "lastmod": "2025-05-20T11:39:39.976Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11741,6 +11872,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/supportService-template/template1",
+                "lastmod": "2025-05-20T11:39:39.976Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11763,6 +11895,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/supportService-template/template1",
+                "lastmod": "2025-05-20T11:39:39.976Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11785,6 +11918,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/supportService-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11807,6 +11941,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/supportService-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11829,6 +11964,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/supportService-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11851,6 +11987,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/template/template1-modules/iHeader",
+                "lastmod": "2025-11-25T07:14:19.895Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11873,6 +12010,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/template/template1-modules/iHeader",
+                "lastmod": "2025-11-25T07:14:19.895Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11895,6 +12033,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/template/template1-modules/iHeader",
+                "lastmod": "2025-11-25T07:14:19.895Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11917,6 +12056,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/template/template1-modules/iMain",
+                "lastmod": "2024-09-06T02:11:57.000Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -11939,6 +12079,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/template/template1-modules/iMain",
+                "lastmod": "2024-09-06T02:11:57.000Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -11961,6 +12102,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/template/template1-modules/iMain",
+                "lastmod": "2024-09-06T02:11:57.000Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -11983,6 +12125,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/template/template1-modules/main/mainB",
+                "lastmod": "2025-12-04T07:19:49.164Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12005,6 +12148,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/template/template1-modules/main/mainB",
+                "lastmod": "2025-12-04T07:19:49.164Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12027,6 +12171,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/template/template1-modules/main/mainB",
+                "lastmod": "2025-12-04T07:19:49.164Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12049,6 +12194,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/template/template1-modules/main/mainM",
+                "lastmod": "2025-05-12T09:37:35.163Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12071,6 +12217,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/template/template1-modules/main/mainM",
+                "lastmod": "2025-05-12T09:37:35.163Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12093,6 +12240,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/template/template1-modules/main/mainM",
+                "lastmod": "2025-05-12T09:37:35.163Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12115,6 +12263,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/template/template1-modules/main/maintop",
+                "lastmod": "2025-12-04T14:05:40.497Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12137,6 +12286,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/template/template1-modules/main/maintop",
+                "lastmod": "2025-12-04T14:05:40.497Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12159,6 +12309,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/template/template1-modules/main/maintop",
+                "lastmod": "2025-12-04T14:05:40.497Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12181,6 +12332,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/template/template1",
+                "lastmod": "2025-03-28T13:01:19.082Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12203,6 +12355,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/template/template1",
+                "lastmod": "2025-03-28T13:01:19.082Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12225,6 +12378,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/template/template1",
+                "lastmod": "2025-03-28T13:01:19.082Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12247,6 +12401,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12269,6 +12424,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12291,6 +12447,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12313,6 +12470,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/transferPlus",
+                "lastmod": "2025-05-23T05:11:36.786Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12335,6 +12493,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/transferPlus",
+                "lastmod": "2025-05-23T05:11:36.786Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12357,6 +12516,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/transferPlus",
+                "lastmod": "2025-05-23T05:11:36.786Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12379,6 +12539,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/verified-template/template1-modules/auth-dialog",
+                "lastmod": "2025-04-15T09:48:06.870Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12401,6 +12562,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/verified-template/template1-modules/auth-dialog",
+                "lastmod": "2025-04-15T09:48:06.870Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12423,6 +12585,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/verified-template/template1-modules/auth-dialog",
+                "lastmod": "2025-04-15T09:48:06.870Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12445,6 +12608,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/verified-template/template1-modules/auth",
+                "lastmod": "2025-04-21T02:53:44.325Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12467,6 +12631,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/verified-template/template1-modules/auth",
+                "lastmod": "2025-04-21T02:53:44.325Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12489,6 +12654,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/verified-template/template1-modules/auth",
+                "lastmod": "2025-04-21T02:53:44.325Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12511,6 +12677,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/verified-template/template1-modules/enterprise",
+                "lastmod": "2025-12-04T07:19:49.077Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12533,6 +12700,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/verified-template/template1-modules/enterprise",
+                "lastmod": "2025-12-04T07:19:49.077Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12555,6 +12723,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/verified-template/template1-modules/enterprise",
+                "lastmod": "2025-12-04T07:19:49.077Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12577,6 +12746,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/verified-template/template1-modules/personal",
+                "lastmod": "2025-12-04T07:19:49.072Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12599,6 +12769,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/verified-template/template1-modules/personal",
+                "lastmod": "2025-12-04T07:19:49.072Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12621,6 +12792,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/verified-template/template1-modules/personal",
+                "lastmod": "2025-12-04T07:19:49.072Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12643,6 +12815,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/verified-template/template1",
+                "lastmod": "2025-04-21T02:48:26.470Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12665,6 +12838,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/verified-template/template1",
+                "lastmod": "2025-04-21T02:48:26.470Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12687,6 +12861,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/verified-template/template1",
+                "lastmod": "2025-04-21T02:48:26.470Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12709,6 +12884,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/verified-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12731,6 +12907,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/verified-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12753,6 +12930,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/verified-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12775,6 +12953,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/console/verified",
+                "lastmod": "2025-05-23T05:09:56.621Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12797,6 +12976,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/console/verified",
+                "lastmod": "2025-05-23T05:09:56.621Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12819,6 +12999,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/console/verified",
+                "lastmod": "2025-05-23T05:09:56.621Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12841,6 +13022,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/forget-login",
+                "lastmod": "2025-11-21T02:41:15.366Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12863,6 +13045,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/forget-login",
+                "lastmod": "2025-11-21T02:41:15.366Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12885,6 +13068,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/forget-login",
+                "lastmod": "2025-11-21T02:41:15.366Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12907,6 +13091,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/forget-login/template/template1-module/left-brand",
+                "lastmod": "2025-11-19T03:51:34.213Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12929,6 +13114,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/forget-login/template/template1-module/left-brand",
+                "lastmod": "2025-11-19T03:51:34.213Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -12951,6 +13137,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/forget-login/template/template1-module/left-brand",
+                "lastmod": "2025-11-19T03:51:34.213Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -12973,6 +13160,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -12995,6 +13183,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13017,6 +13206,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13039,6 +13229,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/forget-login/template/template1-module/login-form-module/login-by-phone",
+                "lastmod": "2025-12-04T07:19:53.274Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13061,6 +13252,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-phone",
+                "lastmod": "2025-12-04T07:19:53.274Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13083,6 +13275,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/forget-login/template/template1-module/login-form-module/login-by-phone",
+                "lastmod": "2025-12-04T07:19:53.274Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13105,6 +13298,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd",
+                "lastmod": "2025-06-25T11:46:42.242Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13127,6 +13321,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-pwd",
+                "lastmod": "2025-06-25T11:46:42.242Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13149,6 +13344,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/forget-login/template/template1-module/login-form-module/login-by-pwd",
+                "lastmod": "2025-06-25T11:46:42.242Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13171,6 +13367,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/forget-login/template/template1-module/login-form-module/login-by-wx",
+                "lastmod": "2025-12-04T07:24:43.049Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13193,6 +13390,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-wx",
+                "lastmod": "2025-12-04T07:24:43.049Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13215,6 +13413,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/forget-login/template/template1-module/login-form-module/login-by-wx",
+                "lastmod": "2025-12-04T07:24:43.049Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13237,6 +13436,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/forget-login/template/template1-module/login-form",
+                "lastmod": "2025-11-19T03:53:26.841Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13259,6 +13459,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/forget-login/template/template1-module/login-form",
+                "lastmod": "2025-11-19T03:53:26.841Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13281,6 +13482,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/forget-login/template/template1-module/login-form",
+                "lastmod": "2025-11-19T03:53:26.841Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13303,6 +13505,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/forget-login/template/template1",
+                "lastmod": "2025-11-21T02:40:41.622Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13325,6 +13528,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/forget-login/template/template1",
+                "lastmod": "2025-11-21T02:40:41.622Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13347,6 +13551,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/forget-login/template/template1",
+                "lastmod": "2025-11-21T02:40:41.622Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13369,6 +13574,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/forget-login/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13391,6 +13597,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/forget-login/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13413,6 +13620,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/forget-login/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13435,6 +13643,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh",
+                "lastmod": "2025-11-20T07:38:14.666Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13457,6 +13666,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW",
+                "lastmod": "2025-11-20T07:38:14.666Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13479,6 +13689,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en",
+                "lastmod": "2025-11-20T07:38:14.666Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13501,6 +13712,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh//template/template1-module/banner",
+                "lastmod": "2025-12-05T08:45:35.333Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13523,6 +13735,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW//template/template1-module/banner",
+                "lastmod": "2025-12-05T08:45:35.333Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13545,6 +13758,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en//template/template1-module/banner",
+                "lastmod": "2025-12-05T08:45:35.333Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13567,6 +13781,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh//template/template1-module/content",
+                "lastmod": "2025-12-05T09:10:07.277Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13589,6 +13804,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW//template/template1-module/content",
+                "lastmod": "2025-12-05T09:10:07.277Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13611,6 +13827,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en//template/template1-module/content",
+                "lastmod": "2025-12-05T09:10:07.277Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13633,6 +13850,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh//template/template1",
+                "lastmod": "2025-12-05T07:46:18.236Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13655,6 +13873,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW//template/template1",
+                "lastmod": "2025-12-05T07:46:18.236Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13677,6 +13896,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en//template/template1",
+                "lastmod": "2025-12-05T07:46:18.236Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13699,6 +13919,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh//template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13721,6 +13942,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW//template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13743,6 +13965,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en//template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13765,6 +13988,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/login",
+                "lastmod": "2025-11-20T09:29:14.742Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13787,6 +14011,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/login",
+                "lastmod": "2025-11-20T09:29:14.742Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13809,6 +14034,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/login",
+                "lastmod": "2025-11-20T09:29:14.742Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13831,6 +14057,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/login/template/template1-module/left-brand",
+                "lastmod": "2025-11-19T03:37:35.277Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13853,6 +14080,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/login/template/template1-module/left-brand",
+                "lastmod": "2025-11-19T03:37:35.277Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13875,6 +14103,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/login/template/template1-module/left-brand",
+                "lastmod": "2025-11-19T03:37:35.277Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13897,6 +14126,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/login/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13919,6 +14149,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/login/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -13941,6 +14172,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/login/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -13963,6 +14195,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/login/template/template1-module/login-form-module/login-by-phone",
+                "lastmod": "2025-11-27T08:28:42.596Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -13985,6 +14218,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/login/template/template1-module/login-form-module/login-by-phone",
+                "lastmod": "2025-11-27T08:28:42.596Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14007,6 +14241,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/login/template/template1-module/login-form-module/login-by-phone",
+                "lastmod": "2025-11-27T08:28:42.596Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14029,6 +14264,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/login/template/template1-module/login-form-module/login-by-pwd",
+                "lastmod": "2025-11-19T03:47:39.062Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14051,6 +14287,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/login/template/template1-module/login-form-module/login-by-pwd",
+                "lastmod": "2025-11-19T03:47:39.062Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14073,6 +14310,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/login/template/template1-module/login-form-module/login-by-pwd",
+                "lastmod": "2025-11-19T03:47:39.062Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14095,6 +14333,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/login/template/template1-module/login-form-module/login-by-wx",
+                "lastmod": "2025-12-04T07:24:48.099Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14117,6 +14356,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/login/template/template1-module/login-form-module/login-by-wx",
+                "lastmod": "2025-12-04T07:24:48.099Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14139,6 +14379,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/login/template/template1-module/login-form-module/login-by-wx",
+                "lastmod": "2025-12-04T07:24:48.099Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14161,6 +14402,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/login/template/template1-module/login-form",
+                "lastmod": "2025-11-18T07:54:49.955Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14183,6 +14425,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/login/template/template1-module/login-form",
+                "lastmod": "2025-11-18T07:54:49.955Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14205,6 +14448,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/login/template/template1-module/login-form",
+                "lastmod": "2025-11-18T07:54:49.955Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14227,6 +14471,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/login/template/template1",
+                "lastmod": "2025-11-20T08:11:15.125Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14249,6 +14494,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/login/template/template1",
+                "lastmod": "2025-11-20T08:11:15.125Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14271,6 +14517,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/login/template/template1",
+                "lastmod": "2025-11-20T08:11:15.125Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14293,6 +14540,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/login/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14315,6 +14563,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/login/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14337,6 +14586,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/login/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14359,6 +14609,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/newsDetail",
+                "lastmod": "2025-05-12T07:48:35.676Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14381,6 +14632,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/newsDetail",
+                "lastmod": "2025-05-12T07:48:35.676Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14403,6 +14655,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/newsDetail",
+                "lastmod": "2025-05-12T07:48:35.676Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14425,6 +14678,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/newsDetail/template/template1",
+                "lastmod": "2025-12-04T07:24:52.245Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14447,6 +14701,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/newsDetail/template/template1",
+                "lastmod": "2025-12-04T07:24:52.245Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14469,6 +14724,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/newsDetail/template/template1",
+                "lastmod": "2025-12-04T07:24:52.245Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14491,6 +14747,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/newsDetail/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14513,6 +14770,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/newsDetail/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14535,6 +14793,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/newsDetail/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14557,6 +14816,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/agent-template/template1-modules/MyContent",
+                "lastmod": "2025-06-10T01:28:18.627Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14579,6 +14839,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/agent-template/template1-modules/MyContent",
+                "lastmod": "2025-06-10T01:28:18.627Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14601,6 +14862,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/agent-template/template1-modules/MyContent",
+                "lastmod": "2025-06-10T01:28:18.627Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14623,6 +14885,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/agent-template/template1",
+                "lastmod": "2025-06-10T01:17:30.658Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14645,6 +14908,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/agent-template/template1",
+                "lastmod": "2025-06-10T01:17:30.658Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14667,6 +14931,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/agent-template/template1",
+                "lastmod": "2025-06-10T01:17:30.658Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14689,6 +14954,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/agent-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14711,6 +14977,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/agent-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14733,6 +15000,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/agent-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14755,6 +15023,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/agent",
+                "lastmod": "2025-11-21T03:03:48.086Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14777,6 +15046,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/agent",
+                "lastmod": "2025-11-21T03:03:48.086Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14799,6 +15069,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/agent",
+                "lastmod": "2025-11-21T03:03:48.086Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14821,6 +15092,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/cps-template/template1-modules/MyContent",
+                "lastmod": "2025-06-10T01:26:54.127Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14843,6 +15115,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/cps-template/template1-modules/MyContent",
+                "lastmod": "2025-06-10T01:26:54.127Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14865,6 +15138,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/cps-template/template1-modules/MyContent",
+                "lastmod": "2025-06-10T01:26:54.127Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14887,6 +15161,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/cps-template/template1",
+                "lastmod": "2025-11-28T06:32:02.198Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14909,6 +15184,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/cps-template/template1",
+                "lastmod": "2025-11-28T06:32:02.198Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14931,6 +15207,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/cps-template/template1",
+                "lastmod": "2025-11-28T06:32:02.198Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -14953,6 +15230,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/cps-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -14975,6 +15253,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/cps-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -14997,6 +15276,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/cps-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15019,6 +15299,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/cps",
+                "lastmod": "2025-11-21T03:03:31.292Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15041,6 +15322,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/cps",
+                "lastmod": "2025-11-21T03:03:31.292Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15063,6 +15345,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/cps",
+                "lastmod": "2025-11-21T03:03:31.292Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15085,6 +15368,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships",
+                "lastmod": "2025-03-04T07:20:55.572Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15107,6 +15391,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships",
+                "lastmod": "2025-03-04T07:20:55.572Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15129,6 +15414,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships",
+                "lastmod": "2025-03-04T07:20:55.572Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15151,6 +15437,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/template/template1",
+                "lastmod": "2025-03-04T07:15:24.447Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15173,6 +15460,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/template/template1",
+                "lastmod": "2025-03-04T07:15:24.447Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15195,6 +15483,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/template/template1",
+                "lastmod": "2025-03-04T07:15:24.447Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15217,6 +15506,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/partnerships/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15239,6 +15529,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/partnerships/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15261,6 +15552,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/partnerships/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15283,6 +15575,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud_server-template/template1-modules/banner",
+                "lastmod": "2025-12-05T07:36:41.619Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15305,6 +15598,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud_server-template/template1-modules/banner",
+                "lastmod": "2025-12-05T07:36:41.619Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15327,6 +15621,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud_server-template/template1-modules/banner",
+                "lastmod": "2025-12-05T07:36:41.619Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15349,6 +15644,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud_server-template/template1-modules/cloud-introduce",
+                "lastmod": "2025-03-16T10:32:13.830Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15371,6 +15667,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud_server-template/template1-modules/cloud-introduce",
+                "lastmod": "2025-03-16T10:32:13.830Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15393,6 +15690,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud_server-template/template1-modules/cloud-introduce",
+                "lastmod": "2025-03-16T10:32:13.830Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15415,6 +15713,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud_server-template/template1",
+                "lastmod": "2025-05-14T12:41:02.656Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15437,6 +15736,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud_server-template/template1",
+                "lastmod": "2025-05-14T12:41:02.656Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15459,6 +15759,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud_server-template/template1",
+                "lastmod": "2025-05-14T12:41:02.656Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15481,6 +15782,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud_server-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15503,6 +15805,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud_server-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15525,6 +15828,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud_server-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15547,6 +15851,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy-template/template1-modules/banner",
+                "lastmod": "2025-04-10T08:28:36.456Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15569,6 +15874,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1-modules/banner",
+                "lastmod": "2025-04-10T08:28:36.456Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15591,6 +15897,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1-modules/banner",
+                "lastmod": "2025-04-10T08:28:36.456Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15613,6 +15920,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy-template/template1-modules/config",
+                "lastmod": "2025-11-26T03:54:44.438Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15635,6 +15943,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1-modules/config",
+                "lastmod": "2025-11-26T03:54:44.438Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15657,6 +15966,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1-modules/config",
+                "lastmod": "2025-11-26T03:54:44.438Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15679,6 +15989,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy-template/template1-modules/config2",
+                "lastmod": "2025-11-28T03:41:10.338Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15701,6 +16012,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1-modules/config2",
+                "lastmod": "2025-11-28T03:41:10.338Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15723,6 +16035,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1-modules/config2",
+                "lastmod": "2025-11-28T03:41:10.338Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15745,6 +16058,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy-template/template1-modules/genarate-pwd",
+                "lastmod": "2025-10-17T08:11:25.100Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15767,6 +16081,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1-modules/genarate-pwd",
+                "lastmod": "2025-10-17T08:11:25.100Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15789,6 +16104,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1-modules/genarate-pwd",
+                "lastmod": "2025-10-17T08:11:25.100Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15811,6 +16127,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy-template/template1-modules/region",
+                "lastmod": "2025-12-09T03:27:57.177Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15833,6 +16150,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1-modules/region",
+                "lastmod": "2025-12-09T03:27:57.177Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15855,6 +16173,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1-modules/region",
+                "lastmod": "2025-12-09T03:27:57.177Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15877,6 +16196,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy-template/template1-modules/server-footer",
+                "lastmod": "2025-11-28T03:43:00.103Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15899,6 +16219,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1-modules/server-footer",
+                "lastmod": "2025-11-28T03:43:00.103Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15921,6 +16242,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1-modules/server-footer",
+                "lastmod": "2025-11-28T03:43:00.103Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -15943,6 +16265,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy-template/template1-modules/system",
+                "lastmod": "2025-12-04T07:19:51.754Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -15965,6 +16288,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1-modules/system",
+                "lastmod": "2025-12-04T07:19:51.754Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -15987,6 +16311,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1-modules/system",
+                "lastmod": "2025-12-04T07:19:51.754Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16009,6 +16334,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy-template/template1",
+                "lastmod": "2025-09-23T03:13:58.286Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16031,6 +16357,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1",
+                "lastmod": "2025-09-23T03:13:58.286Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16053,6 +16380,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1",
+                "lastmod": "2025-09-23T03:13:58.286Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16075,6 +16403,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16097,6 +16426,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16119,6 +16449,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16141,6 +16472,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server-buy",
+                "lastmod": "2025-11-21T02:46:27.694Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16163,6 +16495,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy",
+                "lastmod": "2025-11-21T02:46:27.694Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16185,6 +16518,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server-buy",
+                "lastmod": "2025-11-21T02:46:27.694Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16207,6 +16541,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/cloud-server",
+                "lastmod": "2025-11-21T02:43:12.741Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16229,6 +16564,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/cloud-server",
+                "lastmod": "2025-11-21T02:43:12.741Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16251,6 +16587,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/cloud-server",
+                "lastmod": "2025-11-21T02:43:12.741Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16273,6 +16610,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/banner",
+                "lastmod": "2025-05-15T02:26:38.468Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16295,6 +16633,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer-buy-template/template1-modules/banner",
+                "lastmod": "2025-05-15T02:26:38.468Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16317,6 +16656,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer-buy-template/template1-modules/banner",
+                "lastmod": "2025-05-15T02:26:38.468Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16339,6 +16679,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/config",
+                "lastmod": "2025-11-25T06:51:50.231Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16361,6 +16702,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer-buy-template/template1-modules/config",
+                "lastmod": "2025-11-25T06:51:50.231Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16383,6 +16725,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer-buy-template/template1-modules/config",
+                "lastmod": "2025-11-25T06:51:50.231Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16405,6 +16748,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/footer",
+                "lastmod": "2025-12-01T02:26:22.908Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16427,6 +16771,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer-buy-template/template1-modules/footer",
+                "lastmod": "2025-12-01T02:26:22.908Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16449,6 +16794,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer-buy-template/template1-modules/footer",
+                "lastmod": "2025-12-01T02:26:22.908Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16471,6 +16817,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/region",
+                "lastmod": "2025-11-25T06:54:07.410Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16493,6 +16840,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer-buy-template/template1-modules/region",
+                "lastmod": "2025-11-25T06:54:07.410Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16515,6 +16863,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer-buy-template/template1-modules/region",
+                "lastmod": "2025-11-25T06:54:07.410Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16537,6 +16886,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/system",
+                "lastmod": "2025-12-04T07:24:56.109Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16559,6 +16909,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer-buy-template/template1-modules/system",
+                "lastmod": "2025-12-04T07:24:56.109Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16581,6 +16932,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer-buy-template/template1-modules/system",
+                "lastmod": "2025-12-04T07:24:56.109Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16603,6 +16955,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer-buy-template/template1",
+                "lastmod": "2025-11-28T02:20:42.827Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16625,6 +16978,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer-buy-template/template1",
+                "lastmod": "2025-11-28T02:20:42.827Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16647,6 +17001,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer-buy-template/template1",
+                "lastmod": "2025-11-28T02:20:42.827Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16669,6 +17024,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer-buy-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16691,6 +17047,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer-buy-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16713,6 +17070,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer-buy-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16735,6 +17093,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer-buy",
+                "lastmod": "2025-11-21T02:51:36.873Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16757,6 +17116,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer-buy",
+                "lastmod": "2025-11-21T02:51:36.873Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16779,6 +17139,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer-buy",
+                "lastmod": "2025-11-21T02:51:36.873Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16801,6 +17162,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer",
+                "lastmod": "2025-11-21T02:48:40.994Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16823,6 +17185,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer",
+                "lastmod": "2025-11-21T02:48:40.994Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16845,6 +17208,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer",
+                "lastmod": "2025-11-21T02:48:40.994Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16867,6 +17231,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer/template1-modules/banner",
+                "lastmod": "2025-12-05T07:34:42.845Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16889,6 +17254,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer/template1-modules/banner",
+                "lastmod": "2025-12-05T07:34:42.845Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16911,6 +17277,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer/template1-modules/banner",
+                "lastmod": "2025-12-05T07:34:42.845Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16933,6 +17300,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer/template1-modules/cloud-introduce",
+                "lastmod": "2025-03-16T10:32:13.830Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -16955,6 +17323,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer/template1-modules/cloud-introduce",
+                "lastmod": "2025-03-16T10:32:13.830Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -16977,6 +17346,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer/template1-modules/cloud-introduce",
+                "lastmod": "2025-03-16T10:32:13.830Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -16999,6 +17369,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer/template1",
+                "lastmod": "2025-05-15T02:23:50.373Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17021,6 +17392,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer/template1",
+                "lastmod": "2025-05-15T02:23:50.373Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17043,6 +17415,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer/template1",
+                "lastmod": "2025-05-15T02:23:50.373Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17065,6 +17438,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/dedicatedCloudServer/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17087,6 +17461,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17109,6 +17484,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/dedicatedCloudServer/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17131,6 +17507,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products",
+                "lastmod": "2025-03-04T07:20:58.015Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17153,6 +17530,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products",
+                "lastmod": "2025-03-04T07:20:58.015Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17175,6 +17553,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products",
+                "lastmod": "2025-03-04T07:20:58.015Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17197,6 +17576,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/template/template1",
+                "lastmod": "2025-03-04T07:15:24.447Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17219,6 +17599,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/template/template1",
+                "lastmod": "2025-03-04T07:15:24.447Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17241,6 +17622,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/template/template1",
+                "lastmod": "2025-03-04T07:15:24.447Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17263,6 +17645,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/products/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17285,6 +17668,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/products/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17307,6 +17691,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/products/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17329,6 +17714,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/regist",
+                "lastmod": "2025-11-20T09:29:04.851Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17351,6 +17737,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/regist",
+                "lastmod": "2025-11-20T09:29:04.851Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17373,6 +17760,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/regist",
+                "lastmod": "2025-11-20T09:29:04.851Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17395,6 +17783,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/regist/template/template1-module/left-brand",
+                "lastmod": "2025-11-19T03:48:31.939Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17417,6 +17806,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/regist/template/template1-module/left-brand",
+                "lastmod": "2025-11-19T03:48:31.939Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17439,6 +17829,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/regist/template/template1-module/left-brand",
+                "lastmod": "2025-11-19T03:48:31.939Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17461,6 +17852,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/regist/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17483,6 +17875,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/regist/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17505,6 +17898,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/regist/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17527,6 +17921,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/regist/template/template1-module/login-form-module/regist-form",
+                "lastmod": "2025-12-04T07:19:53.000Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17549,6 +17944,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/regist/template/template1-module/login-form-module/regist-form",
+                "lastmod": "2025-12-04T07:19:53.000Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17571,6 +17967,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/regist/template/template1-module/login-form-module/regist-form",
+                "lastmod": "2025-12-04T07:19:53.000Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17593,6 +17990,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/regist/template/template1-module/regist-form",
+                "lastmod": "2025-11-19T03:31:44.354Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17615,6 +18013,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/regist/template/template1-module/regist-form",
+                "lastmod": "2025-11-19T03:31:44.354Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17637,6 +18036,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/regist/template/template1-module/regist-form",
+                "lastmod": "2025-11-19T03:31:44.354Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17659,6 +18059,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/regist/template/template1",
+                "lastmod": "2025-11-20T08:18:52.852Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17681,6 +18082,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/regist/template/template1",
+                "lastmod": "2025-11-20T08:18:52.852Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17703,6 +18105,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/regist/template/template1",
+                "lastmod": "2025-11-20T08:18:52.852Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17725,6 +18128,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/regist/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17747,6 +18151,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/regist/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17769,6 +18174,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/regist/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17791,6 +18197,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/server",
+                "lastmod": "2025-03-04T07:24:38.916Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17813,6 +18220,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/server",
+                "lastmod": "2025-03-04T07:24:38.916Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17835,6 +18243,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/server",
+                "lastmod": "2025-03-04T07:24:38.916Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17857,6 +18266,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/server/template/template1",
+                "lastmod": "2025-03-04T07:24:57.550Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17879,6 +18289,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/server/template/template1",
+                "lastmod": "2025-03-04T07:24:57.550Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17901,6 +18312,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/server/template/template1",
+                "lastmod": "2025-03-04T07:24:57.550Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17923,6 +18335,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/server/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -17945,6 +18358,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/server/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -17967,6 +18381,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/server/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -17989,6 +18404,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/announcements-template/template1-modules/banner",
+                "lastmod": "2025-05-20T01:59:08.534Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18011,6 +18427,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/announcements-template/template1-modules/banner",
+                "lastmod": "2025-05-20T01:59:08.534Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18033,6 +18450,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/announcements-template/template1-modules/banner",
+                "lastmod": "2025-05-20T01:59:08.534Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18055,6 +18473,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/announcements-template/template1-modules",
+                "lastmod": "2025-04-25T06:56:17.718Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18077,6 +18496,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/announcements-template/template1-modules",
+                "lastmod": "2025-04-25T06:56:17.718Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18099,6 +18519,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/announcements-template/template1-modules",
+                "lastmod": "2025-04-25T06:56:17.718Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18121,6 +18542,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/announcements-template/template1-modules/list",
+                "lastmod": "2025-12-04T07:19:51.150Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18143,6 +18565,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/announcements-template/template1-modules/list",
+                "lastmod": "2025-12-04T07:19:51.150Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18165,6 +18588,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/announcements-template/template1-modules/list",
+                "lastmod": "2025-12-04T07:19:51.150Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18187,6 +18611,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/announcements-template/template1-modules/my-container",
+                "lastmod": "2025-12-04T07:19:51.581Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18209,6 +18634,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/announcements-template/template1-modules/my-container",
+                "lastmod": "2025-12-04T07:19:51.581Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18231,6 +18657,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/announcements-template/template1-modules/my-container",
+                "lastmod": "2025-12-04T07:19:51.581Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18253,6 +18680,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/announcements-template/template1",
+                "lastmod": "2025-04-25T06:30:01.676Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18275,6 +18703,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/announcements-template/template1",
+                "lastmod": "2025-04-25T06:30:01.676Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18297,6 +18726,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/announcements-template/template1",
+                "lastmod": "2025-04-25T06:30:01.676Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18319,6 +18749,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/announcements-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18341,6 +18772,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/announcements-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18363,6 +18795,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/announcements-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18385,6 +18818,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/announcements",
+                "lastmod": "2025-11-21T02:57:14.526Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18407,6 +18841,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/announcements",
+                "lastmod": "2025-11-21T02:57:14.526Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18429,6 +18864,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/announcements",
+                "lastmod": "2025-11-21T02:57:14.526Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18451,6 +18887,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services",
+                "lastmod": "2025-03-04T07:24:30.886Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18473,6 +18910,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services",
+                "lastmod": "2025-03-04T07:24:30.886Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18495,6 +18933,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services",
+                "lastmod": "2025-03-04T07:24:30.886Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18517,6 +18956,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/support-template/template1-modules/MyContent",
+                "lastmod": "2025-06-10T01:31:24.855Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18539,6 +18979,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/support-template/template1-modules/MyContent",
+                "lastmod": "2025-06-10T01:31:24.855Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18561,6 +19002,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/support-template/template1-modules/MyContent",
+                "lastmod": "2025-06-10T01:31:24.855Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18583,6 +19025,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/support-template/template1",
+                "lastmod": "2025-11-28T06:32:10.343Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18605,6 +19048,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/support-template/template1",
+                "lastmod": "2025-11-28T06:32:10.343Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18627,6 +19071,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/support-template/template1",
+                "lastmod": "2025-11-28T06:32:10.343Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18649,6 +19094,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/support-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18671,6 +19117,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/support-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18693,6 +19140,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/support-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18715,6 +19163,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/support",
+                "lastmod": "2025-11-21T02:56:59.734Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18737,6 +19186,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/support",
+                "lastmod": "2025-11-21T02:56:59.734Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18759,6 +19209,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/support",
+                "lastmod": "2025-11-21T02:56:59.734Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18781,6 +19232,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/template/template1",
+                "lastmod": "2025-03-04T07:25:03.259Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18803,6 +19255,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/template/template1",
+                "lastmod": "2025-03-04T07:25:03.259Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18825,6 +19278,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/template/template1",
+                "lastmod": "2025-03-04T07:25:03.259Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18847,6 +19301,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/services/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18869,6 +19324,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/services/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18891,6 +19347,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/services/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18913,6 +19370,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/ecommerce-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:15:43.009Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -18935,6 +19393,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/ecommerce-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:15:43.009Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -18957,6 +19416,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/ecommerce-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:15:43.009Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -18979,6 +19439,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/ecommerce-template/template1",
+                "lastmod": "2025-06-03T12:07:49.938Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19001,6 +19462,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/ecommerce-template/template1",
+                "lastmod": "2025-06-03T12:07:49.938Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19023,6 +19485,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/ecommerce-template/template1",
+                "lastmod": "2025-06-03T12:07:49.938Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19045,6 +19508,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/ecommerce-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19067,6 +19531,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/ecommerce-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19089,6 +19554,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/ecommerce-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19111,6 +19577,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/ecommerce",
+                "lastmod": "2025-11-21T02:55:04.294Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19133,6 +19600,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/ecommerce",
+                "lastmod": "2025-11-21T02:55:04.294Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19155,6 +19623,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/ecommerce",
+                "lastmod": "2025-11-21T02:55:04.294Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19177,6 +19646,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/finance-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:01:12.269Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19199,6 +19669,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/finance-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:01:12.269Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19221,6 +19692,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/finance-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:01:12.269Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19243,6 +19715,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/finance-template/template1",
+                "lastmod": "2025-06-03T12:07:49.950Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19265,6 +19738,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/finance-template/template1",
+                "lastmod": "2025-06-03T12:07:49.950Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19287,6 +19761,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/finance-template/template1",
+                "lastmod": "2025-06-03T12:07:49.950Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19309,6 +19784,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/finance-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19331,6 +19807,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/finance-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19353,6 +19830,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/finance-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19375,6 +19853,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/finance",
+                "lastmod": "2025-11-21T02:54:46.594Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19397,6 +19876,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/finance",
+                "lastmod": "2025-11-21T02:54:46.594Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19419,6 +19899,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/finance",
+                "lastmod": "2025-11-21T02:54:46.594Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19441,6 +19922,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/gaming-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:37:53.672Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19463,6 +19945,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/gaming-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:37:53.672Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19485,6 +19968,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/gaming-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:37:53.672Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19507,6 +19991,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/gaming-template/template1",
+                "lastmod": "2025-06-03T12:07:49.947Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19529,6 +20014,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/gaming-template/template1",
+                "lastmod": "2025-06-03T12:07:49.947Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19551,6 +20037,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/gaming-template/template1",
+                "lastmod": "2025-06-03T12:07:49.947Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19573,6 +20060,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/gaming-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19595,6 +20083,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/gaming-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19617,6 +20106,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/gaming-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19639,6 +20129,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/gaming",
+                "lastmod": "2025-11-21T02:54:31.269Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19661,6 +20152,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/gaming",
+                "lastmod": "2025-11-21T02:54:31.269Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19683,6 +20175,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/gaming",
+                "lastmod": "2025-11-21T02:54:31.269Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19705,6 +20198,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions",
+                "lastmod": "2025-03-04T07:19:49.451Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19727,6 +20221,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions",
+                "lastmod": "2025-03-04T07:19:49.451Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19749,6 +20244,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions",
+                "lastmod": "2025-03-04T07:19:49.451Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19771,6 +20267,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/mobile-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:27:26.821Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19793,6 +20290,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/mobile-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:27:26.821Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19815,6 +20313,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/mobile-template/template1-modules/my-container",
+                "lastmod": "2025-04-29T08:27:26.821Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19837,6 +20336,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/mobile-template/template1",
+                "lastmod": "2025-06-03T12:07:49.940Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19859,6 +20359,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/mobile-template/template1",
+                "lastmod": "2025-06-03T12:07:49.940Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19881,6 +20382,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/mobile-template/template1",
+                "lastmod": "2025-06-03T12:07:49.940Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19903,6 +20405,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/mobile-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19925,6 +20428,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/mobile-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -19947,6 +20451,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/mobile-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -19969,6 +20474,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/mobile",
+                "lastmod": "2025-11-21T02:54:16.337Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -19991,6 +20497,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/mobile",
+                "lastmod": "2025-11-21T02:54:16.337Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20013,6 +20520,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/mobile",
+                "lastmod": "2025-11-21T02:54:16.337Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20035,6 +20543,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/template/template1",
+                "lastmod": "2025-03-04T07:22:47.781Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20057,6 +20566,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/template/template1",
+                "lastmod": "2025-03-04T07:22:47.781Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20079,6 +20589,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/template/template1",
+                "lastmod": "2025-03-04T07:22:47.781Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20101,6 +20612,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20123,6 +20635,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20145,6 +20658,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20167,6 +20681,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/web-template/template1-modules/my-container",
+                "lastmod": "2025-04-28T03:07:19.958Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20189,6 +20704,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/web-template/template1-modules/my-container",
+                "lastmod": "2025-04-28T03:07:19.958Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20211,6 +20727,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/web-template/template1-modules/my-container",
+                "lastmod": "2025-04-28T03:07:19.958Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20233,6 +20750,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/web-template/template1",
+                "lastmod": "2025-06-03T12:07:49.939Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20255,6 +20773,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/web-template/template1",
+                "lastmod": "2025-06-03T12:07:49.939Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20277,6 +20796,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/web-template/template1",
+                "lastmod": "2025-06-03T12:07:49.939Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20299,6 +20819,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/web-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20321,6 +20842,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/web-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20343,6 +20865,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/web-template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20365,6 +20888,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/solutions/web",
+                "lastmod": "2025-11-21T02:53:58.243Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20387,6 +20911,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/solutions/web",
+                "lastmod": "2025-11-21T02:53:58.243Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20409,6 +20934,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/solutions/web",
+                "lastmod": "2025-11-21T02:53:58.243Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20431,6 +20957,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/wxloginbackup",
+                "lastmod": "2025-05-16T11:19:40.500Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20453,6 +20980,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/wxloginbackup",
+                "lastmod": "2025-05-16T11:19:40.500Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20475,6 +21003,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/wxloginbackup",
+                "lastmod": "2025-05-16T11:19:40.500Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20497,6 +21026,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/wxloginbackup/template/template1-modules/wx-callback",
+                "lastmod": "2025-03-22T09:21:14.339Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20519,6 +21049,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/wxloginbackup/template/template1-modules/wx-callback",
+                "lastmod": "2025-03-22T09:21:14.339Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20541,6 +21072,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/wxloginbackup/template/template1-modules/wx-callback",
+                "lastmod": "2025-03-22T09:21:14.339Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20563,6 +21095,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/wxloginbackup/template/template1-modules/wx-login",
+                "lastmod": "2025-11-27T08:44:15.407Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20585,6 +21118,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/wxloginbackup/template/template1-modules/wx-login",
+                "lastmod": "2025-11-27T08:44:15.407Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20607,6 +21141,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/wxloginbackup/template/template1-modules/wx-login",
+                "lastmod": "2025-11-27T08:44:15.407Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20629,6 +21164,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/wxloginbackup/template/template1-modules/wx-register",
+                "lastmod": "2025-12-04T07:19:51.025Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20651,6 +21187,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/wxloginbackup/template/template1-modules/wx-register",
+                "lastmod": "2025-12-04T07:19:51.025Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20673,6 +21210,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/wxloginbackup/template/template1-modules/wx-register",
+                "lastmod": "2025-12-04T07:19:51.025Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20695,6 +21233,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/wxloginbackup/template/template1",
+                "lastmod": "2025-05-16T09:42:42.656Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20717,6 +21256,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/wxloginbackup/template/template1",
+                "lastmod": "2025-05-16T09:42:42.656Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20739,6 +21279,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/wxloginbackup/template/template1",
+                "lastmod": "2025-05-16T09:42:42.656Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20761,6 +21302,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh/wxloginbackup/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
@@ -20783,6 +21325,7 @@ const sources$1 = [
             },
             {
                 "loc": "/zh-TW/wxloginbackup/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
@@ -20805,6 +21348,7 @@ const sources$1 = [
             },
             {
                 "loc": "/en/wxloginbackup/template/template2",
+                "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
@@ -20914,6 +21458,25 @@ const triggerUpdate_post = defineEventHandler(async () => {
 const triggerUpdate_post$1 = /*#__PURE__*/Object.freeze({
   __proto__: null,
   default: triggerUpdate_post
+});
+
+const robots_txt = defineEventHandler((event) => {
+  const host = getHeader(event, "host");
+  const protocol = getHeader(event, "x-forwarded-proto") === "https" || event.node.req.headers["x-forwarded-proto"] === "https" ? "https" : "http";
+  const baseUrl = `${protocol}://${host}`;
+  const robots = `User-agent: *
+Allow: /
+
+Sitemap: ${baseUrl}/sitemap.xml
+`;
+  setHeader(event, "Content-Type", "text/plain");
+  setHeader(event, "Cache-Control", "public, max-age=3600");
+  return robots;
+});
+
+const robots_txt$1 = /*#__PURE__*/Object.freeze({
+  __proto__: null,
+  default: robots_txt
 });
 
 const Vue3 = version[0] === "3";

@@ -235,13 +235,13 @@ const submitForm = async (formEl: FormInstance | undefined) => {
               let formData0 = new FormData();
               formData0.append('file', ruleForm.fileList0[0].raw);
 
-              const { data: res0 } = await useApiFetch('/member/tools/file/uploadDynamicReturnUrl', {
+              const { data: res0 } = await useApiFetch('/tools/file/uploadDynamicReturnUrl', {
                 method: 'post',
                 body: formData0,
               });
               if (res0.code === 200) {
                 // 法人
-                const { data: addRes } = await useApiFetch('/member/real/company/add', {
+                const { data: addRes } = await useApiFetch('/real/company/add', {
                   method: 'post',
                   body: {
                     authType: ruleForm.value0,
@@ -301,20 +301,20 @@ const submitForm = async (formEl: FormInstance | undefined) => {
               // 企业负责人
               let formData0 = new FormData();
               formData0.append('file', ruleForm.fileList0[0].raw);
-              const { data: res0 } = await useApiFetch('/member/tools/file/uploadDynamicReturnUrl', {
+              const { data: res0 } = await useApiFetch('/tools/file/uploadDynamicReturnUrl', {
                 method: 'post',
                 body: formData0,
               });
 
               let formData1 = new FormData();
               formData1.append('file', ruleForm.fileList1[0].raw);
-              const { data: res1 } = await await useApiFetch('/member/tools/file/uploadDynamicReturnUrl', {
+              const { data: res1 } = await await useApiFetch('/tools/file/uploadDynamicReturnUrl', {
                 method: 'post',
                 body: formData1,
               });
               if (res0.code === 200 && res1.code === 200) {
                 // 法人
-                const { data: addRes } = await useApiFetch('/member/real/company/add', {
+                const { data: addRes } = await useApiFetch('/real/company/add', {
                   method: 'post',
                   body: {
                     authType: ruleForm.value0,

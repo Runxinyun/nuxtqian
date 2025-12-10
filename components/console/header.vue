@@ -2,17 +2,19 @@
   <div
     class="bg-gradient-to-r from-blue-500 to-blue-700 text-white py-3 md:py-3 px-3 md:px-6 fixed top-0 left-0 right-0 z-10 flex items-center justify-between shadow-md border-b border-blue-300/40 backdrop-blur-md hover:bg-gradient-to-r transition-all duration-500 ease-in-out"
   >
-    <el-image
-      @click="myPush('/')"
-      class="!hidden md:!block !w-[106px] !h-[36px] hover:cursor-pointer"
-      fit="cover"
-      :src="useSysBaseConfig('RUNXIN_SYS_LOGO')"
-      alt="logo"
-    >
-      <template #error>
-        <el-skeleton variant="image" class="flex w-[106px] h-[36px]" :rows="0" animated />
-      </template>
-    </el-image>
+    <NuxtLink :to="localePath('/')">
+      <el-image
+        class="!hidden md:!block !w-[106px] !h-[36px] hover:cursor-pointer"
+        fit="cover"
+        :src="useSysBaseConfig('RUNXIN_SYS_LOGO')"
+        alt="logo"
+      >
+        <template #error>
+          <el-skeleton variant="image" class="flex w-[106px] h-[36px]" :rows="0" animated />
+        </template>
+      </el-image>
+    </NuxtLink>
+
     <div class="flex items-center justify-between md:justify-end w-full">
       <Icon
         @click="drawer = true"
@@ -122,6 +124,7 @@ import ConsoleNav from '@/components/console-nav/index.vue';
 import { loginStore } from '@/store/modules/login/index';
 const userInfo: any = computed(() => useState('userInfo').value);
 const { myPush } = useLocaleRouter();
+const localePath = useLocalePath();
 
 const login = loginStore();
 const drawer = ref(false);

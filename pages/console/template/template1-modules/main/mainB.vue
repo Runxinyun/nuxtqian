@@ -154,7 +154,7 @@ let newsData: any = ref([]);
 
 // 获取新闻列表数据
 const initNewsData = async () => {
-  const { data: res } = await useApiFetch('/member/news/noticePage', {
+  const { data: res } = await useApiFetch('/news/noticePage', {
     params: {
       current: 1,
       size: 999999,

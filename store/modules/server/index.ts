@@ -17,7 +17,7 @@ export const serverStore = defineStore('server', () => {
 
   // 获取云服务器详情
   const getServerDetail = async (id: string) => {
-    const { data: res } = await useApiFetch('/member/cloud/server/detail', { params: { id } });
+    const { data: res } = await useApiFetch('/cloud/server/detail', { params: { id } });
     if (res.code === 200) {
       serverDetail.value = res.data;
       console.log(serverDetail.value, 'HHHHHHHHHHH');
@@ -26,7 +26,7 @@ export const serverStore = defineStore('server', () => {
 
   // 服务器开机
   const startServerH = async (id: string) => {
-    const { data: res } = await useApiFetch('/member/cloud/server/start', { method: 'post', body: { id } });
+    const { data: res } = await useApiFetch('/cloud/server/start', { method: 'post', body: { id } });
     if (res.code === 200) {
       getServerDetail(id);
       window.$message.success(res.msg);
@@ -34,7 +34,7 @@ export const serverStore = defineStore('server', () => {
   };
   // 服务器关机
   const stopServerH = async (id: string) => {
-    const { data: res } = await useApiFetch('/member/cloud/server/stop', { method: 'post', body: { id } });
+    const { data: res } = await useApiFetch('/cloud/server/stop', { method: 'post', body: { id } });
     if (res.code === 200) {
       getServerDetail(id);
       window.$message.success(res.msg);
@@ -43,7 +43,7 @@ export const serverStore = defineStore('server', () => {
 
   // 服务器重启
   const restartServerH = async (id: string) => {
-    const { data: res } = await await useApiFetch('/member/cloud/server/restart', { method: 'post', body: { id } });
+    const { data: res } = await await useApiFetch('/cloud/server/restart', { method: 'post', body: { id } });
     if (res.code === 200) {
       window.$message.success(res.msg);
       getServerDetail(id);
@@ -51,7 +51,7 @@ export const serverStore = defineStore('server', () => {
   };
   //断开电源
   const powerOffServerH = async (id: string) => {
-    const { data: res } = await await useApiFetch('/member/cloud/server/power', { method: 'post', body: { id } });
+    const { data: res } = await await useApiFetch('/cloud/server/power', { method: 'post', body: { id } });
     if (res.code === 200) {
       window.$message.success(res.msg);
       getServerDetail(id);
@@ -59,7 +59,7 @@ export const serverStore = defineStore('server', () => {
   };
   // 获取vnc链接
   const getVncH = async (id: string) => {
-    const { data: res } = await await useApiFetch('/member/cloud/server/vnc', { method: 'post', body: { id } });
+    const { data: res } = await await useApiFetch('/cloud/server/vnc', { method: 'post', body: { id } });
     if (res.code === 200) {
       const { openExternalLink } = useExternalLink();
       openExternalLink(res.data.url);
@@ -71,7 +71,7 @@ export const serverStore = defineStore('server', () => {
    * @param id
    */
   const syncServerStatusH = async (id: string) => {
-    const { data: res } = await useApiFetch('/member/cloud/server/sync', { method: 'post', body: { id } });
+    const { data: res } = await useApiFetch('/cloud/server/sync', { method: 'post', body: { id } });
     if (res.code === 200) {
       window.$message.success(res.msg);
       getServerDetail(id);
@@ -100,7 +100,7 @@ export const serverStore = defineStore('server', () => {
                 instance.confirmButtonLoading = true;
                 instance.confirmButtonText = 'Loading...';
 
-                const { data: res } = await useApiFetch('/member/cloud/server/updatePassword', {
+                const { data: res } = await useApiFetch('/cloud/server/updatePassword', {
                   method: 'post',
                   body: {
                     id,
@@ -155,16 +155,16 @@ export const serverStore = defineStore('server', () => {
                   instance.confirmButtonLoading = true;
                   instance.confirmButtonText = 'Loading...';
 
-                  const { data: res } = await useApiFetch('/member/cloud/server/reinstall', {
+                  const { data: res } = await useApiFetch('/cloud/server/reinstall', {
                     method: 'post',
                     body: {
                       id,
                       hostName: serverDetail.value?.hostName,
-                      systemClassId: instance.message.component.exposed.ruleForm.optionObj.optionV1,
+                      osClassId: instance.message.component.exposed.ruleForm.optionObj.optionV1,
 
-                      systemId: instance.message.component.exposed.ruleForm.optionObj.optionV2,
+                      osVersionId: instance.message.component.exposed.ruleForm.optionObj.optionV2,
 
-                      systemName: instance.message.component.exposed.ruleForm.optionObj.option2.filter(
+                      osName: instance.message.component.exposed.ruleForm.optionObj.option2.filter(
                         (item: any) => item.value === instance.message.component.exposed.ruleForm.optionObj.optionV2
                       )[0].label,
                       osPassword: instance.message.component.exposed.ruleForm.inputValue,
@@ -218,7 +218,7 @@ export const serverStore = defineStore('server', () => {
                 instance.confirmButtonLoading = true;
                 instance.confirmButtonText = 'Loading...';
 
-                const { data: res } = await useApiFetch('/member/order/renew', {
+                const { data: res } = await useApiFetch('/order/renew', {
                   method: 'post',
                   body: {
                     duration: instance.message.component.exposed.formData.optionV1,
@@ -323,7 +323,7 @@ export const serverStore = defineStore('server', () => {
                 instance.confirmButtonText = 'Loading...';
                 const { encryptMessage } = useSM2Encrypt();
 
-                const { data: res } = await useApiFetch('/member/cloud/server/plus', {
+                const { data: res } = await useApiFetch('/cloud/server/plus', {
                   method: 'post',
                   body: {
                     hostName: serverDetail.value?.hostName,

@@ -1,0 +1,1 @@
+import o from"./BJN5yi3Z.js";import n from"./Ch4VF98g.js";import{d as r,o as t,g as a,h as e}from"./Ds4yagaH.js";const d=r({__name:"index",setup(m){return(c,p)=>(t(),a("div",null,[e(o),e(n)]))}});export{d as _};

@@ -105,7 +105,7 @@ const orderArr = ref([]);
 // 初始化云服务器详情
 const getServerDetail = async () => {
   const orderNo = route.query.id ? route.query.id : route.query.orderNo;
-  const { data: res } = await useApiFetch('/member/order/detail', {
+  const { data: res } = await useApiFetch('/order/detail', {
     params: { orderNo },
   });
   if (res.code === 200) {
@@ -322,7 +322,7 @@ const goServerDetail = async (id, row) => {
   console.log(row, '先判断是不是独立服务器');
 
   if (row.productName === '裸金属服务器') {
-    const { data: res } = await useApiFetch('/member/independent/detail', {
+    const { data: res } = await useApiFetch('/independent/detail', {
       method: 'get',
       params: { id: serverIds },
     });
@@ -333,7 +333,7 @@ const goServerDetail = async (id, row) => {
       );
     }
   } else {
-    const { data: res } = await useApiFetch('/member/cloud/server/detail', {
+    const { data: res } = await useApiFetch('/cloud/server/detail', {
       method: 'get',
       params: { id: serverIds },
     });

@@ -173,7 +173,7 @@ const handleLogin = () => {
       formData.value.loading = true;
       console.log('提交登录数据：', formData.value);
       const wxUser = useState('wxUser');
-      const { data: res } = await useApiFetch('/member/auth/c/register', {
+      const { data: res } = await useApiFetch('/auth/c/register', {
         method: 'POST',
         body: {
           account: formData.value.username,

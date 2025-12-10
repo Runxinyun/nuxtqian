@@ -28,15 +28,15 @@
           {{ nav.title === useSysBaseConfig('RUNXIN_SYS_NAME') ? nav.title : $t(nav.title as any) }}
         </h4>
         <ul class="space-y-3">
-          <li
+          <NuxtLink
             v-for="(link, linkIndex) in nav.links"
             :key="linkIndex"
-            @click="toNav(link)"
             class="flex items-center justify-start md:justify-start gap-3 hover:text-blue-500 hover:scale-105 transition-all duration-300 cursor-pointer group"
+            :to="localePath(link.url)"
           >
             <icon :name="link.icon" class="text-primary-500 group-hover:text-blue-300 transition-colors" />
             <span class="text-sm">{{ $t(link.text) }}</span>
-          </li>
+          </NuxtLink>
         </ul>
       </div>
     </div>
@@ -72,7 +72,7 @@
               v-for="(legal, index) in legalInfo"
               :key="index"
               @click="openUrl(legal as string)"
-              class="transition-colors text-black hover:text-blue-500 md:text-right w-full"
+              class="transition-colors text-black hover:cursor-pointer hover:text-blue-500 md:text-right w-full"
             >
               {{
                 $t(legal as string, {
@@ -91,7 +91,8 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 const { t } = useI18n();
-const { myPush } = useLocaleRouter();
+const localePath = useLocalePath();
+
 // 服务亮点数据
 const services = [
   { icon: 'mdi:undo', title: 'service_highlight_undo_title', desc: 'service_highlight_undo_desc' },
@@ -138,9 +139,9 @@ const navigation = computed(() => {
       links: [
         { icon: 'mdi:bullhorn', text: 'nav1_link1_text', url: '/services/announcements' },
         { icon: 'mdi:information', text: 'nav1_link2_text', url: '/about/intro' },
-        { icon: 'mdi:file-document', text: 'nav1_link3_text', url: '' },
-        { icon: 'mdi:shield-lock', text: 'nav1_link4_text', url: '' },
-        { icon: 'mdi:trophy', text: 'nav1_link5_text', url: '' },
+        { icon: 'mdi:file-document', text: 'nav1_link3_text', url: '/' },
+        { icon: 'mdi:shield-lock', text: 'nav1_link4_text', url: '/' },
+        { icon: 'mdi:trophy', text: 'nav1_link5_text', url: '/' },
       ],
     },
     {
@@ -185,15 +186,6 @@ const navigation = computed(() => {
   ];
 });
 
-const toNav = (link: any) => {
-  if (!link.url) {
-    window.$message?.warning('敬请期待');
-  } else {
-    myPush(link.url);
-  }
-};
-
-// 公司信息
 // 公司信息
 const companyInfo = computed(() => {
   return [

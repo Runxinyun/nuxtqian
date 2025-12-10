@@ -314,7 +314,7 @@ const changePassword = () => {
           instance.confirmButtonText = 'Loading...';
           const { encryptMessage } = useSM2Encrypt();
 
-          const { data: res } = await useApiFetch('/member/auth/c/updatePassword', {
+          const { data: res } = await useApiFetch('/auth/c/updatePassword', {
             method: 'post',
             body: {
               oldPassword: encryptMessage(instance.message.component.exposed.ruleForm.oldPwd),

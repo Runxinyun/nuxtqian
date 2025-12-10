@@ -17,7 +17,7 @@ export const serverStore = defineStore('dedserver', () => {
 
   // 获取独立服务器详情
   const getServerDetail = async (id: string) => {
-    const { data: res } = await useApiFetch('/member/independent/detail', { params: { id } });
+    const { data: res } = await useApiFetch('/independent/detail', { params: { id } });
     if (res.code === 200) {
       serverDetail.value = res.data;
       console.log(serverDetail.value, 'HHHHHHHHHHH');
@@ -26,7 +26,7 @@ export const serverStore = defineStore('dedserver', () => {
 
   // 服务器开机
   const startServerH = async (id: string) => {
-    const { data: res } = await useApiFetch('/member/independent/start', { method: 'post', body: { id } });
+    const { data: res } = await useApiFetch('/independent/start', { method: 'post', body: { id } });
     if (res.code === 200) {
       getServerDetail(id);
       window.$message.success(res.msg);
@@ -34,7 +34,7 @@ export const serverStore = defineStore('dedserver', () => {
   };
   // 服务器关机
   const stopServerH = async (id: string) => {
-    const { data: res } = await useApiFetch('/member/independent/stop', { method: 'post', body: { id } });
+    const { data: res } = await useApiFetch('/independent/stop', { method: 'post', body: { id } });
     if (res.code === 200) {
       getServerDetail(id);
       window.$message.success(res.msg);
@@ -43,7 +43,7 @@ export const serverStore = defineStore('dedserver', () => {
 
   // 服务器重启
   const restartServerH = async (id: string) => {
-    const { data: res } = await await useApiFetch('/member/independent/restart', { method: 'post', body: { id } });
+    const { data: res } = await await useApiFetch('/independent/restart', { method: 'post', body: { id } });
     if (res.code === 200) {
       window.$message.success(res.msg);
       getServerDetail(id);
@@ -51,7 +51,7 @@ export const serverStore = defineStore('dedserver', () => {
   };
   //断开电源
   const powerOffServerH = async (id: string) => {
-    const { data: res } = await await useApiFetch('/member/independent/power', { method: 'post', body: { id } });
+    const { data: res } = await await useApiFetch('/independent/power', { method: 'post', body: { id } });
     if (res.code === 200) {
       window.$message.success(res.msg);
       getServerDetail(id);
@@ -59,7 +59,7 @@ export const serverStore = defineStore('dedserver', () => {
   };
   // 获取vnc链接
   const getVncH = async (id: string) => {
-    const { data: res } = await await useApiFetch('/member/cloud/server/vnc', { method: 'post', body: { id } });
+    const { data: res } = await await useApiFetch('/cloud/server/vnc', { method: 'post', body: { id } });
     if (res.code === 200) {
       const { openExternalLink } = useExternalLink();
       openExternalLink(res.data.url);
@@ -71,7 +71,7 @@ export const serverStore = defineStore('dedserver', () => {
    * @param id
    */
   const syncServerStatusH = async (id: string) => {
-    const { data: res } = await useApiFetch('/member/cloud/server/sync', { method: 'post', body: { id } });
+    const { data: res } = await useApiFetch('/cloud/server/sync', { method: 'post', body: { id } });
     if (res.code === 200) {
       window.$message.success(res.msg);
       getServerDetail(id);
@@ -100,7 +100,7 @@ export const serverStore = defineStore('dedserver', () => {
                 instance.confirmButtonLoading = true;
                 instance.confirmButtonText = 'Loading...';
 
-                const { data: res } = await useApiFetch('/member/independent/updatePassword', {
+                const { data: res } = await useApiFetch('/independent/updatePassword', {
                   method: 'post',
                   body: {
                     id,
@@ -155,7 +155,7 @@ export const serverStore = defineStore('dedserver', () => {
                   instance.confirmButtonLoading = true;
                   instance.confirmButtonText = 'Loading...';
 
-                  const { data: res } = await useApiFetch('/member/independent/reinstall', {
+                  const { data: res } = await useApiFetch('/independent/reinstall', {
                     method: 'post',
                     body: {
                       id,
@@ -218,7 +218,7 @@ export const serverStore = defineStore('dedserver', () => {
                 instance.confirmButtonLoading = true;
                 instance.confirmButtonText = 'Loading...';
 
-                const { data: res } = await useApiFetch('/member/independent/order/renew', {
+                const { data: res } = await useApiFetch('/independent/order/renew', {
                   method: 'post',
                   body: {
                     duration: instance.message.component.exposed.formData.optionV1,
@@ -323,7 +323,7 @@ export const serverStore = defineStore('dedserver', () => {
                 instance.confirmButtonText = 'Loading...';
                 const { encryptMessage } = useSM2Encrypt();
                 console.log(serverDetail.value, 'KKKKK');
-                const { data: res } = await useApiFetch('/member/independent/plus', {
+                const { data: res } = await useApiFetch('/independent/plus', {
                   method: 'post',
                   body: {
                     hostName: serverDetail.value?.serverName,

@@ -110,7 +110,7 @@ let workorderInfo: any = ref(null);
 // 获取工单详情
 const getWorkorderDetailH = async () => {
   if (props.row) {
-    const { data: res } = await useApiFetch(`/member/workorder/findMessage/${props.row.id}`);
+    const { data: res } = await useApiFetch(`/workorder/findMessage/${props.row.id}`);
     if (res.code === 200) {
       console.log(res, '工单详情');
       workorderInfo.value = res.data;
@@ -120,7 +120,7 @@ const getWorkorderDetailH = async () => {
 // 设置工单为已解决
 const setWorkorderSolvedH = async () => {
   if (props.row) {
-    const { data: res } = await useApiFetch(`/member/workorder/setStatusOut/${props.row.id}`, { method: 'post' });
+    const { data: res } = await useApiFetch(`/workorder/setStatusOut/${props.row.id}`, { method: 'post' });
     if (res.code === 200) {
       window.$message.success('设置成功');
       getWorkorderDetailH();
@@ -140,7 +140,7 @@ let messages: any = ref([]);
 const { pause, resume, isActive } = useIntervalFn(async () => {
   // 获取聊天信息
 
-  const { data: res } = await useApiFetch(`/member/workorder/message/findMessage/${props.row.id}`);
+  const { data: res } = await useApiFetch(`/workorder/message/findMessage/${props.row.id}`);
   if (res.code === 200) {
     console.log(res, '聊天信息');
     messages.value = res.data.map((item: any) => {
@@ -193,7 +193,7 @@ const keydownH: any = async (e: KeyboardEvent) => {
   } else {
     if (ipt.value.length === 0) return;
     console.log(props.row, 'KK');
-    const { data: res } = await useApiFetch('/member/workorder/message/add', {
+    const { data: res } = await useApiFetch('/workorder/message/add', {
       method: 'post',
       body: {
         clientId: props.row.clientId,
@@ -205,7 +205,7 @@ const keydownH: any = async (e: KeyboardEvent) => {
       console.log(res, '聊天信息');
       ipt.value = '';
       // 获取聊天信息
-      const { data: res2 } = await useApiFetch(`/member/workorder/message/findMessage/${props.row.id}`);
+      const { data: res2 } = await useApiFetch(`/workorder/message/findMessage/${props.row.id}`);
       if (res2.code === 200) {
         console.log(res2, '聊天信息');
         messages.value = res2.data.map((item: any) => {

@@ -1,7 +1,7 @@
 <template>
   <div class="h-[60px] xl:h-[67.8px] flex items-center header w-[100vw] px-4 md:px-16">
     <!-- Logo -->
-    <NuxtLink to="/" class="w-[126px] h-[46.8px] flex items-center relative z-[9]" aria-label="返回首页">
+    <NuxtLink to="/" class="w-[126px] h-[42px] flex items-center relative z-[9]" aria-label="返回首页">
       <img class="w-full h-full object-cover" :src="useSysBaseConfig('RUNXIN_SYS_LOGO')" alt="系统 Logo" />
     </NuxtLink>
 
@@ -28,7 +28,7 @@
       <!-- 语言切换 -->
       <ElDivider />
       <div class="language-switcher p-4 flex flex-col items-center gap-3">
-        <h3 class="text-gray-700 font-medium text-sm" aria-label="语言选择">{{ $t('selectLanguage') }}</h3>
+        <h3 class="text-gray-700 font-medium text-xl" aria-label="语言选择">{{ $t('selectLanguage') }}</h3>
         <div class="flex justify-center gap-2">
           <ElButton
             v-for="(lang, index) in languages"
@@ -48,28 +48,33 @@
 
       <!-- 登录、注册和退出按钮 -->
       <div class="login-register-buttons p-4 flex justify-center gap-3">
-        <button
+        <NuxtLink
+          :to="localePath('/login')"
           v-if="useCookie('token').value === ''"
-          @click="myPush('/login')"
           class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium text-sm py-2 px-4 rounded shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2"
           aria-label="登录"
         >
-          <el-icon>
-            <Icon name="mdi:login" />
-          </el-icon>
-          <span>{{ $t('login') }}</span>
-        </button>
-        <button
+          <button>
+            <el-icon>
+              <Icon name="mdi:login" />
+            </el-icon>
+            <span>{{ $t('login') }}</span>
+          </button>
+        </NuxtLink>
+
+        <NuxtLink
+          :to="localePath('/regist')"
           v-if="useCookie('token').value === ''"
-          @click="myPush('/regist')"
           class="bg-white hover:bg-gray-100 text-gray-700 font-medium text-sm py-2 px-4 rounded border border-gray-300 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2"
           aria-label="注册"
         >
-          <el-icon>
-            <Icon name="mdi:account-plus" />
-          </el-icon>
-          <span>{{ $t('register') }}</span>
-        </button>
+          <button>
+            <el-icon>
+              <Icon name="mdi:account-plus" />
+            </el-icon>
+            <span>{{ $t('register') }}</span>
+          </button>
+        </NuxtLink>
 
         <button
           v-if="useCookie('token').value !== ''"
@@ -98,15 +103,10 @@ import { useScroll } from '@/composables/common/useScroll';
 import { useI18n } from 'vue-i18n';
 import Sidebar from './Sidebar.vue';
 import { loginStore } from '@/store/modules/login/index';
-import { useRouter, useRoute } from 'vue-router';
-import { menuData } from '@/constant/header';
 
 const login = loginStore();
-const { myPush } = useLocaleRouter();
-const userInfo: any = computed(() => useState('userInfo').value);
-const router = useRouter();
-const route = useRoute();
 const { locale, setLocale } = useI18n();
+const localePath = useLocalePath();
 
 // 语言数据
 const languages = [
@@ -125,16 +125,6 @@ function switchLocale(newLocale: any) {
 
 const logout = () => {
   login.logout();
-};
-
-// 触发菜单跳转
-const toConsole = () => {
-  if (useCookie('token').value === '') {
-    window.$message?.warning('请先登录');
-    myPush('/login');
-  } else {
-    myPush('/console');
-  }
 };
 </script>
 

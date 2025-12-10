@@ -1,4 +1,4 @@
-import { j as defineCachedFunction, k as escapeValueForXml, l as withQuery, m as getHeader, n as globalSitemapSources, r as resolveSitemapSources, o as resolveSitemapEntries, q as defu, s as joinURL, t as normaliseDate, v as childSitemapSources, x as sortInPlace, a as defineEventHandler, u as useSitemapRuntimeConfig, y as useNitroUrlResolvers, z as setHeader, A as useNitroApp } from './api/index.mjs';
+import { j as defineCachedFunction, k as escapeValueForXml, l as withQuery, m as getHeader, n as globalSitemapSources, r as resolveSitemapSources, o as resolveSitemapEntries, q as defu, t as joinURL, v as normaliseDate, x as childSitemapSources, y as sortInPlace, a as defineEventHandler, u as useSitemapRuntimeConfig, z as useNitroUrlResolvers, A as setHeader, B as useNitroApp } from './api/index.mjs';
 import 'node:http';
 import 'node:https';
 import 'node:fs';

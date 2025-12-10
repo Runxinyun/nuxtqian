@@ -56,7 +56,7 @@ const { t } = useI18n();
 // 用户余额
 let balance = ref(0);
 onMounted(async () => {
-  const { data: res } = await useApiFetch('/detail');
+  const { data: res } = await useApiFetch('/balance/detail');
   if (res.code === 200) {
     balance.value = res.data.balance;
   }

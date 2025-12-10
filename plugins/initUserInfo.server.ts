@@ -1,5 +1,5 @@
 export default defineNuxtPlugin(async (nuxtApp: any) => {
-  const { data: res } = await useApiFetch(`/member/auth/c/getLoginUser`);
+  const { data: res } = await useApiFetch(`/auth/c/getLoginUser`);
   if (res?.code === 200) {
     const userInfoData = useState('userInfo', () => res.data);
     nuxtApp.provide('userInfo', userInfoData);

@@ -21,29 +21,10 @@ import en from 'element-plus/es/locale/lang/en.mjs';
 import tw from 'element-plus/es/locale/lang/zh-tw.mjs';
 import { useRouter, useRoute } from 'vue-router';
 import Affix from '@/components/Affix.vue';
-// import { useCheckUpdate } from '@/composables/common/checkUpdate';
 
 const router = useRouter();
 const route = useRoute();
 
-// 设置全局元标签
-// useHead({
-//   link: [{ rel: 'icon', type: 'image/x-icon', href: useSysBaseConfig('RUNXIN_WEBSITE_ICON_URL') }],
-// });
-// useHead({
-//   title: useSysBaseConfig('RUNXIN_SYS_NAME'),
-//   meta: [
-//     {
-//       name: 'description',
-//       content: useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'),
-//     },
-//     {
-//       name: 'keywords',
-//       content: useSysBaseConfig('RUNXIN_SYS_KEYWORDS'),
-//     },
-//   ],
-//   link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
-// });
 // ======= 这里开始是 SEO / 结构化数据配置 =======
 // app.vue
 
@@ -52,7 +33,7 @@ const siteUrl = `https://${useRequestHeaders(['host']).host}`; // 线上正式�
 const siteName = useSysBaseConfig('RUNXIN_SYS_NAME'); // 站点/产品名
 const siteDescription = useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'); // 简短介绍
 const siteLogo = useSysBaseConfig('RUNXIN_WEBSITE_ICON_URL'); // 建议是一张 512x512 或类似的 PNG
-console.log(siteUrl, 'siteUrlsiteUrlsiteUrlsiteUrl');
+console.log(siteUrl, siteLogo, 'siteUrlsiteUrlsiteUrlsiteUrl');
 useHead({
   // ① 页面标题模板 —— 影响搜索结果“蓝色标题”怎么显示
   //    跟按钮没关系，只是把所有页面标题都统一成「具体页面 - 站点名」这种形式。
@@ -84,87 +65,67 @@ useHead({
   ],
 
   link: [
-    // ⑥ favicon 图标 —— 搜索结果左边的小圆图标 + 浏览器标签页的小图标
-    //    不是按钮，就是“头像”。
-    {
-      rel: 'icon',
-      type: 'image/x-icon',
-      href: siteLogo,
-    },
-    // ✅ canonical：避免多语言/参数页分权重
-    { rel: 'canonical', href: siteUrl + route.path },
+    // 必须要有 .ico（Bing、Google 老爬虫都认这个）
+    { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+
+    // 现代浏览器用的多尺寸 PNG（可选但强烈推荐）
+    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+    { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
   ],
   // ✅ hreflang（多语言 SEO 必须）
   htmlAttrs: { lang: 'zh-CN' },
   script: [
-    // ⑦ WebSite 结构化数据
-    //    👉 这是**和“按钮”关系最大的部分之一**：
-    //       - 让搜索引擎知道：这是一个完整的网站
-    //       - potentialAction 告诉它：我有站内搜索
-    //    可能带来的效果：
-    //       A. 主结果下面出现「站内搜索框」
-    //       B. 有助于生成“站点链接”（sitelinks）——主结果下面那一排文本链接按钮
-    {
-      type: 'application/ld+json',
-      children: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: siteName,
-        url: siteUrl,
-        // 👉 这里定义“站内搜索按钮/搜索框”的行为
-        potentialAction: {
-          '@type': 'SearchAction',
-          // 搜索框提交后访问的地址：你定义了 search?q=xxx
-          target: `${siteUrl}/products/cloud-server`,
-          'query-input': 'required name=search_term_string',
-        },
-      }),
-    },
-
-    // ⑧ Organization 结构化数据
-    //    👉 主要作用：告诉搜索引擎“这个站点属于哪个品牌/公司”
-    //    可能带来的效果：
-    //       - Google/Bing 在右侧或上方展示一个“品牌卡片”（带 LOGO 的那种）
-    //       - 卡片里一般只有一个“访问官网”的主链接，不是多按钮导航。
+    // ② Organization —— 利用 GitHub + QQ 群链接作为实体证明
     {
       type: 'application/ld+json',
       children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'ReckonKVM', // 公司/组织名称
+        name: siteName.value,
+        alternateName: 'ReckonKVM',
         url: siteUrl,
-        logo: siteLogo,
-        // 这里是社交账号/仓库等，用来证明“这个品牌是同一个”
+        logo: '/logo.png', // 必须是正方形！建议 512x512 PNG
         sameAs: [
-          'https://github.com/qingyede',
-          // 其它的可以继续加：微博、B 站、推特……
+          'https://github.com/qingyede', // 你的真实仓库！别放 nuxt/nuxt 了！
+          'https://qm.qq.com/q/28d6Aou1Ys', // QQ 群（Bing 能识别为社区）
+          // 如果以后有微信公众号、知乎机构号、Twitter，一并加上
         ],
       }),
     },
 
-    // ⑨ SoftwareApplication 结构化数据
-    //    👉 把你的站点当成一个“软件/应用”来描述
-    //    可能带来的效果：
-    //       - 搜索结果里出现“应用卡片式”的展示（名称、简介、价格）
-    //       - 如果以后加上 downloadUrl / installUrl 之类，有机会出现“访问/下载/安装”等动作
-    //    注意：你现在只写了基本信息 + 价格，没有指定下载链接，
-    //         所以暂时不会出现明显的“下载”按钮，只是帮助搜索引擎理解你是个软件产品。
+    // ③ SoftwareApplication —— 强调免费 + 功能
     {
       type: 'application/ld+json',
       children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: 'ReckonKVM Cloud Console Template',
-        operatingSystem: 'Web', // Web 应用；有客户端可以写 'Windows, Linux, macOS'
+        name: siteName + ' 云服务器管理面板',
+        operatingSystem: 'Web',
         applicationCategory: 'BusinessApplication',
-        description: siteDescription,
+        description: siteDescription.value,
         offers: {
           '@type': 'Offer',
-          price: '0', // 免费就写 0
+          price: '0',
           priceCurrency: 'CNY',
         },
-        // 👉 如果以后你想更偏“下载按钮”，可以加：
-        downloadUrl: 'https://template.reckonkvm.com/download',
+        featureList: ['基于 Nuxt.js 构建', 'GPU 云服务器支持', '一键部署', '多语言界面'],
+        screenshot: [siteLogo.value], // 用你的 logo 作为截图
+      }),
+    },
+
+    // ④ BreadcrumbList —— 提升 sitelinks 概率
+    {
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '首页', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: '云服务器', item: `${siteUrl}/products/cloud-server` },
+          { '@type': 'ListItem', position: 3, name: '裸金属服务器', item: `${siteUrl}/products/dedicatedCloudServer` },
+          { '@type': 'ListItem', position: 4, name: '公司简介', item: `${siteUrl}/about/intro` },
+          { '@type': 'ListItem', position: 5, name: '联系我们', item: `${siteUrl}/about/contact` },
+        ],
       }),
     },
   ],

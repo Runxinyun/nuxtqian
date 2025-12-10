@@ -1,7 +1,7 @@
 <template>
   <div class="box2" style="width: 100%">
     <el-form style="width: 100% !important" ref="formRef" :model="model" :rules="rules" label-position="top">
-      <el-form-item label="备注" prop="remark">
+      <el-form-item label="备注">
         <el-input style="width: 100%" v-model="model.remark" placeholder="请输入备注" />
       </el-form-item>
     </el-form>

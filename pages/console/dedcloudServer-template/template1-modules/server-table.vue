@@ -58,6 +58,7 @@
         </template>
       </el-table-column>
       <el-table-column min-width="110px" prop="ip" label="IP" />
+      <el-table-column min-width="110px" prop="port" label="远程端口" />
       <el-table-column min-width="110px" prop="lineName" label="线路名称" />
       <el-table-column prop="system" :label="$t('server_list.system')">
         <template #default="{ row }">
@@ -168,7 +169,7 @@ const pageData = reactive({
 // 初始化数据
 const initTableData = async () => {
   pageData.loading = true;
-  const { data: res } = await useApiFetch('/member/independent/page', {
+  const { data: res } = await useApiFetch('/independent/page', {
     params: {
       current: pageData.currentPage,
       size: pageData.pageSize,
@@ -230,6 +231,7 @@ const initTableData = async () => {
         ip: item.serverIp || '暂无数据',
 
         lineName: item.lineName || '暂无数据',
+        port: item.port || '暂无数据',
         system: {
           icon: icon,
           name: item.systemName,
@@ -517,7 +519,7 @@ const handleEditRemark = (row: any) => {
         instance.confirmButtonLoading = true;
         instance.confirmButtonText = 'Loading...';
 
-        const { data: res } = await useApiFetch('/member/cloud/server/editRemark', {
+        const { data: res } = await useApiFetch('/cloud/server/editRemark', {
           method: 'post',
           body: {
             id: row.id,

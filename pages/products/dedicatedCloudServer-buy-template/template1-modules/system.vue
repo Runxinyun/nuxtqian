@@ -98,7 +98,7 @@ const getIcon = computed(() => {
 const init = async () => {
   independent.osVersions = [];
   independent.osTypes = [];
-  const { data: res } = await useApiFetch(`/member/independent/os/class/osTypeList`, {
+  const { data: res } = await useApiFetch(`/independent/os/class/osTypeList`, {
     params: { current: 1, size: 999 },
   });
   if (res.code === 200) {
@@ -118,7 +118,7 @@ init();
 
 // 根据操作系统类型获取操作系统版本
 const getOsVersion = async (id: string, lineId: string) => {
-  const { data: res } = await useApiFetch(`/member/independent/os/version/osList/${id}/${lineId}`);
+  const { data: res } = await useApiFetch(`/independent/os/version/osList/${id}/${lineId}`);
   if (res.code === 200) {
     console.log(res, '初始化操作系统版本8888888888888888', res.data);
     if (res.data.length === 0) {

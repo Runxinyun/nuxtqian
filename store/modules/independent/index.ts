@@ -146,7 +146,7 @@ export const independentStore = defineStore('independent', () => {
   };
   // 获取并初始化地域
   const getRegion = async () => {
-    const { data: res } = await useApiFetch('/member/independent/region/purchase');
+    const { data: res } = await useApiFetch('/independent/region/purchase');
 
     if (res.code === 200) {
       if (res.data.length === 0) {
@@ -168,7 +168,7 @@ export const independentStore = defineStore('independent', () => {
   };
   // 根据地域查询线路
   const getLine = async (id: string) => {
-    const { data: res } = await useApiFetch(`/member/independent/line/region?regionId=${id}`);
+    const { data: res } = await useApiFetch(`/independent/line/region?regionId=${id}`);
     if (res.code === 200) {
       if (res.data.length === 0) {
         selectGroups.value[1].options = [];
@@ -192,7 +192,7 @@ export const independentStore = defineStore('independent', () => {
 
   // 根据线路查询机型规格
   const getLineDetail = async (id: string) => {
-    const { data: res } = await useApiFetch(`/member/independent/machine/find/line?lineId=${id}`);
+    const { data: res } = await useApiFetch(`/independent/machine/find/line?lineId=${id}`);
     if (res.code === 200) {
       console.log(res, '根据线路查询配置详情');
 
@@ -247,7 +247,7 @@ export const independentStore = defineStore('independent', () => {
 
   // 根据机型规格查询机型详情
   const getMachineDetail = async (id: string) => {
-    const { data: res } = await useApiFetch(`/member/independent/machine/detail?id=${id}`);
+    const { data: res } = await useApiFetch(`/independent/machine/detail?id=${id}`);
     if (res.code === 200) {
       console.log(res, '根据机型规格查询机型详情WWWWWWWWWWWWWWWWWWWWWWWWWWWw');
       // 设置自动化
@@ -384,7 +384,7 @@ export const independentStore = defineStore('independent', () => {
       regionId: selectGroups.value[0].options.find((item) => item.active === true)?.id,
       lineId: selectGroups.value[1].options.find((item) => item.active === true)?.id,
     };
-    const { data: res } = await useApiFetch('/member/independent/server/calculate', {
+    const { data: res } = await useApiFetch('/independent/server/calculate', {
       body,
       method: 'POST',
     });
@@ -442,7 +442,7 @@ export const independentStore = defineStore('independent', () => {
     console.log(obj, '88888888');
     if (isValid) {
       // 创建订单
-      const { data: res } = await useApiFetch('/member/independent/order/create', { method: 'post', body: obj });
+      const { data: res } = await useApiFetch('/independent/order/create', { method: 'post', body: obj });
       if (res.code === 200) {
         window.$message.success('创建订单成功');
 

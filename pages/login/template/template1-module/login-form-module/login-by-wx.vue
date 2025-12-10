@@ -77,7 +77,7 @@ onMounted(async () => {
   await loadScript('https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js', async () => {
     console.log('微信登录脚本已加载');
     if (window.WxLogin) {
-      const { data: res } = await useApiFetch(`/member/auth/third/render`, {
+      const { data: res } = await useApiFetch(`/auth/third/render`, {
         params: {
           platform: 'WECHAT',
         },

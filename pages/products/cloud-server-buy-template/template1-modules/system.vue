@@ -138,7 +138,7 @@ const getOsPage = async () => {
   serverBuy.osTypes = [];
   serverBuy.osVersions = [];
 
-  const { data: res } = await useApiFetch('/member/os/class/page', {
+  const { data: res } = await useApiFetch('/os/class/page', {
     params: {
       current: 1,
       size: 999999,
@@ -158,7 +158,7 @@ const getOsPage = async () => {
 
 // 根据操作系统获取操作系统版本数据
 const getOsVersion = async (id: string) => {
-  const { data: res } = await useApiFetch('/member/os/version/page', {
+  const { data: res } = await useApiFetch('/os/version/page', {
     params: {
       osClassId: id,
       current: 1,

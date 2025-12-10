@@ -172,7 +172,7 @@ const workorderData = reactive({
 const getWorkorderPageH = async () => {
   workorderData.loading = true;
   // await home.getLoginUserH();
-  const { data: res } = await useApiFetch('/member/workorder/page', {
+  const { data: res } = await useApiFetch('/workorder/page', {
     params: {
       current: workorderData.current, // 当前页码，分页查询时的当前页码
       size: workorderData.size, // 每页条数，分页查询时每页显示的条数
@@ -272,7 +272,7 @@ const openDialog = () => {
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
           console.log(instance.message.component.exposed.form);
-          const { data: res } = await useApiFetch('/member/workorder/save', {
+          const { data: res } = await useApiFetch('/workorder/save', {
             method: 'post',
             body: {
               typeId: instance.message.component.exposed.form.consultType,

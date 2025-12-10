@@ -67,6 +67,8 @@
           <span class="text-primary-500">{{ row.ip || '------' }}</span>
         </template>
       </el-table-column>
+      <el-table-column min-width="80px" prop="port" label="远程端口" />
+
       <el-table-column min-width="110px" prop="lineName" :label="$t('server_list.cloud_line_name')" />
       <el-table-column prop="system" :label="$t('server_list.system')">
         <template #default="{ row }">
@@ -184,7 +186,7 @@ const pageData = reactive({
 // 初始化数据
 const initTableData = async () => {
   pageData.loading = true;
-  const { data: res } = await useApiFetch('/member/cloud/server/page', {
+  const { data: res } = await useApiFetch('/cloud/server/page', {
     params: {
       current: pageData.currentPage,
       size: pageData.pageSize,
@@ -234,6 +236,7 @@ const initTableData = async () => {
         id: item.id,
         shareIp: item.shareIp,
         hostname: item.hostName || '暂无数据',
+        port: item.port || '暂无数据',
         ...(item.shareIp === 1 ? { ip: item.masterIp || '暂无数据' } : { ip: item.publicIp || '暂无数据' }),
         lineName: item.lineName || '暂无数据',
         system: {
@@ -524,7 +527,7 @@ const handleEditRemark = (row: any) => {
         instance.confirmButtonLoading = true;
         instance.confirmButtonText = 'Loading...';
 
-        const { data: res } = await useApiFetch('/member/cloud/server/editRemark', {
+        const { data: res } = await useApiFetch('/cloud/server/editRemark', {
           method: 'post',
           body: {
             id: row.id,

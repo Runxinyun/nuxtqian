@@ -32,7 +32,7 @@ export const netStore = defineStore('net', () => {
    * @description 获取网络配置ip分页
    */
   const getNetPageH = async (data: any) => {
-    const res = await useApiFetch('/member/server/ip/page', { params: data });
+    const res = await useApiFetch('/server/ip/page', { params: data });
     return res;
   };
   return { ipList, privateIpList, getNetPageH };

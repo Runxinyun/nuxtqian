@@ -64,7 +64,7 @@ const handlePageChange = (page: any) => {
 
 // 获取数据
 const getNewsList = async () => {
-  const { data: res } = await useApiFetch('/member/news/page', {
+  const { data: res } = await useApiFetch('/news/page', {
     params: {
       typeId: props.newsId,
       current: currentPage.value,

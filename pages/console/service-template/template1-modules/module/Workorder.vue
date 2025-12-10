@@ -78,7 +78,7 @@ const isRelevance = computed(() => {
 });
 // 获取云服务器
 const getServerListH = async () => {
-  const { data: res } = await useApiFetch('/member/cloud/server/page', {
+  const { data: res } = await useApiFetch('/cloud/server/page', {
     params: {
       current: 1,
       size: 99,
@@ -95,7 +95,7 @@ getServerListH();
 
 // 初始化咨询类型
 const getWorkorderTypeH = async () => {
-  const { data: res } = await useApiFetch('/member/workorder/type/list');
+  const { data: res } = await useApiFetch('/workorder/type/list');
   if (res.code == 200) {
     console.log(res, 'NNNNNN');
     form.consultTypeOption = res.data;

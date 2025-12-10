@@ -1,1 +1,0 @@
-import{a7 as s,z as e}from"./jR-lBIws.js";import{u as i}from"./C-5xpFUC.js";const g=s("net",()=>{let t=e([{ip:"150.138.78.221",mask:"255.255.255.0",gateway:"150.138.78.1",isMain:!0}]),a=e([{ip:"150.138.78.221",mask:"255.255.255.0",gateway:"150.138.78.1"}]);return{ipList:t,privateIpList:a,getNetPageH:async r=>await i("/member/server/ip/page",{params:r})}});export{g as n};

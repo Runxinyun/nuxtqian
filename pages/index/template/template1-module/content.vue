@@ -13,7 +13,7 @@
       </div>
     </div>
     <!-- part2: 云服务器介绍 -->
-    <div>
+    <div ref="box">
       <h1 class="text-center text-[20px] md:text-2xl font-bold text-gray-800 flex flex-col gap-3">
         <div>
           <span class="text-blue-600">{{ useSysBaseConfig('RUNXIN_SYS_NAME') }}</span>
@@ -206,9 +206,23 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import MySwiper from '@/components/swiper.vue';
 const { isMobile } = useDevice();
+
+// import { gsap } from 'gsap';
+
+// const box = ref<HTMLDivElement>(null);
+
+// onMounted(() => {
+//   // 基础动画
+//   gsap.to(box.value, {
+//     x: 200, // X轴移动
+//     rotation: 360, // 旋转角度
+//     duration: 1.5, // 持续时间
+//     ease: 'power2.out', // 缓动函数
+//   });
+// });
 
 // part1
 const part1Data = [

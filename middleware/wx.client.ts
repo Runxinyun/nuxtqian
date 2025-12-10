@@ -24,7 +24,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
         console.log(res);
         const token = useCookie('token');
         token.value = res.data; // 存储 token
-        const { data: res2 } = await useApiFetch(`/member/auth/c/getLoginUser`, {
+        const { data: res2 } = await useApiFetch(`/auth/c/getLoginUser`, {
           headers: {
             token: token.value, // 手动添加 token 到请求头
           } as any,

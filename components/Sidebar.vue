@@ -94,10 +94,6 @@ const handleSelect = (item: any) => {
 </script>
 
 <style lang="scss" scoped>
-.el-menu-vertical-demo {
-  // min-height: 100vh;
-}
-
 /* 自定义菜单样式 */
 :deep(.el-menu-item),
 :deep(.el-sub-menu__title) {

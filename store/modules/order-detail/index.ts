@@ -53,7 +53,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
 
             if (platform === 'H5') {
               // 微信支付
-              const { data: res } = await useApiFetch('/member/order/pay', {
+              const { data: res } = await useApiFetch('/order/pay', {
                 method: 'post',
                 body: {
                   orderNo: data.orderNo,
@@ -73,7 +73,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
             } else {
               let link = ref('');
 
-              const { data: res } = await useApiFetch('/member/order/pay', {
+              const { data: res } = await useApiFetch('/order/pay', {
                 method: 'post',
                 body: {
                   orderNo: data.orderNo,
@@ -112,7 +112,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
               // ios
               //  支付宝支付
 
-              const { data: res } = await useApiFetch('/member/order/pay', {
+              const { data: res } = await useApiFetch('/order/pay', {
                 method: 'post',
                 body: {
                   orderNo: data.orderNo,
@@ -134,7 +134,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
             } else {
               //  支付宝支付
 
-              const { data: res } = await useApiFetch('/member/order/pay', {
+              const { data: res } = await useApiFetch('/order/pay', {
                 method: 'post',
                 body: {
                   orderNo: data.orderNo,
@@ -159,7 +159,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
             }
           } else {
             // 支付宝支付
-            const { data: res } = await useApiFetch('/member/order/pay', {
+            const { data: res } = await useApiFetch('/order/pay', {
               method: 'post',
               body: {
                 orderNo: data.orderNo,

@@ -96,7 +96,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         )
       );
 
-      const { data: res } = await useApiFetch('/member/server/calculate', {
+      const { data: res } = await useApiFetch('/server/calculate', {
         body: {
           ...restConfig,
           dataDisks: [collectConfig.dataDiskFreeSize],
@@ -192,7 +192,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         renewAuto: 1,
       };
 
-      const { data: res } = await useApiFetch('/member/order/create', { method: 'post', body: obj });
+      const { data: res } = await useApiFetch('/order/create', { method: 'post', body: obj });
       if (res.code === 200) {
         window.$message.success('创建订单成功');
         myPush(`/console/orderDetail?id=${res.data.orderNo}`);

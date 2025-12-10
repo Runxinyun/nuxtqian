@@ -1,7 +1,7 @@
 <template>
   <!-- SEO: Hero Banner 语义化 -->
   <section aria-label="首页主横幅轮播">
-    <el-carousel :interval="5000" indicator-position="" height="71vh" @change="onCarouselChange" style="width: 100%">
+    <el-carousel :interval="50000" indicator-position="" height="71vh" @change="onCarouselChange" style="width: 100%">
       <el-carousel-item v-for="(item, index) in imgs" :key="index">
         <div class="w-full h-full relative">
           <!-- SEO: alt + 首屏优先加载 -->
@@ -22,7 +22,6 @@
             <component
               :is="index === 0 ? 'h1' : 'h2'"
               class="xl:text-5xl text-4xl font-bold text-center leading-14 transition-all duration-500"
-              :class="{ 'animate-emerge-up': activeIndex === index, 'opacity-0': activeIndex !== index }"
             >
               {{ $t(item.h1) }}
             </component>
@@ -31,19 +30,17 @@
             <component
               :is="index === 0 ? 'h2' : 'p'"
               class="xl:text-xl text-center text-[#000] transition-all duration-500 delay-100"
-              :class="{ 'animate-emerge-up': activeIndex === index, 'opacity-0': activeIndex !== index }"
             >
               {{ $t(item.h2) }}
             </component>
-
-            <ElButton
-              @click="myPush('/products/cloud-server-buy')"
-              class="w-[140px] xl:w-[180px] xl:min-h-[40px] min-h-[35px] transition-all duration-500 delay-200"
-              type="primary"
-              :class="{ 'animate-emerge-up': activeIndex === index, 'opacity-0': activeIndex !== index }"
+            <NuxtLink
+              :to="localePath('/products/cloud-server-buy')"
+              class="w-[140px] xl:w-[180px] xl:min-h-[40px] min-h-[35px] transition-all duration-500 delay-200 inline-block"
             >
-              <span class="xl:text-xl">{{ $t(item.h3) }}</span>
-            </ElButton>
+              <ElButton type="primary" class="w-full h-full">
+                <span class="xl:text-xl">{{ $t(item.h3) }}</span>
+              </ElButton>
+            </NuxtLink>
           </div>
         </div>
       </el-carousel-item>
@@ -54,9 +51,7 @@
 <script lang="ts" setup>
 import { ref, computed, nextTick } from 'vue';
 const { isMobile } = useDevice();
-const router = useRouter();
-
-const { myPush } = useLocaleRouter();
+const localePath = useLocalePath();
 
 // 动态计算轮播图数据，使用翻译键
 const imgs = computed(() => {

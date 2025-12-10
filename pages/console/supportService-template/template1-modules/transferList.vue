@@ -110,7 +110,7 @@ const workorderData = reactive({
 
 // 初始化分页数据
 const initPageData = async () => {
-  const { data: res } = await useApiFetch('/member/cloud/server/transfer/page', {
+  const { data: res } = await useApiFetch('/cloud/server/transfer/page', {
     params: { current: workorderData.current, size: workorderData.size },
   });
   if (res.code === 200) {
@@ -163,7 +163,7 @@ const detailClick = (row: any, index: number) => {
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
 
-          const { data: res } = await useApiFetch('/member/cloud/server/updateStatus', {
+          const { data: res } = await useApiFetch('/cloud/server/updateStatus', {
             method: 'post',
             body: {
               id: row.id,
@@ -197,7 +197,7 @@ const detailClick = (row: any, index: number) => {
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
 
-          const { data: res } = await useApiFetch('/member/cloud/server/updateStatus', {
+          const { data: res } = await useApiFetch('/cloud/server/updateStatus', {
             method: 'post',
             body: {
               id: row.id,
@@ -251,7 +251,7 @@ const openDialog = () => {
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
           console.log(instance.message.component.exposed.form);
-          const { data: res } = await useApiFetch('/member/workorder/save', {
+          const { data: res } = await useApiFetch('/workorder/save', {
             method: 'post',
             body: {
               typeId: instance.message.component.exposed.form.consultType,

@@ -5,16 +5,16 @@ import { appStore } from '@/store/modules/app/index';
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
-    return 'https://template.reckonkvm.com/member-api';
+    return 'https://template.reckonkvm.com/member-api/member';
   } else {
     // 生产环境
     if (import.meta.client) {
-      return `https://${window.location.host}/member-api`;
+      return `https://${window.location.host}/member-api/member`;
     } else {
       const headers = useRequestHeaders(['host']);
       console.log(headers, '>>>>');
       const host = headers.host; // 默认值兜底
-      return `https://${host}/member-api`;
+      return `https://${host}/member-api/member`;
     }
   }
 };
@@ -24,6 +24,7 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
   const baseUrl = getBaseURL();
   const fullUrl = `${baseUrl}${url}`;
   const token = useCookie('token');
+  console.log(fullUrl, 'fullUrlfullUrlfullUrl');
   if (token.value) {
     options.headers = { ...options.headers, token: token.value };
   }

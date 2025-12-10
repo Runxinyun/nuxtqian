@@ -91,7 +91,7 @@ const ruleForm: any = reactive({
 });
 onMounted(async () => {
   // 初始化操作系统数据
-  const { data: res } = await useApiFetch('/member/independent/os/class/osTypeList', {
+  const { data: res } = await useApiFetch('/independent/os/class/osTypeList', {
     params: { current: 1, size: 999999 },
   });
   if (res.code === 200) {
@@ -106,7 +106,7 @@ onMounted(async () => {
 // 根据所选择的操作系统查询对应下的操作系统版本
 const changeH = async (value: any) => {
   ruleForm.optionObj.optionV2 = null;
-  const { data: res } = await useApiFetch(`/member/independent/os/version/osList/${value}/${route.query.lineId}`, {});
+  const { data: res } = await useApiFetch(`/independent/os/version/osList/${value}/${route.query.lineId}`, {});
 
   if (res.code === 200) {
     console.log(res, '根据所选择的操作系统查询对应下的操作系统版本');

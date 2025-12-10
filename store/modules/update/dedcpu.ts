@@ -26,7 +26,7 @@ export const upCpuStore: any = defineStore('dedupCpu', () => {
 
   // 查询机型详情
   const getLineDetail = async (id: string) => {
-    const { data: res } = await useApiFetch(`/member/independent/machine/detail?id=${id}`);
+    const { data: res } = await useApiFetch(`/independent/machine/detail?id=${id}`);
     console.log(id, '查询机型详情');
 
     if (res.code === 200) {
@@ -57,7 +57,7 @@ export const upCpuStore: any = defineStore('dedupCpu', () => {
    * @description  带宽升级
    */
   const upbandwidthH = async (data: any) => {
-    const res = await useApiFetch('/member/independent/order/upgrade/bandwidth', { method: 'post', body: data });
+    const res = await useApiFetch('/independent/order/upgrade/bandwidth', { method: 'post', body: data });
     return res;
   };
 
@@ -65,7 +65,7 @@ export const upCpuStore: any = defineStore('dedupCpu', () => {
    * @description  ip升级
    */
   const uphardDisksH = async (data: any) => {
-    const res = await useApiFetch('/member/independent/order/upgrade/ip', { method: 'post', body: data });
+    const res = await useApiFetch('/independent/order/upgrade/ip', { method: 'post', body: data });
     return res;
   };
 
@@ -73,7 +73,7 @@ export const upCpuStore: any = defineStore('dedupCpu', () => {
    * @description  防御升级
    */
   const updefenseH = async (data: any) => {
-    const res = await useApiFetch('/member/independent/order/upgrade/defense', { method: 'post', body: data });
+    const res = await useApiFetch('/independent/order/upgrade/defense', { method: 'post', body: data });
     return res;
   };
 
@@ -81,7 +81,7 @@ export const upCpuStore: any = defineStore('dedupCpu', () => {
    * @description 带宽升级计算升级后的价格
    */
   const computedbandwidthPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/member/independent/calculate/upgrade/bandwidth', {
+    const { data: res } = await useApiFetch('/independent/calculate/upgrade/bandwidth', {
       method: 'post',
       body: data,
     });
@@ -96,7 +96,7 @@ export const upCpuStore: any = defineStore('dedupCpu', () => {
    * @description 磁盘升级计算升级后的价格
    */
   const computedhardDisksPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/member/independent/calculate/upgrade/ip', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/independent/calculate/upgrade/ip', { method: 'post', body: data });
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.payPrice || 0;
     } else {
@@ -108,7 +108,7 @@ export const upCpuStore: any = defineStore('dedupCpu', () => {
    * @description 防御升级计算升级后的价格
    */
   const computeddefensesPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/member/independent/calculate/upgrade/defense', {
+    const { data: res } = await useApiFetch('/independent/calculate/upgrade/defense', {
       method: 'post',
       body: data,
     });

@@ -75,7 +75,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
     defense: any,
     systemDisk: any
   ) => {
-    const { data: res } = await useApiFetch(`/member/line/detail?id=${id}`);
+    const { data: res } = await useApiFetch(`/line/detail?id=${id}`);
     console.log(id, '线路详情');
 
     if (res.code === 200) {
@@ -121,7 +121,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const upCpuH = async (data: any) => {
-    const res = await useApiFetch('/member/order/upgrade/core', { method: 'post', body: data });
+    const res = await useApiFetch('/order/upgrade/core', { method: 'post', body: data });
     return res;
   };
 
@@ -130,7 +130,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const upbandwidthH = async (data: any) => {
-    const res = await useApiFetch('/member/order/upgrade/bandwidth', { method: 'post', body: data });
+    const res = await useApiFetch('/order/upgrade/bandwidth', { method: 'post', body: data });
     return res;
   };
 
@@ -139,7 +139,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const uphardDisksH = async (data: any) => {
-    const res = await useApiFetch('/member/order/upgrade/disk', { method: 'post', body: data });
+    const res = await useApiFetch('/order/upgrade/disk', { method: 'post', body: data });
     return res;
   };
 
@@ -148,7 +148,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const updefenseH = async (data: any) => {
-    const res = await useApiFetch('/member/order/upgrade/defense', { method: 'post', body: data });
+    const res = await useApiFetch('/order/upgrade/defense', { method: 'post', body: data });
     return res;
   };
 
@@ -157,7 +157,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
   const cpuClickH = async (data: any) => {
     ruleForm.optionV2 = null;
-    const { data: res } = await useApiFetch('/member/line/sku/cpu', {
+    const { data: res } = await useApiFetch('/line/sku/cpu', {
       params: {
         lineId: data.lineId, // 线路id
         cpu: data.cpu, // cpu
@@ -190,7 +190,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const computedCpuPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/member/calculate/upgrade/core', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/calculate/upgrade/core', { method: 'post', body: data });
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.payPrice || 0;
     } else {
@@ -202,7 +202,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    * @description 带宽升级计算升级后的cpu价格
    */
   const computedbandwidthPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/member/calculate/upgrade/bandwidth', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/calculate/upgrade/bandwidth', { method: 'post', body: data });
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.payPrice || 0;
     } else {
@@ -214,7 +214,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    * @description 磁盘升级计算升级后的cpu价格
    */
   const computedhardDisksPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/member/calculate/upgrade/disk', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/calculate/upgrade/disk', { method: 'post', body: data });
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.payPrice || 0;
     } else {
@@ -226,7 +226,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    * @description 防御升级计算升级后的cpu价格
    */
   const computeddefensesPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/member/calculate/upgrade/defense', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/calculate/upgrade/defense', { method: 'post', body: data });
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.payPrice || 0;
     } else {

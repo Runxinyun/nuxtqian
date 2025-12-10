@@ -136,7 +136,7 @@ const formData: any = reactive({
 // 初始化续费
 const MyrenewalApiH = async () => {
   // 初始化续费价格
-  const { data: res } = await useApiFetch('/member/independent/calculate/renew', {
+  const { data: res } = await useApiFetch('/independent/calculate/renew', {
     method: 'post',
     body: {
       duration: formData.optionV1 || 1,

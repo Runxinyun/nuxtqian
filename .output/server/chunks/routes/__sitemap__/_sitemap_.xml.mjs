@@ -1,4 +1,4 @@
-import { a as defineEventHandler, u as useSitemapRuntimeConfig, g as getRouterParam, c as createError, w as withoutLeadingSlash, b as withoutTrailingSlash, p as parseChunkInfo, e as getSitemapConfig, f as createSitemap } from '../api/index.mjs';
+import { a as defineEventHandler, u as useSitemapRuntimeConfig, b as getRouterParam, c as createError, w as withoutLeadingSlash, e as withoutTrailingSlash, p as parseChunkInfo, f as getSitemapConfig, h as createSitemap } from '../api/index.mjs';
 import 'node:http';
 import 'node:https';
 import 'node:fs';

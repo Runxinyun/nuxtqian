@@ -103,7 +103,7 @@ let t2 = reactive({
 
 // 请求公网ip
 const getPublicPage = async () => {
-  const { data: res } = await useApiFetch('/member/independent/ip/page', { params: t1 });
+  const { data: res } = await useApiFetch('/independent/ip/page', { params: t1 });
 
   if (res.code === 200) {
     console.log(res, '?????????');
@@ -121,7 +121,7 @@ const getPublicPage = async () => {
 };
 // 请求私网ip
 const getPrivatePage = async () => {
-  const { data: res } = await useApiFetch('/member/independent/ip/page', { params: t2 });
+  const { data: res } = await useApiFetch('/independent/ip/page', { params: t2 });
   if (res.code === 200) {
     console.log(res, '?????????');
     t2Data.value = res.data.records.map((item: any) => {

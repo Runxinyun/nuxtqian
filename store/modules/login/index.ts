@@ -17,7 +17,7 @@ export const loginStore = defineStore('login', () => {
 
   // 获取放刷验证码
   const getPhoneCode = async () => {
-    const { data: res } = await useApiFetch('/member/auth/c/getPicCaptcha');
+    const { data: res } = await useApiFetch('/auth/c/getPicCaptcha');
     if (res.code === 200) {
       return res.data;
     }
@@ -61,7 +61,7 @@ export const loginStore = defineStore('login', () => {
             instance.confirmButtonLoading = true;
             instance.confirmButtonText = t('loading');
             const { encryptMessage } = useSM2Encrypt();
-            const { data: res } = await useApiFetch('/member/auth/c/doLogin', {
+            const { data: res } = await useApiFetch('/auth/c/doLogin', {
               method: 'post',
               body: {
                 account: data.account,
@@ -75,7 +75,7 @@ export const loginStore = defineStore('login', () => {
               const token = useCookie('token');
               token.value = res.data; // 存储 token
 
-              const { data: res2 } = await useApiFetch(`/member/auth/c/getLoginUser`, {
+              const { data: res2 } = await useApiFetch(`/auth/c/getLoginUser`, {
                 headers: {
                   token: token.value, // 手动添加 token 到请求头
                 } as any,
@@ -115,7 +115,7 @@ export const loginStore = defineStore('login', () => {
       CaptchaButton.showCaptcha().then(async (res2: any) => {
         console.log(res2, 'fffffffffffffff');
         const { encryptMessage } = useSM2Encrypt();
-        const { data: res } = await useApiFetch('/member/auth/c/doLogin', {
+        const { data: res } = await useApiFetch('/auth/c/doLogin', {
           method: 'post',
           body: {
             account: data.account,
@@ -128,7 +128,7 @@ export const loginStore = defineStore('login', () => {
           console.log(res);
           const token = useCookie('token');
           token.value = res.data; // 存储 token
-          const { data: res2 } = await useApiFetch(`/member/auth/c/getLoginUser`, {
+          const { data: res2 } = await useApiFetch(`/auth/c/getLoginUser`, {
             headers: {
               token: token.value, // 手动添加 token 到请求头
             } as any,
@@ -161,7 +161,7 @@ export const loginStore = defineStore('login', () => {
   const handleLoginByPhone = async (data: any) => {
     const wxUser = useState('wxUser');
 
-    const { data: res } = await useApiFetch('/member/auth/c/doLoginByPhone', {
+    const { data: res } = await useApiFetch('/auth/c/doLoginByPhone', {
       method: 'post',
       body: {
         phone: data.phone,
@@ -176,7 +176,7 @@ export const loginStore = defineStore('login', () => {
       const token = useCookie('token');
       token.value = res.data; // 存储 token
 
-      const { data: res2 } = await useApiFetch(`/member/auth/c/getLoginUser`, {
+      const { data: res2 } = await useApiFetch(`/auth/c/getLoginUser`, {
         headers: {
           token: token.value, // 手动添加 token 到请求头
         } as any,
@@ -205,7 +205,7 @@ export const loginStore = defineStore('login', () => {
 
   // 获取用户详情更新用户信息
   const getUserInfo = async () => {
-    const { data: res2 } = await useApiFetch(`/member/auth/c/getLoginUser`);
+    const { data: res2 } = await useApiFetch(`/auth/c/getLoginUser`);
     console.log(res2, 'userInfouserInfouserInfouserInfouserInfo');
     // 更新 userInfo
     const userInfo2 = useState('userInfo');

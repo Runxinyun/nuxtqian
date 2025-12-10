@@ -4,7 +4,7 @@ import wxCode from '../order-detail/modules/wxCode.vue';
 export const rechargeStore = defineStore('recharge', () => {
   // 用户充值
   const rechargeH = async (data?: any) => {
-    const { data: res } = await useApiFetch('/member/pay/recharge', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/pay/recharge', { method: 'post', body: data });
     const { isIOS, isPC, isMobile, isWeChatOfficial, isMiniProgram, isApp } = useEnvironment('YourAppName');
     console.log(isIOS.value, isPC.value, isMobile.value, isWeChatOfficial.value, isMiniProgram.value, isApp.value);
     if (res.code === 200) {

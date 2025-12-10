@@ -125,25 +125,24 @@
         </template>
       </el-dropdown>
 
-      <ElButton
-        v-if="useCookie('token').value === ''"
-        @click="myPush('/login')"
-        link
-        class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500"
-        aria-label="登录"
-      >
-        {{ $t('login') }}
-      </ElButton>
+      <!-- 登录按钮（文字链接样式） -->
+      <NuxtLink v-if="useCookie('token').value === ''" :to="localePath('/login')" class="inline-block">
+        <ElButton
+          link
+          type="primary"
+          class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500 transition-colors"
+          aria-label="登录"
+        >
+          {{ $t('login') }}
+        </ElButton>
+      </NuxtLink>
 
-      <ElButton
-        @click="myPush('/regist')"
-        v-if="useCookie('token').value === ''"
-        type="primary"
-        class="min-h-[36px]"
-        aria-label="注册"
-      >
-        <span class="!text-[16px] font-bold">{{ $t('register') }}</span>
-      </ElButton>
+      <!-- 注册按钮（主要按钮样式） -->
+      <NuxtLink v-if="useCookie('token').value === ''" :to="localePath('/regist')" class="inline-block">
+        <ElButton type="primary" class="min-h-[36px]" aria-label="注册">
+          <span class="!text-[16px] font-bold">{{ $t('register') }}</span>
+        </ElButton>
+      </NuxtLink>
     </div>
   </div>
 </template>
@@ -159,6 +158,7 @@ import { useRouter, useRoute } from 'vue-router';
 import { loginStore } from '@/store/modules/login/index';
 
 const login = loginStore();
+const localePath = useLocalePath();
 const { myPush } = useLocaleRouter();
 const userInfo: any = computed(() => useState('userInfo').value);
 const router = useRouter();

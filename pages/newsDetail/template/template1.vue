@@ -42,7 +42,7 @@ const route = useRoute();
 const notices: any = ref(null);
 // 初始化新闻
 const initNews = async (id: string) => {
-  const { data: res } = await useApiFetch(`/member/news/getNewsById/${id}`);
+  const { data: res } = await useApiFetch(`/news/getNewsById/${id}`);
   if (res.code === 200) {
     console.log(res);
     notices.value = res.data;

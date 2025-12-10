@@ -87,7 +87,7 @@ const formData: any = reactive({
 // 初始化续费
 const MyrenewalApiH = async (v = 1) => {
   // 初始化续费价格
-  const { data: res } = await useApiFetch('/member/calculate/renew', {
+  const { data: res } = await useApiFetch('/calculate/renew', {
     method: 'post',
     body: {
       orderNo: route.query.orderNo,
@@ -111,7 +111,7 @@ const MyrenewalApiH = async (v = 1) => {
 onMounted(async () => {
   // 初始化线路详情
 
-  const { data: res } = await useApiFetch('/member/line/detail', { params: { id: route.query.lineId } });
+  const { data: res } = await useApiFetch('/line/detail', { params: { id: route.query.lineId } });
 
   if (res.code === 200) {
     formData.option1 = res.data.purchaseDurations.map((item: any) => {

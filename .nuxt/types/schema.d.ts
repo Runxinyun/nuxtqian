@@ -258,7 +258,7 @@ declare module 'nuxt/schema' {
 
       isNuxtContentDocumentDriven: boolean,
 
-      xsl: string,
+      xsl: boolean,
 
       xslTips: boolean,
 
@@ -284,7 +284,7 @@ declare module 'nuxt/schema' {
          },
 
          "zh-CN": {
-            include: Array<any>,
+            include: Array<string>,
 
             exclude: Array<string>,
 
@@ -296,7 +296,7 @@ declare module 'nuxt/schema' {
          },
 
          "zh-TW": {
-            include: Array<any>,
+            include: Array<string>,
 
             exclude: Array<string>,
 
@@ -308,7 +308,7 @@ declare module 'nuxt/schema' {
          },
 
          "en-US": {
-            include: Array<any>,
+            include: Array<string>,
 
             exclude: Array<string>,
 

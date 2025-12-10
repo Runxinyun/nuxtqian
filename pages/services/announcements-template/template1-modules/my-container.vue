@@ -32,7 +32,7 @@ const categoryData: any = ref([]);
 const activeTab = ref('');
 
 const getCategory = async () => {
-  const { data: res } = await useApiFetch('/member/news/newsTypeList');
+  const { data: res } = await useApiFetch('/news/newsTypeList');
   if (res.code === 200) {
     console.log(res, 'KKK');
     if (res.data.length === 0) return;

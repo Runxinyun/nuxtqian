@@ -1,1 +1,0 @@
-import{a7 as u,f as t,a1 as n}from"./jR-lBIws.js";const o=u("safeSetting",()=>{const e=t(()=>n("userInfo").value);return{isRealName:t(()=>{var a,r,s;if(((a=e.value)==null?void 0:a.realNameVerified)!=="0"){if((r=e.value)!=null&&r.userType)return((s=e.value)==null?void 0:s.userType)==="PERSONAL"?"1":"2"}else return"0"})}});export{o as s};
