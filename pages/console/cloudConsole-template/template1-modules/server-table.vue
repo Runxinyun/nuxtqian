@@ -120,11 +120,17 @@
       <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" width="120" fixed="right">
         <template #default="{ row }">
           <el-button type="text" @click="handleManage(row)"> {{ $t('server_list.management') }}</el-button>
-          <el-dropdown trigger="click" style="z-index: 999999">
-            <el-button type="text" @click="openDropdown(row)">
+
+          <el-dropdown
+            trigger="click"
+            style="z-index: 999999"
+            @visible-change="(val) => handleDropdownVisible(val, row)"
+          >
+            <el-button type="text">
               {{ $t('server_list.more') }}
               <Icon name="mdi:chevron-down" class="ml-1" />
             </el-button>
+
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item
@@ -491,11 +497,19 @@ function computeButtonStatus(businessStatus: string, runStatus: string) {
     disabled: !enabledButtons.includes(btn.value), // 不在启用列表则禁用
   }));
 }
-// 打开下拉
-const openDropdown = (row: any) => {
-  console.log(computeButtonStatus(row.businessStatus.t, row.serverStatus().t), '最终数据');
-  dropdownData.value = computeButtonStatus(row.businessStatus.t, row.serverStatus().t);
+
+// 处理下拉菜单显示/隐藏
+const handleDropdownVisible = (visible: boolean, row: any) => {
+  // 只有当 visible 为 true (菜单即将打开) 时，才计算数据
+  if (visible) {
+    console.log('菜单打开，计算当前行权限:', row.hostname);
+
+    // 计算状态并赋值给响应式变量
+    // 注意：确保 computeButtonStatus 返回的是一个数组
+    buttonStatuses.value = computeButtonStatus(row.businessStatus.t, row.serverStatus().t);
+  }
 };
+
 // // 计算按钮状态
 const buttonStatuses: any = computed(() => dropdownData.value);
 

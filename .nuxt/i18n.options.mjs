@@ -65,7 +65,7 @@ export const nuxtI18nOptions = {
   "routesNameSeparator": "___",
   "trailingSlash": false,
   "defaultLocaleRouteNameSuffix": "default",
-  "strategy": "prefix",
+  "strategy": "prefix_except_default",
   "lazy": false,
   "langDir": "locales",
   "detectBrowserLanguage": {

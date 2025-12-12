@@ -1,4 +1,0 @@
-const services_vue_vue_type_style_index_0_scoped_52ef4fbf_lang = "@keyframes fade-in-down-52ef4fbf{0%{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}@keyframes fade-in-up-52ef4fbf{0%{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes slide-in-right-52ef4fbf{0%{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}.animate-fade-in-down[data-v-52ef4fbf]{animation:fade-in-down-52ef4fbf .5s ease-in-out forwards}.animate-fade-in-up[data-v-52ef4fbf]{animation:fade-in-up-52ef4fbf .5s ease-in-out forwards}.animate-slide-in-right[data-v-52ef4fbf]{animation:slide-in-right-52ef4fbf .5s ease-in-out forwards}.delay-200[data-v-52ef4fbf]{animation-delay:.2s}.delay-400[data-v-52ef4fbf]{animation-delay:.4s}";
-
-export { services_vue_vue_type_style_index_0_scoped_52ef4fbf_lang as s };
-//# sourceMappingURL=services-styles-1.mjs-YI0g8WJy.mjs.map

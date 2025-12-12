@@ -1,8 +1,12 @@
 <template>
   <div class="h-[60px] xl:h-[67.8px] flex items-center header w-[100vw] px-4 md:px-16">
     <!-- Logo -->
-    <NuxtLink to="/" class="w-[126px] h-[42px] flex items-center relative z-[9]" aria-label="返回首页">
-      <img class="w-full h-full object-cover" :src="useSysBaseConfig('RUNXIN_SYS_LOGO')" alt="系统 Logo" />
+    <NuxtLink :to="localePath('/')" class="w-[126px] h-[42px] flex items-center relative z-[9]" aria-label="返回首页">
+      <img
+        class="w-full h-full object-cover"
+        :src="useSysBaseConfig('RUNXIN_SYS_LOGO')"
+        :alt="`${useSysBaseConfig('RUNXIN_SYS_NAME')}LOGO`"
+      />
     </NuxtLink>
 
     <!-- 按钮部分 -->
@@ -107,6 +111,7 @@ import { loginStore } from '@/store/modules/login/index';
 const login = loginStore();
 const { locale, setLocale } = useI18n();
 const localePath = useLocalePath();
+const switchLocalePath = useSwitchLocalePath(); // 引入生成路径的方法
 
 // 语言数据
 const languages = [
@@ -118,10 +123,13 @@ const languages = [
 // 激活菜单状态
 let active = ref(false);
 
-function switchLocale(newLocale: any) {
-  setLocale(newLocale);
-  console.log('当前语言:', locale.value);
-}
+// 修改切换函数
+const switchLocale = async (newLocale: any) => {
+  // 获取目标语言的路径（比如从 /news 切换到 en -> /en/news）
+  const path = switchLocalePath(newLocale);
+  // 执行跳转
+  await navigateTo(path);
+};
 
 const logout = () => {
   login.logout();

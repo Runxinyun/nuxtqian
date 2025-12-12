@@ -13,6 +13,10 @@ export default defineNuxtConfig({
   routeRules: {
     '/console/**': { ssr: false }, // 匹配 /console 及其所有子路由
   },
+  site: {
+    url: 'https://www.runxinyun.com', // 替换成你真实的线上域名
+    name: '润信云',
+  },
   sitemap: {
     autoI18n: true, // 是否自动生成多语言 sitemap（结合 @nuxtjs/i18n 使用）
     enabled: true, // 是否启用 sitemap 模块
@@ -30,11 +34,18 @@ export default defineNuxtConfig({
       { code: 'en', iso: 'en-US' },
     ],
     defaultLocale: 'zh',
-    strategy: 'prefix',
+    // 这样爬虫访问 / 时，就是实打实的中文页面，不会跳转。
+    strategy: 'prefix_except_default',
+
+    // 【修改点 2】严格限制自动跳转
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'i18n_lang',
-      alwaysRedirect: false,
+      // 关键：设为 true。只有当用户处于根路径 / 时才检测，
+      // 避免用户在内页切换语言后又被切回来。
+      redirectOn: 'root',
+      // 建议：对于 SEO 站点，有时甚至建议直接关掉 fallbackRedirect
+      // 或者设置为 false，尽量不让爬虫因为 header 被切到英文
     },
     vueI18n: '~/i18n.config.ts', // 添加此行以明确指定配置文件
   },

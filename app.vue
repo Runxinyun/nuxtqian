@@ -72,8 +72,6 @@ useHead({
     { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
     { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
   ],
-  // ✅ hreflang（多语言 SEO 必须）
-  htmlAttrs: { lang: 'zh-CN' },
   script: [
     // ② Organization —— 利用 GitHub + QQ 群链接作为实体证明
     {
@@ -81,7 +79,7 @@ useHead({
       children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: siteName.value,
+        name: siteName,
         alternateName: 'ReckonKVM',
         url: siteUrl,
         logo: '/logo.png', // 必须是正方形！建议 512x512 PNG
@@ -102,14 +100,14 @@ useHead({
         name: siteName + ' 云服务器管理面板',
         operatingSystem: 'Web',
         applicationCategory: 'BusinessApplication',
-        description: siteDescription.value,
+        description: siteDescription,
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'CNY',
         },
         featureList: ['基于 Nuxt.js 构建', 'GPU 云服务器支持', '一键部署', '多语言界面'],
-        screenshot: [siteLogo.value], // 用你的 logo 作为截图
+        screenshot: [siteLogo], // 用你的 logo 作为截图
       }),
     },
 

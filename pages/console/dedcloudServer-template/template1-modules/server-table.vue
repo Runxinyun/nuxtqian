@@ -103,11 +103,17 @@
       <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" width="120" fixed="right">
         <template #default="{ row }">
           <el-button type="text" @click="handleManage(row)"> {{ $t('server_list.management') }}</el-button>
-          <el-dropdown trigger="click" style="z-index: 999999">
-            <el-button type="text" @click="openDropdown(row)">
+
+          <el-dropdown
+            trigger="click"
+            style="z-index: 999999"
+            @visible-change="(val) => handleDropdownVisible(val, row)"
+          >
+            <el-button type="text">
               {{ $t('server_list.more') }}
               <Icon name="mdi:chevron-down" class="ml-1" />
             </el-button>
+
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item
@@ -484,10 +490,24 @@ function computeButtonStatus(businessStatus: string, runStatus: string) {
   }));
 }
 // 打开下拉
-const openDropdown = (row: any) => {
-  console.log(computeButtonStatus(row.businessStatus.t, row.serverStatus().t), '最终数据');
-  dropdownData.value = computeButtonStatus(row.businessStatus.t, row.serverStatus().t);
+// 下拉菜单显示状态变更触发
+const handleDropdownVisible = (visible: boolean, row: any) => {
+  // visible 为 true 代表下拉菜单正在打开
+  if (visible) {
+    // console.log('菜单打开，计算数据...');
+
+    // 1. 获取计算后的状态
+    const statusData = computeButtonStatus(row.businessStatus.t, row.serverStatus().t);
+
+    // 2. 赋值给响应式变量
+    // 【重要】请确保这里的变量名与你 template 中 v-for 遍历的变量名一致！
+    // 根据你提供的 Template，这里应该是 buttonStatuses
+    buttonStatuses.value = statusData;
+
+    console.log(statusData, '最终数据');
+  }
 };
+
 // // 计算按钮状态
 const buttonStatuses: any = computed(() => dropdownData.value);
 

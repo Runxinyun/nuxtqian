@@ -122,9 +122,14 @@
 import { ref } from 'vue';
 import ConsoleNav from '@/components/console-nav/index.vue';
 import { loginStore } from '@/store/modules/login/index';
-const userInfo: any = computed(() => useState('userInfo').value);
+const userInfo: any = computed(() => useState('userInfo')?.value);
+
 const { myPush } = useLocaleRouter();
 const localePath = useLocalePath();
+
+onMounted(() => {
+  console.log(useState('userInfo'), useState('userInfo')?.value);
+});
 
 const login = loginStore();
 const drawer = ref(false);

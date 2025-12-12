@@ -31,11 +31,7 @@ export const loginStore = defineStore('login', () => {
     // flag: 0-用户注册 1-用户登陆 2-用户找回
 
     let flagStr =
-      flag === 0
-        ? '/member/auth/c/getPhoneValidCode'
-        : flag === 1
-        ? '/member/auth/c/getLoginValidCode'
-        : '/member/auth/c/getLoginValidCode';
+      flag === 0 ? '/auth/c/getPhoneValidCode' : flag === 1 ? '/auth/c/getLoginValidCode' : '/auth/c/getLoginValidCode';
 
     return await useApiFetch(flagStr, {
       params,

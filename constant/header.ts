@@ -18,7 +18,7 @@ export const menuData = [
       {
         name: 'dedicatedCloudServer',
         path: '/products/dedicatedCloudServer',
-        description: 'cloud_server_description', // 翻译键
+        description: 'bare_metal_server_description', // 翻译键
       },
     ],
   },

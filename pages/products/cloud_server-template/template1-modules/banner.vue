@@ -119,7 +119,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 
-const { myPush } = useLocaleRouter();
 const localePath = useLocalePath();
 // 静态数据，图标等保持不变
 const cloudServerIntro = ref({

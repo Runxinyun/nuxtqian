@@ -17,18 +17,13 @@ const sources = [
         },
         "urls": [
             {
-                "loc": "/sitemap.xml",
-                "lastmod": "2025-02-28T12:05:47.151Z",
-                "_sitemap": "zh-CN"
-            },
-            {
-                "loc": "/zh/about/contact-template/template1",
+                "loc": "/about/contact-template/template1",
                 "lastmod": "2025-11-21T03:04:49.480Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/contact-template/template1"
+                        "href": "/about/contact-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -40,7 +35,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/contact-template/template1"
+                        "href": "/about/contact-template/template1"
                     }
                 ]
             },
@@ -51,7 +46,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/contact-template/template1"
+                        "href": "/about/contact-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -63,7 +58,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/contact-template/template1"
+                        "href": "/about/contact-template/template1"
                     }
                 ]
             },
@@ -74,7 +69,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/contact-template/template1"
+                        "href": "/about/contact-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -86,18 +81,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/contact-template/template1"
+                        "href": "/about/contact-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/contact-template/template2",
+                "loc": "/about/contact-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/contact-template/template2"
+                        "href": "/about/contact-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -109,7 +104,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/contact-template/template2"
+                        "href": "/about/contact-template/template2"
                     }
                 ]
             },
@@ -120,7 +115,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/contact-template/template2"
+                        "href": "/about/contact-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -132,7 +127,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/contact-template/template2"
+                        "href": "/about/contact-template/template2"
                     }
                 ]
             },
@@ -143,7 +138,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/contact-template/template2"
+                        "href": "/about/contact-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -155,18 +150,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/contact-template/template2"
+                        "href": "/about/contact-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/contact",
+                "loc": "/about/contact",
                 "lastmod": "2025-11-21T03:04:45.965Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/contact"
+                        "href": "/about/contact"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -178,7 +173,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/contact"
+                        "href": "/about/contact"
                     }
                 ]
             },
@@ -189,7 +184,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/contact"
+                        "href": "/about/contact"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -201,7 +196,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/contact"
+                        "href": "/about/contact"
                     }
                 ]
             },
@@ -212,7 +207,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/contact"
+                        "href": "/about/contact"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -224,18 +219,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/contact"
+                        "href": "/about/contact"
                     }
                 ]
             },
             {
-                "loc": "/zh/about",
+                "loc": "/about",
                 "lastmod": "2025-03-04T07:20:51.651Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about"
+                        "href": "/about"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -247,7 +242,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about"
+                        "href": "/about"
                     }
                 ]
             },
@@ -258,7 +253,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about"
+                        "href": "/about"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -270,7 +265,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about"
+                        "href": "/about"
                     }
                 ]
             },
@@ -281,7 +276,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about"
+                        "href": "/about"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -293,18 +288,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about"
+                        "href": "/about"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/intro-template/template1",
+                "loc": "/about/intro-template/template1",
                 "lastmod": "2025-11-21T03:05:15.463Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/intro-template/template1"
+                        "href": "/about/intro-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -316,7 +311,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/intro-template/template1"
+                        "href": "/about/intro-template/template1"
                     }
                 ]
             },
@@ -327,7 +322,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/intro-template/template1"
+                        "href": "/about/intro-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -339,7 +334,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/intro-template/template1"
+                        "href": "/about/intro-template/template1"
                     }
                 ]
             },
@@ -350,7 +345,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/intro-template/template1"
+                        "href": "/about/intro-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -362,18 +357,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/intro-template/template1"
+                        "href": "/about/intro-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/intro-template/template2",
+                "loc": "/about/intro-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/intro-template/template2"
+                        "href": "/about/intro-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -385,7 +380,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/intro-template/template2"
+                        "href": "/about/intro-template/template2"
                     }
                 ]
             },
@@ -396,7 +391,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/intro-template/template2"
+                        "href": "/about/intro-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -408,7 +403,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/intro-template/template2"
+                        "href": "/about/intro-template/template2"
                     }
                 ]
             },
@@ -419,7 +414,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/intro-template/template2"
+                        "href": "/about/intro-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -431,18 +426,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/intro-template/template2"
+                        "href": "/about/intro-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/intro",
+                "loc": "/about/intro",
                 "lastmod": "2025-11-21T03:05:23.119Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/intro"
+                        "href": "/about/intro"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -454,7 +449,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/intro"
+                        "href": "/about/intro"
                     }
                 ]
             },
@@ -465,7 +460,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/intro"
+                        "href": "/about/intro"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -477,7 +472,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/intro"
+                        "href": "/about/intro"
                     }
                 ]
             },
@@ -488,7 +483,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/intro"
+                        "href": "/about/intro"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -500,18 +495,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/intro"
+                        "href": "/about/intro"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/links-template/template1",
+                "loc": "/about/links-template/template1",
                 "lastmod": "2025-11-21T03:05:39.813Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/links-template/template1"
+                        "href": "/about/links-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -523,7 +518,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/links-template/template1"
+                        "href": "/about/links-template/template1"
                     }
                 ]
             },
@@ -534,7 +529,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/links-template/template1"
+                        "href": "/about/links-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -546,7 +541,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/links-template/template1"
+                        "href": "/about/links-template/template1"
                     }
                 ]
             },
@@ -557,7 +552,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/links-template/template1"
+                        "href": "/about/links-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -569,18 +564,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/links-template/template1"
+                        "href": "/about/links-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/links-template/template2",
+                "loc": "/about/links-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/links-template/template2"
+                        "href": "/about/links-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -592,7 +587,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/links-template/template2"
+                        "href": "/about/links-template/template2"
                     }
                 ]
             },
@@ -603,7 +598,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/links-template/template2"
+                        "href": "/about/links-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -615,7 +610,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/links-template/template2"
+                        "href": "/about/links-template/template2"
                     }
                 ]
             },
@@ -626,7 +621,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/links-template/template2"
+                        "href": "/about/links-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -638,18 +633,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/links-template/template2"
+                        "href": "/about/links-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/links",
+                "loc": "/about/links",
                 "lastmod": "2025-11-21T03:05:49.851Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/links"
+                        "href": "/about/links"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -661,7 +656,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/links"
+                        "href": "/about/links"
                     }
                 ]
             },
@@ -672,7 +667,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/links"
+                        "href": "/about/links"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -684,7 +679,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/links"
+                        "href": "/about/links"
                     }
                 ]
             },
@@ -695,7 +690,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/links"
+                        "href": "/about/links"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -707,18 +702,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/links"
+                        "href": "/about/links"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/template/template1",
+                "loc": "/about/template/template1",
                 "lastmod": "2025-04-27T05:59:17.315Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/template/template1"
+                        "href": "/about/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -730,7 +725,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/template/template1"
+                        "href": "/about/template/template1"
                     }
                 ]
             },
@@ -741,7 +736,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/template/template1"
+                        "href": "/about/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -753,7 +748,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/template/template1"
+                        "href": "/about/template/template1"
                     }
                 ]
             },
@@ -764,7 +759,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/template/template1"
+                        "href": "/about/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -776,18 +771,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/template/template1"
+                        "href": "/about/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/about/template/template2",
+                "loc": "/about/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/template/template2"
+                        "href": "/about/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -799,7 +794,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/template/template2"
+                        "href": "/about/template/template2"
                     }
                 ]
             },
@@ -810,7 +805,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/template/template2"
+                        "href": "/about/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -822,7 +817,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/template/template2"
+                        "href": "/about/template/template2"
                     }
                 ]
             },
@@ -833,7 +828,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/about/template/template2"
+                        "href": "/about/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -845,19 +840,15 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/about/template/template2"
+                        "href": "/about/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/baseInfo-template/template1-modules/userInfo",
+                "loc": "/console/baseInfo-template/template1-modules/userInfo",
                 "lastmod": "2025-04-21T02:44:19.909Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo-template/template1-modules/userInfo"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo-template/template1-modules/userInfo"
@@ -865,10 +856,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo-template/template1-modules/userInfo"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo-template/template1-modules/userInfo"
                     }
                 ]
             },
@@ -878,20 +865,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo-template/template1-modules/userInfo"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo-template/template1-modules/userInfo"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo-template/template1-modules/userInfo"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo-template/template1-modules/userInfo"
                     }
                 ]
             },
@@ -901,32 +880,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo-template/template1-modules/userInfo"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo-template/template1-modules/userInfo"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo-template/template1-modules/userInfo"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo-template/template1-modules/userInfo"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/baseInfo-template/template1",
+                "loc": "/console/baseInfo-template/template1",
                 "lastmod": "2025-04-21T02:34:02.597Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo-template/template1"
@@ -934,10 +901,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo-template/template1"
                     }
                 ]
             },
@@ -947,20 +910,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo-template/template1"
                     }
                 ]
             },
@@ -970,32 +925,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/baseInfo-template/template2",
+                "loc": "/console/baseInfo-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo-template/template2"
@@ -1003,10 +946,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo-template/template2"
                     }
                 ]
             },
@@ -1016,20 +955,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo-template/template2"
                     }
                 ]
             },
@@ -1039,32 +970,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/baseInfo",
+                "loc": "/console/baseInfo",
                 "lastmod": "2025-05-23T05:09:36.801Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo"
@@ -1072,10 +991,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo"
                     }
                 ]
             },
@@ -1085,20 +1000,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo"
                     }
                 ]
             },
@@ -1108,32 +1015,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/baseInfo"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/baseInfo"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/baseInfo"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/baseInfo"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/cloud-console",
+                "loc": "/console/cloud-console",
                 "lastmod": "2025-05-23T05:03:44.426Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloud-console"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloud-console"
@@ -1141,10 +1036,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloud-console"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloud-console"
                     }
                 ]
             },
@@ -1154,20 +1045,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloud-console"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloud-console"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloud-console"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloud-console"
                     }
                 ]
             },
@@ -1177,32 +1060,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloud-console"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloud-console"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloud-console"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloud-console"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog",
-                "lastmod": "2025-12-08T08:06:10.588Z",
+                "loc": "/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog",
+                "lastmod": "2025-12-10T04:24:33.085Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
@@ -1210,22 +1081,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog",
-                "lastmod": "2025-12-08T08:06:10.588Z",
+                "lastmod": "2025-12-10T04:24:33.085Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
@@ -1233,22 +1096,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
                     }
                 ]
             },
             {
                 "loc": "/en/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog",
-                "lastmod": "2025-12-08T08:06:10.588Z",
+                "lastmod": "2025-12-10T04:24:33.085Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
@@ -1256,22 +1111,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/dialog/addRemarkDialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/cloudConsole-template/template1-modules/server-table",
-                "lastmod": "2025-12-08T08:05:37.555Z",
+                "loc": "/console/cloudConsole-template/template1-modules/server-table",
+                "lastmod": "2025-12-12T03:10:35.723Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/server-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template1-modules/server-table"
@@ -1279,22 +1126,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template1-modules/server-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/server-table"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/cloudConsole-template/template1-modules/server-table",
-                "lastmod": "2025-12-08T08:05:37.555Z",
+                "lastmod": "2025-12-12T03:10:35.723Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/server-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template1-modules/server-table"
@@ -1302,22 +1141,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template1-modules/server-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/server-table"
                     }
                 ]
             },
             {
                 "loc": "/en/console/cloudConsole-template/template1-modules/server-table",
-                "lastmod": "2025-12-08T08:05:37.555Z",
+                "lastmod": "2025-12-12T03:10:35.723Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/server-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template1-modules/server-table"
@@ -1325,22 +1156,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template1-modules/server-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template1-modules/server-table"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/cloudConsole-template/template1",
+                "loc": "/console/cloudConsole-template/template1",
                 "lastmod": "2025-09-11T07:07:01.888Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template1"
@@ -1348,10 +1171,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template1"
                     }
                 ]
             },
@@ -1361,20 +1180,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template1"
                     }
                 ]
             },
@@ -1384,32 +1195,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/cloudConsole-template/template2",
+                "loc": "/console/cloudConsole-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template2"
@@ -1417,10 +1216,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template2"
                     }
                 ]
             },
@@ -1430,20 +1225,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template2"
                     }
                 ]
             },
@@ -1453,32 +1240,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/cloudConsole-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/cloudConsole-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/cloudConsole-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/cloudConsole-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog",
+                "loc": "/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog",
                 "lastmod": "2025-10-13T06:27:33.527Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
@@ -1486,10 +1261,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
                     }
                 ]
             },
@@ -1499,20 +1270,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
                     }
                 ]
             },
@@ -1522,32 +1285,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/dialog/addRemarkDialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedcloudServer-template/template1-modules/server-table",
-                "lastmod": "2025-12-09T03:33:17.103Z",
+                "loc": "/console/dedcloudServer-template/template1-modules/server-table",
+                "lastmod": "2025-12-12T03:12:09.678Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/server-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template1-modules/server-table"
@@ -1555,22 +1306,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template1-modules/server-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/server-table"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/dedcloudServer-template/template1-modules/server-table",
-                "lastmod": "2025-12-09T03:33:17.103Z",
+                "lastmod": "2025-12-12T03:12:09.678Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/server-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template1-modules/server-table"
@@ -1578,22 +1321,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template1-modules/server-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/server-table"
                     }
                 ]
             },
             {
                 "loc": "/en/console/dedcloudServer-template/template1-modules/server-table",
-                "lastmod": "2025-12-09T03:33:17.103Z",
+                "lastmod": "2025-12-12T03:12:09.678Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/server-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template1-modules/server-table"
@@ -1601,22 +1336,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template1-modules/server-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template1-modules/server-table"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedcloudServer-template/template1",
+                "loc": "/console/dedcloudServer-template/template1",
                 "lastmod": "2025-10-28T07:03:46.070Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template1"
@@ -1624,10 +1351,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template1"
                     }
                 ]
             },
@@ -1637,20 +1360,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template1"
                     }
                 ]
             },
@@ -1660,32 +1375,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedcloudServer-template/template2",
+                "loc": "/console/dedcloudServer-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template2"
@@ -1693,10 +1396,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template2"
                     }
                 ]
             },
@@ -1706,20 +1405,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template2"
                     }
                 ]
             },
@@ -1729,32 +1420,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedcloudServer",
+                "loc": "/console/dedcloudServer",
                 "lastmod": "2025-10-27T09:53:27.860Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer"
@@ -1762,10 +1441,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer"
                     }
                 ]
             },
@@ -1775,20 +1450,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer"
                     }
                 ]
             },
@@ -1798,32 +1465,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedcloudServer"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedcloudServer"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedcloudServer"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedcloudServer"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
                 "lastmod": "2025-04-17T02:53:25.356Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
@@ -1831,10 +1486,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     }
                 ]
             },
@@ -1844,20 +1495,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     }
                 ]
             },
@@ -1867,32 +1510,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
                 "lastmod": "2025-04-17T02:19:56.424Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
@@ -1900,10 +1531,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     }
                 ]
             },
@@ -1913,20 +1540,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     }
                 ]
             },
@@ -1936,32 +1555,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
                 "lastmod": "2025-04-17T02:20:19.476Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
@@ -1969,10 +1576,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     }
                 ]
             },
@@ -1982,20 +1585,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     }
                 ]
             },
@@ -2005,32 +1600,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
                 "lastmod": "2025-04-17T02:20:29.884Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
@@ -2038,10 +1621,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     }
                 ]
             },
@@ -2051,20 +1630,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     }
                 ]
             },
@@ -2074,32 +1645,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
                 "lastmod": "2025-10-13T06:27:38.326Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
@@ -2107,10 +1666,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     }
                 ]
             },
@@ -2120,20 +1675,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     }
                 ]
             },
@@ -2143,32 +1690,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
                 "lastmod": "2025-04-17T02:48:16.788Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
@@ -2176,10 +1711,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     }
                 ]
             },
@@ -2189,20 +1720,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     }
                 ]
             },
@@ -2212,32 +1735,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
                 "lastmod": "2025-04-18T02:54:42.375Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
@@ -2245,10 +1756,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     }
                 ]
             },
@@ -2258,20 +1765,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     }
                 ]
             },
@@ -2281,32 +1780,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
-                "lastmod": "2025-12-04T07:24:36.047Z",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+                "lastmod": "2025-12-10T04:24:33.098Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
@@ -2314,22 +1801,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
-                "lastmod": "2025-12-04T07:24:36.047Z",
+                "lastmod": "2025-12-10T04:24:33.098Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
@@ -2337,22 +1816,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
                     }
                 ]
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
-                "lastmod": "2025-12-04T07:24:36.047Z",
+                "lastmod": "2025-12-10T04:24:33.098Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
@@ -2360,22 +1831,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
-                "lastmod": "2025-12-04T07:19:52.695Z",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+                "lastmod": "2025-12-10T04:24:33.100Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
@@ -2383,22 +1846,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
-                "lastmod": "2025-12-04T07:19:52.695Z",
+                "lastmod": "2025-12-10T04:24:33.100Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
@@ -2406,22 +1861,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
                     }
                 ]
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
-                "lastmod": "2025-12-04T07:19:52.695Z",
+                "lastmod": "2025-12-10T04:24:33.100Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
@@ -2429,22 +1876,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
                 "lastmod": "2025-10-13T06:28:03.390Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
@@ -2452,10 +1891,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     }
                 ]
             },
@@ -2465,20 +1900,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     }
                 ]
             },
@@ -2488,32 +1915,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
                 "lastmod": "2025-11-12T02:29:30.392Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
@@ -2521,10 +1936,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     }
                 ]
             },
@@ -2534,20 +1945,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     }
                 ]
             },
@@ -2557,32 +1960,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel",
                 "lastmod": "2025-11-07T08:09:29.681Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
@@ -2590,10 +1981,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
                     }
                 ]
             },
@@ -2603,20 +1990,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
                     }
                 ]
             },
@@ -2626,32 +2005,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/addIpUpgradePanel"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
                 "lastmod": "2025-11-07T08:08:39.071Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
@@ -2659,10 +2026,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     }
                 ]
             },
@@ -2672,20 +2035,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     }
                 ]
             },
@@ -2695,32 +2050,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
                 "lastmod": "2025-11-07T08:05:09.325Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
@@ -2728,10 +2071,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     }
                 ]
             },
@@ -2741,20 +2080,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     }
                 ]
             },
@@ -2764,32 +2095,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
                 "lastmod": "2025-11-10T07:34:56.678Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
@@ -2797,10 +2116,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     }
                 ]
             },
@@ -2810,20 +2125,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     }
                 ]
             },
@@ -2833,32 +2140,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1",
                 "lastmod": "2025-11-19T07:45:15.197Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
@@ -2866,10 +2161,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
                     }
                 ]
             },
@@ -2879,20 +2170,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
                     }
                 ]
             },
@@ -2902,32 +2185,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2",
                 "lastmod": "2025-04-21T03:10:26.210Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
@@ -2935,10 +2206,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
                     }
                 ]
             },
@@ -2948,20 +2215,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
                     }
                 ]
             },
@@ -2971,32 +2230,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3",
-                "lastmod": "2025-12-04T07:19:52.454Z",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3",
+                "lastmod": "2025-12-10T04:24:33.104Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
@@ -3004,22 +2251,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3",
-                "lastmod": "2025-12-04T07:19:52.454Z",
+                "lastmod": "2025-12-10T04:24:33.104Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
@@ -3027,22 +2266,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
                     }
                 ]
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3",
-                "lastmod": "2025-12-04T07:19:52.454Z",
+                "lastmod": "2025-12-10T04:24:33.104Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
@@ -3050,22 +2281,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m3"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4",
                 "lastmod": "2025-04-21T03:17:47.131Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
@@ -3073,10 +2296,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
                     }
                 ]
             },
@@ -3086,20 +2305,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
                     }
                 ]
             },
@@ -3109,32 +2320,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m4"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5",
                 "lastmod": "2025-04-21T03:22:53.132Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
@@ -3142,10 +2341,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
                     }
                 ]
             },
@@ -3155,20 +2350,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
                     }
                 ]
             },
@@ -3178,32 +2365,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6",
                 "lastmod": "2025-04-21T03:25:13.124Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
@@ -3211,10 +2386,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
                     }
                 ]
             },
@@ -3224,20 +2395,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
                     }
                 ]
             },
@@ -3247,32 +2410,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m6"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7",
                 "lastmod": "2025-04-21T03:27:26.554Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
@@ -3280,10 +2431,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
                     }
                 ]
             },
@@ -3293,20 +2440,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
                     }
                 ]
             },
@@ -3316,32 +2455,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m7"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8",
                 "lastmod": "2025-04-21T03:28:54.435Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
@@ -3349,10 +2476,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
                     }
                 ]
             },
@@ -3362,20 +2485,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
                     }
                 ]
             },
@@ -3385,32 +2500,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m8"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9",
-                "lastmod": "2025-12-04T07:19:52.282Z",
+                "loc": "/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9",
+                "lastmod": "2025-12-10T04:24:33.110Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
@@ -3418,22 +2521,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9",
-                "lastmod": "2025-12-04T07:19:52.282Z",
+                "lastmod": "2025-12-10T04:24:33.110Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
@@ -3441,22 +2536,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
                     }
                 ]
             },
             {
                 "loc": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9",
-                "lastmod": "2025-12-04T07:19:52.282Z",
+                "lastmod": "2025-12-10T04:24:33.110Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
@@ -3464,22 +2551,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m9"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template1",
+                "loc": "/console/dedserver-admin-template/template1",
                 "lastmod": "2025-11-13T02:14:28.596Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1"
@@ -3487,10 +2566,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1"
                     }
                 ]
             },
@@ -3500,20 +2575,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1"
                     }
                 ]
             },
@@ -3523,32 +2590,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin-template/template2",
+                "loc": "/console/dedserver-admin-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template2"
@@ -3556,10 +2611,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template2"
                     }
                 ]
             },
@@ -3569,20 +2620,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template2"
                     }
                 ]
             },
@@ -3592,32 +2635,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/dedserver-admin",
+                "loc": "/console/dedserver-admin",
                 "lastmod": "2025-10-27T10:15:58.695Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin"
@@ -3625,10 +2656,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin"
                     }
                 ]
             },
@@ -3638,20 +2665,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin"
                     }
                 ]
             },
@@ -3661,32 +2680,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/dedserver-admin"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/dedserver-admin"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/dedserver-admin"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/dedserver-admin"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/enterprise-template/template1",
+                "loc": "/console/enterprise-template/template1",
                 "lastmod": "2025-04-14T13:39:11.545Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/enterprise-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/enterprise-template/template1"
@@ -3694,10 +2701,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/enterprise-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/enterprise-template/template1"
                     }
                 ]
             },
@@ -3707,20 +2710,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/enterprise-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/enterprise-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/enterprise-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/enterprise-template/template1"
                     }
                 ]
             },
@@ -3730,32 +2725,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/enterprise-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/enterprise-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/enterprise-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/enterprise-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/enterprise-template/template2",
+                "loc": "/console/enterprise-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/enterprise-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/enterprise-template/template2"
@@ -3763,10 +2746,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/enterprise-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/enterprise-template/template2"
                     }
                 ]
             },
@@ -3776,20 +2755,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/enterprise-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/enterprise-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/enterprise-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/enterprise-template/template2"
                     }
                 ]
             },
@@ -3799,32 +2770,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/enterprise-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/enterprise-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/enterprise-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/enterprise-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/enterprise",
+                "loc": "/console/enterprise",
                 "lastmod": "2025-04-14T13:32:14.838Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/enterprise"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/enterprise"
@@ -3832,10 +2791,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/enterprise"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/enterprise"
                     }
                 ]
             },
@@ -3845,20 +2800,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/enterprise"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/enterprise"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/enterprise"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/enterprise"
                     }
                 ]
             },
@@ -3868,32 +2815,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/enterprise"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/enterprise"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/enterprise"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/enterprise"
                     }
                 ]
             },
             {
-                "loc": "/zh/console",
+                "loc": "/console",
                 "lastmod": "2025-05-23T05:03:04.158Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console"
@@ -3901,10 +2836,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console"
                     }
                 ]
             },
@@ -3914,20 +2845,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console"
                     }
                 ]
             },
@@ -3937,32 +2860,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/money-template/template1-modules/table",
-                "lastmod": "2025-12-04T07:19:49.983Z",
+                "loc": "/console/money-template/template1-modules/table",
+                "lastmod": "2025-12-10T04:24:33.112Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money-template/template1-modules/table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money-template/template1-modules/table"
@@ -3970,22 +2881,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money-template/template1-modules/table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money-template/template1-modules/table"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/money-template/template1-modules/table",
-                "lastmod": "2025-12-04T07:19:49.983Z",
+                "lastmod": "2025-12-10T04:24:33.112Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money-template/template1-modules/table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money-template/template1-modules/table"
@@ -3993,22 +2896,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money-template/template1-modules/table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money-template/template1-modules/table"
                     }
                 ]
             },
             {
                 "loc": "/en/console/money-template/template1-modules/table",
-                "lastmod": "2025-12-04T07:19:49.983Z",
+                "lastmod": "2025-12-10T04:24:33.112Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money-template/template1-modules/table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money-template/template1-modules/table"
@@ -4016,22 +2911,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money-template/template1-modules/table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money-template/template1-modules/table"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/money-template/template1",
+                "loc": "/console/money-template/template1",
                 "lastmod": "2025-05-21T12:18:25.735Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money-template/template1"
@@ -4039,10 +2926,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money-template/template1"
                     }
                 ]
             },
@@ -4052,20 +2935,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money-template/template1"
                     }
                 ]
             },
@@ -4075,32 +2950,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/money-template/template2",
+                "loc": "/console/money-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money-template/template2"
@@ -4108,10 +2971,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money-template/template2"
                     }
                 ]
             },
@@ -4121,20 +2980,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money-template/template2"
                     }
                 ]
             },
@@ -4144,32 +2995,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/money",
+                "loc": "/console/money",
                 "lastmod": "2025-05-23T05:07:22.563Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money"
@@ -4177,10 +3016,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money"
                     }
                 ]
             },
@@ -4190,20 +3025,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money"
                     }
                 ]
             },
@@ -4213,32 +3040,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/money"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/money"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/money"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/money"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/order-template/template1-modules/order-table",
-                "lastmod": "2025-12-04T07:19:49.749Z",
+                "loc": "/console/order-template/template1-modules/order-table",
+                "lastmod": "2025-12-10T04:24:33.114Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order-template/template1-modules/order-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order-template/template1-modules/order-table"
@@ -4246,22 +3061,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order-template/template1-modules/order-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order-template/template1-modules/order-table"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/order-template/template1-modules/order-table",
-                "lastmod": "2025-12-04T07:19:49.749Z",
+                "lastmod": "2025-12-10T04:24:33.114Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order-template/template1-modules/order-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order-template/template1-modules/order-table"
@@ -4269,22 +3076,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order-template/template1-modules/order-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order-template/template1-modules/order-table"
                     }
                 ]
             },
             {
                 "loc": "/en/console/order-template/template1-modules/order-table",
-                "lastmod": "2025-12-04T07:19:49.749Z",
+                "lastmod": "2025-12-10T04:24:33.114Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order-template/template1-modules/order-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order-template/template1-modules/order-table"
@@ -4292,22 +3091,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order-template/template1-modules/order-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order-template/template1-modules/order-table"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/order-template/template1",
+                "loc": "/console/order-template/template1",
                 "lastmod": "2025-04-08T13:36:21.890Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order-template/template1"
@@ -4315,10 +3106,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order-template/template1"
                     }
                 ]
             },
@@ -4328,20 +3115,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order-template/template1"
                     }
                 ]
             },
@@ -4351,32 +3130,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/order-template/template2",
+                "loc": "/console/order-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order-template/template2"
@@ -4384,10 +3151,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order-template/template2"
                     }
                 ]
             },
@@ -4397,20 +3160,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order-template/template2"
                     }
                 ]
             },
@@ -4420,32 +3175,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/order",
+                "loc": "/console/order",
                 "lastmod": "2025-05-23T05:07:40.474Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order"
@@ -4453,10 +3196,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order"
                     }
                 ]
             },
@@ -4466,20 +3205,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order"
                     }
                 ]
             },
@@ -4489,32 +3220,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/order"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/order"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/order"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/order"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/orderDetail-template/template1-modules/order-detial",
-                "lastmod": "2025-12-04T07:19:49.164Z",
+                "loc": "/console/orderDetail-template/template1-modules/order-detial",
+                "lastmod": "2025-12-10T04:24:33.117Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1-modules/order-detial"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1-modules/order-detial"
@@ -4522,22 +3241,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1-modules/order-detial"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1-modules/order-detial"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/orderDetail-template/template1-modules/order-detial",
-                "lastmod": "2025-12-04T07:19:49.164Z",
+                "lastmod": "2025-12-10T04:24:33.117Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1-modules/order-detial"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1-modules/order-detial"
@@ -4545,22 +3256,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1-modules/order-detial"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1-modules/order-detial"
                     }
                 ]
             },
             {
                 "loc": "/en/console/orderDetail-template/template1-modules/order-detial",
-                "lastmod": "2025-12-04T07:19:49.164Z",
+                "lastmod": "2025-12-10T04:24:33.117Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1-modules/order-detial"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1-modules/order-detial"
@@ -4568,22 +3271,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1-modules/order-detial"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1-modules/order-detial"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-bottom",
-                "lastmod": "2025-12-04T14:05:58.154Z",
+                "loc": "/console/orderDetail-template/template1-modules/templete1-modules/order-bottom",
+                "lastmod": "2025-12-10T04:24:33.119Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
@@ -4591,22 +3286,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/orderDetail-template/template1-modules/templete1-modules/order-bottom",
-                "lastmod": "2025-12-04T14:05:58.154Z",
+                "lastmod": "2025-12-10T04:24:33.119Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
@@ -4614,22 +3301,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
                     }
                 ]
             },
             {
                 "loc": "/en/console/orderDetail-template/template1-modules/templete1-modules/order-bottom",
-                "lastmod": "2025-12-04T14:05:58.154Z",
+                "lastmod": "2025-12-10T04:24:33.119Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
@@ -4637,22 +3316,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-bottom"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-top",
+                "loc": "/console/orderDetail-template/template1-modules/templete1-modules/order-top",
                 "lastmod": "2025-09-04T07:54:25.637Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-top"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1-modules/templete1-modules/order-top"
@@ -4660,10 +3331,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1-modules/templete1-modules/order-top"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-top"
                     }
                 ]
             },
@@ -4673,20 +3340,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-top"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1-modules/templete1-modules/order-top"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1-modules/templete1-modules/order-top"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-top"
                     }
                 ]
             },
@@ -4696,32 +3355,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-top"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1-modules/templete1-modules/order-top"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1-modules/templete1-modules/order-top"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1-modules/templete1-modules/order-top"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/orderDetail-template/template1",
+                "loc": "/console/orderDetail-template/template1",
                 "lastmod": "2025-04-08T13:43:33.210Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1"
@@ -4729,10 +3376,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1"
                     }
                 ]
             },
@@ -4742,20 +3385,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1"
                     }
                 ]
             },
@@ -4765,32 +3400,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/orderDetail-template/template2",
+                "loc": "/console/orderDetail-template/template2",
                 "lastmod": "2025-04-07T11:52:36.326Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template2"
@@ -4798,10 +3421,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template2"
                     }
                 ]
             },
@@ -4811,20 +3430,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template2"
                     }
                 ]
             },
@@ -4834,32 +3445,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/orderDetail",
+                "loc": "/console/orderDetail",
                 "lastmod": "2025-04-07T11:53:23.552Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail"
@@ -4867,10 +3466,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail"
                     }
                 ]
             },
@@ -4880,20 +3475,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail"
                     }
                 ]
             },
@@ -4903,32 +3490,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/orderDetail"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/orderDetail"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/orderDetail"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/orderDetail"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/payment-template/template1-modules/livePay",
-                "lastmod": "2025-12-04T14:06:03.876Z",
+                "loc": "/console/payment-template/template1-modules/livePay",
+                "lastmod": "2025-12-10T04:24:33.122Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template1-modules/livePay"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template1-modules/livePay"
@@ -4936,22 +3511,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template1-modules/livePay"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template1-modules/livePay"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/payment-template/template1-modules/livePay",
-                "lastmod": "2025-12-04T14:06:03.876Z",
+                "lastmod": "2025-12-10T04:24:33.122Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template1-modules/livePay"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template1-modules/livePay"
@@ -4959,22 +3526,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template1-modules/livePay"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template1-modules/livePay"
                     }
                 ]
             },
             {
                 "loc": "/en/console/payment-template/template1-modules/livePay",
-                "lastmod": "2025-12-04T14:06:03.876Z",
+                "lastmod": "2025-12-10T04:24:33.122Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template1-modules/livePay"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template1-modules/livePay"
@@ -4982,22 +3541,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template1-modules/livePay"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template1-modules/livePay"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/payment-template/template1-modules/livePayHistory",
-                "lastmod": "2025-12-04T07:19:49.163Z",
+                "loc": "/console/payment-template/template1-modules/livePayHistory",
+                "lastmod": "2025-12-10T04:24:33.125Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template1-modules/livePayHistory"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template1-modules/livePayHistory"
@@ -5005,22 +3556,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template1-modules/livePayHistory"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template1-modules/livePayHistory"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/payment-template/template1-modules/livePayHistory",
-                "lastmod": "2025-12-04T07:19:49.163Z",
+                "lastmod": "2025-12-10T04:24:33.125Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template1-modules/livePayHistory"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template1-modules/livePayHistory"
@@ -5028,22 +3571,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template1-modules/livePayHistory"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template1-modules/livePayHistory"
                     }
                 ]
             },
             {
                 "loc": "/en/console/payment-template/template1-modules/livePayHistory",
-                "lastmod": "2025-12-04T07:19:49.163Z",
+                "lastmod": "2025-12-10T04:24:33.125Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template1-modules/livePayHistory"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template1-modules/livePayHistory"
@@ -5051,22 +3586,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template1-modules/livePayHistory"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template1-modules/livePayHistory"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/payment-template/template1",
+                "loc": "/console/payment-template/template1",
                 "lastmod": "2025-04-10T09:03:50.921Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template1"
@@ -5074,10 +3601,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template1"
                     }
                 ]
             },
@@ -5087,20 +3610,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template1"
                     }
                 ]
             },
@@ -5110,32 +3625,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/payment-template/template2",
+                "loc": "/console/payment-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template2"
@@ -5143,10 +3646,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template2"
                     }
                 ]
             },
@@ -5156,20 +3655,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template2"
                     }
                 ]
             },
@@ -5179,32 +3670,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/payment",
+                "loc": "/console/payment",
                 "lastmod": "2025-05-23T05:05:22.849Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment"
@@ -5212,10 +3691,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment"
                     }
                 ]
             },
@@ -5225,20 +3700,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment"
                     }
                 ]
             },
@@ -5248,32 +3715,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/payment"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/payment"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/payment"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/payment"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/personal-template/template1",
+                "loc": "/console/personal-template/template1",
                 "lastmod": "2025-04-14T13:38:45.075Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/personal-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/personal-template/template1"
@@ -5281,10 +3736,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/personal-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/personal-template/template1"
                     }
                 ]
             },
@@ -5294,20 +3745,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/personal-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/personal-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/personal-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/personal-template/template1"
                     }
                 ]
             },
@@ -5317,32 +3760,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/personal-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/personal-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/personal-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/personal-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/personal-template/template2",
+                "loc": "/console/personal-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/personal-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/personal-template/template2"
@@ -5350,10 +3781,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/personal-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/personal-template/template2"
                     }
                 ]
             },
@@ -5363,20 +3790,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/personal-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/personal-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/personal-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/personal-template/template2"
                     }
                 ]
             },
@@ -5386,32 +3805,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/personal-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/personal-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/personal-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/personal-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/personal",
+                "loc": "/console/personal",
                 "lastmod": "2025-04-14T13:32:05.564Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/personal"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/personal"
@@ -5419,10 +3826,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/personal"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/personal"
                     }
                 ]
             },
@@ -5432,20 +3835,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/personal"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/personal"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/personal"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/personal"
                     }
                 ]
             },
@@ -5455,32 +3850,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/personal"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/personal"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/personal"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/personal"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/safesetting-template/template1-modules/module/message-box",
+                "loc": "/console/safesetting-template/template1-modules/module/message-box",
                 "lastmod": "2025-04-22T03:58:55.473Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template1-modules/module/message-box"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template1-modules/module/message-box"
@@ -5488,10 +3871,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template1-modules/module/message-box"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template1-modules/module/message-box"
                     }
                 ]
             },
@@ -5501,20 +3880,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template1-modules/module/message-box"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template1-modules/module/message-box"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template1-modules/module/message-box"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template1-modules/module/message-box"
                     }
                 ]
             },
@@ -5524,32 +3895,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template1-modules/module/message-box"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template1-modules/module/message-box"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template1-modules/module/message-box"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template1-modules/module/message-box"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/safesetting-template/template1-modules/safe",
-                "lastmod": "2025-12-04T07:19:49.519Z",
+                "loc": "/console/safesetting-template/template1-modules/safe",
+                "lastmod": "2025-12-10T04:24:33.127Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template1-modules/safe"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template1-modules/safe"
@@ -5557,22 +3916,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template1-modules/safe"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template1-modules/safe"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/safesetting-template/template1-modules/safe",
-                "lastmod": "2025-12-04T07:19:49.519Z",
+                "lastmod": "2025-12-10T04:24:33.127Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template1-modules/safe"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template1-modules/safe"
@@ -5580,22 +3931,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template1-modules/safe"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template1-modules/safe"
                     }
                 ]
             },
             {
                 "loc": "/en/console/safesetting-template/template1-modules/safe",
-                "lastmod": "2025-12-04T07:19:49.519Z",
+                "lastmod": "2025-12-10T04:24:33.127Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template1-modules/safe"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template1-modules/safe"
@@ -5603,22 +3946,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template1-modules/safe"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template1-modules/safe"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/safesetting-template/template1",
+                "loc": "/console/safesetting-template/template1",
                 "lastmod": "2025-04-21T02:56:59.957Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template1"
@@ -5626,10 +3961,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template1"
                     }
                 ]
             },
@@ -5639,20 +3970,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template1"
                     }
                 ]
             },
@@ -5662,32 +3985,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/safesetting-template/template2",
+                "loc": "/console/safesetting-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template2"
@@ -5695,10 +4006,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template2"
                     }
                 ]
             },
@@ -5708,20 +4015,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template2"
                     }
                 ]
             },
@@ -5731,32 +4030,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/safesetting",
+                "loc": "/console/safesetting",
                 "lastmod": "2025-05-23T05:08:06.606Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting"
@@ -5764,10 +4051,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting"
                     }
                 ]
             },
@@ -5777,20 +4060,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting"
                     }
                 ]
             },
@@ -5800,32 +4075,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/safesetting"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/safesetting"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/safesetting"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/safesetting"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart",
                 "lastmod": "2025-04-17T02:53:25.356Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
@@ -5833,10 +4096,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     }
                 ]
             },
@@ -5846,20 +4105,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     }
                 ]
             },
@@ -5869,32 +4120,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/Bandwidth-chart"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart",
                 "lastmod": "2025-04-17T02:19:56.424Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
@@ -5902,10 +4141,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     }
                 ]
             },
@@ -5915,20 +4150,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     }
                 ]
             },
@@ -5938,32 +4165,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2",
                 "lastmod": "2025-04-17T02:20:19.476Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
@@ -5971,10 +4186,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     }
                 ]
             },
@@ -5984,20 +4195,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     }
                 ]
             },
@@ -6007,32 +4210,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3",
                 "lastmod": "2025-04-17T02:20:29.884Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
@@ -6040,10 +4231,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     }
                 ]
             },
@@ -6053,20 +4240,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     }
                 ]
             },
@@ -6076,32 +4255,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/line-chart3"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog",
                 "lastmod": "2025-10-13T06:27:38.326Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
@@ -6109,10 +4276,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     }
                 ]
             },
@@ -6122,20 +4285,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     }
                 ]
             },
@@ -6145,32 +4300,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/NetworkConfiguration-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart",
                 "lastmod": "2025-04-17T02:48:16.788Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
@@ -6178,10 +4321,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     }
                 ]
             },
@@ -6191,20 +4330,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     }
                 ]
             },
@@ -6214,32 +4345,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/charts/spherical-chart"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort",
                 "lastmod": "2025-04-18T02:54:42.375Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
@@ -6247,10 +4366,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     }
                 ]
             },
@@ -6260,20 +4375,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     }
                 ]
             },
@@ -6283,32 +4390,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/addPort"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
-                "lastmod": "2025-12-04T07:19:52.873Z",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
+                "lastmod": "2025-12-10T04:24:33.129Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
@@ -6316,22 +4411,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
-                "lastmod": "2025-12-04T07:19:52.873Z",
+                "lastmod": "2025-12-10T04:24:33.129Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
@@ -6339,22 +4426,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
                     }
                 ]
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server",
-                "lastmod": "2025-12-04T07:19:52.873Z",
+                "lastmod": "2025-12-10T04:24:33.129Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
@@ -6362,22 +4441,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/reinstall-server"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
-                "lastmod": "2025-12-04T07:19:53.138Z",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
+                "lastmod": "2025-12-10T04:24:33.131Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
@@ -6385,22 +4456,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
-                "lastmod": "2025-12-04T07:19:53.138Z",
+                "lastmod": "2025-12-10T04:24:33.131Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
@@ -6408,22 +4471,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
                     }
                 ]
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog",
-                "lastmod": "2025-12-04T07:19:53.138Z",
+                "lastmod": "2025-12-10T04:24:33.131Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
@@ -6431,22 +4486,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws",
                 "lastmod": "2025-10-13T06:28:03.390Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
@@ -6454,10 +4501,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     }
                 ]
             },
@@ -6467,20 +4510,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     }
                 ]
             },
@@ -6490,32 +4525,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/resetPws"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog",
                 "lastmod": "2025-11-12T02:30:05.494Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
@@ -6523,10 +4546,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     }
                 ]
             },
@@ -6536,20 +4555,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     }
                 ]
             },
@@ -6559,32 +4570,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel",
                 "lastmod": "2025-09-04T07:53:31.155Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
@@ -6592,10 +4591,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     }
                 ]
             },
@@ -6605,20 +4600,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     }
                 ]
             },
@@ -6628,32 +4615,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/BandwidthUpgradePanel"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel",
                 "lastmod": "2025-09-01T07:50:06.664Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
@@ -6661,10 +4636,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
                     }
                 ]
             },
@@ -6674,20 +4645,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
                     }
                 ]
             },
@@ -6697,32 +4660,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/ConfigUpgradePanel"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel",
                 "lastmod": "2025-09-03T09:59:26.586Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
@@ -6730,10 +4681,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     }
                 ]
             },
@@ -6743,20 +4690,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     }
                 ]
             },
@@ -6766,32 +4705,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DefenseUpgradePanel"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel",
                 "lastmod": "2025-09-04T07:35:01.329Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
@@ -6799,10 +4726,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
                     }
                 ]
             },
@@ -6812,20 +4735,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
                     }
                 ]
             },
@@ -6835,32 +4750,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog-modules/DiskUpgradePanel"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog",
                 "lastmod": "2025-11-07T06:03:40.256Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
@@ -6868,10 +4771,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     }
                 ]
             },
@@ -6881,20 +4780,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     }
                 ]
             },
@@ -6904,32 +4795,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/m1",
                 "lastmod": "2025-11-21T07:55:40.063Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
@@ -6937,10 +4816,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
                     }
                 ]
             },
@@ -6950,20 +4825,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
                     }
                 ]
             },
@@ -6973,32 +4840,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/m2",
                 "lastmod": "2025-04-21T03:10:26.210Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
@@ -7006,10 +4861,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
                     }
                 ]
             },
@@ -7019,20 +4870,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
                     }
                 ]
             },
@@ -7042,32 +4885,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/m3",
                 "lastmod": "2025-04-21T03:13:13.978Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
@@ -7075,10 +4906,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
                     }
                 ]
             },
@@ -7088,20 +4915,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
                     }
                 ]
             },
@@ -7111,32 +4930,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m3"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/m4",
                 "lastmod": "2025-04-21T03:17:47.131Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
@@ -7144,10 +4951,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
                     }
                 ]
             },
@@ -7157,20 +4960,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
                     }
                 ]
             },
@@ -7180,32 +4975,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m4"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/m5",
                 "lastmod": "2025-04-21T03:22:53.132Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
@@ -7213,10 +4996,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
                     }
                 ]
             },
@@ -7226,20 +5005,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
                     }
                 ]
             },
@@ -7249,32 +5020,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m5"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/m6",
                 "lastmod": "2025-04-21T03:25:13.124Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
@@ -7282,10 +5041,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
                     }
                 ]
             },
@@ -7295,20 +5050,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
                     }
                 ]
             },
@@ -7318,32 +5065,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m6"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/m7",
                 "lastmod": "2025-04-21T03:27:26.554Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
@@ -7351,10 +5086,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
                     }
                 ]
             },
@@ -7364,20 +5095,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
                     }
                 ]
             },
@@ -7387,32 +5110,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m7"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/m8",
                 "lastmod": "2025-04-21T03:28:54.435Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
@@ -7420,10 +5131,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
                     }
                 ]
             },
@@ -7433,20 +5140,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
                     }
                 ]
             },
@@ -7456,32 +5155,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m8"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
-                "lastmod": "2025-12-04T07:19:52.050Z",
+                "loc": "/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
+                "lastmod": "2025-12-10T04:24:33.132Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
@@ -7489,22 +5176,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
-                "lastmod": "2025-12-04T07:19:52.050Z",
+                "lastmod": "2025-12-10T04:24:33.132Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
@@ -7512,22 +5191,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
                     }
                 ]
             },
             {
                 "loc": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m9",
-                "lastmod": "2025-12-04T07:19:52.050Z",
+                "lastmod": "2025-12-10T04:24:33.132Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
@@ -7535,22 +5206,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1-modules/server-admin-index-modules/m9"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template1",
+                "loc": "/console/server-admin-template/template1",
                 "lastmod": "2025-10-27T10:09:05.911Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1"
@@ -7558,10 +5221,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1"
                     }
                 ]
             },
@@ -7571,20 +5230,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1"
                     }
                 ]
             },
@@ -7594,32 +5245,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin-template/template2",
+                "loc": "/console/server-admin-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template2"
@@ -7627,10 +5266,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template2"
                     }
                 ]
             },
@@ -7640,20 +5275,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template2"
                     }
                 ]
             },
@@ -7663,32 +5290,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/server-admin",
+                "loc": "/console/server-admin",
                 "lastmod": "2025-10-27T10:15:47.910Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin"
@@ -7696,10 +5311,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin"
                     }
                 ]
             },
@@ -7709,20 +5320,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin"
                     }
                 ]
             },
@@ -7732,32 +5335,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/server-admin"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/server-admin"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/server-admin"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/server-admin"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/service-template/template1-modules/module/msg-dialog",
-                "lastmod": "2025-12-04T07:24:39.756Z",
+                "loc": "/console/service-template/template1-modules/module/msg-dialog",
+                "lastmod": "2025-12-12T03:25:39.050Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1-modules/module/msg-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1-modules/module/msg-dialog"
@@ -7765,22 +5356,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1-modules/module/msg-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1-modules/module/msg-dialog"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/service-template/template1-modules/module/msg-dialog",
-                "lastmod": "2025-12-04T07:24:39.756Z",
+                "lastmod": "2025-12-12T03:25:39.050Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1-modules/module/msg-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1-modules/module/msg-dialog"
@@ -7788,22 +5371,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1-modules/module/msg-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1-modules/module/msg-dialog"
                     }
                 ]
             },
             {
                 "loc": "/en/console/service-template/template1-modules/module/msg-dialog",
-                "lastmod": "2025-12-04T07:24:39.756Z",
+                "lastmod": "2025-12-12T03:25:39.050Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1-modules/module/msg-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1-modules/module/msg-dialog"
@@ -7811,22 +5386,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1-modules/module/msg-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1-modules/module/msg-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/service-template/template1-modules/module/Workorder",
-                "lastmod": "2025-12-04T07:19:49.171Z",
+                "loc": "/console/service-template/template1-modules/module/Workorder",
+                "lastmod": "2025-12-10T04:24:33.135Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1-modules/module/Workorder"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1-modules/module/Workorder"
@@ -7834,22 +5401,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1-modules/module/Workorder"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1-modules/module/Workorder"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/service-template/template1-modules/module/Workorder",
-                "lastmod": "2025-12-04T07:19:49.171Z",
+                "lastmod": "2025-12-10T04:24:33.135Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1-modules/module/Workorder"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1-modules/module/Workorder"
@@ -7857,22 +5416,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1-modules/module/Workorder"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1-modules/module/Workorder"
                     }
                 ]
             },
             {
                 "loc": "/en/console/service-template/template1-modules/module/Workorder",
-                "lastmod": "2025-12-04T07:19:49.171Z",
+                "lastmod": "2025-12-10T04:24:33.135Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1-modules/module/Workorder"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1-modules/module/Workorder"
@@ -7880,22 +5431,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1-modules/module/Workorder"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1-modules/module/Workorder"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/service-template/template1-modules/service-list-table",
-                "lastmod": "2025-12-04T07:19:49.165Z",
+                "loc": "/console/service-template/template1-modules/service-list-table",
+                "lastmod": "2025-12-10T04:24:33.139Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1-modules/service-list-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1-modules/service-list-table"
@@ -7903,22 +5446,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1-modules/service-list-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1-modules/service-list-table"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/service-template/template1-modules/service-list-table",
-                "lastmod": "2025-12-04T07:19:49.165Z",
+                "lastmod": "2025-12-10T04:24:33.139Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1-modules/service-list-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1-modules/service-list-table"
@@ -7926,22 +5461,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1-modules/service-list-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1-modules/service-list-table"
                     }
                 ]
             },
             {
                 "loc": "/en/console/service-template/template1-modules/service-list-table",
-                "lastmod": "2025-12-04T07:19:49.165Z",
+                "lastmod": "2025-12-10T04:24:33.139Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1-modules/service-list-table"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1-modules/service-list-table"
@@ -7949,22 +5476,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1-modules/service-list-table"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1-modules/service-list-table"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/service-template/template1",
+                "loc": "/console/service-template/template1",
                 "lastmod": "2025-04-22T02:19:11.120Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1"
@@ -7972,10 +5491,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1"
                     }
                 ]
             },
@@ -7985,20 +5500,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1"
                     }
                 ]
             },
@@ -8008,32 +5515,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/service-template/template2",
+                "loc": "/console/service-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template2"
@@ -8041,10 +5536,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template2"
                     }
                 ]
             },
@@ -8054,20 +5545,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template2"
                     }
                 ]
             },
@@ -8077,32 +5560,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/service",
+                "loc": "/console/service",
                 "lastmod": "2025-05-23T05:10:48.306Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service"
@@ -8110,10 +5581,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service"
                     }
                 ]
             },
@@ -8123,20 +5590,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service"
                     }
                 ]
             },
@@ -8146,32 +5605,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/service"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/service"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/service"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/service"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/supportService-template/template1-modules/transferList",
-                "lastmod": "2025-12-04T07:19:49.218Z",
+                "loc": "/console/supportService-template/template1-modules/transferList",
+                "lastmod": "2025-12-10T04:24:33.144Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/supportService-template/template1-modules/transferList"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/supportService-template/template1-modules/transferList"
@@ -8179,22 +5626,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/supportService-template/template1-modules/transferList"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/supportService-template/template1-modules/transferList"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/supportService-template/template1-modules/transferList",
-                "lastmod": "2025-12-04T07:19:49.218Z",
+                "lastmod": "2025-12-10T04:24:33.144Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/supportService-template/template1-modules/transferList"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/supportService-template/template1-modules/transferList"
@@ -8202,22 +5641,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/supportService-template/template1-modules/transferList"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/supportService-template/template1-modules/transferList"
                     }
                 ]
             },
             {
                 "loc": "/en/console/supportService-template/template1-modules/transferList",
-                "lastmod": "2025-12-04T07:19:49.218Z",
+                "lastmod": "2025-12-10T04:24:33.144Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/supportService-template/template1-modules/transferList"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/supportService-template/template1-modules/transferList"
@@ -8225,22 +5656,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/supportService-template/template1-modules/transferList"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/supportService-template/template1-modules/transferList"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/supportService-template/template1",
+                "loc": "/console/supportService-template/template1",
                 "lastmod": "2025-05-20T11:39:39.976Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/supportService-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/supportService-template/template1"
@@ -8248,10 +5671,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/supportService-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/supportService-template/template1"
                     }
                 ]
             },
@@ -8261,20 +5680,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/supportService-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/supportService-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/supportService-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/supportService-template/template1"
                     }
                 ]
             },
@@ -8284,32 +5695,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/supportService-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/supportService-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/supportService-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/supportService-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/supportService-template/template2",
+                "loc": "/console/supportService-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/supportService-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/supportService-template/template2"
@@ -8317,10 +5716,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/supportService-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/supportService-template/template2"
                     }
                 ]
             },
@@ -8330,20 +5725,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/supportService-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/supportService-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/supportService-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/supportService-template/template2"
                     }
                 ]
             },
@@ -8353,32 +5740,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/supportService-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/supportService-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/supportService-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/supportService-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/template/template1-modules/iHeader",
+                "loc": "/console/template/template1-modules/iHeader",
                 "lastmod": "2025-11-25T07:14:19.895Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/iHeader"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/iHeader"
@@ -8386,10 +5761,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/iHeader"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/iHeader"
                     }
                 ]
             },
@@ -8399,20 +5770,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/iHeader"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/iHeader"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/iHeader"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/iHeader"
                     }
                 ]
             },
@@ -8422,32 +5785,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/iHeader"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/iHeader"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/iHeader"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/iHeader"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/template/template1-modules/iMain",
+                "loc": "/console/template/template1-modules/iMain",
                 "lastmod": "2024-09-06T02:11:57.000Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/iMain"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/iMain"
@@ -8455,10 +5806,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/iMain"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/iMain"
                     }
                 ]
             },
@@ -8468,20 +5815,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/iMain"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/iMain"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/iMain"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/iMain"
                     }
                 ]
             },
@@ -8491,32 +5830,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/iMain"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/iMain"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/iMain"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/iMain"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/template/template1-modules/main/mainB",
-                "lastmod": "2025-12-04T07:19:49.164Z",
+                "loc": "/console/template/template1-modules/main/mainB",
+                "lastmod": "2025-12-10T04:24:33.146Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/main/mainB"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/main/mainB"
@@ -8524,22 +5851,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/main/mainB"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/main/mainB"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/template/template1-modules/main/mainB",
-                "lastmod": "2025-12-04T07:19:49.164Z",
+                "lastmod": "2025-12-10T04:24:33.146Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/main/mainB"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/main/mainB"
@@ -8547,22 +5866,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/main/mainB"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/main/mainB"
                     }
                 ]
             },
             {
                 "loc": "/en/console/template/template1-modules/main/mainB",
-                "lastmod": "2025-12-04T07:19:49.164Z",
+                "lastmod": "2025-12-10T04:24:33.146Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/main/mainB"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/main/mainB"
@@ -8570,22 +5881,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/main/mainB"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/main/mainB"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/template/template1-modules/main/mainM",
+                "loc": "/console/template/template1-modules/main/mainM",
                 "lastmod": "2025-05-12T09:37:35.163Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/main/mainM"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/main/mainM"
@@ -8593,10 +5896,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/main/mainM"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/main/mainM"
                     }
                 ]
             },
@@ -8606,20 +5905,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/main/mainM"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/main/mainM"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/main/mainM"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/main/mainM"
                     }
                 ]
             },
@@ -8629,32 +5920,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/main/mainM"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/main/mainM"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/main/mainM"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/main/mainM"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/template/template1-modules/main/maintop",
-                "lastmod": "2025-12-04T14:05:40.497Z",
+                "loc": "/console/template/template1-modules/main/maintop",
+                "lastmod": "2025-12-10T04:24:33.148Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/main/maintop"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/main/maintop"
@@ -8662,22 +5941,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/main/maintop"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/main/maintop"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/template/template1-modules/main/maintop",
-                "lastmod": "2025-12-04T14:05:40.497Z",
+                "lastmod": "2025-12-10T04:24:33.148Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/main/maintop"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/main/maintop"
@@ -8685,22 +5956,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/main/maintop"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/main/maintop"
                     }
                 ]
             },
             {
                 "loc": "/en/console/template/template1-modules/main/maintop",
-                "lastmod": "2025-12-04T14:05:40.497Z",
+                "lastmod": "2025-12-10T04:24:33.148Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1-modules/main/maintop"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1-modules/main/maintop"
@@ -8708,22 +5971,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1-modules/main/maintop"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1-modules/main/maintop"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/template/template1",
+                "loc": "/console/template/template1",
                 "lastmod": "2025-03-28T13:01:19.082Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1"
@@ -8731,10 +5986,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1"
                     }
                 ]
             },
@@ -8744,20 +5995,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1"
                     }
                 ]
             },
@@ -8767,32 +6010,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/template/template2",
+                "loc": "/console/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template2"
@@ -8800,10 +6031,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template2"
                     }
                 ]
             },
@@ -8813,20 +6040,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template2"
                     }
                 ]
             },
@@ -8836,32 +6055,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/transferPlus",
+                "loc": "/console/transferPlus",
                 "lastmod": "2025-05-23T05:11:36.786Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/transferPlus"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/transferPlus"
@@ -8869,10 +6076,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/transferPlus"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/transferPlus"
                     }
                 ]
             },
@@ -8882,20 +6085,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/transferPlus"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/transferPlus"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/transferPlus"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/transferPlus"
                     }
                 ]
             },
@@ -8905,32 +6100,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/transferPlus"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/transferPlus"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/transferPlus"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/transferPlus"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/verified-template/template1-modules/auth-dialog",
+                "loc": "/console/verified-template/template1-modules/auth-dialog",
                 "lastmod": "2025-04-15T09:48:06.870Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/auth-dialog"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/auth-dialog"
@@ -8938,10 +6121,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/auth-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/auth-dialog"
                     }
                 ]
             },
@@ -8951,20 +6130,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/auth-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/auth-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/auth-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/auth-dialog"
                     }
                 ]
             },
@@ -8974,32 +6145,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/auth-dialog"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/auth-dialog"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/auth-dialog"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/auth-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/verified-template/template1-modules/auth",
+                "loc": "/console/verified-template/template1-modules/auth",
                 "lastmod": "2025-04-21T02:53:44.325Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/auth"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/auth"
@@ -9007,10 +6166,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/auth"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/auth"
                     }
                 ]
             },
@@ -9020,20 +6175,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/auth"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/auth"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/auth"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/auth"
                     }
                 ]
             },
@@ -9043,32 +6190,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/auth"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/auth"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/auth"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/auth"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/verified-template/template1-modules/enterprise",
-                "lastmod": "2025-12-04T07:19:49.077Z",
+                "loc": "/console/verified-template/template1-modules/enterprise",
+                "lastmod": "2025-12-10T04:24:33.149Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/enterprise"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/enterprise"
@@ -9076,22 +6211,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/enterprise"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/enterprise"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/verified-template/template1-modules/enterprise",
-                "lastmod": "2025-12-04T07:19:49.077Z",
+                "lastmod": "2025-12-10T04:24:33.149Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/enterprise"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/enterprise"
@@ -9099,22 +6226,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/enterprise"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/enterprise"
                     }
                 ]
             },
             {
                 "loc": "/en/console/verified-template/template1-modules/enterprise",
-                "lastmod": "2025-12-04T07:19:49.077Z",
+                "lastmod": "2025-12-10T04:24:33.149Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/enterprise"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/enterprise"
@@ -9122,22 +6241,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/enterprise"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/enterprise"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/verified-template/template1-modules/personal",
-                "lastmod": "2025-12-04T07:19:49.072Z",
+                "loc": "/console/verified-template/template1-modules/personal",
+                "lastmod": "2025-12-10T04:24:33.151Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/personal"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/personal"
@@ -9145,22 +6256,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/personal"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/personal"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/console/verified-template/template1-modules/personal",
-                "lastmod": "2025-12-04T07:19:49.072Z",
+                "lastmod": "2025-12-10T04:24:33.151Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/personal"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/personal"
@@ -9168,22 +6271,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/personal"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/personal"
                     }
                 ]
             },
             {
                 "loc": "/en/console/verified-template/template1-modules/personal",
-                "lastmod": "2025-12-04T07:19:49.072Z",
+                "lastmod": "2025-12-10T04:24:33.151Z",
                 "_sitemap": "en-US",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1-modules/personal"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1-modules/personal"
@@ -9191,22 +6286,14 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1-modules/personal"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1-modules/personal"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/verified-template/template1",
+                "loc": "/console/verified-template/template1",
                 "lastmod": "2025-04-21T02:48:26.470Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1"
@@ -9214,10 +6301,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1"
                     }
                 ]
             },
@@ -9227,20 +6310,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1"
                     }
                 ]
             },
@@ -9250,32 +6325,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template1"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template1"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template1"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/verified-template/template2",
+                "loc": "/console/verified-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template2"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template2"
@@ -9283,10 +6346,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template2"
                     }
                 ]
             },
@@ -9296,20 +6355,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template2"
                     }
                 ]
             },
@@ -9319,32 +6370,20 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified-template/template2"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified-template/template2"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified-template/template2"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/console/verified",
+                "loc": "/console/verified",
                 "lastmod": "2025-05-23T05:09:56.621Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
-                    {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified"
-                    },
                     {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified"
@@ -9352,10 +6391,6 @@ const sources = [
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified"
                     }
                 ]
             },
@@ -9365,20 +6400,12 @@ const sources = [
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified"
                     }
                 ]
             },
@@ -9388,31 +6415,23 @@ const sources = [
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
-                        "hreflang": "zh-CN",
-                        "href": "/zh/console/verified"
-                    },
-                    {
                         "hreflang": "zh-TW",
                         "href": "/zh-TW/console/verified"
                     },
                     {
                         "hreflang": "en-US",
                         "href": "/en/console/verified"
-                    },
-                    {
-                        "hreflang": "x-default",
-                        "href": "/zh/console/verified"
                     }
                 ]
             },
             {
-                "loc": "/zh/forget-login",
+                "loc": "/forget-login",
                 "lastmod": "2025-11-21T02:41:15.366Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login"
+                        "href": "/forget-login"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9424,7 +6443,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login"
+                        "href": "/forget-login"
                     }
                 ]
             },
@@ -9435,7 +6454,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login"
+                        "href": "/forget-login"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9447,7 +6466,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login"
+                        "href": "/forget-login"
                     }
                 ]
             },
@@ -9458,7 +6477,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login"
+                        "href": "/forget-login"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9470,18 +6489,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login"
+                        "href": "/forget-login"
                     }
                 ]
             },
             {
-                "loc": "/zh/forget-login/template/template1-module/left-brand",
+                "loc": "/forget-login/template/template1-module/left-brand",
                 "lastmod": "2025-11-19T03:51:34.213Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/left-brand"
+                        "href": "/forget-login/template/template1-module/left-brand"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9493,7 +6512,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/left-brand"
+                        "href": "/forget-login/template/template1-module/left-brand"
                     }
                 ]
             },
@@ -9504,7 +6523,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/left-brand"
+                        "href": "/forget-login/template/template1-module/left-brand"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9516,7 +6535,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/left-brand"
+                        "href": "/forget-login/template/template1-module/left-brand"
                     }
                 ]
             },
@@ -9527,7 +6546,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/left-brand"
+                        "href": "/forget-login/template/template1-module/left-brand"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9539,18 +6558,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/left-brand"
+                        "href": "/forget-login/template/template1-module/left-brand"
                     }
                 ]
             },
             {
-                "loc": "/zh/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "loc": "/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog",
                 "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9562,7 +6581,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     }
                 ]
             },
@@ -9573,7 +6592,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9585,7 +6604,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     }
                 ]
             },
@@ -9596,7 +6615,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9608,18 +6627,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/forget-login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/forget-login/template/template1-module/login-form-module/login-by-phone",
-                "lastmod": "2025-12-04T07:19:53.274Z",
+                "loc": "/forget-login/template/template1-module/login-form-module/login-by-phone",
+                "lastmod": "2025-12-10T04:24:33.152Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-phone"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9631,18 +6650,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-phone"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-phone",
-                "lastmod": "2025-12-04T07:19:53.274Z",
+                "lastmod": "2025-12-10T04:24:33.152Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-phone"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9654,18 +6673,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-phone"
                     }
                 ]
             },
             {
                 "loc": "/en/forget-login/template/template1-module/login-form-module/login-by-phone",
-                "lastmod": "2025-12-04T07:19:53.274Z",
+                "lastmod": "2025-12-10T04:24:33.152Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-phone"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9677,18 +6696,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-phone"
                     }
                 ]
             },
             {
-                "loc": "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd",
+                "loc": "/forget-login/template/template1-module/login-form-module/login-by-pwd",
                 "lastmod": "2025-06-25T11:46:42.242Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-pwd"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9700,7 +6719,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-pwd"
                     }
                 ]
             },
@@ -9711,7 +6730,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-pwd"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9723,7 +6742,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-pwd"
                     }
                 ]
             },
@@ -9734,7 +6753,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-pwd"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9746,18 +6765,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-pwd"
                     }
                 ]
             },
             {
-                "loc": "/zh/forget-login/template/template1-module/login-form-module/login-by-wx",
-                "lastmod": "2025-12-04T07:24:43.049Z",
+                "loc": "/forget-login/template/template1-module/login-form-module/login-by-wx",
+                "lastmod": "2025-12-10T04:24:33.155Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-wx"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9769,18 +6788,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-wx"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/forget-login/template/template1-module/login-form-module/login-by-wx",
-                "lastmod": "2025-12-04T07:24:43.049Z",
+                "lastmod": "2025-12-10T04:24:33.155Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-wx"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9792,18 +6811,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-wx"
                     }
                 ]
             },
             {
                 "loc": "/en/forget-login/template/template1-module/login-form-module/login-by-wx",
-                "lastmod": "2025-12-04T07:24:43.049Z",
+                "lastmod": "2025-12-10T04:24:33.155Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-wx"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9815,18 +6834,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/forget-login/template/template1-module/login-form-module/login-by-wx"
                     }
                 ]
             },
             {
-                "loc": "/zh/forget-login/template/template1-module/login-form",
+                "loc": "/forget-login/template/template1-module/login-form",
                 "lastmod": "2025-11-19T03:53:26.841Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form"
+                        "href": "/forget-login/template/template1-module/login-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9838,7 +6857,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form"
+                        "href": "/forget-login/template/template1-module/login-form"
                     }
                 ]
             },
@@ -9849,7 +6868,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form"
+                        "href": "/forget-login/template/template1-module/login-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9861,7 +6880,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form"
+                        "href": "/forget-login/template/template1-module/login-form"
                     }
                 ]
             },
@@ -9872,7 +6891,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1-module/login-form"
+                        "href": "/forget-login/template/template1-module/login-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9884,18 +6903,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1-module/login-form"
+                        "href": "/forget-login/template/template1-module/login-form"
                     }
                 ]
             },
             {
-                "loc": "/zh/forget-login/template/template1",
+                "loc": "/forget-login/template/template1",
                 "lastmod": "2025-11-21T02:40:41.622Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1"
+                        "href": "/forget-login/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9907,7 +6926,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1"
+                        "href": "/forget-login/template/template1"
                     }
                 ]
             },
@@ -9918,7 +6937,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1"
+                        "href": "/forget-login/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9930,7 +6949,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1"
+                        "href": "/forget-login/template/template1"
                     }
                 ]
             },
@@ -9941,7 +6960,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template1"
+                        "href": "/forget-login/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9953,18 +6972,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template1"
+                        "href": "/forget-login/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/forget-login/template/template2",
+                "loc": "/forget-login/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template2"
+                        "href": "/forget-login/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9976,7 +6995,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template2"
+                        "href": "/forget-login/template/template2"
                     }
                 ]
             },
@@ -9987,7 +7006,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template2"
+                        "href": "/forget-login/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -9999,7 +7018,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template2"
+                        "href": "/forget-login/template/template2"
                     }
                 ]
             },
@@ -10010,7 +7029,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/forget-login/template/template2"
+                        "href": "/forget-login/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10022,18 +7041,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/forget-login/template/template2"
+                        "href": "/forget-login/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh",
+                "loc": "/",
                 "lastmod": "2025-11-20T07:38:14.666Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh"
+                        "href": "/"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10045,7 +7064,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh"
+                        "href": "/"
                     }
                 ]
             },
@@ -10056,7 +7075,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh"
+                        "href": "/"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10068,7 +7087,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh"
+                        "href": "/"
                     }
                 ]
             },
@@ -10079,7 +7098,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh"
+                        "href": "/"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10091,18 +7110,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh"
+                        "href": "/"
                     }
                 ]
             },
             {
-                "loc": "/zh//template/template1-module/banner",
-                "lastmod": "2025-12-05T08:45:35.333Z",
+                "loc": "//template/template1-module/banner",
+                "lastmod": "2025-12-10T04:24:33.157Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template1-module/banner"
+                        "href": "//template/template1-module/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10114,18 +7133,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template1-module/banner"
+                        "href": "//template/template1-module/banner"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW//template/template1-module/banner",
-                "lastmod": "2025-12-05T08:45:35.333Z",
+                "lastmod": "2025-12-10T04:24:33.157Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template1-module/banner"
+                        "href": "//template/template1-module/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10137,18 +7156,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template1-module/banner"
+                        "href": "//template/template1-module/banner"
                     }
                 ]
             },
             {
                 "loc": "/en//template/template1-module/banner",
-                "lastmod": "2025-12-05T08:45:35.333Z",
+                "lastmod": "2025-12-10T04:24:33.157Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template1-module/banner"
+                        "href": "//template/template1-module/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10160,18 +7179,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template1-module/banner"
+                        "href": "//template/template1-module/banner"
                     }
                 ]
             },
             {
-                "loc": "/zh//template/template1-module/content",
-                "lastmod": "2025-12-05T09:10:07.277Z",
+                "loc": "//template/template1-module/content",
+                "lastmod": "2025-12-11T08:56:09.079Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template1-module/content"
+                        "href": "//template/template1-module/content"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10183,18 +7202,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template1-module/content"
+                        "href": "//template/template1-module/content"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW//template/template1-module/content",
-                "lastmod": "2025-12-05T09:10:07.277Z",
+                "lastmod": "2025-12-11T08:56:09.079Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template1-module/content"
+                        "href": "//template/template1-module/content"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10206,18 +7225,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template1-module/content"
+                        "href": "//template/template1-module/content"
                     }
                 ]
             },
             {
                 "loc": "/en//template/template1-module/content",
-                "lastmod": "2025-12-05T09:10:07.277Z",
+                "lastmod": "2025-12-11T08:56:09.079Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template1-module/content"
+                        "href": "//template/template1-module/content"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10229,18 +7248,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template1-module/content"
+                        "href": "//template/template1-module/content"
                     }
                 ]
             },
             {
-                "loc": "/zh//template/template1",
-                "lastmod": "2025-12-05T07:46:18.236Z",
+                "loc": "//template/template1",
+                "lastmod": "2025-12-10T04:24:33.161Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template1"
+                        "href": "//template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10252,18 +7271,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template1"
+                        "href": "//template/template1"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW//template/template1",
-                "lastmod": "2025-12-05T07:46:18.236Z",
+                "lastmod": "2025-12-10T04:24:33.161Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template1"
+                        "href": "//template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10275,18 +7294,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template1"
+                        "href": "//template/template1"
                     }
                 ]
             },
             {
                 "loc": "/en//template/template1",
-                "lastmod": "2025-12-05T07:46:18.236Z",
+                "lastmod": "2025-12-10T04:24:33.161Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template1"
+                        "href": "//template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10298,18 +7317,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template1"
+                        "href": "//template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh//template/template2",
+                "loc": "//template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template2"
+                        "href": "//template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10321,7 +7340,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template2"
+                        "href": "//template/template2"
                     }
                 ]
             },
@@ -10332,7 +7351,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template2"
+                        "href": "//template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10344,7 +7363,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template2"
+                        "href": "//template/template2"
                     }
                 ]
             },
@@ -10355,7 +7374,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh//template/template2"
+                        "href": "//template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10367,18 +7386,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh//template/template2"
+                        "href": "//template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/login",
+                "loc": "/login",
                 "lastmod": "2025-11-20T09:29:14.742Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login"
+                        "href": "/login"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10390,7 +7409,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login"
+                        "href": "/login"
                     }
                 ]
             },
@@ -10401,7 +7420,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login"
+                        "href": "/login"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10413,7 +7432,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login"
+                        "href": "/login"
                     }
                 ]
             },
@@ -10424,7 +7443,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login"
+                        "href": "/login"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10436,18 +7455,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login"
+                        "href": "/login"
                     }
                 ]
             },
             {
-                "loc": "/zh/login/template/template1-module/left-brand",
+                "loc": "/login/template/template1-module/left-brand",
                 "lastmod": "2025-11-19T03:37:35.277Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/left-brand"
+                        "href": "/login/template/template1-module/left-brand"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10459,7 +7478,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/left-brand"
+                        "href": "/login/template/template1-module/left-brand"
                     }
                 ]
             },
@@ -10470,7 +7489,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/left-brand"
+                        "href": "/login/template/template1-module/left-brand"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10482,7 +7501,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/left-brand"
+                        "href": "/login/template/template1-module/left-brand"
                     }
                 ]
             },
@@ -10493,7 +7512,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/left-brand"
+                        "href": "/login/template/template1-module/left-brand"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10505,18 +7524,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/left-brand"
+                        "href": "/login/template/template1-module/left-brand"
                     }
                 ]
             },
             {
-                "loc": "/zh/login/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "loc": "/login/template/template1-module/login-form-module/get-pnone-code-dialog",
                 "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10528,7 +7547,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     }
                 ]
             },
@@ -10539,7 +7558,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10551,7 +7570,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     }
                 ]
             },
@@ -10562,7 +7581,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10574,18 +7593,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/login/template/template1-module/login-form-module/get-pnone-code-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/login/template/template1-module/login-form-module/login-by-phone",
+                "loc": "/login/template/template1-module/login-form-module/login-by-phone",
                 "lastmod": "2025-11-27T08:28:42.596Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/login/template/template1-module/login-form-module/login-by-phone"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10597,7 +7616,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/login/template/template1-module/login-form-module/login-by-phone"
                     }
                 ]
             },
@@ -10608,7 +7627,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/login/template/template1-module/login-form-module/login-by-phone"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10620,7 +7639,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/login/template/template1-module/login-form-module/login-by-phone"
                     }
                 ]
             },
@@ -10631,7 +7650,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/login/template/template1-module/login-form-module/login-by-phone"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10643,18 +7662,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-phone"
+                        "href": "/login/template/template1-module/login-form-module/login-by-phone"
                     }
                 ]
             },
             {
-                "loc": "/zh/login/template/template1-module/login-form-module/login-by-pwd",
+                "loc": "/login/template/template1-module/login-form-module/login-by-pwd",
                 "lastmod": "2025-11-19T03:47:39.062Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/login/template/template1-module/login-form-module/login-by-pwd"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10666,7 +7685,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/login/template/template1-module/login-form-module/login-by-pwd"
                     }
                 ]
             },
@@ -10677,7 +7696,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/login/template/template1-module/login-form-module/login-by-pwd"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10689,7 +7708,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/login/template/template1-module/login-form-module/login-by-pwd"
                     }
                 ]
             },
@@ -10700,7 +7719,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/login/template/template1-module/login-form-module/login-by-pwd"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10712,18 +7731,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-pwd"
+                        "href": "/login/template/template1-module/login-form-module/login-by-pwd"
                     }
                 ]
             },
             {
-                "loc": "/zh/login/template/template1-module/login-form-module/login-by-wx",
-                "lastmod": "2025-12-04T07:24:48.099Z",
+                "loc": "/login/template/template1-module/login-form-module/login-by-wx",
+                "lastmod": "2025-12-10T04:24:33.162Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/login/template/template1-module/login-form-module/login-by-wx"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10735,18 +7754,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/login/template/template1-module/login-form-module/login-by-wx"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/login/template/template1-module/login-form-module/login-by-wx",
-                "lastmod": "2025-12-04T07:24:48.099Z",
+                "lastmod": "2025-12-10T04:24:33.162Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/login/template/template1-module/login-form-module/login-by-wx"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10758,18 +7777,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/login/template/template1-module/login-form-module/login-by-wx"
                     }
                 ]
             },
             {
                 "loc": "/en/login/template/template1-module/login-form-module/login-by-wx",
-                "lastmod": "2025-12-04T07:24:48.099Z",
+                "lastmod": "2025-12-10T04:24:33.162Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/login/template/template1-module/login-form-module/login-by-wx"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10781,18 +7800,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form-module/login-by-wx"
+                        "href": "/login/template/template1-module/login-form-module/login-by-wx"
                     }
                 ]
             },
             {
-                "loc": "/zh/login/template/template1-module/login-form",
+                "loc": "/login/template/template1-module/login-form",
                 "lastmod": "2025-11-18T07:54:49.955Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form"
+                        "href": "/login/template/template1-module/login-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10804,7 +7823,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form"
+                        "href": "/login/template/template1-module/login-form"
                     }
                 ]
             },
@@ -10815,7 +7834,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form"
+                        "href": "/login/template/template1-module/login-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10827,7 +7846,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form"
+                        "href": "/login/template/template1-module/login-form"
                     }
                 ]
             },
@@ -10838,7 +7857,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1-module/login-form"
+                        "href": "/login/template/template1-module/login-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10850,18 +7869,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1-module/login-form"
+                        "href": "/login/template/template1-module/login-form"
                     }
                 ]
             },
             {
-                "loc": "/zh/login/template/template1",
+                "loc": "/login/template/template1",
                 "lastmod": "2025-11-20T08:11:15.125Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1"
+                        "href": "/login/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10873,7 +7892,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1"
+                        "href": "/login/template/template1"
                     }
                 ]
             },
@@ -10884,7 +7903,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1"
+                        "href": "/login/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10896,7 +7915,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1"
+                        "href": "/login/template/template1"
                     }
                 ]
             },
@@ -10907,7 +7926,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template1"
+                        "href": "/login/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10919,18 +7938,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template1"
+                        "href": "/login/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/login/template/template2",
+                "loc": "/login/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template2"
+                        "href": "/login/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10942,7 +7961,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template2"
+                        "href": "/login/template/template2"
                     }
                 ]
             },
@@ -10953,7 +7972,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template2"
+                        "href": "/login/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10965,7 +7984,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template2"
+                        "href": "/login/template/template2"
                     }
                 ]
             },
@@ -10976,7 +7995,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/login/template/template2"
+                        "href": "/login/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -10988,18 +8007,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/login/template/template2"
+                        "href": "/login/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/newsDetail",
+                "loc": "/newsDetail",
                 "lastmod": "2025-05-12T07:48:35.676Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/newsDetail"
+                        "href": "/newsDetail"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11011,7 +8030,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/newsDetail"
+                        "href": "/newsDetail"
                     }
                 ]
             },
@@ -11022,7 +8041,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/newsDetail"
+                        "href": "/newsDetail"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11034,7 +8053,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/newsDetail"
+                        "href": "/newsDetail"
                     }
                 ]
             },
@@ -11045,7 +8064,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/newsDetail"
+                        "href": "/newsDetail"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11057,18 +8076,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/newsDetail"
+                        "href": "/newsDetail"
                     }
                 ]
             },
             {
-                "loc": "/zh/newsDetail/template/template1",
-                "lastmod": "2025-12-04T07:24:52.245Z",
+                "loc": "/newsDetail/template/template1",
+                "lastmod": "2025-12-10T04:24:33.164Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/newsDetail/template/template1"
+                        "href": "/newsDetail/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11080,18 +8099,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/newsDetail/template/template1"
+                        "href": "/newsDetail/template/template1"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/newsDetail/template/template1",
-                "lastmod": "2025-12-04T07:24:52.245Z",
+                "lastmod": "2025-12-10T04:24:33.164Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/newsDetail/template/template1"
+                        "href": "/newsDetail/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11103,18 +8122,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/newsDetail/template/template1"
+                        "href": "/newsDetail/template/template1"
                     }
                 ]
             },
             {
                 "loc": "/en/newsDetail/template/template1",
-                "lastmod": "2025-12-04T07:24:52.245Z",
+                "lastmod": "2025-12-10T04:24:33.164Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/newsDetail/template/template1"
+                        "href": "/newsDetail/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11126,18 +8145,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/newsDetail/template/template1"
+                        "href": "/newsDetail/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/newsDetail/template/template2",
+                "loc": "/newsDetail/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/newsDetail/template/template2"
+                        "href": "/newsDetail/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11149,7 +8168,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/newsDetail/template/template2"
+                        "href": "/newsDetail/template/template2"
                     }
                 ]
             },
@@ -11160,7 +8179,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/newsDetail/template/template2"
+                        "href": "/newsDetail/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11172,7 +8191,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/newsDetail/template/template2"
+                        "href": "/newsDetail/template/template2"
                     }
                 ]
             },
@@ -11183,7 +8202,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/newsDetail/template/template2"
+                        "href": "/newsDetail/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11195,18 +8214,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/newsDetail/template/template2"
+                        "href": "/newsDetail/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/agent-template/template1-modules/MyContent",
+                "loc": "/partnerships/agent-template/template1-modules/MyContent",
                 "lastmod": "2025-06-10T01:28:18.627Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent-template/template1-modules/MyContent"
+                        "href": "/partnerships/agent-template/template1-modules/MyContent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11218,7 +8237,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent-template/template1-modules/MyContent"
+                        "href": "/partnerships/agent-template/template1-modules/MyContent"
                     }
                 ]
             },
@@ -11229,7 +8248,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent-template/template1-modules/MyContent"
+                        "href": "/partnerships/agent-template/template1-modules/MyContent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11241,7 +8260,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent-template/template1-modules/MyContent"
+                        "href": "/partnerships/agent-template/template1-modules/MyContent"
                     }
                 ]
             },
@@ -11252,7 +8271,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent-template/template1-modules/MyContent"
+                        "href": "/partnerships/agent-template/template1-modules/MyContent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11264,18 +8283,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent-template/template1-modules/MyContent"
+                        "href": "/partnerships/agent-template/template1-modules/MyContent"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/agent-template/template1",
+                "loc": "/partnerships/agent-template/template1",
                 "lastmod": "2025-06-10T01:17:30.658Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent-template/template1"
+                        "href": "/partnerships/agent-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11287,7 +8306,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent-template/template1"
+                        "href": "/partnerships/agent-template/template1"
                     }
                 ]
             },
@@ -11298,7 +8317,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent-template/template1"
+                        "href": "/partnerships/agent-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11310,7 +8329,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent-template/template1"
+                        "href": "/partnerships/agent-template/template1"
                     }
                 ]
             },
@@ -11321,7 +8340,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent-template/template1"
+                        "href": "/partnerships/agent-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11333,18 +8352,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent-template/template1"
+                        "href": "/partnerships/agent-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/agent-template/template2",
+                "loc": "/partnerships/agent-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent-template/template2"
+                        "href": "/partnerships/agent-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11356,7 +8375,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent-template/template2"
+                        "href": "/partnerships/agent-template/template2"
                     }
                 ]
             },
@@ -11367,7 +8386,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent-template/template2"
+                        "href": "/partnerships/agent-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11379,7 +8398,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent-template/template2"
+                        "href": "/partnerships/agent-template/template2"
                     }
                 ]
             },
@@ -11390,7 +8409,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent-template/template2"
+                        "href": "/partnerships/agent-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11402,18 +8421,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent-template/template2"
+                        "href": "/partnerships/agent-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/agent",
+                "loc": "/partnerships/agent",
                 "lastmod": "2025-11-21T03:03:48.086Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent"
+                        "href": "/partnerships/agent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11425,7 +8444,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent"
+                        "href": "/partnerships/agent"
                     }
                 ]
             },
@@ -11436,7 +8455,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent"
+                        "href": "/partnerships/agent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11448,7 +8467,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent"
+                        "href": "/partnerships/agent"
                     }
                 ]
             },
@@ -11459,7 +8478,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/agent"
+                        "href": "/partnerships/agent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11471,18 +8490,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/agent"
+                        "href": "/partnerships/agent"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/cps-template/template1-modules/MyContent",
+                "loc": "/partnerships/cps-template/template1-modules/MyContent",
                 "lastmod": "2025-06-10T01:26:54.127Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps-template/template1-modules/MyContent"
+                        "href": "/partnerships/cps-template/template1-modules/MyContent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11494,7 +8513,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps-template/template1-modules/MyContent"
+                        "href": "/partnerships/cps-template/template1-modules/MyContent"
                     }
                 ]
             },
@@ -11505,7 +8524,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps-template/template1-modules/MyContent"
+                        "href": "/partnerships/cps-template/template1-modules/MyContent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11517,7 +8536,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps-template/template1-modules/MyContent"
+                        "href": "/partnerships/cps-template/template1-modules/MyContent"
                     }
                 ]
             },
@@ -11528,7 +8547,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps-template/template1-modules/MyContent"
+                        "href": "/partnerships/cps-template/template1-modules/MyContent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11540,18 +8559,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps-template/template1-modules/MyContent"
+                        "href": "/partnerships/cps-template/template1-modules/MyContent"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/cps-template/template1",
+                "loc": "/partnerships/cps-template/template1",
                 "lastmod": "2025-11-28T06:32:02.198Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps-template/template1"
+                        "href": "/partnerships/cps-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11563,7 +8582,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps-template/template1"
+                        "href": "/partnerships/cps-template/template1"
                     }
                 ]
             },
@@ -11574,7 +8593,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps-template/template1"
+                        "href": "/partnerships/cps-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11586,7 +8605,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps-template/template1"
+                        "href": "/partnerships/cps-template/template1"
                     }
                 ]
             },
@@ -11597,7 +8616,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps-template/template1"
+                        "href": "/partnerships/cps-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11609,18 +8628,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps-template/template1"
+                        "href": "/partnerships/cps-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/cps-template/template2",
+                "loc": "/partnerships/cps-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps-template/template2"
+                        "href": "/partnerships/cps-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11632,7 +8651,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps-template/template2"
+                        "href": "/partnerships/cps-template/template2"
                     }
                 ]
             },
@@ -11643,7 +8662,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps-template/template2"
+                        "href": "/partnerships/cps-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11655,7 +8674,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps-template/template2"
+                        "href": "/partnerships/cps-template/template2"
                     }
                 ]
             },
@@ -11666,7 +8685,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps-template/template2"
+                        "href": "/partnerships/cps-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11678,18 +8697,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps-template/template2"
+                        "href": "/partnerships/cps-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/cps",
+                "loc": "/partnerships/cps",
                 "lastmod": "2025-11-21T03:03:31.292Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps"
+                        "href": "/partnerships/cps"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11701,7 +8720,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps"
+                        "href": "/partnerships/cps"
                     }
                 ]
             },
@@ -11712,7 +8731,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps"
+                        "href": "/partnerships/cps"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11724,7 +8743,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps"
+                        "href": "/partnerships/cps"
                     }
                 ]
             },
@@ -11735,7 +8754,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/cps"
+                        "href": "/partnerships/cps"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11747,18 +8766,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/cps"
+                        "href": "/partnerships/cps"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships",
+                "loc": "/partnerships",
                 "lastmod": "2025-03-04T07:20:55.572Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships"
+                        "href": "/partnerships"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11770,7 +8789,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships"
+                        "href": "/partnerships"
                     }
                 ]
             },
@@ -11781,7 +8800,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships"
+                        "href": "/partnerships"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11793,7 +8812,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships"
+                        "href": "/partnerships"
                     }
                 ]
             },
@@ -11804,7 +8823,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships"
+                        "href": "/partnerships"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11816,18 +8835,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships"
+                        "href": "/partnerships"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/template/template1",
+                "loc": "/partnerships/template/template1",
                 "lastmod": "2025-03-04T07:15:24.447Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/template/template1"
+                        "href": "/partnerships/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11839,7 +8858,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/template/template1"
+                        "href": "/partnerships/template/template1"
                     }
                 ]
             },
@@ -11850,7 +8869,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/template/template1"
+                        "href": "/partnerships/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11862,7 +8881,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/template/template1"
+                        "href": "/partnerships/template/template1"
                     }
                 ]
             },
@@ -11873,7 +8892,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/template/template1"
+                        "href": "/partnerships/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11885,18 +8904,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/template/template1"
+                        "href": "/partnerships/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/partnerships/template/template2",
+                "loc": "/partnerships/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/template/template2"
+                        "href": "/partnerships/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11908,7 +8927,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/template/template2"
+                        "href": "/partnerships/template/template2"
                     }
                 ]
             },
@@ -11919,7 +8938,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/template/template2"
+                        "href": "/partnerships/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11931,7 +8950,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/template/template2"
+                        "href": "/partnerships/template/template2"
                     }
                 ]
             },
@@ -11942,7 +8961,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/partnerships/template/template2"
+                        "href": "/partnerships/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11954,18 +8973,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/partnerships/template/template2"
+                        "href": "/partnerships/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud_server-template/template1-modules/banner",
-                "lastmod": "2025-12-05T07:36:41.619Z",
+                "loc": "/products/cloud_server-template/template1-modules/banner",
+                "lastmod": "2025-12-11T06:55:00.073Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template1-modules/banner"
+                        "href": "/products/cloud_server-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -11977,18 +8996,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template1-modules/banner"
+                        "href": "/products/cloud_server-template/template1-modules/banner"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/products/cloud_server-template/template1-modules/banner",
-                "lastmod": "2025-12-05T07:36:41.619Z",
+                "lastmod": "2025-12-11T06:55:00.073Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template1-modules/banner"
+                        "href": "/products/cloud_server-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12000,18 +9019,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template1-modules/banner"
+                        "href": "/products/cloud_server-template/template1-modules/banner"
                     }
                 ]
             },
             {
                 "loc": "/en/products/cloud_server-template/template1-modules/banner",
-                "lastmod": "2025-12-05T07:36:41.619Z",
+                "lastmod": "2025-12-11T06:55:00.073Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template1-modules/banner"
+                        "href": "/products/cloud_server-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12023,18 +9042,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template1-modules/banner"
+                        "href": "/products/cloud_server-template/template1-modules/banner"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud_server-template/template1-modules/cloud-introduce",
+                "loc": "/products/cloud_server-template/template1-modules/cloud-introduce",
                 "lastmod": "2025-03-16T10:32:13.830Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template1-modules/cloud-introduce"
+                        "href": "/products/cloud_server-template/template1-modules/cloud-introduce"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12046,7 +9065,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template1-modules/cloud-introduce"
+                        "href": "/products/cloud_server-template/template1-modules/cloud-introduce"
                     }
                 ]
             },
@@ -12057,7 +9076,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template1-modules/cloud-introduce"
+                        "href": "/products/cloud_server-template/template1-modules/cloud-introduce"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12069,7 +9088,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template1-modules/cloud-introduce"
+                        "href": "/products/cloud_server-template/template1-modules/cloud-introduce"
                     }
                 ]
             },
@@ -12080,7 +9099,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template1-modules/cloud-introduce"
+                        "href": "/products/cloud_server-template/template1-modules/cloud-introduce"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12092,18 +9111,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template1-modules/cloud-introduce"
+                        "href": "/products/cloud_server-template/template1-modules/cloud-introduce"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud_server-template/template1",
+                "loc": "/products/cloud_server-template/template1",
                 "lastmod": "2025-05-14T12:41:02.656Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template1"
+                        "href": "/products/cloud_server-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12115,7 +9134,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template1"
+                        "href": "/products/cloud_server-template/template1"
                     }
                 ]
             },
@@ -12126,7 +9145,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template1"
+                        "href": "/products/cloud_server-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12138,7 +9157,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template1"
+                        "href": "/products/cloud_server-template/template1"
                     }
                 ]
             },
@@ -12149,7 +9168,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template1"
+                        "href": "/products/cloud_server-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12161,18 +9180,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template1"
+                        "href": "/products/cloud_server-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud_server-template/template2",
+                "loc": "/products/cloud_server-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template2"
+                        "href": "/products/cloud_server-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12184,7 +9203,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template2"
+                        "href": "/products/cloud_server-template/template2"
                     }
                 ]
             },
@@ -12195,7 +9214,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template2"
+                        "href": "/products/cloud_server-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12207,7 +9226,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template2"
+                        "href": "/products/cloud_server-template/template2"
                     }
                 ]
             },
@@ -12218,7 +9237,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud_server-template/template2"
+                        "href": "/products/cloud_server-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12230,18 +9249,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud_server-template/template2"
+                        "href": "/products/cloud_server-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy-template/template1-modules/banner",
+                "loc": "/products/cloud-server-buy-template/template1-modules/banner",
                 "lastmod": "2025-04-10T08:28:36.456Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/banner"
+                        "href": "/products/cloud-server-buy-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12253,7 +9272,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/banner"
+                        "href": "/products/cloud-server-buy-template/template1-modules/banner"
                     }
                 ]
             },
@@ -12264,7 +9283,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/banner"
+                        "href": "/products/cloud-server-buy-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12276,7 +9295,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/banner"
+                        "href": "/products/cloud-server-buy-template/template1-modules/banner"
                     }
                 ]
             },
@@ -12287,7 +9306,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/banner"
+                        "href": "/products/cloud-server-buy-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12299,18 +9318,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/banner"
+                        "href": "/products/cloud-server-buy-template/template1-modules/banner"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy-template/template1-modules/config",
+                "loc": "/products/cloud-server-buy-template/template1-modules/config",
                 "lastmod": "2025-11-26T03:54:44.438Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12322,7 +9341,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config"
                     }
                 ]
             },
@@ -12333,7 +9352,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12345,7 +9364,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config"
                     }
                 ]
             },
@@ -12356,7 +9375,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12368,18 +9387,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy-template/template1-modules/config2",
+                "loc": "/products/cloud-server-buy-template/template1-modules/config2",
                 "lastmod": "2025-11-28T03:41:10.338Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config2"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12391,7 +9410,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config2"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config2"
                     }
                 ]
             },
@@ -12402,7 +9421,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config2"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12414,7 +9433,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config2"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config2"
                     }
                 ]
             },
@@ -12425,7 +9444,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config2"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12437,18 +9456,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/config2"
+                        "href": "/products/cloud-server-buy-template/template1-modules/config2"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy-template/template1-modules/genarate-pwd",
+                "loc": "/products/cloud-server-buy-template/template1-modules/genarate-pwd",
                 "lastmod": "2025-10-17T08:11:25.100Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/genarate-pwd"
+                        "href": "/products/cloud-server-buy-template/template1-modules/genarate-pwd"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12460,7 +9479,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/genarate-pwd"
+                        "href": "/products/cloud-server-buy-template/template1-modules/genarate-pwd"
                     }
                 ]
             },
@@ -12471,7 +9490,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/genarate-pwd"
+                        "href": "/products/cloud-server-buy-template/template1-modules/genarate-pwd"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12483,7 +9502,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/genarate-pwd"
+                        "href": "/products/cloud-server-buy-template/template1-modules/genarate-pwd"
                     }
                 ]
             },
@@ -12494,7 +9513,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/genarate-pwd"
+                        "href": "/products/cloud-server-buy-template/template1-modules/genarate-pwd"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12506,18 +9525,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/genarate-pwd"
+                        "href": "/products/cloud-server-buy-template/template1-modules/genarate-pwd"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy-template/template1-modules/region",
-                "lastmod": "2025-12-09T03:27:57.177Z",
+                "loc": "/products/cloud-server-buy-template/template1-modules/region",
+                "lastmod": "2025-12-10T04:24:33.166Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/region"
+                        "href": "/products/cloud-server-buy-template/template1-modules/region"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12529,18 +9548,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/region"
+                        "href": "/products/cloud-server-buy-template/template1-modules/region"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1-modules/region",
-                "lastmod": "2025-12-09T03:27:57.177Z",
+                "lastmod": "2025-12-10T04:24:33.166Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/region"
+                        "href": "/products/cloud-server-buy-template/template1-modules/region"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12552,18 +9571,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/region"
+                        "href": "/products/cloud-server-buy-template/template1-modules/region"
                     }
                 ]
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1-modules/region",
-                "lastmod": "2025-12-09T03:27:57.177Z",
+                "lastmod": "2025-12-10T04:24:33.166Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/region"
+                        "href": "/products/cloud-server-buy-template/template1-modules/region"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12575,18 +9594,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/region"
+                        "href": "/products/cloud-server-buy-template/template1-modules/region"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy-template/template1-modules/server-footer",
+                "loc": "/products/cloud-server-buy-template/template1-modules/server-footer",
                 "lastmod": "2025-11-28T03:43:00.103Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/server-footer"
+                        "href": "/products/cloud-server-buy-template/template1-modules/server-footer"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12598,7 +9617,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/server-footer"
+                        "href": "/products/cloud-server-buy-template/template1-modules/server-footer"
                     }
                 ]
             },
@@ -12609,7 +9628,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/server-footer"
+                        "href": "/products/cloud-server-buy-template/template1-modules/server-footer"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12621,7 +9640,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/server-footer"
+                        "href": "/products/cloud-server-buy-template/template1-modules/server-footer"
                     }
                 ]
             },
@@ -12632,7 +9651,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/server-footer"
+                        "href": "/products/cloud-server-buy-template/template1-modules/server-footer"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12644,18 +9663,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/server-footer"
+                        "href": "/products/cloud-server-buy-template/template1-modules/server-footer"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy-template/template1-modules/system",
-                "lastmod": "2025-12-04T07:19:51.754Z",
+                "loc": "/products/cloud-server-buy-template/template1-modules/system",
+                "lastmod": "2025-12-10T04:24:33.168Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/system"
+                        "href": "/products/cloud-server-buy-template/template1-modules/system"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12667,18 +9686,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/system"
+                        "href": "/products/cloud-server-buy-template/template1-modules/system"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/products/cloud-server-buy-template/template1-modules/system",
-                "lastmod": "2025-12-04T07:19:51.754Z",
+                "lastmod": "2025-12-10T04:24:33.168Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/system"
+                        "href": "/products/cloud-server-buy-template/template1-modules/system"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12690,18 +9709,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/system"
+                        "href": "/products/cloud-server-buy-template/template1-modules/system"
                     }
                 ]
             },
             {
                 "loc": "/en/products/cloud-server-buy-template/template1-modules/system",
-                "lastmod": "2025-12-04T07:19:51.754Z",
+                "lastmod": "2025-12-10T04:24:33.168Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/system"
+                        "href": "/products/cloud-server-buy-template/template1-modules/system"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12713,18 +9732,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1-modules/system"
+                        "href": "/products/cloud-server-buy-template/template1-modules/system"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy-template/template1",
+                "loc": "/products/cloud-server-buy-template/template1",
                 "lastmod": "2025-09-23T03:13:58.286Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1"
+                        "href": "/products/cloud-server-buy-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12736,7 +9755,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1"
+                        "href": "/products/cloud-server-buy-template/template1"
                     }
                 ]
             },
@@ -12747,7 +9766,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1"
+                        "href": "/products/cloud-server-buy-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12759,7 +9778,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1"
+                        "href": "/products/cloud-server-buy-template/template1"
                     }
                 ]
             },
@@ -12770,7 +9789,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template1"
+                        "href": "/products/cloud-server-buy-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12782,18 +9801,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template1"
+                        "href": "/products/cloud-server-buy-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy-template/template2",
+                "loc": "/products/cloud-server-buy-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template2"
+                        "href": "/products/cloud-server-buy-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12805,7 +9824,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template2"
+                        "href": "/products/cloud-server-buy-template/template2"
                     }
                 ]
             },
@@ -12816,7 +9835,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template2"
+                        "href": "/products/cloud-server-buy-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12828,7 +9847,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template2"
+                        "href": "/products/cloud-server-buy-template/template2"
                     }
                 ]
             },
@@ -12839,7 +9858,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy-template/template2"
+                        "href": "/products/cloud-server-buy-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12851,18 +9870,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy-template/template2"
+                        "href": "/products/cloud-server-buy-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server-buy",
+                "loc": "/products/cloud-server-buy",
                 "lastmod": "2025-11-21T02:46:27.694Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy"
+                        "href": "/products/cloud-server-buy"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12874,7 +9893,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy"
+                        "href": "/products/cloud-server-buy"
                     }
                 ]
             },
@@ -12885,7 +9904,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy"
+                        "href": "/products/cloud-server-buy"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12897,7 +9916,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy"
+                        "href": "/products/cloud-server-buy"
                     }
                 ]
             },
@@ -12908,7 +9927,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server-buy"
+                        "href": "/products/cloud-server-buy"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12920,18 +9939,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server-buy"
+                        "href": "/products/cloud-server-buy"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/cloud-server",
+                "loc": "/products/cloud-server",
                 "lastmod": "2025-11-21T02:43:12.741Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server"
+                        "href": "/products/cloud-server"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12943,7 +9962,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server"
+                        "href": "/products/cloud-server"
                     }
                 ]
             },
@@ -12954,7 +9973,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server"
+                        "href": "/products/cloud-server"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12966,7 +9985,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server"
+                        "href": "/products/cloud-server"
                     }
                 ]
             },
@@ -12977,7 +9996,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/cloud-server"
+                        "href": "/products/cloud-server"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -12989,18 +10008,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/cloud-server"
+                        "href": "/products/cloud-server"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/banner",
+                "loc": "/products/dedicatedCloudServer-buy-template/template1-modules/banner",
                 "lastmod": "2025-05-15T02:26:38.468Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13012,7 +10031,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/banner"
                     }
                 ]
             },
@@ -13023,7 +10042,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13035,7 +10054,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/banner"
                     }
                 ]
             },
@@ -13046,7 +10065,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13058,18 +10077,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/banner"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/config",
+                "loc": "/products/dedicatedCloudServer-buy-template/template1-modules/config",
                 "lastmod": "2025-11-25T06:51:50.231Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/config"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/config"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13081,7 +10100,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/config"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/config"
                     }
                 ]
             },
@@ -13092,7 +10111,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/config"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/config"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13104,7 +10123,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/config"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/config"
                     }
                 ]
             },
@@ -13115,7 +10134,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/config"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/config"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13127,18 +10146,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/config"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/config"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/footer",
+                "loc": "/products/dedicatedCloudServer-buy-template/template1-modules/footer",
                 "lastmod": "2025-12-01T02:26:22.908Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/footer"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/footer"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13150,7 +10169,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/footer"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/footer"
                     }
                 ]
             },
@@ -13161,7 +10180,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/footer"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/footer"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13173,7 +10192,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/footer"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/footer"
                     }
                 ]
             },
@@ -13184,7 +10203,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/footer"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/footer"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13196,18 +10215,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/footer"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/footer"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/region",
+                "loc": "/products/dedicatedCloudServer-buy-template/template1-modules/region",
                 "lastmod": "2025-11-25T06:54:07.410Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/region"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/region"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13219,7 +10238,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/region"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/region"
                     }
                 ]
             },
@@ -13230,7 +10249,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/region"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/region"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13242,7 +10261,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/region"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/region"
                     }
                 ]
             },
@@ -13253,7 +10272,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/region"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/region"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13265,18 +10284,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/region"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/region"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/system",
-                "lastmod": "2025-12-04T07:24:56.109Z",
+                "loc": "/products/dedicatedCloudServer-buy-template/template1-modules/system",
+                "lastmod": "2025-12-10T04:24:33.173Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/system"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/system"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13288,18 +10307,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/system"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/system"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer-buy-template/template1-modules/system",
-                "lastmod": "2025-12-04T07:24:56.109Z",
+                "lastmod": "2025-12-10T04:24:33.173Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/system"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/system"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13311,18 +10330,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/system"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/system"
                     }
                 ]
             },
             {
                 "loc": "/en/products/dedicatedCloudServer-buy-template/template1-modules/system",
-                "lastmod": "2025-12-04T07:24:56.109Z",
+                "lastmod": "2025-12-10T04:24:33.173Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/system"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/system"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13334,18 +10353,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1-modules/system"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1-modules/system"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer-buy-template/template1",
+                "loc": "/products/dedicatedCloudServer-buy-template/template1",
                 "lastmod": "2025-11-28T02:20:42.827Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13357,7 +10376,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1"
                     }
                 ]
             },
@@ -13368,7 +10387,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13380,7 +10399,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1"
                     }
                 ]
             },
@@ -13391,7 +10410,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13403,18 +10422,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template1"
+                        "href": "/products/dedicatedCloudServer-buy-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer-buy-template/template2",
+                "loc": "/products/dedicatedCloudServer-buy-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template2"
+                        "href": "/products/dedicatedCloudServer-buy-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13426,7 +10445,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template2"
+                        "href": "/products/dedicatedCloudServer-buy-template/template2"
                     }
                 ]
             },
@@ -13437,7 +10456,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template2"
+                        "href": "/products/dedicatedCloudServer-buy-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13449,7 +10468,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template2"
+                        "href": "/products/dedicatedCloudServer-buy-template/template2"
                     }
                 ]
             },
@@ -13460,7 +10479,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template2"
+                        "href": "/products/dedicatedCloudServer-buy-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13472,18 +10491,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy-template/template2"
+                        "href": "/products/dedicatedCloudServer-buy-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer-buy",
+                "loc": "/products/dedicatedCloudServer-buy",
                 "lastmod": "2025-11-21T02:51:36.873Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy"
+                        "href": "/products/dedicatedCloudServer-buy"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13495,7 +10514,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy"
+                        "href": "/products/dedicatedCloudServer-buy"
                     }
                 ]
             },
@@ -13506,7 +10525,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy"
+                        "href": "/products/dedicatedCloudServer-buy"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13518,7 +10537,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy"
+                        "href": "/products/dedicatedCloudServer-buy"
                     }
                 ]
             },
@@ -13529,7 +10548,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer-buy"
+                        "href": "/products/dedicatedCloudServer-buy"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13541,18 +10560,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer-buy"
+                        "href": "/products/dedicatedCloudServer-buy"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer",
+                "loc": "/products/dedicatedCloudServer",
                 "lastmod": "2025-11-21T02:48:40.994Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer"
+                        "href": "/products/dedicatedCloudServer"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13564,7 +10583,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer"
+                        "href": "/products/dedicatedCloudServer"
                     }
                 ]
             },
@@ -13575,7 +10594,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer"
+                        "href": "/products/dedicatedCloudServer"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13587,7 +10606,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer"
+                        "href": "/products/dedicatedCloudServer"
                     }
                 ]
             },
@@ -13598,7 +10617,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer"
+                        "href": "/products/dedicatedCloudServer"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13610,18 +10629,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer"
+                        "href": "/products/dedicatedCloudServer"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer/template1-modules/banner",
-                "lastmod": "2025-12-05T07:34:42.845Z",
+                "loc": "/products/dedicatedCloudServer/template1-modules/banner",
+                "lastmod": "2025-12-10T04:24:33.175Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13633,18 +10652,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer/template1-modules/banner"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/products/dedicatedCloudServer/template1-modules/banner",
-                "lastmod": "2025-12-05T07:34:42.845Z",
+                "lastmod": "2025-12-10T04:24:33.175Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13656,18 +10675,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer/template1-modules/banner"
                     }
                 ]
             },
             {
                 "loc": "/en/products/dedicatedCloudServer/template1-modules/banner",
-                "lastmod": "2025-12-05T07:34:42.845Z",
+                "lastmod": "2025-12-10T04:24:33.175Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13679,18 +10698,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/banner"
+                        "href": "/products/dedicatedCloudServer/template1-modules/banner"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer/template1-modules/cloud-introduce",
+                "loc": "/products/dedicatedCloudServer/template1-modules/cloud-introduce",
                 "lastmod": "2025-03-16T10:32:13.830Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/cloud-introduce"
+                        "href": "/products/dedicatedCloudServer/template1-modules/cloud-introduce"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13702,7 +10721,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/cloud-introduce"
+                        "href": "/products/dedicatedCloudServer/template1-modules/cloud-introduce"
                     }
                 ]
             },
@@ -13713,7 +10732,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/cloud-introduce"
+                        "href": "/products/dedicatedCloudServer/template1-modules/cloud-introduce"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13725,7 +10744,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/cloud-introduce"
+                        "href": "/products/dedicatedCloudServer/template1-modules/cloud-introduce"
                     }
                 ]
             },
@@ -13736,7 +10755,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/cloud-introduce"
+                        "href": "/products/dedicatedCloudServer/template1-modules/cloud-introduce"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13748,18 +10767,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template1-modules/cloud-introduce"
+                        "href": "/products/dedicatedCloudServer/template1-modules/cloud-introduce"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer/template1",
+                "loc": "/products/dedicatedCloudServer/template1",
                 "lastmod": "2025-05-15T02:23:50.373Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template1"
+                        "href": "/products/dedicatedCloudServer/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13771,7 +10790,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template1"
+                        "href": "/products/dedicatedCloudServer/template1"
                     }
                 ]
             },
@@ -13782,7 +10801,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template1"
+                        "href": "/products/dedicatedCloudServer/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13794,7 +10813,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template1"
+                        "href": "/products/dedicatedCloudServer/template1"
                     }
                 ]
             },
@@ -13805,7 +10824,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template1"
+                        "href": "/products/dedicatedCloudServer/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13817,18 +10836,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template1"
+                        "href": "/products/dedicatedCloudServer/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/dedicatedCloudServer/template2",
+                "loc": "/products/dedicatedCloudServer/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template2"
+                        "href": "/products/dedicatedCloudServer/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13840,7 +10859,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template2"
+                        "href": "/products/dedicatedCloudServer/template2"
                     }
                 ]
             },
@@ -13851,7 +10870,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template2"
+                        "href": "/products/dedicatedCloudServer/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13863,7 +10882,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template2"
+                        "href": "/products/dedicatedCloudServer/template2"
                     }
                 ]
             },
@@ -13874,7 +10893,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/dedicatedCloudServer/template2"
+                        "href": "/products/dedicatedCloudServer/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13886,18 +10905,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/dedicatedCloudServer/template2"
+                        "href": "/products/dedicatedCloudServer/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/products",
+                "loc": "/products",
                 "lastmod": "2025-03-04T07:20:58.015Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products"
+                        "href": "/products"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13909,7 +10928,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products"
+                        "href": "/products"
                     }
                 ]
             },
@@ -13920,7 +10939,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products"
+                        "href": "/products"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13932,7 +10951,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products"
+                        "href": "/products"
                     }
                 ]
             },
@@ -13943,7 +10962,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products"
+                        "href": "/products"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13955,18 +10974,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products"
+                        "href": "/products"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/template/template1",
+                "loc": "/products/template/template1",
                 "lastmod": "2025-03-04T07:15:24.447Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/template/template1"
+                        "href": "/products/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -13978,7 +10997,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/template/template1"
+                        "href": "/products/template/template1"
                     }
                 ]
             },
@@ -13989,7 +11008,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/template/template1"
+                        "href": "/products/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14001,7 +11020,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/template/template1"
+                        "href": "/products/template/template1"
                     }
                 ]
             },
@@ -14012,7 +11031,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/template/template1"
+                        "href": "/products/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14024,18 +11043,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/template/template1"
+                        "href": "/products/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/products/template/template2",
+                "loc": "/products/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/template/template2"
+                        "href": "/products/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14047,7 +11066,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/template/template2"
+                        "href": "/products/template/template2"
                     }
                 ]
             },
@@ -14058,7 +11077,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/template/template2"
+                        "href": "/products/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14070,7 +11089,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/template/template2"
+                        "href": "/products/template/template2"
                     }
                 ]
             },
@@ -14081,7 +11100,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/products/template/template2"
+                        "href": "/products/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14093,18 +11112,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/products/template/template2"
+                        "href": "/products/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/regist",
+                "loc": "/regist",
                 "lastmod": "2025-11-20T09:29:04.851Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist"
+                        "href": "/regist"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14116,7 +11135,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist"
+                        "href": "/regist"
                     }
                 ]
             },
@@ -14127,7 +11146,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist"
+                        "href": "/regist"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14139,7 +11158,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist"
+                        "href": "/regist"
                     }
                 ]
             },
@@ -14150,7 +11169,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist"
+                        "href": "/regist"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14162,18 +11181,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist"
+                        "href": "/regist"
                     }
                 ]
             },
             {
-                "loc": "/zh/regist/template/template1-module/left-brand",
+                "loc": "/regist/template/template1-module/left-brand",
                 "lastmod": "2025-11-19T03:48:31.939Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/left-brand"
+                        "href": "/regist/template/template1-module/left-brand"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14185,7 +11204,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/left-brand"
+                        "href": "/regist/template/template1-module/left-brand"
                     }
                 ]
             },
@@ -14196,7 +11215,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/left-brand"
+                        "href": "/regist/template/template1-module/left-brand"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14208,7 +11227,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/left-brand"
+                        "href": "/regist/template/template1-module/left-brand"
                     }
                 ]
             },
@@ -14219,7 +11238,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/left-brand"
+                        "href": "/regist/template/template1-module/left-brand"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14231,18 +11250,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/left-brand"
+                        "href": "/regist/template/template1-module/left-brand"
                     }
                 ]
             },
             {
-                "loc": "/zh/regist/template/template1-module/login-form-module/get-pnone-code-dialog",
+                "loc": "/regist/template/template1-module/login-form-module/get-pnone-code-dialog",
                 "lastmod": "2025-03-07T09:36:20.140Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14254,7 +11273,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
                     }
                 ]
             },
@@ -14265,7 +11284,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14277,7 +11296,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
                     }
                 ]
             },
@@ -14288,7 +11307,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14300,18 +11319,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
+                        "href": "/regist/template/template1-module/login-form-module/get-pnone-code-dialog"
                     }
                 ]
             },
             {
-                "loc": "/zh/regist/template/template1-module/login-form-module/regist-form",
-                "lastmod": "2025-12-04T07:19:53.000Z",
+                "loc": "/regist/template/template1-module/login-form-module/regist-form",
+                "lastmod": "2025-12-10T04:24:33.177Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/login-form-module/regist-form"
+                        "href": "/regist/template/template1-module/login-form-module/regist-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14323,18 +11342,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/login-form-module/regist-form"
+                        "href": "/regist/template/template1-module/login-form-module/regist-form"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/regist/template/template1-module/login-form-module/regist-form",
-                "lastmod": "2025-12-04T07:19:53.000Z",
+                "lastmod": "2025-12-10T04:24:33.177Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/login-form-module/regist-form"
+                        "href": "/regist/template/template1-module/login-form-module/regist-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14346,18 +11365,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/login-form-module/regist-form"
+                        "href": "/regist/template/template1-module/login-form-module/regist-form"
                     }
                 ]
             },
             {
                 "loc": "/en/regist/template/template1-module/login-form-module/regist-form",
-                "lastmod": "2025-12-04T07:19:53.000Z",
+                "lastmod": "2025-12-10T04:24:33.177Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/login-form-module/regist-form"
+                        "href": "/regist/template/template1-module/login-form-module/regist-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14369,18 +11388,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/login-form-module/regist-form"
+                        "href": "/regist/template/template1-module/login-form-module/regist-form"
                     }
                 ]
             },
             {
-                "loc": "/zh/regist/template/template1-module/regist-form",
+                "loc": "/regist/template/template1-module/regist-form",
                 "lastmod": "2025-11-19T03:31:44.354Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/regist-form"
+                        "href": "/regist/template/template1-module/regist-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14392,7 +11411,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/regist-form"
+                        "href": "/regist/template/template1-module/regist-form"
                     }
                 ]
             },
@@ -14403,7 +11422,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/regist-form"
+                        "href": "/regist/template/template1-module/regist-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14415,7 +11434,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/regist-form"
+                        "href": "/regist/template/template1-module/regist-form"
                     }
                 ]
             },
@@ -14426,7 +11445,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1-module/regist-form"
+                        "href": "/regist/template/template1-module/regist-form"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14438,18 +11457,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1-module/regist-form"
+                        "href": "/regist/template/template1-module/regist-form"
                     }
                 ]
             },
             {
-                "loc": "/zh/regist/template/template1",
+                "loc": "/regist/template/template1",
                 "lastmod": "2025-11-20T08:18:52.852Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1"
+                        "href": "/regist/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14461,7 +11480,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1"
+                        "href": "/regist/template/template1"
                     }
                 ]
             },
@@ -14472,7 +11491,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1"
+                        "href": "/regist/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14484,7 +11503,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1"
+                        "href": "/regist/template/template1"
                     }
                 ]
             },
@@ -14495,7 +11514,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template1"
+                        "href": "/regist/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14507,18 +11526,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template1"
+                        "href": "/regist/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/regist/template/template2",
+                "loc": "/regist/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template2"
+                        "href": "/regist/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14530,7 +11549,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template2"
+                        "href": "/regist/template/template2"
                     }
                 ]
             },
@@ -14541,7 +11560,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template2"
+                        "href": "/regist/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14553,7 +11572,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template2"
+                        "href": "/regist/template/template2"
                     }
                 ]
             },
@@ -14564,7 +11583,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/regist/template/template2"
+                        "href": "/regist/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14576,18 +11595,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/regist/template/template2"
+                        "href": "/regist/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/server",
+                "loc": "/server",
                 "lastmod": "2025-03-04T07:24:38.916Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/server"
+                        "href": "/server"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14599,7 +11618,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/server"
+                        "href": "/server"
                     }
                 ]
             },
@@ -14610,7 +11629,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/server"
+                        "href": "/server"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14622,7 +11641,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/server"
+                        "href": "/server"
                     }
                 ]
             },
@@ -14633,7 +11652,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/server"
+                        "href": "/server"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14645,18 +11664,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/server"
+                        "href": "/server"
                     }
                 ]
             },
             {
-                "loc": "/zh/server/template/template1",
+                "loc": "/server/template/template1",
                 "lastmod": "2025-03-04T07:24:57.550Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/server/template/template1"
+                        "href": "/server/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14668,7 +11687,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/server/template/template1"
+                        "href": "/server/template/template1"
                     }
                 ]
             },
@@ -14679,7 +11698,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/server/template/template1"
+                        "href": "/server/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14691,7 +11710,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/server/template/template1"
+                        "href": "/server/template/template1"
                     }
                 ]
             },
@@ -14702,7 +11721,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/server/template/template1"
+                        "href": "/server/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14714,18 +11733,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/server/template/template1"
+                        "href": "/server/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/server/template/template2",
+                "loc": "/server/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/server/template/template2"
+                        "href": "/server/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14737,7 +11756,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/server/template/template2"
+                        "href": "/server/template/template2"
                     }
                 ]
             },
@@ -14748,7 +11767,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/server/template/template2"
+                        "href": "/server/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14760,7 +11779,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/server/template/template2"
+                        "href": "/server/template/template2"
                     }
                 ]
             },
@@ -14771,7 +11790,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/server/template/template2"
+                        "href": "/server/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14783,18 +11802,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/server/template/template2"
+                        "href": "/server/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/announcements-template/template1-modules/banner",
+                "loc": "/services/announcements-template/template1-modules/banner",
                 "lastmod": "2025-05-20T01:59:08.534Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules/banner"
+                        "href": "/services/announcements-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14806,7 +11825,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules/banner"
+                        "href": "/services/announcements-template/template1-modules/banner"
                     }
                 ]
             },
@@ -14817,7 +11836,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules/banner"
+                        "href": "/services/announcements-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14829,7 +11848,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules/banner"
+                        "href": "/services/announcements-template/template1-modules/banner"
                     }
                 ]
             },
@@ -14840,7 +11859,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules/banner"
+                        "href": "/services/announcements-template/template1-modules/banner"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14852,18 +11871,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules/banner"
+                        "href": "/services/announcements-template/template1-modules/banner"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/announcements-template/template1-modules",
+                "loc": "/services/announcements-template/template1-modules",
                 "lastmod": "2025-04-25T06:56:17.718Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules"
+                        "href": "/services/announcements-template/template1-modules"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14875,7 +11894,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules"
+                        "href": "/services/announcements-template/template1-modules"
                     }
                 ]
             },
@@ -14886,7 +11905,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules"
+                        "href": "/services/announcements-template/template1-modules"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14898,7 +11917,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules"
+                        "href": "/services/announcements-template/template1-modules"
                     }
                 ]
             },
@@ -14909,7 +11928,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules"
+                        "href": "/services/announcements-template/template1-modules"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14921,18 +11940,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules"
+                        "href": "/services/announcements-template/template1-modules"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/announcements-template/template1-modules/list",
-                "lastmod": "2025-12-04T07:19:51.150Z",
+                "loc": "/services/announcements-template/template1-modules/list",
+                "lastmod": "2025-12-10T04:24:33.179Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules/list"
+                        "href": "/services/announcements-template/template1-modules/list"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14944,18 +11963,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules/list"
+                        "href": "/services/announcements-template/template1-modules/list"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/services/announcements-template/template1-modules/list",
-                "lastmod": "2025-12-04T07:19:51.150Z",
+                "lastmod": "2025-12-10T04:24:33.179Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules/list"
+                        "href": "/services/announcements-template/template1-modules/list"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14967,18 +11986,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules/list"
+                        "href": "/services/announcements-template/template1-modules/list"
                     }
                 ]
             },
             {
                 "loc": "/en/services/announcements-template/template1-modules/list",
-                "lastmod": "2025-12-04T07:19:51.150Z",
+                "lastmod": "2025-12-10T04:24:33.179Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules/list"
+                        "href": "/services/announcements-template/template1-modules/list"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -14990,18 +12009,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules/list"
+                        "href": "/services/announcements-template/template1-modules/list"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/announcements-template/template1-modules/my-container",
-                "lastmod": "2025-12-04T07:19:51.581Z",
+                "loc": "/services/announcements-template/template1-modules/my-container",
+                "lastmod": "2025-12-10T04:24:33.180Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules/my-container"
+                        "href": "/services/announcements-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15013,18 +12032,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules/my-container"
+                        "href": "/services/announcements-template/template1-modules/my-container"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/services/announcements-template/template1-modules/my-container",
-                "lastmod": "2025-12-04T07:19:51.581Z",
+                "lastmod": "2025-12-10T04:24:33.180Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules/my-container"
+                        "href": "/services/announcements-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15036,18 +12055,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules/my-container"
+                        "href": "/services/announcements-template/template1-modules/my-container"
                     }
                 ]
             },
             {
                 "loc": "/en/services/announcements-template/template1-modules/my-container",
-                "lastmod": "2025-12-04T07:19:51.581Z",
+                "lastmod": "2025-12-10T04:24:33.180Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1-modules/my-container"
+                        "href": "/services/announcements-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15059,18 +12078,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1-modules/my-container"
+                        "href": "/services/announcements-template/template1-modules/my-container"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/announcements-template/template1",
+                "loc": "/services/announcements-template/template1",
                 "lastmod": "2025-04-25T06:30:01.676Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1"
+                        "href": "/services/announcements-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15082,7 +12101,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1"
+                        "href": "/services/announcements-template/template1"
                     }
                 ]
             },
@@ -15093,7 +12112,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1"
+                        "href": "/services/announcements-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15105,7 +12124,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1"
+                        "href": "/services/announcements-template/template1"
                     }
                 ]
             },
@@ -15116,7 +12135,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template1"
+                        "href": "/services/announcements-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15128,18 +12147,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template1"
+                        "href": "/services/announcements-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/announcements-template/template2",
+                "loc": "/services/announcements-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template2"
+                        "href": "/services/announcements-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15151,7 +12170,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template2"
+                        "href": "/services/announcements-template/template2"
                     }
                 ]
             },
@@ -15162,7 +12181,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template2"
+                        "href": "/services/announcements-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15174,7 +12193,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template2"
+                        "href": "/services/announcements-template/template2"
                     }
                 ]
             },
@@ -15185,7 +12204,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements-template/template2"
+                        "href": "/services/announcements-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15197,18 +12216,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements-template/template2"
+                        "href": "/services/announcements-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/announcements",
+                "loc": "/services/announcements",
                 "lastmod": "2025-11-21T02:57:14.526Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements"
+                        "href": "/services/announcements"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15220,7 +12239,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements"
+                        "href": "/services/announcements"
                     }
                 ]
             },
@@ -15231,7 +12250,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements"
+                        "href": "/services/announcements"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15243,7 +12262,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements"
+                        "href": "/services/announcements"
                     }
                 ]
             },
@@ -15254,7 +12273,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/announcements"
+                        "href": "/services/announcements"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15266,18 +12285,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/announcements"
+                        "href": "/services/announcements"
                     }
                 ]
             },
             {
-                "loc": "/zh/services",
+                "loc": "/services",
                 "lastmod": "2025-03-04T07:24:30.886Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services"
+                        "href": "/services"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15289,7 +12308,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services"
+                        "href": "/services"
                     }
                 ]
             },
@@ -15300,7 +12319,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services"
+                        "href": "/services"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15312,7 +12331,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services"
+                        "href": "/services"
                     }
                 ]
             },
@@ -15323,7 +12342,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services"
+                        "href": "/services"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15335,18 +12354,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services"
+                        "href": "/services"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/support-template/template1-modules/MyContent",
+                "loc": "/services/support-template/template1-modules/MyContent",
                 "lastmod": "2025-06-10T01:31:24.855Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support-template/template1-modules/MyContent"
+                        "href": "/services/support-template/template1-modules/MyContent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15358,7 +12377,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support-template/template1-modules/MyContent"
+                        "href": "/services/support-template/template1-modules/MyContent"
                     }
                 ]
             },
@@ -15369,7 +12388,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support-template/template1-modules/MyContent"
+                        "href": "/services/support-template/template1-modules/MyContent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15381,7 +12400,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support-template/template1-modules/MyContent"
+                        "href": "/services/support-template/template1-modules/MyContent"
                     }
                 ]
             },
@@ -15392,7 +12411,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support-template/template1-modules/MyContent"
+                        "href": "/services/support-template/template1-modules/MyContent"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15404,18 +12423,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support-template/template1-modules/MyContent"
+                        "href": "/services/support-template/template1-modules/MyContent"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/support-template/template1",
+                "loc": "/services/support-template/template1",
                 "lastmod": "2025-11-28T06:32:10.343Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support-template/template1"
+                        "href": "/services/support-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15427,7 +12446,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support-template/template1"
+                        "href": "/services/support-template/template1"
                     }
                 ]
             },
@@ -15438,7 +12457,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support-template/template1"
+                        "href": "/services/support-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15450,7 +12469,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support-template/template1"
+                        "href": "/services/support-template/template1"
                     }
                 ]
             },
@@ -15461,7 +12480,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support-template/template1"
+                        "href": "/services/support-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15473,18 +12492,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support-template/template1"
+                        "href": "/services/support-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/support-template/template2",
+                "loc": "/services/support-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support-template/template2"
+                        "href": "/services/support-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15496,7 +12515,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support-template/template2"
+                        "href": "/services/support-template/template2"
                     }
                 ]
             },
@@ -15507,7 +12526,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support-template/template2"
+                        "href": "/services/support-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15519,7 +12538,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support-template/template2"
+                        "href": "/services/support-template/template2"
                     }
                 ]
             },
@@ -15530,7 +12549,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support-template/template2"
+                        "href": "/services/support-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15542,18 +12561,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support-template/template2"
+                        "href": "/services/support-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/support",
+                "loc": "/services/support",
                 "lastmod": "2025-11-21T02:56:59.734Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support"
+                        "href": "/services/support"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15565,7 +12584,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support"
+                        "href": "/services/support"
                     }
                 ]
             },
@@ -15576,7 +12595,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support"
+                        "href": "/services/support"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15588,7 +12607,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support"
+                        "href": "/services/support"
                     }
                 ]
             },
@@ -15599,7 +12618,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/support"
+                        "href": "/services/support"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15611,18 +12630,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/support"
+                        "href": "/services/support"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/template/template1",
+                "loc": "/services/template/template1",
                 "lastmod": "2025-03-04T07:25:03.259Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/template/template1"
+                        "href": "/services/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15634,7 +12653,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/template/template1"
+                        "href": "/services/template/template1"
                     }
                 ]
             },
@@ -15645,7 +12664,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/template/template1"
+                        "href": "/services/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15657,7 +12676,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/template/template1"
+                        "href": "/services/template/template1"
                     }
                 ]
             },
@@ -15668,7 +12687,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/template/template1"
+                        "href": "/services/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15680,18 +12699,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/template/template1"
+                        "href": "/services/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/services/template/template2",
+                "loc": "/services/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/template/template2"
+                        "href": "/services/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15703,7 +12722,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/template/template2"
+                        "href": "/services/template/template2"
                     }
                 ]
             },
@@ -15714,7 +12733,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/template/template2"
+                        "href": "/services/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15726,7 +12745,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/template/template2"
+                        "href": "/services/template/template2"
                     }
                 ]
             },
@@ -15737,7 +12756,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/services/template/template2"
+                        "href": "/services/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15749,18 +12768,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/services/template/template2"
+                        "href": "/services/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/ecommerce-template/template1-modules/my-container",
+                "loc": "/solutions/ecommerce-template/template1-modules/my-container",
                 "lastmod": "2025-04-29T08:15:43.009Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce-template/template1-modules/my-container"
+                        "href": "/solutions/ecommerce-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15772,7 +12791,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce-template/template1-modules/my-container"
+                        "href": "/solutions/ecommerce-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -15783,7 +12802,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce-template/template1-modules/my-container"
+                        "href": "/solutions/ecommerce-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15795,7 +12814,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce-template/template1-modules/my-container"
+                        "href": "/solutions/ecommerce-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -15806,7 +12825,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce-template/template1-modules/my-container"
+                        "href": "/solutions/ecommerce-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15818,18 +12837,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce-template/template1-modules/my-container"
+                        "href": "/solutions/ecommerce-template/template1-modules/my-container"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/ecommerce-template/template1",
+                "loc": "/solutions/ecommerce-template/template1",
                 "lastmod": "2025-06-03T12:07:49.938Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce-template/template1"
+                        "href": "/solutions/ecommerce-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15841,7 +12860,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce-template/template1"
+                        "href": "/solutions/ecommerce-template/template1"
                     }
                 ]
             },
@@ -15852,7 +12871,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce-template/template1"
+                        "href": "/solutions/ecommerce-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15864,7 +12883,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce-template/template1"
+                        "href": "/solutions/ecommerce-template/template1"
                     }
                 ]
             },
@@ -15875,7 +12894,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce-template/template1"
+                        "href": "/solutions/ecommerce-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15887,18 +12906,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce-template/template1"
+                        "href": "/solutions/ecommerce-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/ecommerce-template/template2",
+                "loc": "/solutions/ecommerce-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce-template/template2"
+                        "href": "/solutions/ecommerce-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15910,7 +12929,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce-template/template2"
+                        "href": "/solutions/ecommerce-template/template2"
                     }
                 ]
             },
@@ -15921,7 +12940,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce-template/template2"
+                        "href": "/solutions/ecommerce-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15933,7 +12952,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce-template/template2"
+                        "href": "/solutions/ecommerce-template/template2"
                     }
                 ]
             },
@@ -15944,7 +12963,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce-template/template2"
+                        "href": "/solutions/ecommerce-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15956,18 +12975,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce-template/template2"
+                        "href": "/solutions/ecommerce-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/ecommerce",
+                "loc": "/solutions/ecommerce",
                 "lastmod": "2025-11-21T02:55:04.294Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce"
+                        "href": "/solutions/ecommerce"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -15979,7 +12998,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce"
+                        "href": "/solutions/ecommerce"
                     }
                 ]
             },
@@ -15990,7 +13009,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce"
+                        "href": "/solutions/ecommerce"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16002,7 +13021,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce"
+                        "href": "/solutions/ecommerce"
                     }
                 ]
             },
@@ -16013,7 +13032,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/ecommerce"
+                        "href": "/solutions/ecommerce"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16025,18 +13044,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/ecommerce"
+                        "href": "/solutions/ecommerce"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/finance-template/template1-modules/my-container",
+                "loc": "/solutions/finance-template/template1-modules/my-container",
                 "lastmod": "2025-04-29T08:01:12.269Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance-template/template1-modules/my-container"
+                        "href": "/solutions/finance-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16048,7 +13067,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance-template/template1-modules/my-container"
+                        "href": "/solutions/finance-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -16059,7 +13078,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance-template/template1-modules/my-container"
+                        "href": "/solutions/finance-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16071,7 +13090,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance-template/template1-modules/my-container"
+                        "href": "/solutions/finance-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -16082,7 +13101,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance-template/template1-modules/my-container"
+                        "href": "/solutions/finance-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16094,18 +13113,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance-template/template1-modules/my-container"
+                        "href": "/solutions/finance-template/template1-modules/my-container"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/finance-template/template1",
+                "loc": "/solutions/finance-template/template1",
                 "lastmod": "2025-06-03T12:07:49.950Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance-template/template1"
+                        "href": "/solutions/finance-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16117,7 +13136,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance-template/template1"
+                        "href": "/solutions/finance-template/template1"
                     }
                 ]
             },
@@ -16128,7 +13147,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance-template/template1"
+                        "href": "/solutions/finance-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16140,7 +13159,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance-template/template1"
+                        "href": "/solutions/finance-template/template1"
                     }
                 ]
             },
@@ -16151,7 +13170,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance-template/template1"
+                        "href": "/solutions/finance-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16163,18 +13182,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance-template/template1"
+                        "href": "/solutions/finance-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/finance-template/template2",
+                "loc": "/solutions/finance-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance-template/template2"
+                        "href": "/solutions/finance-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16186,7 +13205,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance-template/template2"
+                        "href": "/solutions/finance-template/template2"
                     }
                 ]
             },
@@ -16197,7 +13216,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance-template/template2"
+                        "href": "/solutions/finance-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16209,7 +13228,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance-template/template2"
+                        "href": "/solutions/finance-template/template2"
                     }
                 ]
             },
@@ -16220,7 +13239,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance-template/template2"
+                        "href": "/solutions/finance-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16232,18 +13251,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance-template/template2"
+                        "href": "/solutions/finance-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/finance",
+                "loc": "/solutions/finance",
                 "lastmod": "2025-11-21T02:54:46.594Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance"
+                        "href": "/solutions/finance"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16255,7 +13274,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance"
+                        "href": "/solutions/finance"
                     }
                 ]
             },
@@ -16266,7 +13285,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance"
+                        "href": "/solutions/finance"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16278,7 +13297,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance"
+                        "href": "/solutions/finance"
                     }
                 ]
             },
@@ -16289,7 +13308,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/finance"
+                        "href": "/solutions/finance"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16301,18 +13320,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/finance"
+                        "href": "/solutions/finance"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/gaming-template/template1-modules/my-container",
+                "loc": "/solutions/gaming-template/template1-modules/my-container",
                 "lastmod": "2025-04-29T08:37:53.672Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming-template/template1-modules/my-container"
+                        "href": "/solutions/gaming-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16324,7 +13343,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming-template/template1-modules/my-container"
+                        "href": "/solutions/gaming-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -16335,7 +13354,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming-template/template1-modules/my-container"
+                        "href": "/solutions/gaming-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16347,7 +13366,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming-template/template1-modules/my-container"
+                        "href": "/solutions/gaming-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -16358,7 +13377,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming-template/template1-modules/my-container"
+                        "href": "/solutions/gaming-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16370,18 +13389,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming-template/template1-modules/my-container"
+                        "href": "/solutions/gaming-template/template1-modules/my-container"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/gaming-template/template1",
+                "loc": "/solutions/gaming-template/template1",
                 "lastmod": "2025-06-03T12:07:49.947Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming-template/template1"
+                        "href": "/solutions/gaming-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16393,7 +13412,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming-template/template1"
+                        "href": "/solutions/gaming-template/template1"
                     }
                 ]
             },
@@ -16404,7 +13423,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming-template/template1"
+                        "href": "/solutions/gaming-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16416,7 +13435,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming-template/template1"
+                        "href": "/solutions/gaming-template/template1"
                     }
                 ]
             },
@@ -16427,7 +13446,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming-template/template1"
+                        "href": "/solutions/gaming-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16439,18 +13458,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming-template/template1"
+                        "href": "/solutions/gaming-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/gaming-template/template2",
+                "loc": "/solutions/gaming-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming-template/template2"
+                        "href": "/solutions/gaming-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16462,7 +13481,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming-template/template2"
+                        "href": "/solutions/gaming-template/template2"
                     }
                 ]
             },
@@ -16473,7 +13492,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming-template/template2"
+                        "href": "/solutions/gaming-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16485,7 +13504,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming-template/template2"
+                        "href": "/solutions/gaming-template/template2"
                     }
                 ]
             },
@@ -16496,7 +13515,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming-template/template2"
+                        "href": "/solutions/gaming-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16508,18 +13527,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming-template/template2"
+                        "href": "/solutions/gaming-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/gaming",
+                "loc": "/solutions/gaming",
                 "lastmod": "2025-11-21T02:54:31.269Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming"
+                        "href": "/solutions/gaming"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16531,7 +13550,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming"
+                        "href": "/solutions/gaming"
                     }
                 ]
             },
@@ -16542,7 +13561,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming"
+                        "href": "/solutions/gaming"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16554,7 +13573,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming"
+                        "href": "/solutions/gaming"
                     }
                 ]
             },
@@ -16565,7 +13584,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/gaming"
+                        "href": "/solutions/gaming"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16577,18 +13596,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/gaming"
+                        "href": "/solutions/gaming"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions",
+                "loc": "/solutions",
                 "lastmod": "2025-03-04T07:19:49.451Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions"
+                        "href": "/solutions"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16600,7 +13619,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions"
+                        "href": "/solutions"
                     }
                 ]
             },
@@ -16611,7 +13630,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions"
+                        "href": "/solutions"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16623,7 +13642,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions"
+                        "href": "/solutions"
                     }
                 ]
             },
@@ -16634,7 +13653,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions"
+                        "href": "/solutions"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16646,18 +13665,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions"
+                        "href": "/solutions"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/mobile-template/template1-modules/my-container",
+                "loc": "/solutions/mobile-template/template1-modules/my-container",
                 "lastmod": "2025-04-29T08:27:26.821Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile-template/template1-modules/my-container"
+                        "href": "/solutions/mobile-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16669,7 +13688,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile-template/template1-modules/my-container"
+                        "href": "/solutions/mobile-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -16680,7 +13699,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile-template/template1-modules/my-container"
+                        "href": "/solutions/mobile-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16692,7 +13711,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile-template/template1-modules/my-container"
+                        "href": "/solutions/mobile-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -16703,7 +13722,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile-template/template1-modules/my-container"
+                        "href": "/solutions/mobile-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16715,18 +13734,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile-template/template1-modules/my-container"
+                        "href": "/solutions/mobile-template/template1-modules/my-container"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/mobile-template/template1",
+                "loc": "/solutions/mobile-template/template1",
                 "lastmod": "2025-06-03T12:07:49.940Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile-template/template1"
+                        "href": "/solutions/mobile-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16738,7 +13757,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile-template/template1"
+                        "href": "/solutions/mobile-template/template1"
                     }
                 ]
             },
@@ -16749,7 +13768,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile-template/template1"
+                        "href": "/solutions/mobile-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16761,7 +13780,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile-template/template1"
+                        "href": "/solutions/mobile-template/template1"
                     }
                 ]
             },
@@ -16772,7 +13791,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile-template/template1"
+                        "href": "/solutions/mobile-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16784,18 +13803,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile-template/template1"
+                        "href": "/solutions/mobile-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/mobile-template/template2",
+                "loc": "/solutions/mobile-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile-template/template2"
+                        "href": "/solutions/mobile-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16807,7 +13826,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile-template/template2"
+                        "href": "/solutions/mobile-template/template2"
                     }
                 ]
             },
@@ -16818,7 +13837,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile-template/template2"
+                        "href": "/solutions/mobile-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16830,7 +13849,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile-template/template2"
+                        "href": "/solutions/mobile-template/template2"
                     }
                 ]
             },
@@ -16841,7 +13860,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile-template/template2"
+                        "href": "/solutions/mobile-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16853,18 +13872,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile-template/template2"
+                        "href": "/solutions/mobile-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/mobile",
+                "loc": "/solutions/mobile",
                 "lastmod": "2025-11-21T02:54:16.337Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile"
+                        "href": "/solutions/mobile"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16876,7 +13895,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile"
+                        "href": "/solutions/mobile"
                     }
                 ]
             },
@@ -16887,7 +13906,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile"
+                        "href": "/solutions/mobile"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16899,7 +13918,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile"
+                        "href": "/solutions/mobile"
                     }
                 ]
             },
@@ -16910,7 +13929,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/mobile"
+                        "href": "/solutions/mobile"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16922,18 +13941,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/mobile"
+                        "href": "/solutions/mobile"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/template/template1",
+                "loc": "/solutions/template/template1",
                 "lastmod": "2025-03-04T07:22:47.781Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/template/template1"
+                        "href": "/solutions/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16945,7 +13964,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/template/template1"
+                        "href": "/solutions/template/template1"
                     }
                 ]
             },
@@ -16956,7 +13975,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/template/template1"
+                        "href": "/solutions/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16968,7 +13987,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/template/template1"
+                        "href": "/solutions/template/template1"
                     }
                 ]
             },
@@ -16979,7 +13998,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/template/template1"
+                        "href": "/solutions/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -16991,18 +14010,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/template/template1"
+                        "href": "/solutions/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/template/template2",
+                "loc": "/solutions/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/template/template2"
+                        "href": "/solutions/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17014,7 +14033,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/template/template2"
+                        "href": "/solutions/template/template2"
                     }
                 ]
             },
@@ -17025,7 +14044,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/template/template2"
+                        "href": "/solutions/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17037,7 +14056,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/template/template2"
+                        "href": "/solutions/template/template2"
                     }
                 ]
             },
@@ -17048,7 +14067,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/template/template2"
+                        "href": "/solutions/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17060,18 +14079,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/template/template2"
+                        "href": "/solutions/template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/web-template/template1-modules/my-container",
+                "loc": "/solutions/web-template/template1-modules/my-container",
                 "lastmod": "2025-04-28T03:07:19.958Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web-template/template1-modules/my-container"
+                        "href": "/solutions/web-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17083,7 +14102,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web-template/template1-modules/my-container"
+                        "href": "/solutions/web-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -17094,7 +14113,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web-template/template1-modules/my-container"
+                        "href": "/solutions/web-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17106,7 +14125,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web-template/template1-modules/my-container"
+                        "href": "/solutions/web-template/template1-modules/my-container"
                     }
                 ]
             },
@@ -17117,7 +14136,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web-template/template1-modules/my-container"
+                        "href": "/solutions/web-template/template1-modules/my-container"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17129,18 +14148,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web-template/template1-modules/my-container"
+                        "href": "/solutions/web-template/template1-modules/my-container"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/web-template/template1",
+                "loc": "/solutions/web-template/template1",
                 "lastmod": "2025-06-03T12:07:49.939Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web-template/template1"
+                        "href": "/solutions/web-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17152,7 +14171,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web-template/template1"
+                        "href": "/solutions/web-template/template1"
                     }
                 ]
             },
@@ -17163,7 +14182,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web-template/template1"
+                        "href": "/solutions/web-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17175,7 +14194,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web-template/template1"
+                        "href": "/solutions/web-template/template1"
                     }
                 ]
             },
@@ -17186,7 +14205,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web-template/template1"
+                        "href": "/solutions/web-template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17198,18 +14217,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web-template/template1"
+                        "href": "/solutions/web-template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/web-template/template2",
+                "loc": "/solutions/web-template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web-template/template2"
+                        "href": "/solutions/web-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17221,7 +14240,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web-template/template2"
+                        "href": "/solutions/web-template/template2"
                     }
                 ]
             },
@@ -17232,7 +14251,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web-template/template2"
+                        "href": "/solutions/web-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17244,7 +14263,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web-template/template2"
+                        "href": "/solutions/web-template/template2"
                     }
                 ]
             },
@@ -17255,7 +14274,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web-template/template2"
+                        "href": "/solutions/web-template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17267,18 +14286,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web-template/template2"
+                        "href": "/solutions/web-template/template2"
                     }
                 ]
             },
             {
-                "loc": "/zh/solutions/web",
+                "loc": "/solutions/web",
                 "lastmod": "2025-11-21T02:53:58.243Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web"
+                        "href": "/solutions/web"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17290,7 +14309,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web"
+                        "href": "/solutions/web"
                     }
                 ]
             },
@@ -17301,7 +14320,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web"
+                        "href": "/solutions/web"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17313,7 +14332,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web"
+                        "href": "/solutions/web"
                     }
                 ]
             },
@@ -17324,7 +14343,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/solutions/web"
+                        "href": "/solutions/web"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17336,18 +14355,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/solutions/web"
+                        "href": "/solutions/web"
                     }
                 ]
             },
             {
-                "loc": "/zh/wxloginbackup",
+                "loc": "/wxloginbackup",
                 "lastmod": "2025-05-16T11:19:40.500Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup"
+                        "href": "/wxloginbackup"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17359,7 +14378,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup"
+                        "href": "/wxloginbackup"
                     }
                 ]
             },
@@ -17370,7 +14389,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup"
+                        "href": "/wxloginbackup"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17382,7 +14401,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup"
+                        "href": "/wxloginbackup"
                     }
                 ]
             },
@@ -17393,7 +14412,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup"
+                        "href": "/wxloginbackup"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17405,18 +14424,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup"
+                        "href": "/wxloginbackup"
                     }
                 ]
             },
             {
-                "loc": "/zh/wxloginbackup/template/template1-modules/wx-callback",
+                "loc": "/wxloginbackup/template/template1-modules/wx-callback",
                 "lastmod": "2025-03-22T09:21:14.339Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-callback"
+                        "href": "/wxloginbackup/template/template1-modules/wx-callback"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17428,7 +14447,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-callback"
+                        "href": "/wxloginbackup/template/template1-modules/wx-callback"
                     }
                 ]
             },
@@ -17439,7 +14458,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-callback"
+                        "href": "/wxloginbackup/template/template1-modules/wx-callback"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17451,7 +14470,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-callback"
+                        "href": "/wxloginbackup/template/template1-modules/wx-callback"
                     }
                 ]
             },
@@ -17462,7 +14481,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-callback"
+                        "href": "/wxloginbackup/template/template1-modules/wx-callback"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17474,18 +14493,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-callback"
+                        "href": "/wxloginbackup/template/template1-modules/wx-callback"
                     }
                 ]
             },
             {
-                "loc": "/zh/wxloginbackup/template/template1-modules/wx-login",
+                "loc": "/wxloginbackup/template/template1-modules/wx-login",
                 "lastmod": "2025-11-27T08:44:15.407Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-login"
+                        "href": "/wxloginbackup/template/template1-modules/wx-login"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17497,7 +14516,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-login"
+                        "href": "/wxloginbackup/template/template1-modules/wx-login"
                     }
                 ]
             },
@@ -17508,7 +14527,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-login"
+                        "href": "/wxloginbackup/template/template1-modules/wx-login"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17520,7 +14539,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-login"
+                        "href": "/wxloginbackup/template/template1-modules/wx-login"
                     }
                 ]
             },
@@ -17531,7 +14550,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-login"
+                        "href": "/wxloginbackup/template/template1-modules/wx-login"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17543,18 +14562,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-login"
+                        "href": "/wxloginbackup/template/template1-modules/wx-login"
                     }
                 ]
             },
             {
-                "loc": "/zh/wxloginbackup/template/template1-modules/wx-register",
-                "lastmod": "2025-12-04T07:19:51.025Z",
+                "loc": "/wxloginbackup/template/template1-modules/wx-register",
+                "lastmod": "2025-12-10T04:24:33.182Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-register"
+                        "href": "/wxloginbackup/template/template1-modules/wx-register"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17566,18 +14585,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-register"
+                        "href": "/wxloginbackup/template/template1-modules/wx-register"
                     }
                 ]
             },
             {
                 "loc": "/zh-TW/wxloginbackup/template/template1-modules/wx-register",
-                "lastmod": "2025-12-04T07:19:51.025Z",
+                "lastmod": "2025-12-10T04:24:33.182Z",
                 "_sitemap": "zh-TW",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-register"
+                        "href": "/wxloginbackup/template/template1-modules/wx-register"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17589,18 +14608,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-register"
+                        "href": "/wxloginbackup/template/template1-modules/wx-register"
                     }
                 ]
             },
             {
                 "loc": "/en/wxloginbackup/template/template1-modules/wx-register",
-                "lastmod": "2025-12-04T07:19:51.025Z",
+                "lastmod": "2025-12-10T04:24:33.182Z",
                 "_sitemap": "en-US",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-register"
+                        "href": "/wxloginbackup/template/template1-modules/wx-register"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17612,18 +14631,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1-modules/wx-register"
+                        "href": "/wxloginbackup/template/template1-modules/wx-register"
                     }
                 ]
             },
             {
-                "loc": "/zh/wxloginbackup/template/template1",
+                "loc": "/wxloginbackup/template/template1",
                 "lastmod": "2025-05-16T09:42:42.656Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1"
+                        "href": "/wxloginbackup/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17635,7 +14654,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1"
+                        "href": "/wxloginbackup/template/template1"
                     }
                 ]
             },
@@ -17646,7 +14665,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1"
+                        "href": "/wxloginbackup/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17658,7 +14677,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1"
+                        "href": "/wxloginbackup/template/template1"
                     }
                 ]
             },
@@ -17669,7 +14688,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template1"
+                        "href": "/wxloginbackup/template/template1"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17681,18 +14700,18 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template1"
+                        "href": "/wxloginbackup/template/template1"
                     }
                 ]
             },
             {
-                "loc": "/zh/wxloginbackup/template/template2",
+                "loc": "/wxloginbackup/template/template2",
                 "lastmod": "2025-02-28T12:54:22.925Z",
                 "_sitemap": "zh-CN",
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template2"
+                        "href": "/wxloginbackup/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17704,7 +14723,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template2"
+                        "href": "/wxloginbackup/template/template2"
                     }
                 ]
             },
@@ -17715,7 +14734,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template2"
+                        "href": "/wxloginbackup/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17727,7 +14746,7 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template2"
+                        "href": "/wxloginbackup/template/template2"
                     }
                 ]
             },
@@ -17738,7 +14757,7 @@ const sources = [
                 "alternatives": [
                     {
                         "hreflang": "zh-CN",
-                        "href": "/zh/wxloginbackup/template/template2"
+                        "href": "/wxloginbackup/template/template2"
                     },
                     {
                         "hreflang": "zh-TW",
@@ -17750,9 +14769,14 @@ const sources = [
                     },
                     {
                         "hreflang": "x-default",
-                        "href": "/zh/wxloginbackup/template/template2"
+                        "href": "/wxloginbackup/template/template2"
                     }
                 ]
+            },
+            {
+                "loc": "/sitemap.xml",
+                "lastmod": "2025-02-28T12:05:47.151Z",
+                "_sitemap": "zh-CN"
             }
         ],
         "sourceType": "app"

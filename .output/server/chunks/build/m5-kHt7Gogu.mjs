@@ -1,0 +1,317 @@
+import { u as useI18n, D as ElButton, _ as __nuxt_component_1 } from './server.mjs';
+import { E as ElCard } from './el-card-DCwHGh_Q.mjs';
+import { E as ElTable, a as ElTableColumn } from './el-table-column-BP4p7NMc.mjs';
+import { defineComponent, ref, reactive, h, mergeProps, withCtx, createVNode, resolveDynamicComponent, openBlock, createBlock, unref, createTextVNode, toDisplayString, useSSRContext } from 'vue';
+import { ssrRenderComponent, ssrRenderVNode, ssrInterpolate } from 'vue/server-renderer';
+import 'node:http';
+import 'node:https';
+import 'node:zlib';
+import 'node:stream';
+import 'node:buffer';
+import 'node:util';
+import 'node:url';
+import 'node:net';
+import 'node:fs';
+import 'node:path';
+import '../routes/renderer.mjs';
+import 'vue-bundle-renderer/runtime';
+import '../routes/api/index.mjs';
+import '@iconify/utils';
+import 'consola/core';
+import 'devalue';
+import '@unhead/ssr';
+import 'unhead';
+import '@unhead/shared';
+import 'vue-router';
+import 'dayjs';
+import 'dayjs/plugin/updateLocale.js';
+import 'dayjs/plugin/relativeTime.js';
+import 'dayjs/plugin/utc.js';
+import 'pinia';
+import '@iconify/utils/lib/css/icon';
+import './index-CR_4ooXs.mjs';
+import './_Uint8Array-9OQ_FCfF.mjs';
+import './_initCloneObject-M93z6wyh.mjs';
+import './_baseIteratee-C7vAfVX4.mjs';
+import './isEqual-Doakmqur.mjs';
+import './debounce-BfhlLB9G.mjs';
+import './el-checkbox-IE9_LrHL.mjs';
+import './event-BZTOGHfp.mjs';
+import './index-KDfpkI7s.mjs';
+
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  __name: "m5",
+  __ssrInlineRender: true,
+  setup(__props) {
+    const { t } = useI18n();
+    const Icon = __nuxt_component_1;
+    const data = ref([]);
+    const cardTitle = reactive({
+      render: h("span", { class: "flex gap-3 flex-wrap" }, [
+        h(Icon, { name: "ion-disc-outline", fontSize: 21 }),
+        t("m5.snapshot_limit"),
+        h(
+          ElButton,
+          {
+            type: "primary",
+            onclick: (row) => {
+              data.value.push({
+                v0: t("m5.snapshot_id_2"),
+                v1: t("m5.snapshot_time_2"),
+                v2: t("m5.creating")
+              });
+            }
+          },
+          () => t("m5.create_snapshot")
+        ),
+        ,
+      ])
+    });
+    const statusColors = {
+      \u521B\u5EFA\u4E2D: "primary",
+      // 创建中 - 蓝色
+      \u5DF2\u5220\u9664: "danger",
+      // 已删除 - 红色
+      \u6B63\u5E38: "success"
+      // 正常 - 绿色
+    };
+    return (_ctx, _push, _parent, _attrs) => {
+      const _component_el_card = ElCard;
+      const _component_el_table = ElTable;
+      const _component_el_table_column = ElTableColumn;
+      _push(ssrRenderComponent(_component_el_card, mergeProps({ class: "flex-1" }, _attrs), {
+        header: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            ssrRenderVNode(_push2, createVNode(resolveDynamicComponent(cardTitle.render), null, null), _parent2, _scopeId);
+          } else {
+            return [
+              (openBlock(), createBlock(resolveDynamicComponent(cardTitle.render)))
+            ];
+          }
+        }),
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(ssrRenderComponent(_component_el_table, {
+              data: data.value,
+              style: { "width": "100%" }
+            }, {
+              default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(ssrRenderComponent(_component_el_table_column, {
+                    prop: "v0",
+                    label: _ctx.$t("m5.snapshot_id_1")
+                  }, null, _parent3, _scopeId2));
+                  _push3(ssrRenderComponent(_component_el_table_column, {
+                    prop: "v1",
+                    label: _ctx.$t("m5.snapshot_time_1")
+                  }, null, _parent3, _scopeId2));
+                  _push3(ssrRenderComponent(_component_el_table_column, {
+                    prop: "v2",
+                    label: _ctx.$t("m5.status")
+                  }, {
+                    default: withCtx(({ row }, _push4, _parent4, _scopeId3) => {
+                      if (_push4) {
+                        _push4(ssrRenderComponent(unref(ElButton), {
+                          link: "",
+                          type: statusColors[row.v2]
+                        }, {
+                          default: withCtx((_3, _push5, _parent5, _scopeId4) => {
+                            if (_push5) {
+                              _push5(`${ssrInterpolate(row.v2)}`);
+                            } else {
+                              return [
+                                createTextVNode(toDisplayString(row.v2), 1)
+                              ];
+                            }
+                          }),
+                          _: 2
+                        }, _parent4, _scopeId3));
+                      } else {
+                        return [
+                          createVNode(unref(ElButton), {
+                            link: "",
+                            type: statusColors[row.v2]
+                          }, {
+                            default: withCtx(() => [
+                              createTextVNode(toDisplayString(row.v2), 1)
+                            ]),
+                            _: 2
+                          }, 1032, ["type"])
+                        ];
+                      }
+                    }),
+                    _: 1
+                  }, _parent3, _scopeId2));
+                  _push3(ssrRenderComponent(_component_el_table_column, {
+                    prop: "v3",
+                    label: _ctx.$t("m5.operation")
+                  }, {
+                    default: withCtx(({ row }, _push4, _parent4, _scopeId3) => {
+                      if (_push4) {
+                        _push4(ssrRenderComponent(unref(ElButton), { type: "success" }, {
+                          default: withCtx((_3, _push5, _parent5, _scopeId4) => {
+                            if (_push5) {
+                              _push5(`${ssrInterpolate(_ctx.$t("m5.restore"))}`);
+                            } else {
+                              return [
+                                createTextVNode(toDisplayString(_ctx.$t("m5.restore")), 1)
+                              ];
+                            }
+                          }),
+                          _: 2
+                        }, _parent4, _scopeId3));
+                        _push4(ssrRenderComponent(unref(ElButton), { type: "danger" }, {
+                          default: withCtx((_3, _push5, _parent5, _scopeId4) => {
+                            if (_push5) {
+                              _push5(`${ssrInterpolate(_ctx.$t("m5.delete"))}`);
+                            } else {
+                              return [
+                                createTextVNode(toDisplayString(_ctx.$t("m5.delete")), 1)
+                              ];
+                            }
+                          }),
+                          _: 2
+                        }, _parent4, _scopeId3));
+                      } else {
+                        return [
+                          createVNode(unref(ElButton), { type: "success" }, {
+                            default: withCtx(() => [
+                              createTextVNode(toDisplayString(_ctx.$t("m5.restore")), 1)
+                            ]),
+                            _: 1
+                          }),
+                          createVNode(unref(ElButton), { type: "danger" }, {
+                            default: withCtx(() => [
+                              createTextVNode(toDisplayString(_ctx.$t("m5.delete")), 1)
+                            ]),
+                            _: 1
+                          })
+                        ];
+                      }
+                    }),
+                    _: 1
+                  }, _parent3, _scopeId2));
+                } else {
+                  return [
+                    createVNode(_component_el_table_column, {
+                      prop: "v0",
+                      label: _ctx.$t("m5.snapshot_id_1")
+                    }, null, 8, ["label"]),
+                    createVNode(_component_el_table_column, {
+                      prop: "v1",
+                      label: _ctx.$t("m5.snapshot_time_1")
+                    }, null, 8, ["label"]),
+                    createVNode(_component_el_table_column, {
+                      prop: "v2",
+                      label: _ctx.$t("m5.status")
+                    }, {
+                      default: withCtx(({ row }) => [
+                        createVNode(unref(ElButton), {
+                          link: "",
+                          type: statusColors[row.v2]
+                        }, {
+                          default: withCtx(() => [
+                            createTextVNode(toDisplayString(row.v2), 1)
+                          ]),
+                          _: 2
+                        }, 1032, ["type"])
+                      ]),
+                      _: 1
+                    }, 8, ["label"]),
+                    createVNode(_component_el_table_column, {
+                      prop: "v3",
+                      label: _ctx.$t("m5.operation")
+                    }, {
+                      default: withCtx(({ row }) => [
+                        createVNode(unref(ElButton), { type: "success" }, {
+                          default: withCtx(() => [
+                            createTextVNode(toDisplayString(_ctx.$t("m5.restore")), 1)
+                          ]),
+                          _: 1
+                        }),
+                        createVNode(unref(ElButton), { type: "danger" }, {
+                          default: withCtx(() => [
+                            createTextVNode(toDisplayString(_ctx.$t("m5.delete")), 1)
+                          ]),
+                          _: 1
+                        })
+                      ]),
+                      _: 1
+                    }, 8, ["label"])
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
+          } else {
+            return [
+              createVNode(_component_el_table, {
+                data: data.value,
+                style: { "width": "100%" }
+              }, {
+                default: withCtx(() => [
+                  createVNode(_component_el_table_column, {
+                    prop: "v0",
+                    label: _ctx.$t("m5.snapshot_id_1")
+                  }, null, 8, ["label"]),
+                  createVNode(_component_el_table_column, {
+                    prop: "v1",
+                    label: _ctx.$t("m5.snapshot_time_1")
+                  }, null, 8, ["label"]),
+                  createVNode(_component_el_table_column, {
+                    prop: "v2",
+                    label: _ctx.$t("m5.status")
+                  }, {
+                    default: withCtx(({ row }) => [
+                      createVNode(unref(ElButton), {
+                        link: "",
+                        type: statusColors[row.v2]
+                      }, {
+                        default: withCtx(() => [
+                          createTextVNode(toDisplayString(row.v2), 1)
+                        ]),
+                        _: 2
+                      }, 1032, ["type"])
+                    ]),
+                    _: 1
+                  }, 8, ["label"]),
+                  createVNode(_component_el_table_column, {
+                    prop: "v3",
+                    label: _ctx.$t("m5.operation")
+                  }, {
+                    default: withCtx(({ row }) => [
+                      createVNode(unref(ElButton), { type: "success" }, {
+                        default: withCtx(() => [
+                          createTextVNode(toDisplayString(_ctx.$t("m5.restore")), 1)
+                        ]),
+                        _: 1
+                      }),
+                      createVNode(unref(ElButton), { type: "danger" }, {
+                        default: withCtx(() => [
+                          createTextVNode(toDisplayString(_ctx.$t("m5.delete")), 1)
+                        ]),
+                        _: 1
+                      })
+                    ]),
+                    _: 1
+                  }, 8, ["label"])
+                ]),
+                _: 1
+              }, 8, ["data"])
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+    };
+  }
+});
+const _sfc_setup = _sfc_main.setup;
+_sfc_main.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("pages/console/dedserver-admin-template/template1-modules/server-admin-index-modules/m5.vue");
+  return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
+};
+
+export { _sfc_main as default };
+//# sourceMappingURL=m5-kHt7Gogu.mjs.map

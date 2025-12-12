@@ -1,0 +1,4 @@
+const partnerships_vue_vue_type_style_index_0_scoped_734813ac_lang = "@keyframes fade-in-down-734813ac{0%{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}@keyframes fade-in-up-734813ac{0%{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes slide-in-right-734813ac{0%{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}.animate-fade-in-down[data-v-734813ac]{animation:fade-in-down-734813ac .5s ease-in-out forwards}.animate-fade-in-up[data-v-734813ac]{animation:fade-in-up-734813ac .5s ease-in-out forwards}.animate-slide-in-right[data-v-734813ac]{animation:slide-in-right-734813ac .5s ease-in-out forwards}.delay-200[data-v-734813ac]{animation-delay:.2s}.delay-400[data-v-734813ac]{animation-delay:.4s}";
+
+export { partnerships_vue_vue_type_style_index_0_scoped_734813ac_lang as p };
+//# sourceMappingURL=partnerships-styles-1.mjs-BS9gdxTV.mjs.map

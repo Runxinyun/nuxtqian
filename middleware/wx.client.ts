@@ -10,7 +10,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     console.log('微信回调鉴权');
 
     if (params.size > 0) {
-      const res: any = await $fetch('https://template.reckonkvm.com/member-api/member/auth/third/callback', {
+      const res: any = await $fetch('https://template.reckonkvm.com/member-api/auth/third/callback', {
         method: 'GET',
         params: {
           code: params.get('code'),

@@ -5,9 +5,9 @@
       <ul class="grid grid-cols-6 gap-2">
         <li v-for="(item, index) in menuData" :key="index" class="menu-item relative group">
           <NuxtLink
-            to="/"
+            :to="localePath('/')"
             class="menu-link font-bold text-[16px] text-[#000] hover:text-blue-500"
-            :aria-label="`导航至 ${$t(item.name)}`"
+            :aria-label="`${useSysBaseConfig('RUNXIN_SYS_NAME')}首页`"
           >
             {{ $t(item.name) }}
           </NuxtLink>
@@ -161,13 +161,23 @@ const login = loginStore();
 const localePath = useLocalePath();
 const { myPush } = useLocaleRouter();
 const userInfo: any = computed(() => useState('userInfo').value);
-const router = useRouter();
 const route = useRoute();
-const { locale, setLocale } = useI18n();
-function switchLocale(newLocale: any) {
-  setLocale(newLocale);
-  console.log('当前语言:', locale.value);
-}
+const { setLocale, locale } = useI18n();
+const switchLocalePath = useSwitchLocalePath(); // 【新增】获取切换语言路径的方法
+const router = useRouter();
+
+// 修改后的切换函数
+const switchLocale = async (newLocale: any) => {
+  // 1. 获取目标语言对应的路径
+  // 例如：当前在 /about，切换到 en，会得到 /en/about
+  const path = switchLocalePath(newLocale);
+
+  // 2. 强制跳转（这会自动处理 URL 变化、Cookie 设置和 setLocale）
+  await navigateTo(path);
+
+  // 3. (可选) 打印日志验证
+  console.log(`语言切换至: ${newLocale}, 跳转路径: ${path}`);
+};
 
 const toConsole = () => {
   if (useCookie('token').value === '') {

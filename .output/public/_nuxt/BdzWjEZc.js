@@ -1,1 +1,0 @@
-import{a as o,u as n}from"./HfH7NPbO.js";import{d as a,o as s,c as r,r as t,b as c}from"./Ds4yagaH.js";const f=a({__name:"index",setup(p){o();const{component:e}=n("services");return(m,i)=>(s(),r(t(c(e))))}});export{f as default};

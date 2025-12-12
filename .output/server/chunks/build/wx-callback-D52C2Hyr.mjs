@@ -1,0 +1,212 @@
+import { _ as __nuxt_component_0 } from './client-only-Bwxzq3Sq.mjs';
+import { y as _export_sfc, _ as __nuxt_component_1 } from './server.mjs';
+import { ref, mergeProps, unref, withCtx, createVNode, createTextVNode, useSSRContext } from 'vue';
+import { ssrRenderAttrs, ssrRenderComponent } from 'vue/server-renderer';
+import { E as ElTabs, a as ElTabPane } from './index-DzL7KFtA.mjs';
+import WxLogin from './wx-login-BMYmn2zk.mjs';
+import WxRegister from './wx-register-27Skd-KQ.mjs';
+import 'node:http';
+import 'node:https';
+import 'node:zlib';
+import 'node:stream';
+import 'node:buffer';
+import 'node:util';
+import 'node:url';
+import 'node:net';
+import 'node:fs';
+import 'node:path';
+import '../routes/renderer.mjs';
+import 'vue-bundle-renderer/runtime';
+import '../routes/api/index.mjs';
+import '@iconify/utils';
+import 'consola/core';
+import 'devalue';
+import '@unhead/ssr';
+import 'unhead';
+import '@unhead/shared';
+import 'vue-router';
+import 'dayjs';
+import 'dayjs/plugin/updateLocale.js';
+import 'dayjs/plugin/relativeTime.js';
+import 'dayjs/plugin/utc.js';
+import 'pinia';
+import '@iconify/utils/lib/css/icon';
+import './typescript-D6L75muK.mjs';
+import './strings-By01yGM7.mjs';
+import './event-BZTOGHfp.mjs';
+import './index-CnYZkdz_.mjs';
+import './vnode-ASOoNfKD.mjs';
+import './el-form-item-p0IUjTQA.mjs';
+import './castArray-Dfo_ADyP.mjs';
+import './_baseClone-iKitIS8B.mjs';
+import './_Uint8Array-9OQ_FCfF.mjs';
+import './_initCloneObject-M93z6wyh.mjs';
+import './el-input-BDawRh-5.mjs';
+import './index-DC2extKb.mjs';
+import './index-BiEK2N6p.mjs';
+import './index-BIh7mZmZ.mjs';
+import './useSM2Encrypt-Q0Lfle1K.mjs';
+import 'sm-crypto';
+import './useDevice-CR9zaP3I.mjs';
+import './useSendCode-DZJVPXFz.mjs';
+
+const _sfc_main = {
+  __name: "wx-callback",
+  __ssrInlineRender: true,
+  setup(__props) {
+    const activeTab = ref("link");
+    return (_ctx, _push, _parent, _attrs) => {
+      const _component_ClientOnly = __nuxt_component_0;
+      const _component_Icon = __nuxt_component_1;
+      _push(`<div${ssrRenderAttrs(mergeProps({ class: "min-h-screen py-28 flex items-center justify-center bg-gradient-to-br from-blue-50 to-white px-4 sm:px-6 lg:px-8" }, _attrs))} data-v-71cc9aa7><div class="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl lg:shadow-2xl" data-v-71cc9aa7><div class="text-center mb-8" data-v-71cc9aa7><h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2" data-v-71cc9aa7> \u5FAE\u4FE1\u767B\u5F55\u56DE\u8C03 </h1><p class="text-base text-gray-600 flex items-center justify-center gap-2" data-v-71cc9aa7>`);
+      _push(ssrRenderComponent(_component_ClientOnly, null, {}, _parent));
+      _push(` \u8BF7\u6839\u636E\u60A8\u7684\u8D26\u53F7\u72B6\u6001\u9009\u62E9\u64CD\u4F5C </p></div>`);
+      _push(ssrRenderComponent(unref(ElTabs), {
+        modelValue: activeTab.value,
+        "onUpdate:modelValue": ($event) => activeTab.value = $event,
+        type: "card",
+        class: "mb-6"
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(ssrRenderComponent(unref(ElTabPane), {
+              name: "link",
+              label: "\u5173\u8054\u5DF2\u6709\u8D26\u53F7"
+            }, {
+              label: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(`<span class="flex items-center gap-2" data-v-71cc9aa7${_scopeId2}>`);
+                  _push3(ssrRenderComponent(_component_ClientOnly, null, {}, _parent3, _scopeId2));
+                  _push3(` \u5173\u8054\u5DF2\u6709\u8D26\u53F7 </span>`);
+                } else {
+                  return [
+                    createVNode("span", { class: "flex items-center gap-2" }, [
+                      createVNode(_component_ClientOnly, null, {
+                        default: withCtx(() => [
+                          createVNode(_component_Icon, {
+                            name: "mdi:link",
+                            class: "text-blue-400 text-base"
+                          })
+                        ]),
+                        _: 1
+                      }),
+                      createTextVNode(" \u5173\u8054\u5DF2\u6709\u8D26\u53F7 ")
+                    ])
+                  ];
+                }
+              }),
+              default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(ssrRenderComponent(WxLogin, null, null, _parent3, _scopeId2));
+                } else {
+                  return [
+                    createVNode(WxLogin)
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
+            _push2(ssrRenderComponent(unref(ElTabPane), {
+              name: "register",
+              label: "\u6CE8\u518C\u65B0\u8D26\u53F7"
+            }, {
+              label: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(`<span class="flex items-center gap-2" data-v-71cc9aa7${_scopeId2}>`);
+                  _push3(ssrRenderComponent(_component_ClientOnly, null, {}, _parent3, _scopeId2));
+                  _push3(` \u6CE8\u518C\u65B0\u8D26\u53F7 </span>`);
+                } else {
+                  return [
+                    createVNode("span", { class: "flex items-center gap-2" }, [
+                      createVNode(_component_ClientOnly, null, {
+                        default: withCtx(() => [
+                          createVNode(_component_Icon, {
+                            name: "mdi:account-plus",
+                            class: "text-blue-400 text-base"
+                          })
+                        ]),
+                        _: 1
+                      }),
+                      createTextVNode(" \u6CE8\u518C\u65B0\u8D26\u53F7 ")
+                    ])
+                  ];
+                }
+              }),
+              default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(ssrRenderComponent(WxRegister, null, null, _parent3, _scopeId2));
+                } else {
+                  return [
+                    createVNode(WxRegister)
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
+          } else {
+            return [
+              createVNode(unref(ElTabPane), {
+                name: "link",
+                label: "\u5173\u8054\u5DF2\u6709\u8D26\u53F7"
+              }, {
+                label: withCtx(() => [
+                  createVNode("span", { class: "flex items-center gap-2" }, [
+                    createVNode(_component_ClientOnly, null, {
+                      default: withCtx(() => [
+                        createVNode(_component_Icon, {
+                          name: "mdi:link",
+                          class: "text-blue-400 text-base"
+                        })
+                      ]),
+                      _: 1
+                    }),
+                    createTextVNode(" \u5173\u8054\u5DF2\u6709\u8D26\u53F7 ")
+                  ])
+                ]),
+                default: withCtx(() => [
+                  createVNode(WxLogin)
+                ]),
+                _: 1
+              }),
+              createVNode(unref(ElTabPane), {
+                name: "register",
+                label: "\u6CE8\u518C\u65B0\u8D26\u53F7"
+              }, {
+                label: withCtx(() => [
+                  createVNode("span", { class: "flex items-center gap-2" }, [
+                    createVNode(_component_ClientOnly, null, {
+                      default: withCtx(() => [
+                        createVNode(_component_Icon, {
+                          name: "mdi:account-plus",
+                          class: "text-blue-400 text-base"
+                        })
+                      ]),
+                      _: 1
+                    }),
+                    createTextVNode(" \u6CE8\u518C\u65B0\u8D26\u53F7 ")
+                  ])
+                ]),
+                default: withCtx(() => [
+                  createVNode(WxRegister)
+                ]),
+                _: 1
+              })
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`</div></div>`);
+    };
+  }
+};
+const _sfc_setup = _sfc_main.setup;
+_sfc_main.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("pages/wxloginbackup/template/template1-modules/wx-callback.vue");
+  return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
+};
+const WxCallback = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-71cc9aa7"]]);
+
+export { WxCallback as default };
+//# sourceMappingURL=wx-callback-D52C2Hyr.mjs.map
