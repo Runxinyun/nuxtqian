@@ -6,7 +6,7 @@
         <div class="w-full h-full relative">
           <!-- SEO: alt + 首屏优先加载 -->
           <img
-            :src="item.img"
+            src="@/assets/img/bannerx.jpeg"
             :alt="`${$t(item.h1)} - ${$t(item.h2)}`"
             class="w-full h-full object-cover"
             decoding="async"

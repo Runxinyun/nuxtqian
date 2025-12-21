@@ -74,14 +74,14 @@ const buttonIcons = computed(() => [
     name: 'QQ聊天',
     color: '#4884FF', // QQ官方蓝色
     icon: qq, // QQ聊天图标
-    data: useSysBaseConfig('RUNXIN_QQ_NUMBER').split(','),
+    data: useSysBaseConfig('RUNXIN_QQ_NUMBER') ? useSysBaseConfig('RUNXIN_QQ_NUMBER').split(',') : '',
   },
   {
     t: '直接拨打电话',
     name: '电话拨号',
     color: '#FF5722', // 更鲜明的橙红色
     icon: phone, // 电话拨号图标，更形象
-    data: useSysBaseConfig('RUNXIN_SERVICE_HOTLINE').split(','),
+    data: useSysBaseConfig('RUNXIN_SERVICE_HOTLINE') ? useSysBaseConfig('RUNXIN_SERVICE_HOTLINE').split(',') : '',
   },
 ]);
 </script>

@@ -10,7 +10,7 @@
         <!-- 头像 -->
 
         <el-avatar :alt="$t('safe.user_avatar')" :size="80">
-          {{ userInfo?.name }}
+          {{ home.userInfo?.name }}
         </el-avatar>
         <!-- 信息字段 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
@@ -19,7 +19,7 @@
               <icon name="mdi:card-account-details" class="w-5 h-5 mr-2 text-blue-500" />
               {{ $t('safe.member_id') }}
             </p>
-            <p class="text-lg font-semibold text-gray-800">{{ userInfo?.id }}</p>
+            <p class="text-lg font-semibold text-gray-800">{{ home.userInfo?.id }}</p>
           </div>
           <div>
             <p class="text-sm text-gray-600 flex items-center">
@@ -27,7 +27,7 @@
               {{ $t('safe.last_login_time') }}
             </p>
             <p class="text-lg font-semibold text-gray-800">
-              {{ useDateFormat(userInfo?.lastLoginTime, 'YYYY-MM-DD HH:mm:ss') }}
+              {{ useDateFormat(home.userInfo?.lastLoginTime, 'YYYY-MM-DD HH:mm:ss') }}
             </p>
           </div>
           <div>
@@ -116,15 +116,15 @@
               <icon name="mdi:cellphone" class="w-6 h-6 text-blue-500" />
               <div>
                 <p class="text-sm font-semibold text-gray-800">{{ $t('safe.phone_binding') }}</p>
-                <p class="text-xs" :class="userInfo?.phone ? 'text-green-500' : 'text-red-500'">
-                  {{ userInfo?.phone ? $t('safe.phone_bound') : $t('safe.phone_not_bound_tip') }}
+                <p class="text-xs" :class="home.userInfo?.phone ? 'text-green-500' : 'text-red-500'">
+                  {{ home.userInfo?.phone ? $t('safe.phone_bound') : $t('safe.phone_not_bound_tip') }}
                 </p>
               </div>
             </div>
             <button
               class="px-4 py-2 text-white text-sm rounded-lg bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 transform transition-all duration-300 hover:scale-105"
             >
-              {{ userInfo?.phone ? $t('safe.modify_1') : $t('safe.bind_now_3') }}
+              {{ home.userInfo?.phone ? $t('safe.modify_1') : $t('safe.bind_now_3') }}
             </button>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -283,10 +283,11 @@ import { ref, h } from 'vue';
 import MyMessageBox from './module/message-box.vue';
 import { loginStore } from '@/store/modules/login/index';
 import { safeSettingStore } from '@/store/modules/safesetting/safesetting';
+import { homeStore } from '@/store/modules/home';
 
+const home = homeStore();
 const login = loginStore();
 const setting = safeSettingStore();
-const userInfo: any = computed(() => useState('userInfo').value);
 
 // 修改登录密码
 const changePassword = () => {

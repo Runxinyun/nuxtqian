@@ -91,32 +91,37 @@
 
 <script setup>
 import { ref } from 'vue';
+import jinrong from '@/assets/img/jinrong.jpg';
+import ds from '@/assets/img/ds.jpg';
+import yd from '@/assets/img/yd.jpg';
+import game from '@/assets/img/game.jpg';
+import web from '@/assets/img/web.jpg';
 
 // 数据
 const part4Data = [
   {
     t: 'part4_item1_title',
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/index/jinrong.jpg',
+    img: jinrong,
     text: 'part4_item1_text',
   },
   {
     t: 'part4_item2_title',
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/index/ds.jpg',
+    img: ds,
     text: 'part4_item2_text',
   },
   {
     t: 'part4_item3_title',
-    img: 'https://tse3-mm.cn.bing.net/th/id/OIP-C.u61P7qFOxbHGt18Alpl7rwHaEP?w=288&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7',
+    img: yd,
     text: 'part4_item3_text',
   },
   {
     t: 'part4_item4_title',
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/index/game.jpg',
+    img: game,
     text: 'part4_item4_text',
   },
   {
     t: 'part4_item5_title',
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/index/web.jpg',
+    img: web,
     text: 'part4_item5_text',
   },
 ];

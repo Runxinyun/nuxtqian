@@ -16,7 +16,7 @@
           <span class="text-primary-light"> {{ currentSpec }}</span>
         </div>
       </template>
-      <el-table max-height="300" class="hidden md:block" :data="tableData" style="width: 100%" stripe>
+      <el-table max-height="300" class="hidden md:block" :data="tableData" style="width: 100%">
         <!-- 规格名称，可选中 -->
         <el-table-column label="规格名称">
           <template #default="{ row }">

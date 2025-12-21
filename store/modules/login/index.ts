@@ -5,13 +5,17 @@ import { captchaButtonStore } from '@/store/modules/captchaButton/index';
 export const loginStore = defineStore('login', () => {
   const { t } = useI18n();
   const CaptchaButton = captchaButtonStore();
+  const localePath = useLocalePath(); // 获取生成路径的方法
 
   // 退出登录
   const logout = () => {
+    // 1. 清除 token
     const token = useCookie('token');
-    token.value = '';
-    navigateTo('/');
+    token.value = null; // 建议用 null
 
+    // 4. (可选) 如果希望彻底清除所有状态，可以强制刷新页面
+    // 这种方式最稳妥，能保证所有 Pinia 状态和 useState 归零并重新通过 SSR 获取
+    navigateTo('/');
     window.$message?.success('退出登录成功！');
   };
 
@@ -31,7 +35,11 @@ export const loginStore = defineStore('login', () => {
     // flag: 0-用户注册 1-用户登陆 2-用户找回
 
     let flagStr =
-      flag === 0 ? '/auth/c/getPhoneValidCode' : flag === 1 ? '/auth/c/getLoginValidCode' : '/auth/c/getLoginValidCode';
+      flag === 0
+        ? '/auth/c/getRegisterValidCode'
+        : flag === 1
+        ? '/auth/c/getLoginValidCode'
+        : '/auth/c/getResetLoginValidCode';
 
     return await useApiFetch(flagStr, {
       params,

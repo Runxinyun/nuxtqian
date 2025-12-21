@@ -1,1 +1,0 @@
-import{u as o}from"./BdR4sVWF.js";import{d as t,h as a,g as e,o as s,i as m,j as c,f as r}from"./BTJWooH6.js";const S=t({__name:"payment",setup(p){const{component:n}=o("payment");return a({title:"控制台-充值中心",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(_,i)=>(s(),m(c(r(n))))}});export{S as default};

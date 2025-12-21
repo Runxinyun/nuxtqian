@@ -1,0 +1,1 @@
+import{av as s,z as n,a4 as r}from"./BITriWvl.js";const l=s("resorce",()=>{const o=async t=>await r("/cloud/server/thumbnail",{method:"post",body:{id:t}});let e=n(!1);return{getSnapshotH:o,getResourceData:async t=>{e.value=!0;const a=await r("/cloud/server/monitor",{method:"post",body:{id:t}});return e.value=!1,a},loading:e}});export{l as r};

@@ -1,0 +1,1 @@
+import{av as r,z as e,a4 as i}from"./BITriWvl.js";const g=r("net",()=>{let t=e([{ip:"150.138.78.221",mask:"255.255.255.0",gateway:"150.138.78.1",isMain:!0}]),a=e([{ip:"150.138.78.221",mask:"255.255.255.0",gateway:"150.138.78.1"}]);return{ipList:t,privateIpList:a,getNetPageH:async s=>await i("/server/ip/page",{params:s})}});export{g as n};

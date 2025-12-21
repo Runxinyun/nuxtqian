@@ -1,0 +1,1 @@
+import{av as o,z as r,a4 as t}from"./BITriWvl.js";const c=o("home",()=>{const s=r(null);return{getUserInfo:async()=>{const{data:e}=await t("/auth/c/getLoginUser");console.log(e,"resresresresresres8888888888888888888"),(e==null?void 0:e.code)===200&&(s.value=e.data)},userInfo:s}});export{c as h};

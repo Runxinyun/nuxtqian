@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 
 export const safeSettingStore = defineStore('safeSetting', () => {
-  const userInfo: any = computed(() => useState('userInfo').value);
+  const userInfo: any = useState('userInfo'); // 直接获取 Ref
 
   // 是否实名了
   const isRealName = computed(() => {

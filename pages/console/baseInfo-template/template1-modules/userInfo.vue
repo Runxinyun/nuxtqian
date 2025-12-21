@@ -87,7 +87,8 @@
 <script lang="ts" setup>
 import { reactive, ref, onMounted, watchEffect } from 'vue';
 import type { ComponentSize, FormInstance, FormRules } from 'element-plus';
-const userInfo: any = computed(() => useState('userInfo').value);
+import { homeStore } from '@/store/modules/home';
+const home = homeStore();
 
 interface RuleForm {
   id: string;
@@ -151,13 +152,13 @@ const ruleForm: any = reactive<RuleForm>({
   ],
 });
 watchEffect(() => {
-  if (userInfo.value) {
-    ruleForm.id = userInfo.value.id;
+  if (home.userInfo) {
+    ruleForm.id = home.userInfo.id;
 
-    ruleForm.isAuth = userInfo.value?.realNameVerified === '1' ? '已认证' : '未认证';
+    ruleForm.isAuth = home.userInfo?.realNameVerified === '1' ? '已认证' : '未认证';
 
-    ruleForm.name = userInfo.value.name;
-    ruleForm.phone = userInfo.value.phone;
+    ruleForm.name = home.userInfo.name;
+    ruleForm.phone = home.userInfo.phone;
   }
 });
 

@@ -56,7 +56,7 @@
                 <icon name="mdi:card-account-details" class="w-5 h-5 mr-2 text-blue-500" />
                 {{ $t('auth.member_id_1') }}
               </td>
-              <td class="py-3 px-4 text-sm font-semibold text-gray-800">{{ userInfo?.id }}</td>
+              <td class="py-3 px-4 text-sm font-semibold text-gray-800">{{ home.userInfo?.id }}</td>
             </tr>
             <tr
               class="border-b border-gray-200 hover:bg-blue-50 transition-colors duration-200 animate-fade-in-row"
@@ -66,7 +66,7 @@
                 <icon name="mdi:account" class="w-5 h-5 mr-2 text-purple-500" />
                 {{ $t('auth.name') }}
               </td>
-              <td class="py-3 px-4 text-sm font-semibold text-gray-800">{{ userInfo?.name }}</td>
+              <td class="py-3 px-4 text-sm font-semibold text-gray-800">{{ home.userInfo?.name }}</td>
             </tr>
             <tr
               class="hover:bg-blue-50 transition-colors duration-200 animate-fade-in-row"
@@ -109,7 +109,7 @@
                 <icon name="mdi:card-account-details" class="w-5 h-5 mr-2 text-blue-500" />
                 {{ $t('auth.member_id_2') }}
               </td>
-              <td class="py-3 px-4 text-sm font-semibold text-gray-800">{{ userInfo?.id }}</td>
+              <td class="py-3 px-4 text-sm font-semibold text-gray-800">{{ home.userInfo?.id }}</td>
             </tr>
             <tr
               class="border-b border-gray-200 hover:bg-blue-50 transition-colors duration-200 animate-fade-in-row"
@@ -119,7 +119,7 @@
                 <icon name="mdi:office-building" class="w-5 h-5 mr-2 text-purple-500" />
                 {{ $t('auth.enterprise_name') }}
               </td>
-              <td class="py-3 px-4 text-sm font-semibold text-gray-800">{{ userInfo?.name }}</td>
+              <td class="py-3 px-4 text-sm font-semibold text-gray-800">{{ home.userInfo?.name }}</td>
             </tr>
             <tr
               class="hover:bg-blue-50 transition-colors duration-200 animate-fade-in-row"
@@ -165,12 +165,14 @@
 import { ref } from 'vue';
 import Personal from './personal.vue';
 import Enterprise from './enterprise.vue';
-const userInfo: any = computed(() => useState('userInfo').value);
+import { homeStore } from '@/store/modules/home';
+import { loginStore } from '@/store/modules/login/index';
 import { safeSettingStore } from '@/store/modules/safesetting/safesetting';
+
 const setting = safeSettingStore();
 const { myPush } = useLocaleRouter();
-import { loginStore } from '@/store/modules/login/index';
 const login = loginStore();
+const home = homeStore();
 login.getUserInfo();
 
 // 模拟认证状态

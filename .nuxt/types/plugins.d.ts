@@ -11,14 +11,12 @@ type NuxtAppInjections =
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/head/runtime/plugins/unhead.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/pages/runtime/plugins/router.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/app/plugins/0.siteConfig.js").default> &
+  InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/app/plugins/payload.client.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/app/plugins/navigation-repaint.client.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/app/plugins/check-outdated-build.client.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/app/plugins/revive-payload.server.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/app/plugins/chunk-reload.client.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/pages/runtime/plugins/prefetch.client.js").default> &
-  InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/pages/runtime/plugins/check-if-page-unused.js").default> &
-  InjectionType<typeof import("../../node_modules/.pnpm/@nuxt+devtools@1.6.0_rollup_1185669c93002d16bce388de727e8b54/node_modules/@nuxt/devtools/dist/runtime/plugins/devtools.server.js").default> &
-  InjectionType<typeof import("../../node_modules/.pnpm/@nuxt+devtools@1.6.0_rollup_1185669c93002d16bce388de727e8b54/node_modules/@nuxt/devtools/dist/runtime/plugins/devtools.client.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/nuxt-site-config@3.2.11_h3@_25f359a887a4c69740550504bee8540d/node_modules/nuxt-site-config/dist/runtime/app/plugins/i18n.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/@nuxtjs+device@3.2.4/node_modules/@nuxtjs/device/dist/runtime/plugin.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_ae18512ba8319c4ae1b4b6aaefcbe150/node_modules/@nuxtjs/i18n/dist/runtime/plugins/switch-locale-path-ssr.js").default> &
@@ -26,11 +24,7 @@ type NuxtAppInjections =
   InjectionType<typeof import("../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_ae18512ba8319c4ae1b4b6aaefcbe150/node_modules/@nuxtjs/i18n/dist/runtime/plugins/i18n.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/@nuxt+icon@1.10.3_magicast@_956b89066ff943be562d1715a5b49fc0/node_modules/@nuxt/icon/dist/runtime/plugin.js").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/dayjs-nuxt@2.1.11_magicast@0.3.5_rollup@4.24.0/node_modules/dayjs-nuxt/dist/runtime/plugin.js").default> &
-  InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/app/plugins/dev-server-logs.js").default> &
-  InjectionType<typeof import("../../node_modules/.pnpm/nuxt@3.13.2_@parcel+watcher_6cb8ec715c0c25dd897dd92c337e2cbe/node_modules/nuxt/dist/app/plugins/check-if-layout-used.js").default> &
   InjectionType<typeof import("../../plugins/elementplus.client").default> &
-  InjectionType<typeof import("../../plugins/initConfig.server").default> &
-  InjectionType<typeof import("../../plugins/initUserInfo.server").default> &
   InjectionType<typeof import("../../plugins/pinia").default> &
   InjectionType<typeof import("../../node_modules/.pnpm/@nuxtjs+i18n@9.2.1_@vue+com_ae18512ba8319c4ae1b4b6aaefcbe150/node_modules/@nuxtjs/i18n/dist/runtime/plugins/ssg-detect.js").default>
 
@@ -38,7 +32,7 @@ declare module '#app' {
   interface NuxtApp extends NuxtAppInjections { }
 
   interface NuxtAppLiterals {
-    pluginName: 'nuxt:revive-payload:client' | 'nuxt:head' | 'nuxt:router' | 'nuxt-site-config:init' | 'nuxt:revive-payload:server' | 'nuxt:chunk-reload' | 'nuxt:global-components' | 'nuxt:prefetch' | 'nuxt:checkIfPageUnused' | 'nuxt-site-config:i18n' | 'i18n:plugin:switch-locale-path-ssr' | 'i18n:plugin:route-locale-detect' | 'i18n:plugin' | '@nuxt/icon' | 'nuxt:checkIfLayoutUsed' | 'i18n:plugin:ssg-detect'
+    pluginName: 'nuxt:revive-payload:client' | 'nuxt:head' | 'nuxt:router' | 'nuxt-site-config:init' | 'nuxt:payload' | 'nuxt:revive-payload:server' | 'nuxt:chunk-reload' | 'nuxt:global-components' | 'nuxt:prefetch' | 'nuxt-site-config:i18n' | 'i18n:plugin:switch-locale-path-ssr' | 'i18n:plugin:route-locale-detect' | 'i18n:plugin' | '@nuxt/icon' | 'i18n:plugin:ssg-detect'
   }
 }
 

@@ -2,7 +2,6 @@
   <div class="mainBox py-4">
     <el-table
       :data="workorderData.tableData"
-      stripe
       class="order-table !max-w-[88vw] md:!max-w-[99%]"
       fit
       v-loading="workorderData.loading"
@@ -96,7 +95,9 @@
 <script lang="ts" setup>
 import { ref, defineAsyncComponent, reactive, h } from 'vue';
 import { useDateFormat, useNow } from '@vueuse/core';
-const userInfo: any = computed(() => useState('userInfo').value);
+import { homeStore } from '@/store/modules/home';
+
+const home = homeStore();
 
 const workorderData = reactive({
   current: 1, // 当前页码，分页查询时的当前页码
@@ -255,7 +256,7 @@ const openDialog = () => {
             method: 'post',
             body: {
               typeId: instance.message.component.exposed.form.consultType,
-              clientId: userInfo.value?.id,
+              clientId: home.userInfo?.id,
               title: instance.message.component.exposed.form.title,
               content: instance.message.component.exposed.form.content,
               productName: instance.message.component.exposed.form.productCategory,

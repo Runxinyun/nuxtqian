@@ -1,0 +1,1 @@
+import{u as n}from"./BtetOU1i.js";import{d as o,o as a,i as t,j as s,f as r}from"./BITriWvl.js";const f=o({__name:"index",setup(c){const{component:e}=n("newsDetail");return(m,p)=>(a(),t(s(r(e))))}});export{f as default};

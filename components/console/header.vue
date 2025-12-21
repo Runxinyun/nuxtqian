@@ -63,38 +63,39 @@
           <template #dropdown>
             <el-dropdown-menu>
               <!-- 用户信息 -->
-              <el-dropdown-item disabled class="user-info">
-                <div class="flex flex-col text-gray-800 py-2">
+              <el-dropdown-item class="user-info cursor-default hover:!bg-transparent" aria-disabled="true">
+                <div class="flex flex-col text-gray-800 py-2" @click.stop>
                   <div class="flex items-center gap-2">
                     <Icon name="mdi:account" class="text-lg text-blue-500" />
-                    <span class="text-sm">{{ $t('console_index.username') }}: {{ userInfo?.name }}</span>
+                    <span class="text-sm">{{ $t('console_index.username') }}: {{ home.userInfo?.name }}</span>
                   </div>
 
                   <el-divider class="!my-2" />
                   <div class="flex items-center gap-2 mt-1">
                     <Icon name="mdi:phone" class="text-lg text-green-500" />
-                    <span class="text-sm"
-                      >{{ $t('console_index.phoneNumber') }}: {{ userInfo?.phone || $t('console_index.unbound') }}</span
-                    >
+                    <span class="text-sm">
+                      {{ $t('console_index.phoneNumber') }}: {{ home.userInfo?.phone || $t('console_index.unbound') }}
+                    </span>
                   </div>
                   <el-divider class="!my-2" />
 
                   <div class="flex items-center gap-2 mt-1">
                     <Icon
-                      :name="userInfo.realNameVerified === '1' ? 'mdi:check-circle' : 'mdi:alert-circle'"
-                      :class="['text-lg', userInfo.realNameVerified === '1' ? 'text-green-500' : 'text-red-500']"
+                      :name="home.userInfo?.realNameVerified === '1' ? 'mdi:check-circle' : 'mdi:alert-circle'"
+                      :class="['text-lg', home.userInfo?.realNameVerified === '1' ? 'text-green-500' : 'text-red-500']"
                     />
                     <span class="text-sm">
                       {{ $t('console_index.realNameAuth') }}:
                       {{
-                        userInfo?.realNameVerified === '1'
+                        home.userInfo?.realNameVerified === '1'
                           ? $t('console_index.realNamed')
                           : $t('console_index.unrealNamed')
-                      }}</span
-                    >
+                      }}
+                    </span>
                   </div>
                 </div>
               </el-dropdown-item>
+
               <!-- 分割线与退出登录 -->
               <el-dropdown-item divided @click="login.logout" class="logout-item">
                 <div class="flex items-center gap-2 text-gray-700 hover:text-red-500">
@@ -122,14 +123,11 @@
 import { ref } from 'vue';
 import ConsoleNav from '@/components/console-nav/index.vue';
 import { loginStore } from '@/store/modules/login/index';
-const userInfo: any = computed(() => useState('userInfo')?.value);
+import { homeStore } from '@/store/modules/home';
+const home = homeStore();
 
 const { myPush } = useLocaleRouter();
 const localePath = useLocalePath();
-
-onMounted(() => {
-  console.log(useState('userInfo'), useState('userInfo')?.value);
-});
 
 const login = loginStore();
 const drawer = ref(false);

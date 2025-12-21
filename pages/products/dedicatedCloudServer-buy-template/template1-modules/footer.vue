@@ -177,6 +177,7 @@ import { useRouter, useRoute } from 'vue-router';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 
 const serverBuy = serverBuyStore();
+const token = useCookie('token');
 const { myPush } = useLocaleRouter();
 const router = useRouter();
 const route = useRoute();
@@ -224,7 +225,7 @@ const handlePurchase = () => {
   // 这里可以添加实际的购买逻辑
   // router.push({ name: 'orderdetail' })
   // 先判断是否登录
-  if (useCookie('token').value !== '') {
+  if (token.value) {
     window.$messagebox.confirm('确定创建该订单', '提示', {
       confirmButtonText: '确认创建',
       cancelButtonText: '取消',

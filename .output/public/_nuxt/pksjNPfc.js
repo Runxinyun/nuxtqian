@@ -1,0 +1,1 @@
+import{u as o}from"./BtetOU1i.js";import{d as a,h as s,g as e,o as t,i as c,j as m,f as r}from"./BITriWvl.js";const S=a({__name:"baseInfo",setup(_){const{component:n}=o("baseInfo");return s({title:"控制台-资本资料",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(p,i)=>(t(),c(m(r(n))))}});export{S as default};

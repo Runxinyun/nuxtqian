@@ -1,1 +1,0 @@
-import{au as a,z as n}from"./BTJWooH6.js";import{u as r}from"./D3zybMCK.js";const l=a("resorce",()=>{const o=async t=>await r("/cloud/server/thumbnail",{method:"post",body:{id:t}});let e=n(!1);return{getSnapshotH:o,getResourceData:async t=>{e.value=!0;const s=await r("/cloud/server/monitor",{method:"post",body:{id:t}});return e.value=!1,s},loading:e}});export{l as r};

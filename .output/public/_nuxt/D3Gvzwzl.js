@@ -1,0 +1,1 @@
+import{av as t,aa as u,c as n}from"./BITriWvl.js";const f=t("safeSetting",()=>{const e=u("userInfo");return{isRealName:n(()=>{var a,r,s;if(((a=e.value)==null?void 0:a.realNameVerified)!=="0"){if((r=e.value)!=null&&r.userType)return((s=e.value)==null?void 0:s.userType)==="PERSONAL"?"1":"2"}else return"0"})}});export{f as s};

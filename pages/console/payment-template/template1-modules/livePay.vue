@@ -1,95 +1,150 @@
 <template>
-  <div>
-    <!-- 提示信息 -->
-    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 mb-8 border border-gray-100">
-      <h2 class="text-xl text-gray-800 flex items-center mb-4">
-        <Icon name="mdi:alert-circle-outline" class="w-8 h-8 mr-3 text-yellow-500 drop-shadow-md" />
-        <span class="relative"> {{ $t('livePay.recharge_notice') }} </span>
-      </h2>
-      <ul class="space-y-3 text-gray-700 text-sm md:text-base">
-        <li v-for="(tip, index) in tips" :key="index" class="flex items-start">
-          <Icon name="mdi:check-circle-outline" class="w-5 h-5 mr-2 text-green-500 flex-shrink-0" />
-          <span>{{ tip }}</span>
-        </li>
-      </ul>
-    </div>
-
-    <!-- 充值中心内容 -->
-    <div class="bg-white rounded-xl p-6 border border-gray-100">
-      <!-- 账户余额 -->
-      <div>
-        <h3 class="text-gray-800 flex items-center mb-4">
-          <Icon name="mdi:wallet-outline" class="w-7 h-7 text-gray-700 mr-3 drop-shadow-md" />
-          {{ $t('livePay.current_account_balance') }}
-        </h3>
-        <div class="flex items-center">
-          <span class="md:text-3xl font-bold text-gray-800">
-            <span class="bg-gradient-to-r from-yellow-500 to-orange-500 text-transparent bg-clip-text">
-              {{ balance }}￥
+  <div class="w-full animate-emerge-up pb-24 md:pb-0">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden relative">
+      <div class="px-5 py-2.5 bg-orange-50/60 border-b border-orange-100/50">
+        <div class="flex items-center gap-3 text-orange-800">
+          <Icon name="mdi:information-slab-circle-outline" class="w-4 h-4 text-orange-500 flex-shrink-0" />
+          <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs">
+            <span v-for="(tip, index) in tips" :key="index" class="flex items-center opacity-80">
+              <span class="w-1 h-1 rounded-full bg-orange-400 mr-1.5"></span>
+              {{ tip }}
             </span>
-          </span>
+          </div>
         </div>
       </div>
-      <el-divider class="!my-4" />
-      <!-- 充值金额 -->
-      <div class="mb-8">
-        <h3 class="text-gray-800 flex items-center mb-4">
-          <Icon name="mdi:currency-cny" class="w-7 h-7 mr-3 text-gray-700 drop-shadow-md" />
-          {{ $t('livePay.recharge_amount') }}
-        </h3>
-        <el-input
-          v-model="rechargeAmount"
-          type="number"
-          :placeholder="$t('livePay.enter_recharge_amount')"
-          :min="1"
-          step="1"
-          clearable
-          class="!w-[100%] md:!w-[40%] min-h-[39px]"
-        >
-          <template #append>
-            <span class="text-gray-600">￥</span>
-          </template>
-        </el-input>
-      </div>
-      <el-divider class="!my-4" />
 
-      <!-- 充值方式 -->
-      <div class="flex flex-col">
-        <h3 class="text-gray-800 flex items-center mb-4">
-          <Icon name="mdi:credit-card-outline" class="w-7 h-7 mr-3 text-gray-700 drop-shadow-md" />
-          {{ $t('livePay.recharge_method') }}
-        </h3>
-        <el-radio-group v-model="selectedPayment" class="!flex items-center !gap-4">
-          <el-radio v-for="(method, index) in paymentMethods" :key="index" :label="method.value" class="m-0">
+      <div class="p-6 md:p-8">
+        <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-stretch mb-8">
+          <div
+            class="md:w-5/12 relative overflow-hidden rounded-xl bg-gradient-to-br from-[#f8fafc] to-[#f1f5f9] border border-gray-200 p-5 flex flex-col justify-between group transition-all duration-300 hover:border-blue-200 hover:shadow-sm"
+          >
             <div
-              class="flex items-center !min-w-fit !max-w-[180px] p-3 bg-gradient-to-r from-gray-50 to-white rounded-lg border border-gray-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all duration-200 cursor-pointer group"
+              class="absolute -top-4 -right-4 opacity-[0.05] transform rotate-12 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
             >
-              <Icon
-                :name="method.icon"
-                class="w-10 h-10 mr-4 transform group-hover:scale-110 transition-transform duration-200 drop-shadow-sm"
-                :class="method.iconColor"
-              />
-              <span
-                class="text-gray-800 text-lg group-hover:text-indigo-600 transition-colors duration-200 flex items-center"
-              >
-                {{ method.label }}
-              </span>
+              <Icon name="mdi:wallet" class="w-32 h-32 text-gray-900" />
             </div>
-          </el-radio>
-        </el-radio-group>
-      </div>
 
-      <!-- 立即充值 -->
-      <div class="flex mt-[50px]">
+            <div class="relative z-10 flex items-center gap-2 mb-4">
+              <div class="p-1 bg-white rounded shadow-sm text-blue-500">
+                <Icon name="mdi:wallet-outline" class="w-4 h-4" />
+              </div>
+              <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">{{
+                $t('livePay.current_account_balance')
+              }}</span>
+            </div>
+
+            <div class="relative z-10">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-3xl font-bold text-gray-800 font-mono tracking-tight">{{ balance }}</span>
+                <span class="text-xs font-semibold text-gray-400 bg-white/50 px-1.5 py-0.5 rounded">CNY</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="md:w-7/12 rounded-xl bg-[#fafafa] border border-gray-100 p-5 flex flex-col justify-center relative transition-colors hover:border-gray-200 hover:bg-gray-50"
+          >
+            <div class="flex justify-between items-start mb-2">
+              <label class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                <Icon name="mdi:currency-cny" class="w-4 h-4 text-primary-500" />
+                {{ $t('livePay.recharge_amount') }}
+              </label>
+              <transition name="el-fade-in">
+                <span
+                  v-if="rechargeAmount && Number(rechargeAmount) < 1"
+                  class="text-[10px] text-red-500 bg-red-50 px-2 py-0.5 rounded-full flex items-center"
+                >
+                  <Icon name="mdi:alert-circle" class="w-3 h-3 mr-1" />
+                  {{ $t('livePay.recharge_minimum_notice') }}
+                </span>
+              </transition>
+            </div>
+
+            <div
+              class="flex items-baseline border-b border-gray-200 focus-within:border-primary-500 transition-colors pb-1"
+            >
+              <span class="text-4xl font-medium text-gray-400 mr-2 transition-colors group-focus-within:text-gray-900"
+                >¥</span
+              >
+              <el-input
+                v-model="rechargeAmount"
+                type="number"
+                placeholder="0"
+                :min="1"
+                step="1"
+                class="clean-input !w-full"
+              />
+              <span v-if="rechargeAmount" class="text-sm text-gray-500 font-medium ml-2 select-none">RMB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <label class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 block">
+            {{ $t('livePay.recharge_method') }}
+          </label>
+          <el-radio-group v-model="selectedPayment" class="!grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+            <el-radio
+              v-for="(method, index) in paymentMethods"
+              :key="index"
+              :label="method.value"
+              class="!w-full !m-0 !h-auto slim-method-card"
+              border
+            >
+              <div class="flex items-center w-full px-3 py-2.5 relative">
+                <div
+                  class="w-8 h-8 rounded-lg flex items-center justify-center mr-3 bg-gray-50 border border-gray-100 transition-colors group-hover:bg-white"
+                >
+                  <Icon :name="method.icon" class="w-5 h-5" :class="method.iconColor" />
+                </div>
+
+                <span class="flex-1 text-sm font-bold text-gray-700">{{ method.label }}</span>
+
+                <div
+                  class="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors"
+                  :class="selectedPayment === method.value ? 'border-primary-500 bg-primary-500' : 'border-gray-200'"
+                >
+                  <Icon v-if="selectedPayment === method.value" name="mdi:check" class="w-3.5 h-3.5 text-white" />
+                </div>
+              </div>
+            </el-radio>
+          </el-radio-group>
+        </div>
+
+        <div class="hidden md:flex justify-end pt-4 border-t border-gray-50">
+          <div class="flex items-center gap-6">
+            <div class="text-right">
+              <div class="text-xs text-gray-400 mb-0.5">充值金额</div>
+              <div class="text-xl font-bold text-gray-900 font-mono">¥ {{ Number(rechargeAmount) || 0 }}</div>
+            </div>
+            <el-button
+              type="primary"
+              :disabled="Number(rechargeAmount) < 1"
+              @click="handleRecharge"
+              class="!px-8 !h-10 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform"
+            >
+              {{ $t('livePay.recharge_now') }}
+            </el-button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="md:hidden fixed bottom-0 left-0 right-0 p-4 bg-white/95 backdrop-blur-md border-t border-gray-100 shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.05)] z-50 safe-area-bottom"
+    >
+      <div class="flex items-center justify-between gap-4 max-w-lg mx-auto">
+        <div class="flex flex-col">
+          <span class="text-[10px] text-gray-400 font-medium">Pay Amount</span>
+          <span class="text-2xl font-bold text-gray-900 font-mono">¥ {{ Number(rechargeAmount) || 0 }}</span>
+        </div>
         <el-button
           type="primary"
-          round
           :disabled="Number(rechargeAmount) < 1"
           @click="handleRecharge"
-          class="!py-3 !min-h-[50px] !px-8 !text-lg !flex !items-center !bg-gradient-to-r !from-[#23B266] !to-[#1E8E53] hover:!from-[#1E9E5A] hover:!to-[#177A43] !shadow-md hover:!shadow-lg !transition-all !duration-200"
+          class="flex-1 !h-11 !rounded-xl !text-base !font-bold shadow-md"
         >
-          <Icon name="mdi:rocket-launch" class="w-6 h-6 mr-2 animate-bounce text-white" />
-          <span class="flex items-center"> {{ $t('livePay.recharge_now') }} </span>
+          {{ $t('livePay.recharge_now') }}
         </el-button>
       </div>
     </div>
@@ -97,11 +152,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+// 逻辑代码 100% 保持不变
+import { ref, computed, onMounted } from 'vue';
 import { rechargeStore } from '@/store/modules/recharge/index';
+// 假设自动引入了 useI18n, useApiFetch, useEnvironment
 const { t } = useI18n();
 const recharge = rechargeStore();
-// 提示信息
+
 const tips = computed(() => {
   return [
     t('livePay.recharge_minimum_notice'),
@@ -110,7 +167,6 @@ const tips = computed(() => {
   ];
 });
 
-// 模拟账户余额
 const balance = ref(50.0);
 onMounted(async () => {
   const { data: res } = await useApiFetch('/balance/detail');
@@ -118,21 +174,17 @@ onMounted(async () => {
     balance.value = res.data.balance;
   }
 });
-// 充值金额和支付方式
+
 const rechargeAmount = ref(0);
 const selectedPayment = ref(2);
 const paymentMethods = computed(() => {
   return [
-    { value: 2, label: t('livePay.alipay_payment'), icon: 'simple-icons:alipay', iconColor: 'text-blue-600' },
-    { value: 1, label: t('livePay.wechat_payment'), icon: 'mdi:wechat', iconColor: 'text-green-500' },
+    { value: 2, label: t('livePay.alipay_payment'), icon: 'simple-icons:alipay', iconColor: 'text-[#1677FF]' },
+    { value: 1, label: t('livePay.wechat_payment'), icon: 'mdi:wechat', iconColor: 'text-[#07C160]' },
   ];
 });
 
-// 充值操作
 const handleRecharge = () => {
-  // 重置表单
-  // rechargeAmount.value = '';
-
   window.$messagebox({
     title: t('livePay.prompt'),
     message: `${t('livePay.confirm_payment')}${rechargeAmount.value}￥`,
@@ -141,47 +193,24 @@ const handleRecharge = () => {
     showCancelButton: true,
     beforeClose: async (action, instance, done) => {
       if (action === 'confirm') {
-        //  异步
         instance.confirmButtonLoading = true;
         instance.confirmButtonText = 'Loading...';
 
-        const { isIOS, isPC, isMobile, isWeChatOfficial, isMiniProgram, isApp } = useEnvironment('YourAppName');
-        console.log(isIOS.value, isPC.value, isMobile.value, isWeChatOfficial.value, isMiniProgram.value, isApp.value);
+        const { isPC, isMobile, isWeChatOfficial, isMiniProgram, isApp } = useEnvironment('YourAppName');
         let platform = '';
-        if (isPC.value) {
-          // pc
-          platform = 'PC';
-        } else if (isMobile.value) {
-          // 手机浏览器展示内容
-          platform = 'H5';
-        } else if (isWeChatOfficial.value) {
-          // 微信公众号展示内容
-          platform = 'OA';
-        } else if (isMiniProgram.value) {
-          // 小程序展示内容
-          platform = 'MP';
-        } else if (isApp.value) {
-          // APP展示内容
-          platform = 'APP';
-        }
+        if (isPC.value) platform = 'PC';
+        else if (isMobile.value) platform = 'H5';
+        else if (isWeChatOfficial.value) platform = 'OA';
+        else if (isMiniProgram.value) platform = 'MP';
+        else if (isApp.value) platform = 'APP';
 
         const rs = await recharge.rechargeH({
           amount: rechargeAmount.value,
           payType: selectedPayment.value,
           platform,
         });
-        console.log(rs, 'rs');
         instance.confirmButtonLoading = false;
-
-        // recharge.payRecordH({
-        //   current: recharge.pagenation.pageNum,
-        //   size: recharge.pagenation.size,
-        //   ...(recharge.pagenation.str ? { searchKey: recharge.pagenation.str } : {}),
-        // });
-
-        if (rs) {
-          done();
-        }
+        if (rs) done();
       } else {
         done();
       }
@@ -191,25 +220,67 @@ const handleRecharge = () => {
 </script>
 
 <style scoped>
-/* 自定义输入框样式 */
-.el-input {
-  --el-input-border-radius: 8px;
-  --el-input-focus-border-color: #6366f1;
+/* 样式优化说明：
+  1. clean-input: 字体改为 2.5rem，从之前的巨大号稍微缩小，更符合整体比例。
+  2. slim-method-card: 新增的紧凑型卡片样式，去除了默认边框，只保留选中效果和 hover 效果。
+*/
+
+:deep(.clean-input .el-input__wrapper) {
+  box-shadow: none !important;
+  background-color: transparent !important;
+  padding: 0;
 }
 
-:deep(.el-radio) {
-  height: 100% !important;
+:deep(.clean-input .el-input__inner) {
+  font-size: 2.5rem; /* 40px - 调整为适中大小 */
+  font-weight: 600;
+  color: #111827;
+  height: 48px;
+  line-height: 48px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* 响应式调整 */
-@media (max-width: 768px) {
-  .el-input {
-    width: 100% !important;
-  }
+:deep(.clean-input .el-input__inner::placeholder) {
+  color: #e5e7eb;
 }
 
-:deep(.el-radio__inner) {
-  height: 20px !important;
-  width: 20px !important;
+/* 隐藏数字输入框箭头 */
+:deep(.clean-input input::-webkit-outer-spin-button),
+:deep(.clean-input input::-webkit-inner-spin-button) {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 瘦身版支付卡片 */
+:deep(.slim-method-card) {
+  padding: 0 !important;
+  height: auto !important;
+  border-radius: 0.75rem !important; /* rounded-xl */
+  border: 1px solid #f3f4f6 !important;
+  background-color: #ffffff !important;
+  transition: all 0.2s ease;
+}
+
+:deep(.slim-method-card.is-checked) {
+  border-color: var(--el-color-primary) !important;
+  background-color: var(--el-color-primary-light-9) !important; /* 极淡的背景色 */
+}
+
+:deep(.slim-method-card:hover:not(.is-checked)) {
+  border-color: #e5e7eb !important;
+  background-color: #f9fafb !important;
+}
+
+:deep(.slim-method-card .el-radio__input) {
+  display: none;
+}
+
+:deep(.slim-method-card .el-radio__label) {
+  width: 100%;
+  padding: 0 !important;
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 20px);
 }
 </style>

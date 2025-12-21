@@ -15,7 +15,6 @@ declare module "#build/element-plus-injection.plugin.mjs";
 declare module "#build/element-plus-teleports.plugin.mjs";
 declare module "#build/nuxtjs-device.mjs";
 declare module "#build/nuxt-site-config/i18n-plugin-deps.mjs";
-declare module "#build/devtools/settings.mjs";
 declare module "#build/routes.mjs";
 declare module "#build/pages.mjs";
 declare module "#build/router.options.mjs";

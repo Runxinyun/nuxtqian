@@ -68,6 +68,7 @@
 
       <!-- 现有按钮 -->
       <ElButton
+        v-if="token"
         @click="toConsole"
         link
         class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500"
@@ -77,7 +78,7 @@
       </ElButton>
 
       <!-- 个人中心下拉菜单 -->
-      <el-dropdown v-if="useCookie('token').value !== ''" class="relative" trigger="click" aria-label="用户菜单">
+      <el-dropdown v-if="token" class="relative" trigger="click" aria-label="用户菜单">
         <!-- 增加 aria-label -->
         <!-- 触发器：头像和用户名 -->
         <div class="flex items-center gap-2 cursor-pointer p-2 hover:bg-gray-100 rounded">
@@ -126,7 +127,7 @@
       </el-dropdown>
 
       <!-- 登录按钮（文字链接样式） -->
-      <NuxtLink v-if="useCookie('token').value === ''" :to="localePath('/login')" class="inline-block">
+      <NuxtLink v-if="!token" :to="localePath('/login')" class="inline-block">
         <ElButton
           link
           type="primary"
@@ -138,7 +139,7 @@
       </NuxtLink>
 
       <!-- 注册按钮（主要按钮样式） -->
-      <NuxtLink v-if="useCookie('token').value === ''" :to="localePath('/regist')" class="inline-block">
+      <NuxtLink v-if="!token" :to="localePath('/regist')" class="inline-block">
         <ElButton type="primary" class="min-h-[36px]" aria-label="注册">
           <span class="!text-[16px] font-bold">{{ $t('register') }}</span>
         </ElButton>
@@ -160,7 +161,9 @@ import { loginStore } from '@/store/modules/login/index';
 const login = loginStore();
 const localePath = useLocalePath();
 const { myPush } = useLocaleRouter();
-const userInfo: any = computed(() => useState('userInfo').value);
+const userInfo: any = useState('userInfo'); // 直接获取 Ref
+const token = useCookie('token');
+
 const route = useRoute();
 const { setLocale, locale } = useI18n();
 const switchLocalePath = useSwitchLocalePath(); // 【新增】获取切换语言路径的方法
@@ -180,7 +183,8 @@ const switchLocale = async (newLocale: any) => {
 };
 
 const toConsole = () => {
-  if (useCookie('token').value === '') {
+  console.log(token.value, 'tokentokentoken');
+  if (!token.value) {
     window.$message?.warning('请先登录');
     myPush('/login');
   } else {

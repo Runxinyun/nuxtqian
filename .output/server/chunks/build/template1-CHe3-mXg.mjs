@@ -1,0 +1,122 @@
+import { E as ElCard } from './el-card-DCwHGh_Q.mjs';
+import { y as _export_sfc, u as useI18n, G as useRouter, _ as __nuxt_component_1 } from './server.mjs';
+import { E as ElScrollbar } from './index-CR_4ooXs.mjs';
+import { useSSRContext, defineComponent, mergeProps, withCtx, createVNode, unref, toDisplayString } from 'vue';
+import { ssrRenderComponent, ssrInterpolate } from 'vue/server-renderer';
+import Safe from './safe-DbXotF08.mjs';
+import 'node:http';
+import 'node:https';
+import 'node:zlib';
+import 'node:stream';
+import 'node:buffer';
+import 'node:util';
+import 'node:url';
+import 'node:net';
+import 'node:fs';
+import 'node:path';
+import '../routes/renderer.mjs';
+import 'vue-bundle-renderer/runtime';
+import '../routes/api/index.mjs';
+import '@iconify/utils';
+import 'consola/core';
+import 'devalue';
+import '@unhead/ssr';
+import 'unhead';
+import '@unhead/shared';
+import 'vue-router';
+import 'dayjs';
+import 'dayjs/plugin/updateLocale.js';
+import 'dayjs/plugin/relativeTime.js';
+import 'dayjs/plugin/utc.js';
+import 'pinia';
+import '@iconify/utils/lib/css/icon';
+import './el-avatar-DqtYHqc9.mjs';
+import './index-hB_M3Q8p.mjs';
+import './useSM2Encrypt-Q0Lfle1K.mjs';
+import 'sm-crypto';
+import './useDevice-CR9zaP3I.mjs';
+import './safesetting-qoJrXPtP.mjs';
+import './home-BDLrOydd.mjs';
+import './index-BX8I2q4p.mjs';
+
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  __name: "template1",
+  __ssrInlineRender: true,
+  setup(__props) {
+    useI18n();
+    const router = useRouter();
+    return (_ctx, _push, _parent, _attrs) => {
+      const _component_el_card = ElCard;
+      const _component_Icon = __nuxt_component_1;
+      const _component_el_scrollbar = ElScrollbar;
+      _push(ssrRenderComponent(_component_el_card, mergeProps({
+        shadow: "never",
+        "body-class": "!p-2 md:!px-4 md:!py-1",
+        class: "!bg-white !rounded-[8px] !border-0",
+        style: { "height": "calc(100vh - 90px)" }
+      }, _attrs), {
+        header: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<div class="flex items-center gap-x-4" data-v-b91d85bf${_scopeId}><button class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-blue-100 transition-all duration-300" data-v-b91d85bf${_scopeId}>`);
+            _push2(ssrRenderComponent(_component_Icon, {
+              name: "material-symbols:arrow-back",
+              class: "w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors duration-300"
+            }, null, _parent2, _scopeId));
+            _push2(`</button><span class="font-bold text-gray-800" data-v-b91d85bf${_scopeId}>${ssrInterpolate(_ctx.$t("safe.security_settings"))}</span></div>`);
+          } else {
+            return [
+              createVNode("div", { class: "flex items-center gap-x-4" }, [
+                createVNode("button", {
+                  class: "flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-blue-100 transition-all duration-300",
+                  onClick: ($event) => unref(router).back()
+                }, [
+                  createVNode(_component_Icon, {
+                    name: "material-symbols:arrow-back",
+                    class: "w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors duration-300"
+                  })
+                ], 8, ["onClick"]),
+                createVNode("span", { class: "font-bold text-gray-800" }, toDisplayString(_ctx.$t("safe.security_settings")), 1)
+              ])
+            ];
+          }
+        }),
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(ssrRenderComponent(_component_el_scrollbar, { class: "scrollbar p-3 pb-[10px]" }, {
+              default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(ssrRenderComponent(Safe, null, null, _parent3, _scopeId2));
+                } else {
+                  return [
+                    createVNode(Safe)
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
+          } else {
+            return [
+              createVNode(_component_el_scrollbar, { class: "scrollbar p-3 pb-[10px]" }, {
+                default: withCtx(() => [
+                  createVNode(Safe)
+                ]),
+                _: 1
+              })
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+    };
+  }
+});
+const _sfc_setup = _sfc_main.setup;
+_sfc_main.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("pages/console/safesetting-template/template1.vue");
+  return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
+};
+const template1 = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-b91d85bf"]]);
+
+export { template1 as default };
+//# sourceMappingURL=template1-CHe3-mXg.mjs.map

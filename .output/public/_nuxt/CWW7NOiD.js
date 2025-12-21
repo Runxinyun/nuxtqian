@@ -1,0 +1,1 @@
+import{u as n}from"./BtetOU1i.js";import{d as t,h as a,g as e,o as s,i as r,j as c,f as m}from"./BITriWvl.js";const f=t({__name:"order",setup(_){const{component:o}=n("order");return a({title:"控制台-订单管理",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(p,i)=>(s(),r(c(m(o))))}});export{f as default};

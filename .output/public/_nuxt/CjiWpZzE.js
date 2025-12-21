@@ -1,1 +1,0 @@
-import{u as o}from"./BdR4sVWF.js";import{d as t,h as a,g as e,o as s,i as r,j as c,f as i}from"./BTJWooH6.js";const d=t({__name:"verified",setup(m){const{component:n}=o("verified");return a({title:"控制台-实名认证",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(_,p)=>(s(),r(c(i(n))))}});export{d as default};

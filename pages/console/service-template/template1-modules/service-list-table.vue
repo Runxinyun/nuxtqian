@@ -1,7 +1,11 @@
 <template>
   <div class="mainBox py-4">
     <div class="flex justify-between">
-      <el-input class="!w-[40%]" v-model="workorderData.keyWord" placeholder="请输入工单id 或 标题关键词进行搜索...">
+      <el-input
+        class="!w-[40%] p-1"
+        v-model="workorderData.keyWord"
+        placeholder="请输入工单id 或 标题关键词进行搜索..."
+      >
         <template #prepend>
           <el-select
             @change="getWorkorderPageH"
@@ -23,7 +27,7 @@
       </el-input>
 
       <el-button
-        class="!bg-gradient-to-br !min-h-[36px] !from-[#409eff] !to-[#67c23a] !border-none !transition-all !duration-300 hover:!translate-y-0.5 hover:!shadow-[0_4px_12px_rgba(0,0,0,0.15)] !text-white !rounded-full !px-4 !py-2 !flex !items-center"
+        class="!bg-gradient-to-br !min-h-[36px] !from-[#409eff] !to-[#67c23a] !border-none !transition-all !duration-300 hover:!translate-y-0.5 hover:!shadow-[0_4px_12px_rgba(0,0,0,0.15)] !text-white !rounded-full !py-1 !flex !items-center"
         @click="openDialog"
       >
         <div class="!flex !items-center">
@@ -36,7 +40,6 @@
 
     <el-table
       :data="workorderData.tableData"
-      stripe
       class="order-table !max-w-[88vw] md:!max-w-[99%]"
       fit
       v-loading="workorderData.loading"
@@ -156,8 +159,9 @@ import { ref, defineAsyncComponent, reactive, h } from 'vue';
 import MsgDialog from './module/msg-dialog.vue';
 import { useDateFormat, useNow } from '@vueuse/core';
 import Workorder from './module/Workorder.vue';
-const userInfo: any = computed(() => useState('userInfo').value);
+import { homeStore } from '@/store/modules/home';
 
+const home = homeStore();
 const workorderData = reactive({
   current: 1, // 当前页码，分页查询时的当前页码
   size: 12, // 每页条数，分页查询时每页显示的条数
@@ -178,7 +182,7 @@ const getWorkorderPageH = async () => {
       size: workorderData.size, // 每页条数，分页查询时每页显示的条数
       keyWord: workorderData.keyWord, // 关键字 (工单id 或 标题)，用于搜索的关键字
       statusOut: workorderData.statusOut, // 工单状态 0:未解决 1:已解决（需确认是否描述有误）
-      clientId: userInfo.value?.id,
+      clientId: home.userInfo?.id,
     },
   });
   workorderData.loading = false;
@@ -276,7 +280,7 @@ const openDialog = () => {
             method: 'post',
             body: {
               typeId: instance.message.component.exposed.form.consultType,
-              clientId: userInfo.value?.id,
+              clientId: home.userInfo?.id,
               title: instance.message.component.exposed.form.title,
               content: instance.message.component.exposed.form.content,
               productName: instance.message.component.exposed.form.productCategory,

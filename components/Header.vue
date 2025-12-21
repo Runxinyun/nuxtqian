@@ -54,7 +54,7 @@
       <div class="login-register-buttons p-4 flex justify-center gap-3">
         <NuxtLink
           :to="localePath('/login')"
-          v-if="useCookie('token').value === ''"
+          v-if="!token"
           class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium text-sm py-2 px-4 rounded shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2"
           aria-label="登录"
         >
@@ -68,7 +68,7 @@
 
         <NuxtLink
           :to="localePath('/regist')"
-          v-if="useCookie('token').value === ''"
+          v-if="!token"
           class="bg-white hover:bg-gray-100 text-gray-700 font-medium text-sm py-2 px-4 rounded border border-gray-300 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center gap-2"
           aria-label="注册"
         >
@@ -79,9 +79,8 @@
             <span>{{ $t('register') }}</span>
           </button>
         </NuxtLink>
-
         <button
-          v-if="useCookie('token').value !== ''"
+          v-if="token"
           @click="logout"
           class="bg-white hover:bg-red-50 text-red-600 font-semibold text-sm py-2.5 px-5 rounded-lg border border-red-200 shadow-sm hover:shadow-md hover:scale-105 transform transition-all duration-300 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-opacity-50"
           aria-label="退出登录"
@@ -108,6 +107,7 @@ import { useI18n } from 'vue-i18n';
 import Sidebar from './Sidebar.vue';
 import { loginStore } from '@/store/modules/login/index';
 
+const token = useCookie('token');
 const login = loginStore();
 const { locale, setLocale } = useI18n();
 const localePath = useLocalePath();

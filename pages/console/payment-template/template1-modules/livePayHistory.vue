@@ -1,79 +1,107 @@
 <template>
-  <div class="flex flex-col gap-5">
-    <!-- 搜索框 -->
-    <div class="rounded-xl p-2">
-      <div class="flex items-center mb-4">
-        <h2 class="text-xl md:text-2xl font-semibold text-gray-800 flex items-center">
-          <Icon name="mdi:magnify" class="w-8 h-8 mr-3 text-indigo-500 drop-shadow-md" />
-          <span class="relative"> {{ $t('livePayHistory.search_recharge_records') }} </span>
-        </h2>
+  <div class="w-full animate-emerge-up">
+    <div class="bg-white shadow-sm border border-gray-100 overflow-hidden">
+      <div class="p-3 md:p-4 !pb-0">
+        <div class="w-full md:w-80 group">
+          <el-input
+            v-model="pageData.searchKey"
+            :placeholder="$t('livePayHistory.enter_recharge_id_or_amount')"
+            class="custom-input w-full"
+            clearable
+            @input="inputH"
+          >
+            <template #prefix>
+              <Icon name="mdi:magnify" class="w-5 h-5 text-gray-400 group-hover:text-primary-500 transition-colors" />
+            </template>
+          </el-input>
+        </div>
       </div>
-      <el-input
-        v-model="pageData.searchKey"
-        :placeholder="$t('livePayHistory.enter_recharge_id_or_amount')"
-        class="!w-full md:!w-[40%]"
-        clearable
-        @input="inputH"
-      >
-        <template #prepend>
-          <Icon name="mdi:filter-outline" class="w-5 h-5 text-indigo-500" />
-        </template>
-      </el-input>
-    </div>
 
-    <!-- 充值记录表格 -->
-    <div class="bg-white rounded-xl py-2 md:px-3">
-      <el-table
-        v-loading="pageData.loading"
-        :data="pageData.data"
-        stripe
-        border
-        class="w-full rounded-lg !max-w-[88vw] md:!max-w-[99%]"
-      >
-        <el-table-column prop="id" :label="$t('livePayHistory.recharge_record_id')" min-width="150" />
-        <el-table-column prop="amount" :label="$t('livePayHistory.recharge_amount')" min-width="120">
-          <template #default="{ row }">
-            <span class="flex items-center">
-              <Icon name="mdi:cash" class="w-5 h-5 mr-2 text-green-500" />
-              {{ row.amount }} ￥
-            </span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="method" :label="$t('livePayHistory.recharge_method')" min-width="120">
-          <template #default="{ row }">
-            <span class="flex items-center">
-              <Icon :name="row.method.icon" class="w-5 h-5 mr-2" :style="{ color: row.method.textColor }" />
-              {{ $t(row.method.name) }}
-            </span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="createTime" :label="$t('livePayHistory.create_time')" min-width="160" />
-        <el-table-column prop="date" :label="$t('livePayHistory.recharge_date')" min-width="120" />
-        <el-table-column prop="status" :label="$t('livePayHistory.recharge_status')" min-width="100" fixed="right">
-          <template #default="{ row }">
-            <span class="flex items-center" :class="row.status !== 1 ? 'text-green-500' : 'text-yellow-500'">
-              <Icon :name="row.status !== 1 ? 'mdi:check-circle' : 'mdi:alert-circle'" class="w-5 h-5 mr-2" />
-              {{ row.status !== 1 ? $t('livePayHistory.completed') : $t('livePayHistory.unfinished') }}
-            </span>
-          </template>
-        </el-table-column>
-      </el-table>
-      <el-divider class="!my-4" />
-      <el-pagination
-        v-model:current-page="pageData.currentPage"
-        v-model:page-size="pageData.pageSize"
-        :page-sizes="[12, 24, 36, 48]"
-        layout="total, sizes, prev, pager, next"
-        :total="pageData.total"
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-      />
+      <div class="p-3 md:p-4">
+        <div class="rounded-xl border border-gray-100 overflow-hidden">
+          <el-table
+            v-loading="pageData.loading"
+            :data="pageData.data"
+            class="custom-table w-full"
+            :header-cell-style="{ background: '#f9fafb', color: '#4b5563', fontWeight: '600' }"
+          >
+            <el-table-column prop="id" :label="$t('livePayHistory.recharge_record_id')" min-width="180">
+              <template #default="{ row }">
+                <span class="font-mono text-gray-600 text-sm">{{ row.id }}</span>
+              </template>
+            </el-table-column>
+
+            <el-table-column prop="amount" :label="$t('livePayHistory.recharge_amount')" min-width="140">
+              <template #default="{ row }">
+                <span class="inline-flex items-center font-bold text-gray-800 bg-gray-50 px-2.5 py-1 rounded-md">
+                  <Icon name="mdi:cash" class="w-4 h-4 mr-1.5 text-success-500" />
+                  {{ row.amount }} ￥
+                </span>
+              </template>
+            </el-table-column>
+
+            <el-table-column prop="method" :label="$t('livePayHistory.recharge_method')" min-width="140">
+              <template #default="{ row }">
+                <div class="flex items-center gap-2">
+                  <div
+                    class="w-8 h-8 rounded-full flex items-center justify-center bg-gray-50 border border-gray-100 shadow-sm"
+                  >
+                    <Icon :name="row.method.icon" class="w-4 h-4" :style="{ color: row.method.textColor }" />
+                  </div>
+                  <span class="text-sm text-gray-700">{{ $t(row.method.name) }}</span>
+                </div>
+              </template>
+            </el-table-column>
+
+            <el-table-column :label="$t('livePayHistory.create_time')" min-width="200">
+              <template #default="{ row }">
+                <div class="flex flex-col">
+                  <span class="text-sm text-gray-800">{{ row.createTime }}</span>
+                  <span class="text-xs text-gray-400 mt-0.5"
+                    >{{ $t('livePayHistory.recharge_date') }}: {{ row.date }}</span
+                  >
+                </div>
+              </template>
+            </el-table-column>
+
+            <el-table-column prop="status" :label="$t('livePayHistory.recharge_status')" min-width="120" fixed="right">
+              <template #default="{ row }">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border"
+                  :class="
+                    row.status !== 1
+                      ? 'bg-success-50 text-success-700 border-success-200'
+                      : 'bg-warning-50 text-warning-700 border-warning-200'
+                  "
+                >
+                  <Icon :name="row.status !== 1 ? 'mdi:check-circle' : 'mdi:check-circle'" class="w-3.5 h-3.5 mr-1.5" />
+                  {{ row.status !== 1 ? $t('livePayHistory.completed') : $t('livePayHistory.unfinished') }}
+                </span>
+              </template>
+            </el-table-column>
+          </el-table>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <el-pagination
+            v-model:current-page="pageData.currentPage"
+            v-model:page-size="pageData.pageSize"
+            :page-sizes="[12, 24, 36, 48]"
+            layout="total, sizes, prev, pager, next, jumper"
+            :total="pageData.total"
+            background
+            class="custom-pagination"
+            @size-change="handleSizeChange"
+            @current-change="handleCurrentChange"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-// 分页数据
+// 逻辑保持完全不变
 const pageData = reactive({
   currentPage: 1,
   pageSize: 12,
@@ -101,37 +129,36 @@ const initRechargeRecords = async () => {
     const paymentMethods: any = {
       1: {
         name: 'livePayHistory.wechat_payment',
-        icon: 'mdi:wechat', // 微信支付图标
-        iconColor: '#1AAD19', // 微信绿色
-        textColor: '#1AAD19', // 微信绿色
+        icon: 'mdi:wechat',
+        iconColor: '#1AAD19',
+        textColor: '#1AAD19',
       },
       2: {
         name: 'livePayHistory.alipay_payment',
-        icon: 'simple-icons:alipay', // 支付宝支付图标
-        iconColor: '#1677FF', // 支付宝蓝色
-        textColor: '#1677FF', // 支付宝蓝色
+        icon: 'simple-icons:alipay',
+        iconColor: '#1677FF',
+        textColor: '#1677FF',
       },
       3: {
         name: 'livePayHistory.points_payment',
-        icon: 'mdi:star-circle-outline', // 积分支付图标
-        iconColor: '#FFD700', // 金黄色
-        textColor: '#FFD700', // 金黄色
+        icon: 'mdi:star-circle-outline',
+        iconColor: '#FFD700',
+        textColor: '#FFD700',
       },
       4: {
         name: 'livePayHistory.balance_payment',
-        icon: 'mdi:wallet-outline', // 余额支付图标
-        iconColor: '#5A9FDC', // 钱包蓝色
-        textColor: '#5A9FDC', // 钱包蓝色
+        icon: 'mdi:wallet-outline',
+        iconColor: '#5A9FDC',
+        textColor: '#5A9FDC',
       },
       5: {
         name: 'livePayHistory.other_payment',
-        icon: 'mdi:dots-horizontal-circle-outline', // 其他支付图标
-        iconColor: '#999999', // 灰色
-        textColor: '#666666', // 深灰色
+        icon: 'mdi:dots-horizontal-circle-outline',
+        iconColor: '#999999',
+        textColor: '#666666',
       },
     };
     pageData.data = res.data.records.map((item: any) => {
-      console.log(item, 'item');
       return {
         id: item.id,
         amount: item.amount.toFixed(2),
@@ -149,55 +176,63 @@ initRechargeRecords();
 const debouncedFn = useDebounceFn(() => {
   initRechargeRecords();
 }, 1000);
-// 搜索
+
 const inputH = () => {
   debouncedFn();
 };
 
 const handleSizeChange = (val: number) => {
-  console.log(`${val} items per page`);
   pageData.pageSize = val;
   initRechargeRecords();
 };
 const handleCurrentChange = (val: number) => {
-  console.log(`current page: ${val}`);
   pageData.currentPage = val;
   initRechargeRecords();
 };
 </script>
 
 <style scoped>
-/* 自定义表格样式 */
-.el-table {
-  --el-table-border-color: #e5e7eb;
-  --el-table-header-bg-color: #f8fafc;
+/* 保持你喜欢的表格风格 */
+
+/* 输入框定制 - 更加柔和 */
+:deep(.custom-input .el-input__wrapper) {
+  box-shadow: 0 0 0 1px #e5e7eb; /* border-gray-200 */
+  border-radius: 0.5rem; /* rounded-lg */
+  padding: 8px 12px;
+  background-color: #f9fafb; /* bg-gray-50 */
+  transition: all 0.3s ease;
 }
 
-/* 自定义输入框样式 */
-.el-input {
-  --el-input-border-radius: 8px;
-  --el-input-focus-border-color: #6366f1;
+:deep(.custom-input .el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px #d1d5db; /* border-gray-300 */
+  background-color: #ffffff;
 }
 
-/* 响应式调整 */
-@media (max-width: 768px) {
-  .el-input {
-    width: 100% !important;
-  }
+:deep(.custom-input .el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 2px var(--el-color-primary-light-5);
+  background-color: #ffffff;
 }
 
-/* 自定义动画 */
-@keyframes spin-slow {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
+/* 表格定制 */
+:deep(.custom-table) {
+  --el-table-border-color: #f3f4f6;
+  --el-table-row-hover-bg-color: #f9fafb;
 }
 
-.animate-spin-slow {
-  animation: spin-slow 4s linear infinite;
+/* 隐藏表格内部wrapper底部的横线，让外观更像卡片 */
+:deep(.el-table__inner-wrapper::before) {
+  background-color: #f3f4f6;
+}
+
+/* 分页定制 - 选中态使用主色 */
+:deep(.custom-pagination.is-background .el-pager li:not(.is-disabled).is-active) {
+  background-color: var(--el-color-primary);
+}
+
+:deep(.custom-pagination.is-background .el-pager li) {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-weight: 500;
 }
 </style>

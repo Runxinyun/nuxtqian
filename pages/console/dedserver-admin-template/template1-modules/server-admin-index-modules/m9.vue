@@ -8,7 +8,7 @@
     </div>
 
     <!-- 表格 -->
-    <el-table :data="tableData" border stripe class="w-full" :header-cell-class-name="headerClass">
+    <el-table :data="tableData" border class="w-full" :header-cell-class-name="headerClass">
       <el-table-column :label="$t('m9.server_id')" prop="serverId" width="180">
         <template #default="scope">
           <span>{{ scope.row.serverId || '暂无数据' }}</span>

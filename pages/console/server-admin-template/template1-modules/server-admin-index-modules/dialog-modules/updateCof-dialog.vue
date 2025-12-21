@@ -49,7 +49,7 @@
           <el-form-item>
             <div class="flex items-center gap-1">
               <span>会员ID:</span>
-              <span> {{ userInfo?.id }}</span>
+              <span> {{ home.userInfo?.id }}</span>
             </div>
           </el-form-item>
           <el-form-item prop="reducePrice">
@@ -80,16 +80,17 @@ import ConfigUpgradePanel from './updateCof-dialog-modules/ConfigUpgradePanel.vu
 import BandwidthUpgradePanel from './updateCof-dialog-modules/BandwidthUpgradePanel.vue';
 import DiskUpgradePanel from './updateCof-dialog-modules/DiskUpgradePanel.vue';
 import DefenseUpgradePanel from './updateCof-dialog-modules/DefenseUpgradePanel.vue';
-
-import { useTimeout } from '@vueuse/core';
-const { ready } = useTimeout(1000, { controls: true });
 import { upCpuStore } from '@/store/modules/update/cpu';
-const upCpu = upCpuStore();
+import { useTimeout } from '@vueuse/core';
 import { useRouter, useRoute } from 'vue-router';
+import { serverStore } from '@/store/modules/server/index';
+import { homeStore } from '@/store/modules/home';
+
+const home = homeStore();
+const { ready } = useTimeout(1000, { controls: true });
+const upCpu = upCpuStore();
 const router = useRouter();
 const route = useRoute();
-const userInfo: any = computed(() => useState('userInfo').value);
-import { serverStore } from '@/store/modules/server/index';
 const server = serverStore();
 let isLastStep = ref(false);
 

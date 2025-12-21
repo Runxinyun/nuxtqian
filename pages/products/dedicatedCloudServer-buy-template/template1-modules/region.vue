@@ -81,7 +81,6 @@
                         class="hidden md:block min-w-[720px]"
                         style="width: 100%"
                         max-height="300"
-                        stripe
                         :row-class-name="({ row }) => (row.active ? 'isactive' : '')"
                       >
                         <!-- 规格名称（用 el-radio 呈现，事件仍调用 setActive，不引入任何新状态） -->

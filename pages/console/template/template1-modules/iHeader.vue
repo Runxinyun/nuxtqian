@@ -4,7 +4,7 @@
       <el-avatar fit="cover" size="large" src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png" />
       <span class="span0 hidden md:block mr-3">{{ $t('console_index.welcomeBack') }}</span>
       <span class="span1 font-bold text-[16px] md:text-[21px]" style="color: var(--el-color-primary)">{{
-        userInfo.value?.account
+        home.userInfo?.account
       }}</span>
     </div>
 
@@ -38,7 +38,9 @@
 <script lang="ts" setup>
 import { computed, ref, onMounted } from 'vue';
 const { t } = useI18n();
-const userInfo: any = computed(() => useState('userInfo').value);
+import { homeStore } from '@/store/modules/home';
+
+const home = homeStore();
 const { myPush } = useLocaleRouter();
 interface IconDataT {
   icon: string;
@@ -49,9 +51,9 @@ interface IconDataT {
 }
 // icondata
 const iconData = computed<IconDataT[]>(() => {
-  const verified = userInfo.value?.realNameVerified === '1';
-  const hasPhone = !!userInfo.value?.phone;
-  const hasEmail = !!userInfo.value?.email;
+  const verified = home.userInfo?.realNameVerified === '1';
+  const hasPhone = !!home.userInfo?.phone;
+  const hasEmail = !!home.userInfo?.email;
 
   return [
     // 1. 实名认证

@@ -43,7 +43,7 @@
           <el-form-item>
             <div class="flex items-center gap-1">
               <span>会员ID:</span>
-              <span> {{ userInfo?.id }}</span>
+              <span> {{ home.userInfo?.id }}</span>
             </div>
           </el-form-item>
           <el-form-item prop="reducePrice">
@@ -78,10 +78,11 @@ import { upCpuStore } from '@/store/modules/update/dedcpu';
 import { useRouter, useRoute } from 'vue-router';
 import { serverStore } from '@/store/modules/server/dedserver';
 import { useTimeout } from '@vueuse/core';
+import { homeStore } from '@/store/modules/home';
 
+const home = homeStore();
 const upCpu = upCpuStore();
 const route = useRoute();
-const userInfo: any = computed(() => useState('userInfo').value);
 const server = serverStore();
 const formSize = ref<ComponentSize>('default');
 const ruleFormRef = ref();

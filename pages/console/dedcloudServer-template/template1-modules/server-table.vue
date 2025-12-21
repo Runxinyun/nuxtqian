@@ -4,12 +4,12 @@
     <div class="table-top pr-4">
       <div class="top-left">
         <el-button
-          class="!bg-gradient-to-br !min-h-[36px] !from-[#409eff] !to-[#67c23a] !border-none !transition-all !duration-300 hover:!translate-y-0.5 hover:!shadow-[0_4px_12px_rgba(0,0,0,0.15)] !text-white !rounded-full !px-4 !py-2 !flex !items-center"
+          class="!bg-gradient-to-br !min-h-[36px] !from-[#409eff] !to-[#67c23a] !border-none !transition-all !duration-300 hover:!translate-y-0.5 hover:!shadow-[0_4px_12px_rgba(0,0,0,0.15)] !text-white !rounded-full !py-1 !flex !items-center"
           @click="myPush('/products/dedicatedCloudServer-buy')"
         >
           <div class="!flex !items-center">
             <Icon name="mdi:plus" class="!mr-1 !text-xl" />
-            <span class="hidden md:!block">新建独立服务器</span>
+            <span class="hidden md:!block text-xs">新建独立服务器</span>
           </div>
         </el-button>
       </div>
@@ -31,7 +31,7 @@
     <el-divider class="!my-4" />
 
     <!-- 表格主体 -->
-    <el-table v-loading="pageData.loading" :data="pageData.data" stripe>
+    <el-table v-loading="pageData.loading" :data="pageData.data">
       <el-table-column min-width="150px" prop="hostname" :label="$t('server_list.hostname')" />
 
       <el-table-column prop="remark" label="备注" min-width="150px">

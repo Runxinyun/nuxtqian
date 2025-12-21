@@ -1,61 +1,130 @@
 <template>
-  <div class="flex flex-col gap-5">
-    <!-- 搜索框 -->
-    <div class="rounded-xl p-2">
-      <div class="flex items-center mb-4">
-        <h2 class="text-xl md:text-2xl font-semibold text-gray-800 flex items-center">
-          <Icon name="mdi:magnify" class="w-8 h-8 mr-3 text-indigo-500 drop-shadow-md" />
-          <span class="relative"> {{ $t('payment.search_income_expense_details') }} </span>
-        </h2>
-      </div>
-      <el-input
-        v-model="pageData.searchKey"
-        :placeholder="$t('payment.please_search')"
-        class="!w-full md:!w-[40%]"
-        clearable
-        @input="inputH"
-      >
-        <template #prepend>
-          <Icon name="mdi:filter-outline" class="w-5 h-5 text-indigo-500" />
-        </template>
-      </el-input>
-    </div>
+  <div class="w-full animate-emerge-up mt-2">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full">
+      <div class="px-6 py-5 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+            <Icon name="mdi:file-document-multiple-outline" class="w-5 h-5" />
+          </div>
+          <h2 class="text-base font-bold text-gray-800">{{ $t('payment.search_income_expense_details') }}</h2>
+        </div>
 
-    <!-- 充值记录表格 -->
-    <div class="bg-white rounded-xl py-2 md:px-3">
-      <el-table
-        v-loading="pageData.loading"
-        :data="pageData.data"
-        stripe
-        border
-        class="w-full rounded-lg !max-w-[88vw] md:!max-w-[99%]"
-      >
-        <el-table-column prop="id" :label="$t('ID')" />
-        <el-table-column prop="orderNo" :label="$t('订单号')" />
-        <el-table-column prop="tradeNo" :label="$t('交易流水号')" />
-        <el-table-column prop="payAmount" :label="$t('交易金额')" />
-        <el-table-column prop="createTime" :label="$t('创建时间')" />
-        <el-table-column prop="payTime" :label="$t('支付时间')" />
-        <el-table-column prop="payType" :label="$t('支付方式')" />
-        <el-table-column prop="businessType" :label="$t('业务类型')" />
-        <el-table-column prop="remark" :label="$t('备注')" />
-      </el-table>
-      <el-divider class="!my-4" />
-      <el-pagination
-        v-model:current-page="pageData.currentPage"
-        v-model:page-size="pageData.pageSize"
-        :page-sizes="[12, 24, 36, 48]"
-        layout="total, sizes, prev, pager, next"
-        :total="pageData.total"
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-      />
+        <div class="w-full md:w-80">
+          <el-input
+            v-model="pageData.searchKey"
+            :placeholder="$t('payment.please_search')"
+            class="custom-input"
+            clearable
+            @input="inputH"
+          >
+            <template #prefix>
+              <Icon name="mdi:magnify" class="w-5 h-5 text-gray-400" />
+            </template>
+          </el-input>
+        </div>
+      </div>
+
+      <div class="p-0">
+        <el-table
+          v-loading="pageData.loading"
+          :data="pageData.data"
+          class="custom-table w-full"
+          :header-cell-style="{
+            background: '#f9fafb',
+            color: '#6b7280',
+            fontWeight: '600',
+            fontSize: '12px',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+          }"
+          style="width: 100%"
+        >
+          <el-table-column prop="id" :label="$t('ID')" width="80" fixed="left">
+            <template #default="{ row }">
+              <span class="text-gray-500 font-mono text-xs">#{{ row.id }}</span>
+            </template>
+          </el-table-column>
+
+          <el-table-column :label="$t('订单信息')" min-width="220">
+            <template #default="{ row }">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-1 text-xs text-gray-700">
+                  <span class="text-gray-400">订:</span>
+                  <span class="font-mono">{{ row.orderNo }}</span>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-gray-500" v-if="row.tradeNo">
+                  <span class="text-gray-400">流:</span>
+                  <span class="font-mono">{{ row.tradeNo }}</span>
+                </div>
+              </div>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="payAmount" :label="$t('交易金额')" min-width="120">
+            <template #default="{ row }">
+              <span class="text-gray-900 font-bold font-mono">
+                {{ row.payAmount }} <span class="text-xs font-normal text-gray-400">CNY</span>
+              </span>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="payType" :label="$t('支付方式')" min-width="120">
+            <template #default="{ row }">
+              <span
+                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border"
+                :class="getPayTypeStyle(row.payTypeRaw).class"
+                :style="getPayTypeStyle(row.payTypeRaw).style"
+              >
+                <Icon :name="getPayTypeStyle(row.payTypeRaw).icon" class="w-3.5 h-3.5 mr-1" />
+                {{ row.payType }}
+              </span>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="businessType" :label="$t('业务类型')" min-width="120">
+            <template #default="{ row }">
+              <span class="text-sm text-gray-700 bg-gray-100 px-2 py-1 rounded text-xs">
+                {{ row.businessType }}
+              </span>
+            </template>
+          </el-table-column>
+
+          <el-table-column :label="$t('时间')" min-width="180">
+            <template #default="{ row }">
+              <div class="flex flex-col">
+                <span class="text-xs text-gray-900">{{ row.createTime }}</span>
+                <span class="text-[10px] text-gray-400 mt-0.5">支付: {{ row.payTime || '-' }}</span>
+              </div>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="remark" :label="$t('备注')" min-width="150" show-overflow-tooltip>
+            <template #default="{ row }">
+              <span class="text-xs text-gray-500">{{ row.remark || '-' }}</span>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+
+      <div class="px-6 py-4 border-t border-gray-100 flex justify-end bg-gray-50/50">
+        <el-pagination
+          v-model:current-page="pageData.currentPage"
+          v-model:page-size="pageData.pageSize"
+          :page-sizes="[12, 24, 36, 48]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="pageData.total"
+          background
+          class="custom-pagination"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+        />
+      </div>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-// 分页数据
+// 逻辑部分保持不变
 const pageData = reactive({
   currentPage: 1,
   pageSize: 12,
@@ -65,7 +134,21 @@ const pageData = reactive({
   total: 0,
 });
 
-// 初始化充值记录
+// 辅助函数：定义支付方式的样式映射
+// 注意：为了让表格能正确识别颜色，我们在 initRechargeRecords 里保留了 rawType
+const getPayTypeStyle = (type: number) => {
+  const map: any = {
+    1: { class: 'bg-green-50 text-green-700 border-green-200', icon: 'mdi:wechat', label: '微信' },
+    2: { class: 'bg-blue-50 text-blue-700 border-blue-200', icon: 'simple-icons:alipay', label: '支付宝' },
+    3: { class: 'bg-yellow-50 text-yellow-700 border-yellow-200', icon: 'mdi:star', label: '积分' },
+    4: { class: 'bg-indigo-50 text-indigo-700 border-indigo-200', icon: 'mdi:wallet', label: '余额' },
+    5: { class: 'bg-gray-50 text-gray-700 border-gray-200', icon: 'mdi:help-circle', label: '其他' },
+    6: { class: 'bg-purple-50 text-purple-700 border-purple-200', icon: 'mdi:plus-circle', label: '管理员加款' },
+    7: { class: 'bg-red-50 text-red-700 border-red-200', icon: 'mdi:minus-circle', label: '管理员扣款' },
+  };
+  return map[type] || map[5];
+};
+
 const initRechargeRecords = async () => {
   pageData.loading = true;
 
@@ -80,7 +163,6 @@ const initRechargeRecords = async () => {
   if (res.code === 200) {
     console.log(res, 'res');
     pageData.total = res.data.total;
-    // 工具函数：处理数字类型，保留两位小数，处理假值情况
     const formatNumber = (value: any) => {
       const num = Number(value);
       return isNaN(num) ? '0.00' : num.toFixed(2);
@@ -94,6 +176,7 @@ const initRechargeRecords = async () => {
         payAmount: formatNumber(item.payAmount),
         createTime: useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss').value,
         payTime: useDateFormat(item.payTime, 'YYYY-MM-DD HH:mm:ss').value,
+        payTypeRaw: item.payType, // 新增：保留原始类型ID用于样式判断
         payType: (() => {
           switch (item.payType) {
             case 1:
@@ -113,7 +196,7 @@ const initRechargeRecords = async () => {
             default:
               return '未知';
           }
-        })(), // 注意这里是立即执行函数
+        })(),
         businessType: item.businessType,
         remark: item.remark,
       };
@@ -122,59 +205,59 @@ const initRechargeRecords = async () => {
 };
 initRechargeRecords();
 
-// 搜索操作
 const debouncedFn = useDebounceFn(() => {
   initRechargeRecords();
 }, 1000);
-// 搜索
 const inputH = () => {
   debouncedFn();
 };
 
 const handleSizeChange = (val: number) => {
-  console.log(`${val} items per page`);
   pageData.pageSize = val;
   initRechargeRecords();
 };
 const handleCurrentChange = (val: number) => {
-  console.log(`current page: ${val}`);
   pageData.currentPage = val;
   initRechargeRecords();
 };
 </script>
 
 <style scoped>
-/* 自定义表格样式 */
-.el-table {
-  --el-table-border-color: #e5e7eb;
-  --el-table-header-bg-color: #f8fafc;
+/* 深度定制 Element Plus 样式 */
+
+/* 输入框定制 */
+:deep(.custom-input .el-input__wrapper) {
+  box-shadow: 0 0 0 1px #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 8px 12px;
+  background-color: #f9fafb;
+  transition: all 0.2s;
+}
+:deep(.custom-input .el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px #d1d5db;
+  background-color: #fff;
+}
+:deep(.custom-input .el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 2px var(--el-color-primary-light-5);
+  background-color: #fff;
 }
 
-/* 自定义输入框样式 */
-.el-input {
-  --el-input-border-radius: 8px;
-  --el-input-focus-border-color: #6366f1;
+/* 表格定制 */
+:deep(.custom-table) {
+  --el-table-border-color: #f3f4f6;
+  --el-table-row-hover-bg-color: #f8fafc;
+}
+:deep(.el-table__inner-wrapper::before) {
+  background-color: transparent; /* 去除表格底部横线 */
 }
 
-/* 响应式调整 */
-@media (max-width: 768px) {
-  .el-input {
-    width: 100% !important;
-  }
+/* 分页定制 */
+:deep(.custom-pagination.is-background .el-pager li:not(.is-disabled).is-active) {
+  background-color: var(--el-color-primary);
 }
-
-/* 自定义动画 */
-@keyframes spin-slow {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 4s linear infinite;
+:deep(.custom-pagination.is-background .el-pager li) {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
 }
 </style>

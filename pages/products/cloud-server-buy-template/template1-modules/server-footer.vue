@@ -121,7 +121,12 @@
             </div>
             <div class="flex items-center justify-between">
               <span class="text-sm text-[#64748b]">购买时长</span>
-              <el-select v-model="duration" class="min-w-[100px]" placeholder="请选择时长" size="small">
+              <el-select
+                v-model="serverBuy.collectConfig.months"
+                class="min-w-[100px]"
+                placeholder="请选择时长"
+                size="small"
+              >
                 <el-option
                   v-for="option in durationOptions"
                   :key="option.value"
@@ -166,6 +171,8 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
+
+const token = useCookie('token');
 const serverBuy = serverBuyStore();
 const { myPush } = useLocaleRouter();
 // 购买信息数据
@@ -210,7 +217,7 @@ const handlePurchase = () => {
   // 这里可以添加实际的购买逻辑
   // router.push({ name: 'orderdetail' })
   // 先判断是否登录
-  if (useCookie('token').value !== '') {
+  if (token.value) {
     window.$messagebox.confirm('确定创建该订单', '提示', {
       confirmButtonText: '确认创建',
       cancelButtonText: '取消',

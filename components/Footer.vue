@@ -1,26 +1,5 @@
 <template>
   <footer class="bg-white px-4 md:px-16 py-6 text-gray-800 animate-fade-in border-t border-gray-200">
-    <!-- 第一部分: 服务亮点 -->
-    <!-- <div class="text-center my-6" v-if="useCookie('token').value === ''">
-      <div class="flex flex-col items-center gap-5">
-        <h2 class="text-YAML 3xl md:text-4xl font-bold text-blue-600 mb-4 px-4 py-2 rounded inline-block">
-          {{ $t('welcome_message_part1') }} {{ useSysBaseConfig('RUNXIN_SYS_NAME') }} {{ $t('welcome_message_part2') }}
-        </h2>
-        <button
-          class="w-[200px] bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-3 rounded-lg shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300 mb-6"
-        >
-          {{ $t('cooperation_consultation') }}
-        </button>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-4">
-        <div v-for="(service, index) in services" :key="index" class="text-center">
-          <icon :name="service.icon" class="text-5xl text-blue-400 mb-2" />
-          <p class="text-sm font-medium">{{ $t(service.title) }}</p>
-          <p class="text-xs">{{ $t(service.desc) }}</p>
-        </div>
-      </div>
-    </div> -->
-
     <!-- 第二部分: 导航链接 -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 my-12 mx-auto px-4">
       <div v-for="(nav, index) in navigation" :key="index" class="space-y-4">
@@ -75,10 +54,12 @@
               class="transition-colors text-black hover:cursor-pointer hover:text-blue-500 md:text-right w-full"
             >
               {{
-                $t(legal as string, {
-                  RUNXIN_SYS_BEIAN: useSysBaseConfig('RUNXIN_SYS_BEIAN'),
-                  RUNXIN_SYS_NAME: useSysBaseConfig('RUNXIN_SYS_NAME'),
-                })
+                legal
+                  ? $t(legal as string, {
+                      RUNXIN_SYS_BEIAN: useSysBaseConfig('RUNXIN_SYS_BEIAN') || '',
+                      RUNXIN_SYS_NAME: useSysBaseConfig('RUNXIN_SYS_NAME') || '',
+                    })
+                  : ''
               }}
             </p>
           </div>
