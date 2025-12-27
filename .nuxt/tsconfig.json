@@ -135,7 +135,7 @@
         "./imports"
       ],
       "#app-manifest": [
-        "./manifest/meta/8c88159c-4acb-47dc-a438-92e3ea69f84d.json"
+        "./manifest/meta/dev.json"
       ],
       "#build": [
         "."
