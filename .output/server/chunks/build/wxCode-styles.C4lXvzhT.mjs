@@ -1,6 +1,0 @@
-import { w as wxCode_vue_vue_type_style_index_0_scoped_b2fb9a52_lang } from './wxCode-styles-1.mjs-Bi_JdKcK.mjs';
-
-const wxCodeStyles_C4lXvzhT = [wxCode_vue_vue_type_style_index_0_scoped_b2fb9a52_lang];
-
-export { wxCodeStyles_C4lXvzhT as default };
-//# sourceMappingURL=wxCode-styles.C4lXvzhT.mjs.map

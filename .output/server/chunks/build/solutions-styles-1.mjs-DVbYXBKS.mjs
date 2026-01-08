@@ -1,4 +1,0 @@
-const solutions_vue_vue_type_style_index_0_scoped_55f3c89a_lang = "@keyframes fade-in-down-55f3c89a{0%{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}@keyframes fade-in-up-55f3c89a{0%{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes slide-in-right-55f3c89a{0%{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}.animate-fade-in-down[data-v-55f3c89a]{animation:fade-in-down-55f3c89a .5s ease-in-out forwards}.animate-fade-in-up[data-v-55f3c89a]{animation:fade-in-up-55f3c89a .5s ease-in-out forwards}.animate-slide-in-right[data-v-55f3c89a]{animation:slide-in-right-55f3c89a .5s ease-in-out forwards}.delay-200[data-v-55f3c89a]{animation-delay:.2s}.delay-400[data-v-55f3c89a]{animation-delay:.4s}";
-
-export { solutions_vue_vue_type_style_index_0_scoped_55f3c89a_lang as s };
-//# sourceMappingURL=solutions-styles-1.mjs-DVbYXBKS.mjs.map
