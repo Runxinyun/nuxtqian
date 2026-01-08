@@ -1,93 +1,101 @@
 <!-- components/ServerOverview.vue -->
 <template>
-  <div class="server-overview bg-white px-3 py-4 md:p-6 rounded-lg shadow-lg">
-    <!-- 头部：状态 -->
-    <div class="mb-6">
-      <div class="flex items-center space-x-1">
-        <Icon :name="serverStatusData?.icon" class="text-3xl" :class="serverStatusData?.color" />
-        <div>
-          <span class="text-lg font-medium text-gray-600">
-            <span :class="serverStatusData?.color">{{ $t('server_main.status') }}：{{ serverStatusData?.label }}</span>
+  <div class="server-overview bg-white rounded-lg border border-gray-200">
+    <!-- 头部：状态 + 按钮 -->
+    <div class="px-5 py-4 border-b border-gray-100">
+      <!-- 状态指示器 - 统一列表页样式 -->
+      <div class="flex items-center gap-2 mb-4">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5">
+          <Icon :name="serverStatusData?.icon" class="text-[16px] text-gray-500" />
+          <span class="text-[12px] font-semibold leading-4" :style="{ color: serverStatusData?.colorHex }">
+            {{ serverStatusData?.label }}
           </span>
-        </div>
+        </span>
       </div>
-    </div>
 
-    <!-- 操作按钮 -->
-    <div class="mb-6">
-      <div class="flex flex-wrap gap-4">
-        <el-button
+      <!-- 操作按钮 -->
+      <div class="flex flex-wrap gap-2">
+        <button
           v-for="(action, index) in buttonStatuses"
           :key="index"
-          :color="action.color"
-          size="small"
           :disabled="action.disabled"
-          class="action-btn flex items-center justify-center px-3 py-2 rounded-md border text-sm font-normal transition-colors duration-200"
-          :class="{
-            'power-btn': ['开机', '关机', '重启', '断开电源'].includes(action.label),
-            'manage-btn': ['重设密码', '重装系统', '同步'].includes(action.label),
-            'billing-btn': ['续费'].includes(action.label),
-          }"
           @click="server.btnClick(action.label, route.query.id, appContext)"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200 border"
+          :class="{
+            // 启用状态 - 统一浅蓝色风格
+            'bg-primary-50 border-primary-200 text-primary-600 hover:bg-primary-100 hover:border-primary-300': !action.disabled,
+            // 禁用状态
+            'bg-gray-50 border-gray-100 text-gray-400 cursor-not-allowed': action.disabled
+          }"
         >
-          <Icon :name="action.icon" class="mr-1 text-[18px]" />
+          <Icon :name="action.icon" class="text-sm" />
           <span>{{ action.label }}</span>
-        </el-button>
+        </button>
       </div>
     </div>
 
-    <el-divider />
     <!-- 详细信息 -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-gray-100">
       <!-- 基本信息 -->
-      <div class="info-section">
-        <h2 class="section-title">
-          <Icon name="mdi:information-outline" class="mr-2" />
-          {{ $t('server_main.basic_info') }}
-        </h2>
-        <ul class="space-y-2">
-          <li v-for="(item, index) in basicInfo" :key="index">
-            <Icon :name="item.icon" class="mr-2 text-blue-500" />
-            {{ item.label }}: {{ item.value }}
-          </li>
-        </ul>
+      <div class="px-5 py-4">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
+          <Icon name="mdi:information-outline" class="text-base text-primary-500" />
+          <h3 class="text-sm font-semibold text-gray-800">{{ $t('server_main.basic_info') }}</h3>
+        </div>
+        <dl class="space-y-2.5">
+          <div v-for="(item, index) in basicInfo" :key="index" class="flex items-start gap-2 text-xs">
+            <Icon :name="item.icon" class="text-sm text-gray-400 mt-0.5 flex-shrink-0" />
+            <div class="flex-1 min-w-0">
+              <dt class="inline text-gray-500 font-medium">{{ item.label }}:</dt>
+              <dd class="inline ml-1 text-gray-800 break-all">{{ item.value }}</dd>
+            </div>
+          </div>
+        </dl>
       </div>
 
       <!-- 配置信息 -->
-      <div class="info-section">
-        <h2 class="section-title">
-          <Icon name="mdi:cog" class="mr-2" />
-          {{ $t('server_main.config_info') }}
-        </h2>
-        <ul class="space-y-2">
-          <li v-for="(item, index) in configInfo" :key="index" class="flex items-center">
-            <Icon :name="item.icon" class="mr-2 text-green-500" />
-            <span>{{ item.label }}: {{ item.value }}</span>
-            <!-- 为远程地址和远程密码添加复制按钮 -->
-            <button
-              v-if="item.label === '远程地址' || item.label === '远程密码'"
-              @click="copyToClipboard(item.value)"
-              class="ml-2 p-1 text-green-500 hover:text-green-700 focus:outline-none"
-              title="复制"
-            >
-              <Icon name="mdi:content-copy" class="w-4 h-4" />
-            </button>
-          </li>
-        </ul>
+      <div class="px-5 py-4">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
+          <Icon name="mdi:cog" class="text-base text-primary-500" />
+          <h3 class="text-sm font-semibold text-gray-800">{{ $t('server_main.config_info') }}</h3>
+        </div>
+        <dl class="space-y-2.5">
+          <div v-for="(item, index) in configInfo" :key="index" class="flex items-start gap-2 text-xs">
+            <Icon :name="item.icon" class="text-sm text-gray-400 mt-0.5 flex-shrink-0" />
+            <div class="flex-1 min-w-0 flex items-center gap-1.5">
+              <div class="flex-1 min-w-0">
+                <dt class="inline text-gray-500 font-medium">{{ item.label }}:</dt>
+                <dd class="inline ml-1 text-gray-800 break-all">{{ item.value }}</dd>
+              </div>
+              <!-- 复制按钮 -->
+              <button
+                v-if="['远程地址', '系统密码'].includes(item.label)"
+                @click="copyToClipboard(item.value)"
+                class="p-1 text-gray-400 hover:text-primary-500 hover:bg-primary-50 rounded transition-all flex-shrink-0"
+                title="复制"
+              >
+                <Icon name="mdi:content-copy" class="text-xs" />
+              </button>
+            </div>
+          </div>
+        </dl>
       </div>
 
       <!-- 其他信息 -->
-      <div class="info-section">
-        <h2 class="section-title">
-          <Icon name="mdi:file-document-outline" class="mr-2" />
-          {{ $t('server_main.other_info') }}
-        </h2>
-        <ul class="space-y-2">
-          <li v-for="(item, index) in otherInfo" :key="index">
-            <Icon :name="item.icon" class="mr-2 text-purple-500" />
-            {{ item.label }}: {{ item.value }}
-          </li>
-        </ul>
+      <div class="px-5 py-4">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
+          <Icon name="mdi:file-document-outline" class="text-base text-primary-500" />
+          <h3 class="text-sm font-semibold text-gray-800">{{ $t('server_main.other_info') }}</h3>
+        </div>
+        <dl class="space-y-2.5">
+          <div v-for="(item, index) in otherInfo" :key="index" class="flex items-start gap-2 text-xs">
+            <Icon :name="item.icon" class="text-sm text-gray-400 mt-0.5 flex-shrink-0" />
+            <div class="flex-1 min-w-0">
+              <dt class="inline text-gray-500 font-medium">{{ item.label }}:</dt>
+              <dd class="inline ml-1 text-gray-800 break-all">{{ item.value }}</dd>
+            </div>
+          </div>
+        </dl>
       </div>
     </div>
   </div>
@@ -111,116 +119,138 @@ server.getServerDetail(route.query.id as any);
 const serverStatusData = computed(() => {
   const status = server.serverDetail?.serverStatus;
 
-  const statusMap: Record<string, { label: string; icon: string; color: string }> = {
+  const statusMap: Record<string, { label: string; icon: string; color: string; colorHex: string }> = {
     CREATING: {
       label: '创建中',
       icon: 'mdi:progress-wrench',
       color: 'text-amber-500',
+      colorHex: '#FFA500',
     },
     STARTING: {
       label: '启动中',
       icon: 'mdi:play-circle-outline',
       color: 'text-sky-500',
+      colorHex: '#17a2b8',
     },
     RUNNING: {
       label: '运行中',
       icon: 'mdi:server',
       color: 'text-green-600',
+      colorHex: '#1AC45D',
     },
     STOPPING: {
       label: '关机中',
       icon: 'mdi:progress-close',
       color: 'text-orange-500',
+      colorHex: '#FF7043',
     },
     STOP: {
       label: '已关机',
       icon: 'mdi:power',
       color: 'text-red-400',
+      colorHex: '#dc3545',
     },
     LOCKING: {
       label: '锁定中',
       icon: 'mdi:lock-clock',
       color: 'text-gray-400',
+      colorHex: '#6c757d',
     },
     LOCKED: {
       label: '锁定',
       icon: 'mdi:lock',
       color: 'text-gray-500',
+      colorHex: '#6c757d',
     },
     UNLOCKING: {
       label: '解锁中',
       icon: 'mdi:lock-open-variant-outline',
       color: 'text-gray-400',
+      colorHex: '#6c757d',
     },
     UNLOCK: {
       label: '已解锁',
       icon: 'mdi:lock-open-variant',
       color: 'text-emerald-500',
+      colorHex: '#10b981',
     },
     REINSTALLING: {
       label: '系统重装中',
       icon: 'mdi:desktop-classic',
       color: 'text-yellow-400',
+      colorHex: '#FFC107',
     },
     REBUILDING: {
       label: '重建中',
       icon: 'tabler-refresh-dot',
       color: 'text-blue-500',
+      colorHex: '#3b82f6',
     },
     DELETING: {
       label: '删除中',
       icon: 'mdi:delete',
       color: 'text-red-500',
+      colorHex: '#ef4444',
     },
     UPGRADE: {
       label: '升级中',
       icon: 'mdi:progress-wrench',
       color: 'text-amber-400',
+      colorHex: '#fbbf24',
     },
     REBOOTING: {
       label: '重启中',
       icon: 'mdi:restart',
       color: 'text-purple-500',
+      colorHex: '#a855f7',
     },
     POWERING: {
       label: '断电中',
       icon: 'mdi:flash-alert',
       color: 'text-orange-500',
+      colorHex: '#f97316',
     },
     POWER: {
       label: '已断电',
       icon: 'mdi:flash-off',
       color: 'text-gray-700',
+      colorHex: '#374151',
     },
     DISCONNECTING: {
       label: '断网中',
       icon: 'mdi:lan-disconnect',
       color: 'text-red-500',
+      colorHex: '#ef4444',
     },
     DISCONNECT: {
       label: '已断网',
       icon: 'mdi:lan-disconnect',
       color: 'text-red-600',
+      colorHex: '#dc2626',
     },
     CONNECTING: {
       label: '断网恢复中',
       icon: 'mdi:lan-connect',
       color: 'text-emerald-500',
+      colorHex: '#10b981',
     },
     CONNECT: {
       label: '断网恢复',
       icon: 'mdi:lan-check',
       color: 'text-sky-500',
+      colorHex: '#0ea5e9',
     },
     UNKNOWN: {
       label: '未知状态',
       icon: 'mdi:help-circle-outline',
       color: 'text-gray-400',
+      colorHex: '#9ca3af',
     },
     DEFAULT: {
       label: '异常',
       icon: 'mdi:alert-circle',
       color: 'text-red-600',
+      colorHex: '#dc2626',
     },
   };
 
@@ -229,6 +259,7 @@ const serverStatusData = computed(() => {
       label: '异常',
       icon: 'tabler:alert-circle',
       color: 'text-red-600',
+      colorHex: '#dc2626',
     }
   );
 });
@@ -533,27 +564,12 @@ const copyToClipboard = async (value: any) => {
 
 <style scoped>
 .server-overview {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  @apply bg-white rounded-lg border border-gray-200;
 }
 
+/* 移除 Element Plus 按钮默认的 margin */
 :deep(.el-button + .el-button) {
   margin-left: 0 !important;
 }
-
-.action-btn {
-  @apply flex items-center justify-center;
-  max-width: 120px;
-  /* 最大宽度，限制过长文本 */
-  height: 36px;
-  /* 正常高度，舒适的点击区域 */
-}
-
-.section-title {
-  @apply flex items-center text-lg font-semibold text-gray-700 mb-3;
-}
-
-.info-section ul li {
-  @apply flex items-center text-gray-600;
-}
 </style>
+

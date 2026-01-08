@@ -1,158 +1,191 @@
 <template>
-  <div class="mainBox py-4">
-    <div class="flex gap-8 items-center">
-      <el-input
-        class="!w-[40%] p-1"
-        v-model="workorderData.keyWord"
-        placeholder="请输入工单id 或 标题关键词进行搜索..."
-      >
-        <template #prepend>
+  <div class="w-full h-full animate-emerge-up mt-2">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full">
+      <!-- 顶部操作区 -->
+      <div class="flex-none px-6 py-5 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <el-button
+          type="primary"
+          size="large"
+          class="!rounded-xl !px-6 !h-10 !font-bold shadow-lg shadow-primary-500/20 hover:!scale-105 transition-transform"
+          @click="openDialog"
+        >
+          <div class="flex items-center gap-2">
+            <Icon name="mdi:plus-circle-outline" class="text-lg" />
+            <span>提交工单</span>
+          </div>
+        </el-button>
+
+        <div class="w-full md:w-96 flex gap-2">
           <el-select
-            @change="getWorkorderPageH"
             v-model="workorderData.statusOut"
-            placeholder="请选择"
-            style="width: 115px"
+            @change="getWorkorderPageH"
+            placeholder="工单状态"
+            class="!w-32 custom-select"
+            clearable
           >
-            <el-option label="未解决的工单" value="1" />
-            <el-option label="已解决的工单" value="0" />
+            <el-option label="未解决" :value="1" />
+            <el-option label="已解决" :value="0" />
           </el-select>
-        </template>
-        <template #append>
-          <el-button @click="getWorkorderPageH" type="primary">
-            <template #icon>
-              <Icon name="mdi:search" />
+          
+          <el-input
+            v-model="workorderData.keyWord"
+            @input="handleSearch"
+            placeholder="搜索工单ID或标题关键词..."
+            clearable
+            class="custom-input flex-1"
+          >
+            <template #prefix>
+              <Icon name="mdi:magnify" class="text-gray-400 text-lg" />
             </template>
-          </el-button>
-        </template>
-      </el-input>
-
-      <el-button type="primary" class="!rounded-full !py-1 !flex !items-center" @click="openDialog">
-        <div class="!flex !items-center">
-          <Icon name="mdi:plus" class="!mr-1 !text-xl" />
-          <span class="hidden md:!block">提交工单</span>
+          </el-input>
         </div>
-      </el-button>
+      </div>
+
+      <!-- 表格区域 -->
+      <div class="flex-1 min-h-0 p-0 relative">
+
+      <!-- 表格区域 -->
+      <div class="flex-1 min-h-0 p-0 relative">
+        <el-table
+          :data="workorderData.tableData"
+          v-loading="workorderData.loading"
+          class="custom-table w-full"
+          height="100%"
+          :header-cell-style="{
+            background: '#f9fafb',
+            color: '#6b7280',
+            fontWeight: '600',
+            fontSize: '12px',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+          }"
+        >
+          <el-table-column prop="id" label="编号" min-width="180">
+            <template #default="{ row }">
+              <span class="font-mono text-gray-700 font-medium text-sm">
+                {{ row.id }}
+              </span>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="title" label="标题" min-width="200">
+            <template #default="{ row }">
+              <div class="flex items-center gap-2">
+                <Icon name="mdi:text-box-outline" class="text-[16px] text-primary-500 flex-shrink-0" />
+                <span class="text-sm text-gray-800 font-medium truncate">{{ row.title }}</span>
+              </div>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="typeName" label="咨询类型" min-width="140">
+            <template #default="{ row }">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-purple-50 text-purple-600 border border-purple-100">
+                <Icon name="mdi:help-circle" class="text-sm mr-1" />
+                {{ row.typeName }}
+              </span>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="productName" label="产品类型" min-width="140">
+            <template #default="{ row }">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center border border-orange-100 shrink-0">
+                  <Icon name="mdi:server" class="text-sm" />
+                </div>
+                <span class="text-sm text-gray-700">{{ row.productName }}</span>
+              </div>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="productIp" label="产品IP" min-width="140">
+            <template #default="{ row }">
+              <span class="font-mono text-xs text-gray-600">{{ row.productIp }}</span>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="orderCreateTime" label="创建时间" min-width="140">
+            <template #default="{ row }">
+              <div class="flex flex-col">
+                <span class="text-xs text-gray-700 font-mono">{{ row.orderCreateTime.split(' ')[0] }}</span>
+                <span class="text-[10px] text-gray-400 font-mono">{{ row.orderCreateTime.split(' ')[1] }}</span>
+              </div>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="orderAnswerTime" label="最后回复" min-width="140">
+            <template #default="{ row }">
+              <div class="flex flex-col" v-if="row.orderAnswerTime !== '------'">
+                <span class="text-xs text-gray-700 font-mono">{{ row.orderAnswerTime.split(' ')[0] }}</span>
+                <span class="text-[10px] text-gray-400 font-mono">{{ row.orderAnswerTime.split(' ')[1] }}</span>
+              </div>
+              <span v-else class="text-xs text-gray-400">未回复</span>
+            </template>
+          </el-table-column>
+
+          <el-table-column label="回复状态" width="100" fixed="right">
+            <template #default="{ row }">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap" :class="[
+                row.statusReply === 1 ? 'bg-green-50 text-green-600' : 'bg-gray-50 text-gray-500'
+              ]">
+                <Icon
+                  :name="row.statusReply === 1 ? 'mdi:check-circle' : 'mdi:clock-time-eight-outline'"
+                  class="text-sm flex-shrink-0"
+                />
+                <span>{{ row.statusReply === 1 ? '已回复' : '未回复' }}</span>
+              </span>
+            </template>
+          </el-table-column>
+
+          <el-table-column label="工单状态" width="100" fixed="right">
+            <template #default="{ row }">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap" :class="[
+                row.statusOut !== 0 ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'
+              ]">
+                <Icon
+                  :name="row.statusOut !== 0 ? 'mdi:check-circle-outline' : 'mdi:alert-circle-outline'"
+                  class="text-sm flex-shrink-0"
+                />
+                <span>{{ row.statusOut !== 0 ? '已解决' : '未解决' }}</span>
+              </span>
+            </template>
+          </el-table-column>
+
+          <el-table-column label="操作" width="100" fixed="right">
+            <template #default="{ row }">
+              <el-button type="primary" link size="small" @click.stop="detailClick(row)">
+                <div class="flex items-center gap-1 hover:underline">
+                  <Icon name="mdi:eye-outline" />
+                  查看
+                </div>
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+      </div>
+
+      <!-- 分页区域 -->
+      <div class="flex-none px-6 py-4 border-t border-gray-100 flex justify-end bg-gray-50/50">
+        <el-pagination
+          v-model:current-page="workorderData.current"
+          v-model:page-size="workorderData.size"
+          :pager-count="5"
+          :page-sizes="[10, 20, 30, 50]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="workorderData.total"
+          background
+          class="custom-pagination"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+        />
+      </div>
     </div>
-    <el-divider />
-
-    <el-table
-      :data="workorderData.tableData"
-      class="order-table !max-w-[88vw] md:!max-w-[99%]"
-      fit
-      v-loading="workorderData.loading"
-    >
-      <el-table-column prop="id" label="编号" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <Icon name="mdi:identifier" class="text-[18px] text-gray-500" />
-            <span>{{ row.id }}</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="title" label="标题" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <Icon name="mdi:format-title" class="text-[18px] text-blue-500" />
-            <span>{{ row.title }}</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="typeName" label="咨询类型" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <Icon name="mdi:help-circle-outline" class="text-[18px] text-purple-500" />
-            <span>{{ row.typeName }}</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="productName" label="产品类型" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <Icon name="mdi:package-variant" class="text-[18px] text-orange-500" />
-            <span>{{ row.productName }}</span>
-          </div>
-        </template>
-      </el-table-column>
-
-      <el-table-column prop="orderCreateTime" label="创建时间" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <Icon name="mdi:calendar-plus" class="text-[18px] text-teal-500" />
-            <span>{{ row.orderCreateTime }}</span>
-          </div>
-        </template>
-      </el-table-column>
-
-      <el-table-column prop="productIp" label="产品IP" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <Icon name="mdi:ip-network" class="text-[18px] text-cyan-500" />
-            <span>{{ row.productIp }}</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="orderAnswerTime" label="最后回复" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <Icon name="mdi:clock-time-eight-outline" class="text-[18px] text-indigo-500" />
-            <span>{{ row.orderAnswerTime || '未回复' }}</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="回复状态" width="110" fixed="right">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <Icon
-              :name="row.statusReply === 1 ? 'mdi:comment-check-outline' : 'mdi:comment-alert-outline'"
-              class="text-[20px]"
-              :style="{ color: row.statusReply === 1 ? 'var(--el-color-success)' : 'var(--el-color-error)' }"
-            />
-            <span :style="{ color: row.statusReply === 1 ? 'var(--el-color-success)' : 'var(--el-color-error)' }">
-              {{ row.statusReply === 1 ? '已回复' : '未回复' }}
-            </span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="工单状态" width="120" fixed="right">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <Icon
-              :name="row.statusOut !== 0 ? 'mdi:check-circle-outline' : 'mdi:alert-circle-outline'"
-              class="text-[20px]"
-              :style="{ color: row.statusOut !== 0 ? 'var(--el-color-success)' : 'var(--el-color-warning)' }"
-            />
-            <span :style="{ color: row.statusOut !== 0 ? 'var(--el-color-success)' : 'var(--el-color-warning)' }">
-              {{ row.statusOut !== 0 ? '已解决' : '未解决' }}
-            </span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="操作" width="100" fixed="right">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-3">
-            <el-button type="primary" size="small" @click="detailClick(row)">
-              <Icon name="mdi:eye-outline" class="text-[16px] mr-1" />
-              查看
-            </el-button>
-          </div>
-        </template>
-      </el-table-column>
-    </el-table>
-    <el-divider />
-    <el-pagination
-      v-model:current-page="workorderData.current"
-      v-model:page-size="workorderData.size"
-      :page-sizes="[100, 200, 300, 400]"
-      layout="total, sizes, prev, pager, next, jumper"
-      :total="workorderData.total"
-      @size-change="handleSizeChange"
-      @current-change="handleCurrentChange"
-    />
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref, defineAsyncComponent, reactive, h } from 'vue';
+import { useDebounceFn } from '@vueuse/core';
 import MsgDialog from './module/msg-dialog.vue';
 import { useDateFormat, useNow } from '@vueuse/core';
 import Workorder from './module/Workorder.vue';
@@ -161,7 +194,7 @@ import { homeStore } from '@/store/modules/home';
 const home = homeStore();
 const workorderData = reactive({
   current: 1, // 当前页码，分页查询时的当前页码
-  size: 12, // 每页条数，分页查询时每页显示的条数
+  size: 12, // 每页条数，分页查询时每页显示的条数 (与订单列表保持一致)
   keyWord: '', // 关键字 (工单id 或 标题)，用于搜索的关键字
   tableData: [],
   statusOut: null as any, // 工单状态 0:未解决 1:已解决（需确认是否描述有误）
@@ -205,7 +238,18 @@ const getWorkorderPageH = async () => {
   }
 };
 
+
 getWorkorderPageH();
+
+// 防抖搜索
+const debouncedSearch = useDebounceFn(() => {
+  workorderData.current = 1; // 搜索时重置到第一页
+  getWorkorderPageH();
+}, 500);
+
+const handleSearch = () => {
+  debouncedSearch();
+};
 
 const handleSizeChange = (val: number) => {
   workorderData.size = val;
@@ -305,36 +349,59 @@ const openDialog = () => {
 </script>
 
 <style lang="scss" scoped>
-:deep(.el-tabs__item) {
-  font-size: 16px;
+/* 深度定制 Element Plus 样式 - 与订单列表保持一致 */
+
+/* 输入框定制 */
+:deep(.custom-input .el-input__wrapper) {
+  box-shadow: 0 0 0 1px #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 8px 12px;
+  background-color: #f9fafb;
+  transition: all 0.2s;
 }
-:deep(.el-card__header) {
-  font-size: 17px;
+:deep(.custom-input .el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px #d1d5db;
+  background-color: #fff;
+}
+:deep(.custom-input .el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 2px var(--el-color-primary-light-5);
+  background-color: #fff;
 }
 
-.payment {
-  color: #636566;
-  font-family: 'han';
+/* 选择框定制 */
+:deep(.custom-select .el-input__wrapper) {
+  box-shadow: 0 0 0 1px #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 8px 12px;
+  background-color: #f9fafb;
+  transition: all 0.2s;
+}
+:deep(.custom-select .el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px #d1d5db;
+  background-color: #fff;
+}
+:deep(.custom-select .el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 2px var(--el-color-primary-light-5);
+  background-color: #fff;
+}
 
-  .header {
-    height: 76px;
-    font-size: 22px;
-    gap: 0px 8px;
+/* 表格定制 */
+:deep(.custom-table) {
+  --el-table-border-color: #f3f4f6;
+  --el-table-row-hover-bg-color: #f8fafc;
+}
+:deep(.el-table__inner-wrapper::before) {
+  background-color: transparent;
+}
 
-    span {
-      width: 25px;
-      height: 25px;
-      margin-left: 12px;
-    }
-  }
-
-  .main {
-    .mainBox {
-      position: relative;
-      background-color: #fff;
-      padding: 20px;
-    }
-  }
+/* 分页定制 - 与订单列表保持一致 */
+:deep(.custom-pagination.is-background .el-pager li:not(.is-disabled).is-active) {
+  background-color: var(--el-color-primary);
+}
+:deep(.custom-pagination.is-background .el-pager li) {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
 }
 </style>
 <style>

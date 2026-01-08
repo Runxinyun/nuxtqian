@@ -146,6 +146,59 @@
   color: var(--c-primary-500);
 }
 
+/* ====== 表格操作按钮：全局样式类（中性灰背景风格）====== */
+/* 用法：<el-button class="table-action-btn">管理</el-button> */
+.el-table .el-button.table-action-btn,
+.el-button.table-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+  border: 1px solid #e3e3e3 !important; /* gray-200 */
+  background: #ffffff !important; /* 白色背景 */
+  color: #4e4e4e !important; /* gray-700 */
+  min-height: auto !important;
+}
+
+/* 移除 Element Plus link 按钮的下划线等默认样式 */
+.el-table .el-button.table-action-btn.is-link,
+.el-button.table-action-btn.is-link {
+  border: 1px solid #e3e3e3 !important;
+  background: #ffffff !important;
+}
+
+/* hover 效果 */
+.el-table .el-button.table-action-btn:hover,
+.el-button.table-action-btn:hover {
+  border-color: #cdcdcd !important; /* gray-300 */
+  background: #f9f9f9 !important; /* gray-50 */
+  color: #0158fd !important; /* primary-500 */
+}
+
+/* 禁用状态 */
+.el-table .el-button.table-action-btn:disabled,
+.el-button.table-action-btn:disabled {
+  border-color: #ececec !important; /* gray-100 */
+  background: #f9f9f9 !important; /* gray-50 */
+  color: #b4b4b4 !important; /* gray-400 */
+  cursor: not-allowed !important;
+}
+
+/* 更多按钮的下拉图标 */
+.table-action-btn .action-dropdown-icon {
+  font-size: 14px;
+  color: #9b9b9b; /* gray-500 */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.table-action-btn:hover .action-dropdown-icon {
+  color: #0158fd; /* primary-500 */
+}
+
 /* ====== loading 遮罩更干净 ====== */
 .el-loading-mask {
   background: rgba(255, 255, 255, 0.72);
@@ -357,3 +410,363 @@
 .el-message--error .el-message__icon {
   color: #ef4444 !important;
 }
+
+/* ==============================================
+   Element Plus Tabs - 企业级控制台风格
+   ============================================== */
+
+/* Tabs 容器 */
+.el-tabs {
+  --el-tabs-header-height: auto;
+}
+
+/* Tabs 头部 */
+.el-tabs__header {
+  margin: 0 0 16px 0;
+  border-bottom: none; /* 移除底部边框,因为用按钮样式了 */
+  padding: 8px 0; /* 添加上下内边距,确保按钮不被裁剪 */
+  height: auto !important;
+}
+
+/* Tab 导航栏包装器 */
+.el-tabs__nav-wrap {
+  padding: 0;
+  height: auto !important;
+}
+
+/* Tab 导航滚动容器 */
+.el-tabs__nav-scroll {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Tab 导航容器添加间距 */
+.el-tabs__nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: auto !important;
+}
+
+/* Tab 项默认样式 - 按钮风格 */
+.el-tabs__item {
+  height: 36px !important;
+  line-height: 36px !important;
+  padding: 0 16px !important;
+  margin: 0 8px 0 0 !important;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4e4e4e; /* gray-700 */
+  background: #ffffff !important;
+  border: 1px solid #e3e3e3 !important; /* gray-200 */
+  border-radius: 6px !important;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* Tab 项 hover 状态 */
+.el-tabs__item:hover {
+  color: #0158fd !important; /* primary-500 */
+  background: #f9f9f9 !important; /* gray-50 */
+  border-color: #cdcdcd !important; /* gray-300 */
+}
+
+/* Tab 项激活状态 - 浅蓝色按钮 */
+.el-tabs__item.is-active {
+  color: #0158fd !important; /* primary-500 */
+  font-weight: 600;
+  background: #eef4ff !important; /* primary-50 */
+  border-color: #b8d3ff !important; /* primary-200 */
+}
+
+/* 隐藏底部激活指示器(因为用按钮样式了) */
+.el-tabs__active-bar {
+  display: none !important;
+}
+
+/* Tab 内容区域 */
+.el-tabs__content {
+  overflow: visible;
+}
+
+/* 卡片风格 Tabs（如果使用 type="card"） */
+.el-tabs--card > .el-tabs__header {
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.el-tabs--card > .el-tabs__header .el-tabs__item {
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  margin-right: 4px;
+}
+
+.el-tabs--card > .el-tabs__header .el-tabs__item.is-active {
+  border-color: #e3e3e3;
+  border-bottom-color: #ffffff;
+  background: #ffffff;
+}
+
+/* 边框卡片风格 Tabs */
+.el-tabs--border-card {
+  border: 1px solid #e3e3e3;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.el-tabs--border-card > .el-tabs__header {
+  background: #f9f9f9;
+  border-bottom: 1px solid #e3e3e3;
+  margin: 0;
+}
+
+.el-tabs--border-card > .el-tabs__header .el-tabs__item {
+  border: none;
+  color: #4e4e4e;
+}
+
+.el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active {
+  background: #ffffff;
+  color: #0158fd;
+  border-bottom: 2px solid #0158fd;
+}
+
+/* 响应式：小屏幕优化 */
+@media (max-width: 768px) {
+  .el-tabs__item {
+    padding: 0 12px;
+    font-size: 12px;
+    height: 32px;
+    line-height: 32px;
+  }
+}
+
+/* ==============================================
+   Element Plus Input & Select - 现代企业级风格
+   ============================================== */
+
+/* Input 输入框外层包装器 - 降低优先级，不影响已有的自定义样式 */
+.el-input__wrapper {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #e3e3e3; /* gray-200 */
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+
+/* Input hover 状态 */
+.el-input__wrapper:hover {
+  border-color: #cdcdcd; /* gray-300 */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Input 聚焦状态 */
+.el-input__wrapper.is-focus {
+  border-color: #0158fd; /* primary-500 */
+  box-shadow: 0 0 0 3px rgba(1, 88, 253, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* Input 内部输入元素 */
+.el-input__inner {
+  font-size: 14px;
+  color: #333333; /* gray-800 */
+  line-height: 20px;
+  height: auto;
+}
+
+/* Input placeholder */
+.el-input__inner::placeholder {
+  color: #9b9b9b; /* gray-500 */
+  font-weight: 400;
+}
+
+/* Input 清除按钮 */
+.el-input__clear {
+  color: #9b9b9b;
+  transition: color 0.15s ease;
+}
+
+.el-input__clear:hover {
+  color: #4e4e4e; /* gray-700 */
+}
+
+/* Input 禁用状态 */
+.el-input.is-disabled .el-input__wrapper {
+  background-color: #f9f9f9; /* gray-50 */
+  border-color: #ececec; /* gray-100 */
+  cursor: not-allowed;
+}
+
+.el-input.is-disabled .el-input__inner {
+  color: #b4b4b4; /* gray-400 */
+}
+
+/* Textarea 文本域 - 降低优先级 */
+.el-textarea__inner {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e3e3e3; /* gray-200 */
+  background-color: #ffffff;
+  font-size: 14px;
+  color: #333333; /* gray-800 */
+  line-height: 22px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+/* Textarea placeholder */
+.el-textarea__inner::placeholder {
+  color: #9b9b9b; /* gray-500 */
+  font-weight: 400;
+}
+
+/* Textarea hover 状态 */
+.el-textarea__inner:hover {
+  border-color: #cdcdcd; /* gray-300 */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Textarea 聚焦状态 */
+.el-textarea__inner:focus {
+  border-color: #0158fd; /* primary-500 */
+  box-shadow: 0 0 0 3px rgba(1, 88, 253, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+  outline: none;
+}
+
+/* Textarea 禁用状态 */
+.el-textarea.is-disabled .el-textarea__inner {
+  background-color: #f9f9f9; /* gray-50 */
+  border-color: #ececec; /* gray-100 */
+  color: #b4b4b4; /* gray-400 */
+  cursor: not-allowed;
+}
+
+/* Select 下拉选择器 */
+.el-select .el-input__wrapper {
+  padding: 10px 14px;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+/* Select 下拉箭头 */
+.el-select .el-select__caret {
+  color: #9b9b9b; /* gray-500 */
+  font-size: 14px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.el-select .el-input__wrapper:hover .el-select__caret {
+  color: #4e4e4e; /* gray-700 */
+}
+
+.el-select .el-input__wrapper.is-focus .el-select__caret {
+  color: #0158fd; /* primary-500 */
+  transform: rotate(180deg);
+}
+
+/* Select placeholder 样式 */
+.el-select .el-input__inner::placeholder {
+  color: #9b9b9b; /* gray-500 */
+  font-size: 14px;
+}
+
+/* Select 下拉面板容器 */
+.el-popper.is-light.el-select__popper {
+  border: 1px solid #e3e3e3; /* gray-200 */
+}
+
+/* Select 下拉面板 */
+.el-select-dropdown {
+  border: 1px solid #e3e3e3 !important; /* gray-200 */
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  margin-top: 6px !important;
+  padding: 6px !important;
+  background: #ffffff !important;
+}
+
+/* Select 下拉列表 */
+.el-select-dropdown__list {
+  padding: 0 !important;
+}
+
+/* Select 选项 */
+.el-select-dropdown__item {
+  padding: 10px 12px !important;
+  margin: 2px 0 !important;
+  font-size: 14px !important;
+  color: #333333 !important; /* gray-800 */
+  border-radius: 6px !important;
+  transition: all 0.15s ease !important;
+  line-height: 20px !important;
+}
+
+/* Select 选项 hover */
+.el-select-dropdown__item:hover {
+  background-color: #f9f9f9 !important; /* gray-50 */
+  color: #0158fd !important; /* primary-500 */
+}
+
+/* Select 选项选中状态 */
+.el-select-dropdown__item.selected {
+  color: #0158fd !important; /* primary-500 */
+  font-weight: 600 !important;
+  background-color: #eef4ff !important; /* primary-50 */
+}
+
+.el-select-dropdown__item.selected:hover {
+  background-color: #dde7ff !important; /* primary-100 */
+}
+
+/* Select 选项禁用状态 */
+.el-select-dropdown__item.is-disabled {
+  color: #b4b4b4 !important; /* gray-400 */
+  background-color: transparent !important;
+  cursor: not-allowed !important;
+}
+
+/* Select 空状态 */
+.el-select-dropdown__empty {
+  padding: 16px 0 !important;
+  color: #9b9b9b !important; /* gray-500 */
+  font-size: 13px !important;
+}
+
+/* Form Label 标签优化 */
+.el-form-item__label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #333333 !important; /* gray-800 */
+  line-height: 20px !important;
+  padding-bottom: 6px !important;
+}
+
+/* Form 必填星号 */
+.el-form-item.is-required:not(.is-no-asterisk) > .el-form-item__label::before {
+  color: #ef4444 !important; /* error-500 */
+  margin-right: 4px;
+}
+
+/* Form 错误提示 */
+.el-form-item__error {
+  font-size: 12px !important;
+  color: #ef4444 !important; /* error-500 */
+  padding-top: 4px !important;
+  line-height: 18px !important;
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+  .el-input__wrapper,
+  .el-textarea__inner {
+    padding: 10px 12px;
+  }
+  
+  .el-form-item__label {
+    font-size: 13px !important;
+  }
+}
+
+

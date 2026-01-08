@@ -53,17 +53,19 @@
             </div>
             <div
               v-show="!independent.isLoading"
-              class="text-lg flex items-center flex-nowrap font-semibold text-[#ef4444]"
+              class="text-lg flex items-center flex-nowrap font-mono"
             >
-              <span class="price-label text-sm text-[#64748b] whitespace-nowrap">总计:</span>¥{{
+              <span class="price-label text-sm text-[#64748b] whitespace-nowrap mr-1">总计:</span>
+              <span class="font-semibold text-[#ef4444]">{{
                 independent.priceDada?.payPrice.toFixed(2) || 0.0
-              }}
+              }}</span>
+              <span class="text-sm text-[#94a3b8] ml-1">CNY</span>
             </div>
 
             <!-- <span class="price-value text-2xl font-semibold text-[#ef4444]">¥{{ totalPrice }}</span> -->
           </div>
-          <div class="original-price text-xs text-[#94a3b8] line-through flex items-center whitespace-nowrap">
-            原价：¥{{ independent.priceDada?.totalPrice.toFixed(2) }}
+          <div class="original-price text-xs text-[#94a3b8] line-through flex items-center whitespace-nowrap font-mono">
+            原价：{{ independent.priceDada?.totalPrice.toFixed(2) }} CNY
           </div>
         </div>
         <el-button
@@ -146,15 +148,17 @@
           </div>
           <div
             v-show="!independent.isLoading"
-            class="text-lg flex items-center flex-nowrap font-semibold text-[#ef4444]"
+            class="text-lg flex items-center flex-nowrap font-mono"
           >
-            <span class="price-label text-sm text-[#64748b] whitespace-nowrap">总计:</span>¥{{
+            <span class="price-label text-sm text-[#64748b] whitespace-nowrap mr-1">总计:</span>
+            <span class="font-semibold text-[#ef4444]">{{
               independent.priceDada?.payPrice.toFixed(2) || 0.0
-            }}
+            }}</span>
+            <span class="text-sm text-[#94a3b8] ml-1">CNY</span>
           </div>
 
-          <span class="text-xs text-[#94a3b8] line-through">
-            原价：¥ {{ independent.priceDada?.totalPrice.toFixed(2) }}
+          <span class="text-xs text-[#94a3b8] line-through font-mono">
+            原价：{{ independent.priceDada?.totalPrice.toFixed(2) }} CNY
           </span>
         </div>
         <el-button
