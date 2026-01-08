@@ -1,17 +1,26 @@
 <template>
-  <!-- 订单信息 -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 !text-sm">
+  <!-- 订单信息网格 -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
     <div
       v-for="(item, index) in orderInfo"
       :key="index"
-      class="flex items-center text-gray-700"
+      class="flex items-center gap-3"
       :class="[
-        item.valueClass || 'text-gray-800',
         item.label === t('order_detail.order_number') && props.payStatusValue === '已支付' ? 'md:col-span-2' : '',
       ]"
     >
-      <span>{{ item.label }}:</span>
-      <span class="ml-1">{{ item.value }}</span>
+      <!-- 图标 -->
+      <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-primary-50 flex items-center justify-center">
+        <Icon :name="item.icon" class="w-4 h-4 text-primary-500" />
+      </div>
+
+      <!-- 标签和值 -->
+      <div class="flex-1 min-w-0">
+        <div class="text-xs text-gray-500 font-medium mb-0.5">{{ item.label }}</div>
+        <div class="text-sm font-semibold truncate" :class="item.valueClass || 'text-gray-800'">
+          {{ item.value }}
+        </div>
+      </div>
     </div>
   </div>
 </template>

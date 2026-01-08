@@ -150,19 +150,7 @@ defineExpose({
   @apply space-y-4;
 }
 
-:deep(.el-form-item__label) {
-  @apply text-gray-700 font-medium;
-}
-
-:deep(.el-input__wrapper) {
-  @apply rounded-md;
-}
-
 :deep(.el-select) {
   @apply w-full;
-}
-
-:deep(.el-textarea__inner) {
-  @apply rounded-md;
 }
 </style>

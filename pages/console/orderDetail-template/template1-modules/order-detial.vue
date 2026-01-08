@@ -1,92 +1,149 @@
 <template>
-  <div class="bg-white pt-5">
-    <!-- 订单信息 -->
-    <OrderTop :detail="detail" :orderTypeMap="orderTypeMap" :payStatusValue="payStatusValue" />
-    <el-divider />
-    <h2 class="text-gray-800 flex items-center my-4 font-bold text-xl">
-      {{ detail?.productType === 2 ? '裸金属服务器' : $t('order_detail.cloud_server_config') }}
-    </h2>
-    <!-- 云服务器配置 -->
-    <el-card shadow="never">
-      <!-- 这里沿用你的 v-for 结构，但表格的数据改为当前 item -->
-      <div v-for="(item, index) in orderArr" :key="index">
-        <el-table size="small" :data="[item]">
+  <div class="min-h-screen bg-gray-50 p-3 md:p-6">
+    <!-- 订单信息卡片 -->
+    <div class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 mb-4 md:mb-6 shadow-sm">
+      <div class="flex items-center gap-3 mb-5">
+        <Icon name="mdi:file-document-outline" class="w-6 h-6 text-primary-500" />
+        <h2 class="text-lg font-semibold text-gray-800">订单信息</h2>
+      </div>
+      <OrderTop :detail="detail" :orderTypeMap="orderTypeMap" :payStatusValue="payStatusValue" />
+    </div>
+
+    <!-- 配置详情卡片 -->
+    <div class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 mb-4 md:mb-6 shadow-sm">
+      <div class="flex items-center gap-3 mb-5">
+        <Icon name="mdi:server" class="w-6 h-6 text-primary-500" />
+        <h2 class="text-lg font-semibold text-gray-800">
+          {{ detail?.productType === 2 ? '裸金属服务器配置' : $t('order_detail.cloud_server_config') }}
+        </h2>
+      </div>
+
+      <!-- 配置表格 -->
+      <div v-if="orderArr.length > 0" v-for="(item, index) in orderArr" :key="index" class="mb-4">
+        <el-table size="small" :data="[item]" class="order-detail-table" :show-header="true">
           <el-table-column prop="productName" :label="$t('order_detail.product_name')" min-width="100">
             <template #default="{ row }">
-              <span class="!text-[13px]">{{ row.productName }}</span>
+              <div class="flex items-center gap-2">
+                <Icon name="mdi:cube-outline" class="w-4 h-4 text-gray-500 flex-shrink-0" />
+                <span class="text-sm font-medium text-gray-800">{{ row.productName }}</span>
+              </div>
             </template>
           </el-table-column>
 
-          <el-table-column prop="type" :label="$t('order_detail.type')" min-width="70">
+          <el-table-column prop="type" :label="$t('order_detail.type')" min-width="80">
             <template #default="{ row }">
-              <span class="!text-[13px]">{{ row.type }}</span>
+              <span
+                class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200"
+              >
+                {{ row.type }}
+              </span>
             </template>
           </el-table-column>
-          <el-table-column v-if="item.upgradeItem" prop="upgradeItem" label="升级项目" min-width="100" />
 
-          <!-- 实例信息列（主机名 + ID） -->
+          <el-table-column v-if="item.upgradeItem" prop="upgradeItem" label="升级项目" min-width="100">
+            <template #default="{ row }">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-purple-50 text-purple-700 border border-purple-200"
+              >
+                <Icon name="mdi:arrow-up-circle" class="w-3.5 h-3.5" />
+                {{ row.upgradeItem }}
+              </span>
+            </template>
+          </el-table-column>
+
+          <!-- 实例信息列 -->
           <el-table-column
             v-if="item.hostName?.length > 0 && item.serverIds?.length > 0"
-            label="关联的实例"
+            label="关联实例"
             min-width="160"
           >
             <template #default="{ row }">
-              <div class="flex flex-col gap-2 text-left">
+              <div class="flex flex-col gap-1.5">
                 <span
                   v-for="(sid, i) in row.serverIds"
                   :key="sid"
                   @click="goServerDetail(sid, row)"
-                  class="text-blue-600 cursor-pointer"
+                  class="inline-flex items-center gap-1.5 text-xs text-primary-600 hover:text-primary-700 cursor-pointer transition-colors"
                 >
-                  <span class="!text-[12px]"> {{ row.hostName[i] || '未知主机' }}（ID: {{ sid }}） </span>
+                  <Icon name="mdi:server-network" class="w-3.5 h-3.5 flex-shrink-0" />
+                  <span class="font-mono">{{ row.hostName[i] || '未知主机' }} ({{ sid }})</span>
                 </span>
               </div>
             </template>
           </el-table-column>
 
-          <el-table-column prop="spec" label="服务器配置" :label="$t('order_detail.configuration')" min-width="160">
+          <el-table-column prop="spec" :label="$t('order_detail.configuration')" min-width="180">
             <template #default="{ row }">
-              <div class="py-[5px] align-top">
+              <div class="py-2">
                 <component :is="row.spec" />
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="systemVersionName" label="操作系统">
+
+          <el-table-column prop="systemVersionName" label="操作系统" min-width="120">
             <template #default="{ row }">
-              <div class="!text-[13px]">{{ row.systemVersionName }}</div>
+              <div class="flex items-center gap-2">
+                <Icon :name="getOsIcon(row.systemVersionName)" class="w-4 h-4 text-gray-500 flex-shrink-0" />
+                <span class="text-sm text-gray-700">{{ row.systemVersionName }}</span>
+              </div>
             </template>
           </el-table-column>
-          <el-table-column prop="number" label="数量" min-width="number">
+
+          <el-table-column prop="number" label="数量" min-width="70" align="center">
             <template #default="{ row }">
-              <div class="!text-[13px]">{{ row.number }}</div>
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 text-sm font-medium text-gray-800">
+                {{ row.number }}
+              </span>
             </template>
           </el-table-column>
 
           <el-table-column prop="duration" label="购买时长" min-width="100">
             <template #default="{ row }">
-              <div class="!text-[13px]">{{ row.duration }}</div>
+              <div class="flex items-center gap-1.5">
+                <Icon name="mdi:clock-outline" class="w-4 h-4 text-gray-500 flex-shrink-0" />
+                <span class="text-sm text-gray-700">{{ row.duration }}</span>
+              </div>
             </template>
           </el-table-column>
 
-          <el-table-column prop="renewPrice" label="续费价格" min-width="120">
+          <el-table-column prop="renewPrice" label="续费价格" min-width="110" align="right">
             <template #default="{ row }">
-              <div class="!text-base text-blue-600">{{ row.renewPrice }}元</div>
+              <div class="text-sm font-mono">
+                <span class="text-gray-900 font-semibold">{{ row.renewPrice }}</span>
+                <span class="text-xs text-gray-400 ml-1">CNY</span>
+              </div>
             </template>
           </el-table-column>
         </el-table>
 
-        <el-divider v-if="index !== orderArr.length - 1" />
+        <div v-if="index !== orderArr.length - 1" class="my-4 border-t border-gray-100"></div>
       </div>
-      <!-- 总支付 -->
-      <div class="text-green-600 font-bold text-[17px] text-right mt-4">订单实付： {{ payPrice }}元</div>
-    </el-card>
 
+      <!-- 空状态 -->
+      <div v-else class="text-center py-12 text-gray-500">
+        <Icon name="mdi:inbox-outline" class="w-16 h-16 mx-auto mb-3 text-gray-300" />
+        <p>暂无订单数据</p>
+      </div>
+
+      <!-- 总价格 -->
+      <div class="mt-6 pt-4 border-t border-gray-200 flex justify-end">
+        <div class="flex items-baseline gap-2">
+          <span class="text-sm font-medium text-gray-700">订单实付：</span>
+          <span class="text-xl font-mono">
+            <span class="text-gray-900 font-semibold">{{ payPrice }}</span>
+            <span class="text-base text-gray-400 ml-1">CNY</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 支付区域 -->
     <OrderBottom :isShowOrder="isShowOrder" :detail="detail" />
   </div>
 </template>
 
 <script setup>
-import { ref, computed, watchEffect } from 'vue';
+import { ref, computed, watchEffect, h, resolveComponent } from 'vue';
 import OrderTop from './templete1-modules/order-top.vue';
 import OrderBottom from './templete1-modules/order-bottom.vue';
 
@@ -207,119 +264,130 @@ const buildSpecFC = (td, isBareMetal) => {
     const arr = disksInfo.split(':');
     if (arr.length < 3) return '暂无数据';
     const [count, size, type] = arr;
-    return `${size}G ${type} * ${count}`;
+    return `${size}G ${type} × ${count}`;
   };
 
   const items = isBareMetal
     ? [
-        { label: '线路', value: td.lineName },
-        { label: '机型名称', value: td.machineName, strong: true },
-        { label: 'CPU', value: td.cpuInfo, strong: true },
-        { label: '内存', value: `${td.ramInfo || 0}G`, strong: true },
-        { label: '带宽', value: `${td.bandwidth}M` },
-        { label: '防御', value: `${td.defense}G` },
-        { label: 'IP数量', value: `${td.ipSize}个` },
-        { label: '硬盘规格', value: parseDisksInfo(td.disksInfo) },
-        { label: '计费方式', value: detail.value?.billingMode === 1 ? '包年包月' : '按量计费' },
+        { label: '线路', value: td.lineName, icon: 'mdi:network' },
+        { label: '机型', value: td.machineName, icon: 'mdi:server' },
+        { label: 'CPU', value: td.cpuInfo, icon: 'mdi:cpu-64-bit' },
+        { label: '内存', value: `${td.ramInfo || 0}G`, icon: 'mdi:memory' },
+        { label: '带宽', value: `${td.bandwidth}M`, icon: 'mdi:speedometer' },
+        { label: '防御', value: `${td.defense}G`, icon: 'mdi:shield-check' },
+        { label: 'IP数量', value: `${td.ipSize}个`, icon: 'mdi:ip-network' },
+        { label: '硬盘', value: parseDisksInfo(td.disksInfo), icon: 'mdi:harddisk' },
+        {
+          label: '计费',
+          value: detail.value?.billingMode === 1 ? '包年包月' : '按量计费',
+          icon: 'mdi:credit-card-outline',
+        },
       ]
     : [
-        { label: t('order_detail.network_line'), value: td.lineName },
-        { label: 'CPU', value: `${td.cpu}核`, strong: true },
-        { label: t('order_detail.memory'), value: `${td.ram}G`, strong: true },
-        { label: t('order_detail.bandwidth'), value: `${td.bandwidth}M` },
-        { label: t('order_detail.defense'), value: `${td.defense}G` },
-        { label: t('order_detail.system_disk'), value: `${td.systemDisk}G` },
+        { label: t('order_detail.network_line'), value: td.lineName, icon: 'mdi:network' },
+        { label: 'CPU', value: `${td.cpu}核`, icon: 'mdi:cpu-64-bit' },
+        { label: t('order_detail.memory'), value: `${td.ram}G`, icon: 'mdi:memory' },
+        { label: t('order_detail.bandwidth'), value: `${td.bandwidth}M`, icon: 'mdi:speedometer' },
+        { label: t('order_detail.defense'), value: `${td.defense}G`, icon: 'mdi:shield-check' },
+        { label: t('order_detail.system_disk'), value: `${td.systemDisk}G`, icon: 'mdi:harddisk' },
         {
           label: t('order_detail.data_disk'),
           value: `${Array.isArray(td.dataDisks) ? td.dataDisks[0] : 0}G`,
+          icon: 'mdi:database',
         },
-        { label: '计费方式', value: detail.value?.billingMode === 1 ? '包年包月' : '按量计费' },
+        {
+          label: '计费',
+          value: detail.value?.billingMode === 1 ? '包年包月' : '按量计费',
+          icon: 'mdi:credit-card-outline',
+        },
       ];
 
-  // 返回一个函数式组件：模板里 <component :is="row.spec" /> 直接能渲染
-  return () =>
-    h(
+  return () => {
+    const IconComponent = resolveComponent('Icon');
+    return h(
       'div',
-      { class: 'bg-gray-50/60 rounded-md p-2 grid grid-cols-1  gap-y-3 text-xs leading-5' },
+      { class: 'bg-gray-50 rounded-lg p-3 space-y-2.5' },
       items.map((it) =>
-        h('div', { class: 'flex min-w-0 items-start gap-2' }, [
-          h('span', { class: 'text-[11px] text-gray-500 shrink-0' }, `${it.label}：`),
-
-          it.strong
-            ? h(
-                'span',
-                {
-                  class:
-                    'inline-flex items-center px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-semibold truncate',
-                },
-                it.value ?? '-'
-              )
-            : h(
-                'span',
-                {
-                  class: 'text-gray-900 font-medium truncate',
-                  title: String(it.value ?? '-'),
-                },
-                it.value ?? '-'
-              ),
+        h('div', { class: 'flex items-center gap-2 text-xs' }, [
+          it.icon
+            ? h(IconComponent, { name: it.icon, class: 'w-3.5 h-3.5 text-gray-400 flex-shrink-0' })
+            : null,
+          h('span', { class: 'text-gray-600 font-medium min-w-[48px]' }, `${it.label}:`),
+          h(
+            'span',
+            {
+              class: 'text-gray-800 font-medium',
+              title: String(it.value ?? '-'),
+            },
+            it.value ?? '-'
+          ),
         ])
       )
     );
+  };
 };
 // 渲染几个表格
 watchEffect(async () => {
   if (detail.value) {
     if (detail.value?.productType === 2) {
-      console.log('渲染几个表格');
       orderArr.value = [
         {
           productName: '裸金属服务器',
           type: orderTypeMap[detail.value?.orderType],
           spec: buildSpecFC(tableData.value, true),
-          systemVersionName: tableData.value.systemName || '暂无数据',
-
-          duration: (tableData.value.duration || 0) + unitMap[tableData.value.unit],
-          number: tableData.value.number || 0,
-
-          quantity: tableData.value.number || 0,
-          price: tableData.value.payPrice,
-          renewPrice: tableData.value.renewPrice || '暂无数据',
-          hostName: Object.values(tableData.value?.serverMap) || [],
-          serverIds: Object.keys(tableData.value?.serverMap) || [],
-          upgradeItem: upgradeItemMap[tableData.value.upgradeItem] || null,
+          systemVersionName: tableData.value?.systemName || '暂无数据',
+          duration: (tableData.value?.duration || 0) + unitMap[tableData.value?.unit],
+          number: tableData.value?.number || 0,
+          quantity: tableData.value?.number || 0,
+          price: tableData.value?.payPrice,
+          renewPrice: tableData.value?.renewPrice || '暂无数据',
+          hostName: Object.values(tableData.value?.serverMap || {}) || [],
+          serverIds: Object.keys(tableData.value?.serverMap || {}) || [],
+          upgradeItem: upgradeItemMap[tableData.value?.upgradeItem] || null,
         },
       ];
     } else {
       orderArr.value = [
         {
-          productName: t('cloud_server'),
+          productName: '云服务器',
           type: orderTypeMap[detail.value?.orderType],
           spec: buildSpecFC(tableData.value, false),
-
-          systemVersionName: tableData.value.systemVersionName || '暂无数据',
-
-          duration: (tableData.value.duration || 0) + unitMap[tableData.value.unit],
-          number: tableData.value.number || 0,
-
-          quantity: tableData.value.number || 0,
-          price: tableData.value.payPrice,
-          renewPrice: tableData.value.renewPrice || '暂无数据',
-          hostName: Object.values(tableData.value?.serverMap) || [],
-          serverIds: Object.keys(tableData.value?.serverMap) || [],
-          upgradeItem: upgradeItemMap[tableData.value.upgradeItem] || null,
+          systemVersionName: tableData.value?.systemVersionName || '暂无数据',
+          duration: (tableData.value?.duration || 0) + unitMap[tableData.value?.unit],
+          number: tableData.value?.number || 0,
+          quantity: tableData.value?.number || 0,
+          price: tableData.value?.payPrice,
+          renewPrice: tableData.value?.renewPrice || '暂无数据',
+          hostName: Object.values(tableData.value?.serverMap || {}) || [],
+          serverIds: Object.keys(tableData.value?.serverMap || {}) || [],
+          upgradeItem: upgradeItemMap[tableData.value?.upgradeItem] || null,
         },
       ];
     }
   }
 });
 
+// 根据操作系统名称获取对应图标
+const getOsIcon = (osName) => {
+  if (!osName) return 'mdi:help-circle-outline';
+  const name = osName.toLowerCase();
+  
+  if (name.includes('windows')) return 'mdi:microsoft-windows';
+  if (name.includes('centos')) return 'mdi:centos';
+  if (name.includes('ubuntu')) return 'mdi:ubuntu';
+  if (name.includes('debian')) return 'mdi:debian';
+  if (name.includes('redhat') || name.includes('red hat')) return 'mdi:redhat';
+  if (name.includes('fedora')) return 'mdi:fedora';
+  if (name.includes('arch')) return 'mdi:arch';
+  if (name.includes('suse')) return 'mdi:suse';
+  if (name.includes('linux')) return 'mdi:linux';
+  
+  return 'mdi:server';
+};
+
 // 跳转到云服务器详情
 const goServerDetail = async (id, row) => {
-  // myPush(`/console/server-admin?id=${id}`);
   const serverIds = Object.keys(tableData.value?.serverMap);
-
-  // 先判断是不是独立服务器
-  console.log(row, '先判断是不是独立服务器');
 
   if (row.productName === '裸金属服务器') {
     const { data: res } = await useApiFetch('/independent/detail', {
@@ -327,7 +395,6 @@ const goServerDetail = async (id, row) => {
       params: { id: serverIds },
     });
     if (res.code === 200) {
-      console.log(res, 'wwwww');
       myPush(
         `/console/dedserver-admin?id=${res.data.id}&shareIp=${res.data.shareIp}&lineId=${res.data.lineId}&availableId=${res.data.availableId}`
       );
@@ -338,7 +405,6 @@ const goServerDetail = async (id, row) => {
       params: { id: serverIds },
     });
     if (res.code === 200) {
-      console.log(res, 'wwwww');
       myPush(
         `/console/server-admin?id=${res.data.id}&shareIp=${res.data.shareIp}&lineId=${res.data.lineId}&availableId=${res.data.availableId}`
       );
@@ -351,5 +417,28 @@ const goServerDetail = async (id, row) => {
 :deep(.el-radio__inner) {
   height: 20px !important;
   width: 20px !important;
+}
+
+/* 表格样式优化 */
+.order-detail-table :deep(.el-table__cell) {
+  padding: 12px 8px !important;
+  vertical-align: middle !important;
+}
+
+.order-detail-table :deep(.el-table__row) {
+  transition: background-color 0.2s ease;
+}
+
+.order-detail-table :deep(.el-table__row:hover) {
+  background-color: #f9fafb !important;
+}
+
+/* 确保表格有内容显示 */
+.order-detail-table :deep(.el-table__body) {
+  min-height: 60px;
+}
+
+.order-detail-table :deep(.el-table__empty-block) {
+  min-height: 100px;
 }
 </style>

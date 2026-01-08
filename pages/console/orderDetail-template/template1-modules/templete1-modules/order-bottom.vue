@@ -1,47 +1,64 @@
 <template>
-  <!-- 支付方式 -->
-  <div v-show="props.isShowOrder" class="rounded-lg py-3 px-5 mb-8 border border-gray-200">
-    <h2 class="text-gray-800 flex items-center mb-4">
-      <Icon name="mdi:wallet-outline" class="w-7 h-7 mr-3 text-blue-500" />
-      {{ $t('order_detail.payment_method') }}
-    </h2>
-    <el-radio-group v-model="selectedPayment" class="flex items-center gap-4">
-      <el-radio
+  <!-- 支付方式卡片 -->
+  <div v-show="props.isShowOrder" class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 mb-4 md:mb-6 shadow-sm">
+    <div class="flex items-center gap-3 mb-4 md:mb-5">
+      <Icon name="mdi:wallet-outline" class="w-5 h-5 md:w-6 md:h-6 text-primary-500" />
+      <h2 class="text-base md:text-lg font-semibold text-gray-800">{{ $t('order_detail.payment_method') }}</h2>
+    </div>
+
+    <!-- 支付方式选择 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div
         v-for="(method, index) in paymentMethods"
-        style="height: 100% !important"
         :key="index"
-        :label="method.value"
-        class="flex items-center"
+        @click="selectedPayment = method.value"
+        class="relative flex items-center gap-3 md:gap-4 p-4 md:p-5 rounded-xl border-2 transition-all cursor-pointer shadow-sm hover:shadow-lg"
+        :class="
+          selectedPayment === method.value
+            ? 'border-primary-500 bg-primary-50 shadow-lg'
+            : 'border-gray-200 bg-white hover:border-primary-300 hover:bg-gray-50'
+        "
       >
-        <div class="flex items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-all w-full">
-          <Icon :name="method.icon" class="w-8 h-8 mr-3" :class="method.iconColor" />
-          <span class="text-gray-700">{{ method.label }}</span>
-          <span v-if="method.extra" class="ml-2 text-green-600">{{ method.extra }}</span>
+        <!-- 选中标记 -->
+        <div
+          v-if="selectedPayment === method.value"
+          class="absolute top-2 right-2 w-6 h-6 bg-primary-500 rounded-full flex items-center justify-center"
+        >
+          <Icon name="mdi:check" class="w-4 h-4 text-white" />
         </div>
-      </el-radio>
-    </el-radio-group>
+
+        <Icon :name="method.icon" class="w-8 h-8 md:w-10 md:h-10 flex-shrink-0" :class="method.iconColor" />
+        <div class="flex-1 min-w-0">
+          <div class="text-sm md:text-base font-semibold text-gray-800">{{ method.label }}</div>
+          <div v-if="method.extra" class="text-xs text-gray-500 mt-1 truncate">{{ method.extra }}</div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- 总金额和支付按钮 -->
-  <div
-    v-show="isShowOrder"
-    class="bg-gradient-to-r from-blue-50 to-indigo-50 py-5 px-16 rounded-lg justify-center grid grid-cols-1 md:grid-cols-2 gap-6"
-  >
-    <div class="text-gray-800 flex items-center">
-      <Icon name="mdi:cash-100" class="w-7 h-7 mr-3 text-green-500" />
-      {{ $t('order_detail.actual_total_payment') }}：
-      <span class="text-green-600 text-2xl font-bold">{{ totalAmount }} 元</span>
-    </div>
-    <div class="flex justify-end">
+  <!-- 总金额和支付按钮卡片 -->
+  <div v-show="isShowOrder" class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+    <div class="bg-gradient-to-r from-primary-50 to-blue-50 px-4 md:px-6 py-4 md:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-2 md:gap-3">
+        <Icon name="mdi:cash-100" class="w-6 h-6 md:w-7 md:h-7 text-green-500 flex-shrink-0" />
+        <div>
+          <div class="text-xs text-gray-600 mb-0.5">{{ $t('order_detail.actual_total_payment') }}</div>
+          <div class="text-2xl md:text-3xl font-mono">
+            <span class="text-green-600 font-semibold">{{ totalAmount }}</span>
+            <span class="text-base md:text-xl text-gray-400 ml-1">CNY</span>
+          </div>
+        </div>
+      </div>
+
       <el-button
         type="primary"
-        round
+        size="large"
         :disabled="selectedPayment === -8"
         @click="orderDetail.clickPay({ ...props.detail, type: selectedPayment }, t)"
-        class="!max-w-[220px] !h-[40px] py-3 px-6 text-lg flex items-center !bg-gradient-to-r !from-[#23B266] !to-[#1E8E53] hover:!from-[#1E9E5A] hover:!to-[#177A43]"
+        class="!h-10 md:!h-12 !px-6 md:!px-8 !rounded-xl !bg-gradient-to-r !from-green-500 !to-green-600 hover:!from-green-600 hover:!to-green-700 !border-0 !shadow-lg hover:!shadow-xl !transition-all !w-full md:!w-auto"
       >
-        <Icon name="mdi:check-bold" class="w-6 h-6 mr-2" />
-        {{ $t('order_detail.confirm_payment') }}
+        <Icon name="mdi:check-circle" class="w-4 h-4 md:w-5 md:h-5 mr-1 md:mr-2" />
+        <span class="text-sm md:text-base font-semibold">{{ $t('order_detail.confirm_payment') }}</span>
       </el-button>
     </div>
   </div>
@@ -84,7 +101,7 @@ const paymentMethods = computed(() => {
       label: `${t('order_detail.balance_payment')}`,
       icon: 'mdi:wallet-outline',
       iconColor: 'text-yellow-500',
-      extra: `(${t('order_detail.current_balance')}: ${balance.value} ￥)`,
+      extra: `(${t('order_detail.current_balance')}: ${balance.value} CNY)`,
     },
   ];
 });
@@ -100,4 +117,6 @@ const totalAmount = computed(() => {
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+/* 样式已移除,使用原生div实现 */
+</style>

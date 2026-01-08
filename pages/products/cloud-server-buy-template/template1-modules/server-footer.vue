@@ -59,12 +59,13 @@
               <span class="text-[15px] text-nowrap">计算中</span>
               <div class="loader !max-w-[20px]"></div>
             </div>
-            <span v-show="!serverBuy.isLoading" class="text-lg font-semibold text-[#ef4444]"
-              >¥{{ serverBuy.priceData?.payPrice || 0.0 }}</span
-            >
+            <span v-show="!serverBuy.isLoading" class="text-lg font-mono">
+              <span class="font-semibold text-[#ef4444]">{{ serverBuy.priceData?.payPrice || 0.0 }}</span>
+              <span class="text-sm text-[#94a3b8] ml-1">CNY</span>
+            </span>
           </div>
-          <div class="original-price text-xs text-[#94a3b8] line-through">
-            原价：¥{{ serverBuy.priceData?.totalPrice || 0.0 }}
+          <div class="original-price text-xs text-[#94a3b8] line-through font-mono">
+            原价：{{ serverBuy.priceData?.totalPrice || 0.0 }} CNY
           </div>
         </div>
         <!-- 购买按钮 -->
@@ -149,11 +150,14 @@
               费用计算中
               <div class="loader"></div>
             </div>
-            <span v-show="!serverBuy.isLoading" class="text-lg font-semibold text-[#ef4444]"
-              >¥{{ serverBuy.priceData?.payPrice || 0.0 }}</span
-            >
+            <span v-show="!serverBuy.isLoading" class="text-lg font-mono">
+              <span class="font-semibold text-[#ef4444]">{{ serverBuy.priceData?.payPrice || 0.0 }}</span>
+              <span class="text-sm text-[#94a3b8] ml-1">CNY</span>
+            </span>
           </div>
-          <span class="text-xs text-[#94a3b8] line-through">原价：¥{{ serverBuy.priceData?.totalPrice || 0.0 }}</span>
+          <span class="text-xs text-[#94a3b8] line-through font-mono">
+            原价：{{ serverBuy.priceData?.totalPrice || 0.0 }} CNY
+          </span>
         </div>
         <el-button
           type="primary"

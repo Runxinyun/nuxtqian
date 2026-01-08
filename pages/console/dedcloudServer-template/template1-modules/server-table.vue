@@ -5,11 +5,11 @@
       <div class="top-left">
         <el-button
           size="small"
-          class="!h-9 !px-4 !rounded-xl !bg-primary-500 hover:!bg-primary-600 !border-none !text-white !font-medium !shadow-sm hover:!shadow transition"
+          class="!h-9 !px-4 !rounded-lg !bg-primary-50 hover:!bg-primary-100 !border !border-primary-200 hover:!border-primary-300 !text-primary-600 hover:!text-primary-700 !font-medium !shadow-none hover:!shadow-sm !transition-all !duration-200"
           @click="myPush('/products/dedicatedCloudServer-buy')"
         >
-          <div class="!flex !items-center">
-            <Icon name="mdi:plus" class="!mr-1 !text-xl" />
+          <div class="!flex !items-center !gap-1.5">
+            <Icon name="mdi:plus" class="!text-base" />
             <span class="hidden md:!block text-xs">新建独立服务器</span>
           </div>
         </el-button>
@@ -33,26 +33,40 @@
     <el-table size="small" v-loading="pageData.loading" :data="pageData.data">
       <el-table-column min-width="150px" prop="hostname" :label="$t('server_list.hostname')" />
 
-      <el-table-column prop="remark" label="备注" min-width="150px">
+      <el-table-column prop="remark" label="备注" min-width="120px" max-width="150px">
         <template #default="{ row }">
-          <div class="remark-wrapper flex items-center gap-2">
-            <!-- 管理员备注：使用 el-popover 展示完整内容 -->
-            <el-popover
-              v-if="row.remark"
-              placement="top"
-              trigger="hover"
-              :content="row.remark"
-              popper-class="NPopoverdefault"
-            >
-              <template #reference>
-                <div class="remark-content">{{ row.remark || '暂无数据' }}</div>
-              </template>
-            </el-popover>
+          <div class="remark-wrapper flex items-center gap-1.5">
+            <!-- 备注内容显示 -->
+            <div class="flex-1 min-w-0">
+              <el-popover
+                v-if="row.remark"
+                placement="top"
+                trigger="hover"
+                :content="row.remark"
+                :width="300"
+                popper-class="remark-popover"
+              >
+                <template #reference>
+                  <div class="remark-content text-gray-700 text-[12px] truncate cursor-pointer hover:text-primary-500 transition-colors">
+                    {{ row.remark }}
+                  </div>
+                </template>
+              </el-popover>
 
-            <span v-else>暂无数据</span>
+              <span v-else class="text-gray-400 text-[12px]">暂无备注</span>
+            </div>
 
-            <!-- 图标按钮触发备注编辑弹窗 -->
-            <Icon name="twemoji:writing-hand" class="!mr-1 !text-xl cursor-pointer" @click="handleEditRemark(row)" />
+            <!-- 编辑图标按钮 -->
+            <el-tooltip content="编辑" placement="top">
+              <el-button 
+                link 
+                size="small"
+                class="!p-0.5 !min-w-[20px] !h-[20px] hover:!bg-gray-100 !rounded transition-all flex-shrink-0"
+                @click.stop="handleEditRemark(row)"
+              >
+                <Icon name="mdi:pencil-outline" class="text-[14px] text-gray-400 hover:text-primary-500" />
+              </el-button>
+            </el-tooltip>
           </div>
         </template>
       </el-table-column>
@@ -109,25 +123,23 @@
       </el-table-column>
 
       <!-- 操作列 -->
-      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" width="100" fixed="right">
+      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" min-width="150" width="150" fixed="right">
         <template #default="{ row }">
           <div class="flex items-center justify-end gap-2">
-            <el-button link class="!p-0 !min-h-[28px] !inline-flex !items-center" @click="handleManage(row)">
-              <span class="text-primary-500 text-[12px] font-semibold">
-                {{ $t('server_list.management') }}
-              </span>
+            <!-- 管理按钮：使用全局样式类 -->
+            <el-button class="table-action-btn" @click="handleManage(row)">
+              {{ $t('server_list.management') }}
             </el-button>
 
+            <!-- 更多下拉按钮：使用全局样式类 -->
             <el-dropdown
               trigger="click"
               style="z-index: 999999"
               @visible-change="(val) => handleDropdownVisible(val, row)"
             >
-              <el-button link class="!p-0 !min-h-[28px] !inline-flex !items-center">
-                <span class="text-primary-500 text-[12px] font-semibold">
-                  {{ $t('server_list.more') }}
-                </span>
-                <Icon name="mdi:chevron-down" class="ml-1 text-[18px] text-primary-500" />
+              <el-button class="table-action-btn">
+                {{ $t('server_list.more') }}
+                <Icon name="mdi:chevron-down" class="action-dropdown-icon" />
               </el-button>
 
               <template #dropdown>
@@ -262,27 +274,27 @@ const initTableData = async () => {
         },
         config: `<div class="flex flex-col gap-1.5">
     <span class="inline-flex w-fit items-center rounded-full border border-primary-200 bg-primary-50 px-2.5 py-0.5 text-[11px] leading-4">
-      <i class="i-mdi:cpu-64-bit mr-1.5 text-[13px] text-primary-500"></i>
+      <svg class="mr-1.5" width="13" height="13" viewBox="0 0 24 24"><path fill="#6366f1" d="M6 18h12v2H6zm1-4h10v2H7zm-3-4h16v2H4zm2-4h12v2H6zm-2-4h16v2H4z"/></svg>
       <span class="text-gray-600 mr-1">CPU</span>
       <span class="font-mono font-semibold text-gray-900">${item.cpuInfo || '—'}</span>
     </span>
 
     <span class="inline-flex w-fit items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4">
-      <i class="i-mdi:memory mr-1.5 text-[13px] text-gray-400"></i>
+      <svg class="mr-1.5" width="13" height="13" viewBox="0 0 24 24"><path fill="#9ca3af" d="M17 17h7v2h-7zm-10 0h7v2H7zm10-6h7v2h-7zm-10 0h7v2H7zM2 7h2v10H2zm3 0h2v10H5zm3 0h2v10H8zM2 5h10v2H2zm0 12h10v2H2z"/></svg>
       <span class="text-gray-500 mr-1">内存</span>
       <span class="font-mono font-semibold text-gray-900">${item.ramInfo || '—'}</span>
       <span class="font-mono text-gray-600 ml-0.5">G</span>
     </span>
 
     <span class="inline-flex w-fit items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4">
-      <i class="i-mdi:speedometer mr-1.5 text-[13px] text-gray-400"></i>
+      <svg class="mr-1.5" width="13" height="13" viewBox="0 0 24 24"><path fill="#9ca3af" d="M12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4s4 1.79 4 4s-1.79 4-4 4m-6-2.5c0-.28.22-.5.5-.5H8V7c0-.28.22-.5.5-.5s.5.22.5.5v7c0 .28-.22.5-.5.5H6.5c-.28 0-.5-.22-.5-.5m9 0c0 .28.22.5.5.5h1.5c.28 0 .5-.22.5-.5v-7c0-.28-.22-.5-.5-.5s-.5.22-.5.5v6h-1c-.28 0-.5.22-.5.5M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
       <span class="text-gray-500 mr-1">带宽</span>
       <span class="font-mono font-semibold text-gray-900">${item.bandwidth || '—'}</span>
       <span class="font-mono text-gray-600 ml-0.5">Mbps</span>
     </span>
 
     <span class="inline-flex w-fit items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4">
-      <i class="i-mdi:harddisk mr-1.5 text-[13px] text-gray-400"></i>
+      <svg class="mr-1.5" width="13" height="13" viewBox="0 0 24 24"><path fill="#9ca3af" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m0 2v16h12V4zm7 14v2h-2v-2zm0-12v10h-2V6z"/></svg>
       <span class="text-gray-500 mr-1">硬盘</span>
       <span class="font-mono font-semibold text-gray-900">${str || '—'}</span>
     </span>
@@ -605,6 +617,12 @@ const handleEditRemark = (row: any) => {
 };
 </script>
 <style scoped>
+/* 备注内容样式 */
+.remark-content {
+  max-width: 100px;
+}
+
+/* 搜索框样式 */
 :deep(.search-input .el-input__wrapper) {
   @apply h-9 rounded-xl bg-white ring-1 ring-gray-200 shadow-none transition;
 }
@@ -616,5 +634,11 @@ const handleEditRemark = (row: any) => {
 }
 :deep(.search-input .el-input__inner) {
   @apply text-sm text-gray-700 placeholder:text-gray-400;
+}
+
+/* 备注 popover 样式 */
+:deep(.remark-popover) {
+  max-width: 300px;
+  word-break: break-word;
 }
 </style>

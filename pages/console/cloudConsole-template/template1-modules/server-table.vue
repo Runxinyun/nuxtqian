@@ -5,11 +5,11 @@
       <div class="top-left">
         <el-button
           size="small"
-          class="!h-9 !px-4 !rounded-xl !bg-primary-500 hover:!bg-primary-600 !border-none !text-white !font-medium !shadow-sm hover:!shadow transition"
+          class="!h-9 !px-4 !rounded-lg !bg-primary-50 hover:!bg-primary-100 !border !border-primary-200 hover:!border-primary-300 !text-primary-600 hover:!text-primary-700 !font-medium !shadow-none hover:!shadow-sm !transition-all !duration-200"
           @click="myPush('/products/cloud-server-buy')"
         >
-          <div class="!flex !items-center">
-            <Icon name="mdi:plus" class="!mr-1 !text-xl" />
+          <div class="!flex !items-center !gap-1.5">
+            <Icon name="mdi:plus" class="!text-base" />
             <span class="hidden md:!block">{{ $t('server_list.create_server') }}</span>
           </div>
         </el-button>
@@ -33,26 +33,40 @@
     <el-table size="small" v-loading="pageData.loading" :data="pageData.data">
       <el-table-column min-width="150px" prop="hostname" :label="$t('server_list.hostname')" />
 
-      <el-table-column prop="remark" label="备注" min-width="120px">
+      <el-table-column prop="remark" label="备注" min-width="120px" max-width="150px">
         <template #default="{ row }">
-          <div class="remark-wrapper flex items-center gap-2">
-            <!-- 管理员备注：使用 el-popover 展示完整内容 -->
-            <el-popover
-              v-if="row.remark"
-              placement="top"
-              trigger="hover"
-              :content="row.remark"
-              popper-class="NPopoverdefault"
-            >
-              <template #reference>
-                <div class="remark-content">{{ row.remark || '暂无数据' }}</div>
-              </template>
-            </el-popover>
+          <div class="remark-wrapper flex items-center gap-1.5">
+            <!-- 备注内容显示 -->
+            <div class="flex-1 min-w-0">
+              <el-popover
+                v-if="row.remark"
+                placement="top"
+                trigger="hover"
+                :content="row.remark"
+                :width="300"
+                popper-class="remark-popover"
+              >
+                <template #reference>
+                  <div class="remark-content text-gray-700 text-[12px] truncate cursor-pointer hover:text-primary-500 transition-colors">
+                    {{ row.remark }}
+                  </div>
+                </template>
+              </el-popover>
 
-            <span v-else>暂无数据</span>
+              <span v-else class="text-gray-400 text-[12px]">暂无备注</span>
+            </div>
 
-            <!-- 图标按钮触发备注编辑弹窗 -->
-            <Icon name="twemoji:writing-hand" class="!mr-1 !text-xl cursor-pointer" @click="handleEditRemark(row)" />
+            <!-- 编辑图标按钮 -->
+            <el-tooltip content="编辑" placement="top">
+              <el-button 
+                link 
+                size="small"
+                class="!p-0.5 !min-w-[20px] !h-[20px] hover:!bg-gray-100 !rounded transition-all flex-shrink-0"
+                @click.stop="handleEditRemark(row)"
+              >
+                <Icon name="mdi:pencil-outline" class="text-[14px] text-gray-400 hover:text-primary-500" />
+              </el-button>
+            </el-tooltip>
           </div>
         </template>
       </el-table-column>
@@ -82,7 +96,7 @@
             >
               <Icon name="mdi:cpu-64-bit" class="mr-1.5 text-[13px] text-primary-500" />
               <span class="text-gray-600 mr-1">规格</span>
-              <span class="font-mono font-semibold text-gray-900"> {{ row.cpu || '—' }}C / {{ row.ram || '—' }}G </span>
+              <span class="font-mono font-semibold text-gray-900"> {{ row.cpu || '—' }}H / {{ row.ram || '—' }}G </span>
             </span>
 
             <!-- 带宽 -->
@@ -152,28 +166,27 @@
       <el-table-column
         v-if="props.activeName !== -2"
         :label="$t('server_list.operation')"
-        min-width="100"
+        min-width="150"
+        width="150"
         fixed="right"
       >
         <template #default="{ row }">
           <div class="flex items-center justify-end gap-2">
-            <el-button link @click="handleManage(row)" class="!p-0">
-              <span class="text-primary-500 text-[12px] md:text-[13px] font-semibold">
-                {{ $t('server_list.management') }}
-              </span>
+            <!-- 管理按钮：使用全局样式类 -->
+            <el-button class="table-action-btn" @click="handleManage(row)">
+              {{ $t('server_list.management') }}
             </el-button>
 
+            <!-- 更多下拉按钮：使用全局样式类 -->
             <el-dropdown
               trigger="click"
               style="z-index: 999999"
               @visible-change="(val) => handleDropdownVisible(val, row)"
             >
-              <el-button link class="!p-0">
-                <!-- 窄屏隐藏“更多”文字，只留箭头，避免固定列拥挤 -->
-                <span class="hidden md:inline text-primary-500 text-[12px] md:text-[13px] font-semibold">
-                  {{ $t('server_list.more') }}
-                </span>
-                <Icon name="mdi:chevron-down" class="ml-1 text-[18px] text-primary-500" />
+              <el-button class="table-action-btn">
+                <!-- 窄屏隐藏"更多"文字，只留箭头，避免固定列拥挤 -->
+                <span class="hidden md:inline">{{ $t('server_list.more') }}</span>
+                <Icon name="mdi:chevron-down" class="action-dropdown-icon" />
               </el-button>
 
               <template #dropdown>
@@ -505,7 +518,7 @@ const inputH = () => {
 // 状态规则映射表
 const stateRules: any = {
   正常: {
-    // 所有 “xxx中” 统一只有【同步】
+    // 所有 "xxx中" 统一只有【同步】
     创建中: ['同步'],
     启动中: ['同步'],
     关机中: ['同步'],
@@ -520,7 +533,7 @@ const stateRules: any = {
     断网中: ['同步'],
     断网恢复中: ['同步'],
 
-    // 非 “中” 状态，保留原来逻辑
+    // 非 "中" 状态，保留原来逻辑
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
 
@@ -530,7 +543,7 @@ const stateRules: any = {
 
   过期: {
     已关机: ['续费', '同步'],
-    // 如果以后有 “xxx中” 的过期状态，同样只给 ['同步'] 就行
+    // 如果以后有 "xxx中" 的过期状态，同样只给 ['同步'] 就行
   },
 };
 function computeButtonStatus(businessStatus: string, runStatus: string) {
@@ -614,6 +627,12 @@ const handleEditRemark = (row: any) => {
 </script>
 
 <style scoped>
+/* 备注内容样式 */
+.remark-content {
+  max-width: 100px;
+}
+
+/* 搜索框样式 */
 :deep(.search-input .el-input__wrapper) {
   @apply h-9 rounded-xl bg-white ring-1 ring-gray-200 shadow-none transition;
 }
@@ -626,4 +645,11 @@ const handleEditRemark = (row: any) => {
 :deep(.search-input .el-input__inner) {
   @apply text-sm text-gray-700 placeholder:text-gray-400;
 }
+
+/* 备注 popover 样式 */
+:deep(.remark-popover) {
+  max-width: 300px;
+  word-break: break-word;
+}
 </style>
+
