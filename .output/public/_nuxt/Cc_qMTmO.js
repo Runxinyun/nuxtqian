@@ -1,1 +1,0 @@
-import{u as o}from"./BtetOU1i.js";import{d as s,h as t,g as e,o as a,i as c,j as r,f as m}from"./BITriWvl.js";const S=s({__name:"service",setup(i){const{component:n}=o("service");return t({title:"控制台-工单列表",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(_,p)=>(a(),c(r(m(n))))}});export{S as default};

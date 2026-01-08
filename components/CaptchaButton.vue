@@ -10,7 +10,6 @@ const error = ref<string | null>(null);
 onMounted(async () => {
   try {
     await loadScript('https://turing.captcha.qcloud.com/TJCaptcha.js');
-    console.log('TJCaptcha 脚本已加载！');
     loading.value = false;
   } catch (err) {
     console.error('脚本加载失败', err);

@@ -1,1 +1,0 @@
-import{u as o}from"./BtetOU1i.js";import{d as s,h as t,g as e,o as a,i as c,j as m,f as r}from"./BITriWvl.js";const d=s({__name:"index",setup(_){const{component:n}=o("console");return t({title:"控制台-首页",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(i,p)=>(a(),c(m(r(n))))}});export{d as default};

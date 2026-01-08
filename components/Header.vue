@@ -32,7 +32,7 @@
       <!-- 语言切换 -->
       <ElDivider />
       <div class="language-switcher p-4 flex flex-col items-center gap-3">
-        <h3 class="text-gray-700 font-medium text-xl" aria-label="语言选择">{{ $t('selectLanguage') }}</h3>
+        <h3 class="text-gray-700 font-medium text-xl" aria-label="语言选择">语言选择</h3>
         <div class="flex justify-center gap-2">
           <ElButton
             v-for="(lang, index) in languages"

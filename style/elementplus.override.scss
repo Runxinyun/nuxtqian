@@ -1,0 +1,359 @@
+/* assets/css/elementplus.override.css
+   ElementPlus 控制台风格全局主题（el-table 等）
+*/
+
+/* ====== 主题变量（取自你 tailwind 配色） ====== */
+:root {
+  --c-gray-50: #f9f9f9;
+  --c-gray-100: #ececec;
+  --c-gray-200: #e3e3e3;
+  --c-gray-300: #cdcdcd;
+  --c-gray-500: #9b9b9b;
+  --c-gray-700: #4e4e4e;
+  --c-gray-800: #333333;
+
+  --c-primary-50: #eef4ff;
+  --c-primary-200: #b8d3ff;
+  --c-primary-500: #0158fd;
+}
+
+/* ====== Table 基础 ====== */
+.el-table {
+  width: 100%;
+  color: var(--c-gray-700);
+  font-size: 14px;
+  background: #fff;
+}
+
+/* ElementPlus 边框线来源较多：统一灰度 */
+.el-table--border::after,
+.el-table--group::after,
+.el-table::before {
+  background-color: var(--c-gray-200);
+}
+
+/* ====== 表头：轻背景 + 结构感 ====== */
+.el-table thead tr {
+  background: var(--c-gray-50);
+}
+
+.el-table thead th {
+  background: var(--c-gray-50);
+  color: var(--c-gray-800);
+  font-weight: 600;
+  font-size: 13.5px; /* 比 12px 更像控制台 */
+  letter-spacing: 0;
+  border-bottom: none; /* 用更细腻的 shadow 替代 */
+  box-shadow: inset 0 -1px 0 var(--c-gray-200);
+}
+
+/* 表头单元格：高度与表体协调 */
+.el-table thead th .cell {
+  padding: 14px 16px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+/* 表头：控制台风格（替换你 red 那段） */
+.el-table th.el-table__cell {
+  background: #f9fafb !important; /* 比 gray-50 更“高级”的浅灰 */
+  color: #333333 !important; /* gray-800 */
+  font-weight: 600;
+  font-size: 13.5px; /* 你觉得小就用 14px */
+  border-bottom: none !important; /* 用 shadow 更细腻 */
+  box-shadow: inset 0 -1px 0 #e3e3e3; /* gray-200 */
+}
+
+/* 表头 cell 内边距 & 行高（保证不空、不挤） */
+.el-table th.el-table__cell .cell {
+  padding: 14px 16px !important;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* 固定列表头背景保持一致（解决右侧像贴片） */
+.el-table__fixed-header-wrapper th.el-table__cell,
+.el-table__fixed-right .el-table__header-wrapper th.el-table__cell,
+.el-table__fixed .el-table__header-wrapper th.el-table__cell {
+  background: #f9fafb !important;
+  box-shadow: inset 0 -1px 0 #e3e3e3;
+}
+
+/* ====== 表体：密度、分割线、对齐 ====== */
+.el-table tbody td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--c-gray-100);
+  background: transparent;
+}
+
+.el-table tbody td .cell {
+  line-height: 20px;
+}
+
+/* hover：更轻一点，避免和 header 灰底“撞” */
+.el-table tbody tr:hover > td {
+  background: rgba(249, 249, 249, 0.6);
+}
+
+/* stripe（当某些表格开启 stripe 时） */
+.el-table--striped .el-table__body tr.el-table__row--striped > td {
+  background: rgba(249, 249, 249, 0.45);
+}
+
+/* 当前行（如果你用 highlight-current-row） */
+.el-table__body tr.current-row > td {
+  background: var(--c-primary-50);
+}
+
+/* ====== 固定列：让它更像“同一张表”，不是贴片 ====== */
+.el-table__fixed,
+.el-table__fixed-right {
+  background: #fff;
+}
+
+/* 固定列的表头背景也统一 */
+.el-table__fixed thead th,
+.el-table__fixed-right thead th {
+  background: var(--c-gray-50);
+}
+
+/* 固定列阴影：弱一点更高级 */
+.el-table__fixed {
+  box-shadow: 14px 0 18px -18px rgba(0, 0, 0, 0.35);
+}
+.el-table__fixed-right {
+  box-shadow: -14px 0 18px -18px rgba(0, 0, 0, 0.35);
+}
+
+/* 固定列与主体的分界线更清晰（可选但建议） */
+.el-table__fixed-right::before {
+  background-color: var(--c-gray-200);
+}
+
+/* ====== 空状态 ====== */
+.el-table__empty-text {
+  color: var(--c-gray-500);
+  font-size: 14px;
+}
+
+/* ====== 表格内按钮/链接：统一语气 ====== */
+.el-table .el-button.is-link {
+  font-weight: 600;
+  color: var(--c-gray-700);
+}
+
+.el-table .el-button.is-link:hover {
+  color: var(--c-primary-500);
+}
+
+/* ====== loading 遮罩更干净 ====== */
+.el-loading-mask {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* =========================
+   Element Plus: ElMessageBox Skeleton (Global)
+   只管：标题、X、正文文本、状态图标、确认/取消按钮
+   不改内部 slot / input / 其他结构
+   ========================= */
+
+/* 弹窗本体：轻微圆角 + 更克制的阴影 */
+.el-message-box {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Header：标题更像控制台 */
+.el-message-box__title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #171717; /* gray-900 */
+  letter-spacing: 0.2px;
+}
+
+/* 右上角 X：更轻、更一致 */
+.el-message-box__headerbtn {
+  top: 14px;
+  right: 14px;
+}
+.el-message-box__close {
+  color: #9b9b9b; /* gray-500 */
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.el-message-box__headerbtn:hover .el-message-box__close {
+  color: #4e4e4e; /* gray-700 */
+  transform: scale(1.05);
+}
+
+/* 正文文本：控制台密度 + 更清晰的层级 */
+.el-message-box__message {
+  font-size: 14px;
+  line-height: 22px;
+  color: #333333; /* gray-800 */
+}
+/* 如果正文里有强调（你可以把“同步”包一层 <b> 或 <span class="...">） */
+.el-message-box__message b,
+.el-message-box__message strong {
+  color: #171717; /* gray-900 */
+  font-weight: 700;
+}
+
+/* 状态图标：统一尺寸与留白（不改 icon 的类型，只优化观感） */
+.el-message-box__status {
+  font-size: 18px;
+  margin-right: 12px;
+  margin-top: 2px;
+}
+
+/* 图标语义色（跟你主题色一致） */
+.el-message-box__status.el-icon-success {
+  color: #22c55e; /* success-500 */
+}
+.el-message-box__status.el-icon-warning {
+  color: #f59e0b; /* warning-500 */
+}
+.el-message-box__status.el-icon-error {
+  color: #ef4444; /* error-500 */
+}
+.el-message-box__status.el-icon-info {
+  color: #0158fd; /* primary-500 */
+}
+
+/* Footer：按钮更像控制台（高度、圆角、字重） */
+.el-message-box__btns .el-button {
+  height: 34px;
+  border-radius: 14px;
+  padding: 0 14px;
+  font-weight: 600;
+}
+
+/* 取消按钮：轻描边 */
+.el-message-box__btns .el-button--default {
+  background: #ffffff;
+  border: 1px solid #e3e3e3; /* gray-200 */
+  color: #4e4e4e; /* gray-700 */
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.el-message-box__btns .el-button--default:hover {
+  border-color: #cdcdcd; /* gray-300 */
+  color: #333333; /* gray-800 */
+}
+
+/* 确认按钮：主色 */
+.el-message-box__btns .el-button--primary {
+  background: #0158fd; /* primary-500 */
+  border-color: #0158fd;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.el-message-box__btns .el-button--primary:hover {
+  background: #014ee3; /* primary-600 */
+  border-color: #014ee3;
+}
+.el-message-box__btns .el-button--primary:active {
+  transform: translateY(0.5px);
+}
+
+/* 小屏：按钮更好点按（只影响按钮） */
+@media (max-width: 480px) {
+  .el-message-box__btns .el-button {
+    height: 36px;
+    border-radius: 12px;
+  }
+}
+
+/* ==============================================
+   Element Plus Message - 胶囊 & 毛玻璃（白天）
+   适用：ElMessage / this.$message / ElMessage.success 等
+   ============================================== */
+
+/* 避免 message 过窄、对齐更像控制台 */
+.el-message {
+  /* 尺寸：紧凑但不拥挤 */
+  padding: 13px 16px !important;
+  min-height: 36px !important;
+
+  /* 胶囊 */
+  border-radius: 9999px !important;
+
+  /* 毛玻璃核心 */
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+
+  /* 玻璃边缘 + 阴影（更克制、更高级） */
+  border: 1px solid rgba(15, 23, 42, 0.08) !important; /* 类似 gray 边 */
+
+  /* 字体与排版 */
+  font-size: 13px !important;
+  line-height: 18px !important;
+  color: #171717 !important;
+
+  /* 宽度控制：防止长文撑满屏 */
+  max-width: min(720px, calc(100vw - 24px)) !important;
+  width: fit-content !important;
+
+  /* 渲染稳定 */
+  transform: translateZ(0);
+}
+
+/* 内容区域：更紧凑对齐 */
+.el-message__content {
+  font-weight: 600 !important;
+  letter-spacing: 0.2px;
+}
+
+/* 左侧图标：统一尺寸 + 与文本对齐 */
+.el-message__icon {
+  font-size: 16px !important;
+  margin-right: 10px !important;
+}
+
+/* 右侧关闭按钮：小一点、更克制 */
+.el-message .el-message__closeBtn {
+  font-size: 14px !important;
+  margin-left: 10px !important;
+  color: rgba(0, 0, 0, 0.35) !important;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.el-message .el-message__closeBtn:hover {
+  color: rgba(0, 0, 0, 0.6) !important;
+  transform: scale(1.05);
+}
+
+/* =========================
+   语义色：只做“轻提示”
+   不要把整块染色（会很廉价）
+   ========================= */
+
+/* info：用你的主色 */
+.el-message--info {
+  border-color: rgba(1, 88, 253, 0.22) !important;
+}
+.el-message--info .el-message__icon {
+  color: #0158fd !important; /* primary-500 */
+}
+
+/* success */
+.el-message--success {
+  border-color: rgba(34, 197, 94, 0.22) !important;
+}
+.el-message--success .el-message__icon {
+  color: #22c55e !important;
+}
+
+/* warning */
+.el-message--warning {
+  border-color: rgba(245, 158, 11, 0.26) !important;
+}
+.el-message--warning .el-message__icon {
+  color: #f59e0b !important;
+}
+
+/* error */
+.el-message--error {
+  border-color: rgba(239, 68, 68, 0.26) !important;
+}
+.el-message--error .el-message__icon {
+  color: #ef4444 !important;
+}

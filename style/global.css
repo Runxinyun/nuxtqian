@@ -2,9 +2,11 @@
   --el-messagebox-width: fit-content !important;
   width: fit-content !important;
   min-width: 330px !important;
+  border-radius: 16px !important;
 }
 .el-message {
   z-index: 99999999 !important;
+  top: 70px !important;
 }
 /* .el-input-number {
   width: 100% !important;
@@ -13,16 +15,12 @@
   position: relative;
   z-index: 999999999999 !important;
 }
-/* .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
-  background: #fff !important;
+:root {
+  --el-color-primary: #0158fd !important; /* 你的主色 */
+  --el-color-primary-dark-2: #014ee3 !important;
+  --el-color-primary-light-3: #4c8bff !important;
+  --el-color-primary-light-5: #8bb6ff !important;
+  --el-color-primary-light-7: #dce9ff !important;
+  --el-color-primary-light-8: #eef4ff !important;
+  --el-color-primary-light-9: #f6f9ff !important; /* 你可以用更淡一点做 hover 背景 */
 }
-.el-table__body tr.hover-row.current-row > td.el-table__cell,
-.el-table__body tr.hover-row.el-table__row--striped.current-row > td.el-table__cell,
-.el-table__body tr.hover-row.el-table__row--striped > td.el-table__cell,
-.el-table__body tr.hover-row > td.el-table__cell,
-.el-table__body tr > td.hover-cell {
-  background: #fff !important;
-} */
-/* .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
-  background: #fff !important;
-} */

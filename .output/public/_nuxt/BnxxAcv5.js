@@ -1,1 +1,0 @@
-import{u as o}from"./BtetOU1i.js";import{d as t,h as a,g as e,o as s,i as m,j as c,f as r}from"./BITriWvl.js";const S=t({__name:"money",setup(_){const{component:n}=o("money");return a({title:"控制台-收支明细",meta:[{name:"description",content:e("RUNXIN_SYS_DEFAULT_DESCRRIPTION")},{name:"keywords",content:e("RUNXIN_SYS_KEYWORDS")}]}),(p,i)=>(s(),m(c(r(n))))}});export{S as default};

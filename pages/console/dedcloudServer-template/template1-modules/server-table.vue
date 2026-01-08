@@ -1,10 +1,11 @@
 <template>
   <div class="server-table-container">
     <!-- 顶部操作区域 -->
-    <div class="table-top pr-4">
+    <div class="table-top flex items-center gap-3 pt-0.5 pb-4">
       <div class="top-left">
         <el-button
-          class="!bg-gradient-to-br !min-h-[36px] !from-[#409eff] !to-[#67c23a] !border-none !transition-all !duration-300 hover:!translate-y-0.5 hover:!shadow-[0_4px_12px_rgba(0,0,0,0.15)] !text-white !rounded-full !py-1 !flex !items-center"
+          size="small"
+          class="!h-9 !px-4 !rounded-xl !bg-primary-500 hover:!bg-primary-600 !border-none !text-white !font-medium !shadow-sm hover:!shadow transition"
           @click="myPush('/products/dedicatedCloudServer-buy')"
         >
           <div class="!flex !items-center">
@@ -13,7 +14,7 @@
           </div>
         </el-button>
       </div>
-      <div class="top-right">
+      <div class="top-right search-input">
         <el-input
           v-model="pageData.searchKey"
           @input="inputH"
@@ -28,10 +29,8 @@
       </div>
     </div>
 
-    <el-divider class="!my-4" />
-
     <!-- 表格主体 -->
-    <el-table v-loading="pageData.loading" :data="pageData.data">
+    <el-table size="small" v-loading="pageData.loading" :data="pageData.data">
       <el-table-column min-width="150px" prop="hostname" :label="$t('server_list.hostname')" />
 
       <el-table-column prop="remark" label="备注" min-width="150px">
@@ -81,53 +80,72 @@
       <el-table-column min-width="180px" prop="endTime" :label="$t('server_list.expiration_time')" />
 
       <!-- 业务状态 -->
-      <el-table-column min-width="90px" fixed="right" :label="$t('server_list.business_status')">
+      <el-table-column min-width="100px" fixed="right" :label="$t('server_list.business_status')">
         <template #default="{ row }">
-          <el-button text :type="row.businessStatus.type">
+          <span
+            class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-semibold leading-4"
+            :class="[
+              row.businessStatus.type === 'success' && 'bg-success-50 text-success-700 border-success-200',
+              row.businessStatus.type === 'warning' && 'bg-warning-50 text-warning-700 border-warning-200',
+              (row.businessStatus.type === 'danger' || row.businessStatus.type === 'error') &&
+                'bg-error-50 text-error-700 border-error-200',
+            ]"
+          >
             {{ row.businessStatus.t }}
-          </el-button>
+          </span>
         </template>
       </el-table-column>
 
       <!-- 运行状态 -->
-      <el-table-column min-width="120px" fixed="right" :label="$t('server_list.running_status')">
+      <el-table-column min-width="100px" fixed="right" :label="$t('server_list.running_status')">
         <template #default="{ row }">
-          <span :style="{ color: row.serverStatus().color }" class="flex items-center gap-1">
-            <Icon :name="row.serverStatus().icon" class="text-xl" />
-            <span> {{ row.serverStatus().t }}</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5">
+            <Icon :name="row.serverStatus().icon" class="text-[16px] text-gray-500" />
+            <span class="text-[12px] font-semibold leading-4" :style="{ color: row.serverStatus().color }">
+              {{ row.serverStatus().t }}
+            </span>
           </span>
         </template>
       </el-table-column>
 
       <!-- 操作列 -->
-      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" width="120" fixed="right">
+      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" width="100" fixed="right">
         <template #default="{ row }">
-          <el-button type="text" @click="handleManage(row)"> {{ $t('server_list.management') }}</el-button>
-
-          <el-dropdown
-            trigger="click"
-            style="z-index: 999999"
-            @visible-change="(val) => handleDropdownVisible(val, row)"
-          >
-            <el-button type="text">
-              {{ $t('server_list.more') }}
-              <Icon name="mdi:chevron-down" class="ml-1" />
+          <div class="flex items-center justify-end gap-2">
+            <el-button link class="!p-0 !min-h-[28px] !inline-flex !items-center" @click="handleManage(row)">
+              <span class="text-primary-500 text-[12px] font-semibold">
+                {{ $t('server_list.management') }}
+              </span>
             </el-button>
 
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item
-                  v-for="(item, index) in buttonStatuses"
-                  :key="index"
-                  :disabled="item.disabled"
-                  @click="HandleClickBtn(item.value, row)"
-                >
-                  <Icon :name="item.icon" class="mr-1" />
-                  {{ item.label }}
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
+            <el-dropdown
+              trigger="click"
+              style="z-index: 999999"
+              @visible-change="(val) => handleDropdownVisible(val, row)"
+            >
+              <el-button link class="!p-0 !min-h-[28px] !inline-flex !items-center">
+                <span class="text-primary-500 text-[12px] font-semibold">
+                  {{ $t('server_list.more') }}
+                </span>
+                <Icon name="mdi:chevron-down" class="ml-1 text-[18px] text-primary-500" />
+              </el-button>
+
+              <template #dropdown>
+                <el-dropdown-menu class="!rounded-xl !p-1">
+                  <el-dropdown-item
+                    v-for="(item, index) in buttonStatuses"
+                    :key="index"
+                    :disabled="item.disabled"
+                    class="!rounded-lg"
+                    @click="HandleClickBtn(item.value, row)"
+                  >
+                    <Icon :name="item.icon" class="mr-2" />
+                    <span class="text-[13px]">{{ item.label }}</span>
+                  </el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </div>
         </template>
       </el-table-column>
     </el-table>
@@ -242,12 +260,35 @@ const initTableData = async () => {
           icon: icon,
           name: item.systemName,
         },
-        config: `
-CPU：${item.cpuInfo || '0'}<br/>
-内存：${item.ramInfo || '0'}G <br/>
-带宽：${item.bandwidth || '0'}Mbps <br/>
-硬盘：${str}
-          `,
+        config: `<div class="flex flex-col gap-1.5">
+    <span class="inline-flex w-fit items-center rounded-full border border-primary-200 bg-primary-50 px-2.5 py-0.5 text-[11px] leading-4">
+      <i class="i-mdi:cpu-64-bit mr-1.5 text-[13px] text-primary-500"></i>
+      <span class="text-gray-600 mr-1">CPU</span>
+      <span class="font-mono font-semibold text-gray-900">${item.cpuInfo || '—'}</span>
+    </span>
+
+    <span class="inline-flex w-fit items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4">
+      <i class="i-mdi:memory mr-1.5 text-[13px] text-gray-400"></i>
+      <span class="text-gray-500 mr-1">内存</span>
+      <span class="font-mono font-semibold text-gray-900">${item.ramInfo || '—'}</span>
+      <span class="font-mono text-gray-600 ml-0.5">G</span>
+    </span>
+
+    <span class="inline-flex w-fit items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4">
+      <i class="i-mdi:speedometer mr-1.5 text-[13px] text-gray-400"></i>
+      <span class="text-gray-500 mr-1">带宽</span>
+      <span class="font-mono font-semibold text-gray-900">${item.bandwidth || '—'}</span>
+      <span class="font-mono text-gray-600 ml-0.5">Mbps</span>
+    </span>
+
+    <span class="inline-flex w-fit items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4">
+      <i class="i-mdi:harddisk mr-1.5 text-[13px] text-gray-400"></i>
+      <span class="text-gray-500 mr-1">硬盘</span>
+      <span class="font-mono font-semibold text-gray-900">${str || '—'}</span>
+    </span>
+  </div>
+`,
+
         memberNo: item.memberNo || '暂无数据',
         buyTime: item.buyTime ? useDateFormat(item.buyTime, 'YYYY-MM-DD HH:mm:ss') : '暂无数据',
         endTime: item.endTime ? useDateFormat(item.endTime, 'YYYY-MM-DD HH:mm:ss') : '暂无数据',
@@ -563,71 +604,17 @@ const handleEditRemark = (row: any) => {
   });
 };
 </script>
-
-<style lang="scss" scoped>
-:deep(.el-table--fit) {
-  width: 100%;
+<style scoped>
+:deep(.search-input .el-input__wrapper) {
+  @apply h-9 rounded-xl bg-white ring-1 ring-gray-200 shadow-none transition;
 }
-
-.server-table-container {
-  border-radius: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+:deep(.search-input .el-input__wrapper:hover) {
+  @apply ring-gray-300;
 }
-
-.table-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  .top-left {
-    .el-button {
-      background: linear-gradient(135deg, #409eff, #67c23a);
-      border: none;
-      transition: all 0.3s;
-
-      &:hover {
-        transform: translateY(2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      }
-    }
-  }
-
-  .top-right {
-    .search-input {
-      .search-icon {
-        color: #909399;
-      }
-    }
-  }
+:deep(.search-input .el-input__wrapper.is-focus) {
+  @apply ring-2 ring-primary-200;
 }
-
-.table-main {
-  .custom-table {
-    border-radius: 8px;
-
-    background: #fff;
-
-    :deep(.el-table__header) {
-      background: #eef1f6;
-
-      th {
-        background: #eef1f6;
-        color: #303133;
-        font-weight: 600;
-      }
-    }
-  }
-}
-
-.el-dropdown {
-  margin-left: 10px;
-}
-
-.mr-1 {
-  margin-right: 4px;
-}
-
-.ml-1 {
-  margin-left: 4px;
+:deep(.search-input .el-input__inner) {
+  @apply text-sm text-gray-700 placeholder:text-gray-400;
 }
 </style>

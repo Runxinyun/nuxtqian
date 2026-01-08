@@ -33,6 +33,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+*.nuxt
+*.output
+
 
 # Ignore all temporary files
 *~

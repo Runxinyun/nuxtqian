@@ -56,7 +56,7 @@ export default defineNuxtConfig({
     port: 3006,
   },
 
-  css: ['./style/reset.css', './style/global.css'],
+  css: ['./style/reset.css', './style/global.css', './style/elementplus.override.scss'],
 
   compatibilityDate: '2025-03-07',
   nitro: {

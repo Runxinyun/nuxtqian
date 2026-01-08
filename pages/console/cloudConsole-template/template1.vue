@@ -39,7 +39,7 @@ const activeName: any = ref(1);
 
 const tabs: any = [
   { name: 1, vc: serverTable, label: 'server_list.normal' },
-  { name: -1, vc: serverTable, label: '已过期' },
+  { name: -1, vc: serverTable, label: 'server_list.expired' },
   { name: -2, vc: serverTable, label: 'server_list.deleted2' },
 ];
 

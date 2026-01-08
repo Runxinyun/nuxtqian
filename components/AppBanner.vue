@@ -82,9 +82,6 @@ const props: any = defineProps({
   },
 });
 
-onMounted(() => {
-  console.log(props);
-});
 // 静态数据，图标等保持不变
 const cloudServerIntro = ref({
   features: [

@@ -1,6 +1,6 @@
 <template>
   <div class="mainBox py-4">
-    <div class="flex justify-between">
+    <div class="flex gap-8 items-center">
       <el-input
         class="!w-[40%] p-1"
         v-model="workorderData.keyWord"
@@ -26,10 +26,7 @@
         </template>
       </el-input>
 
-      <el-button
-        class="!bg-gradient-to-br !min-h-[36px] !from-[#409eff] !to-[#67c23a] !border-none !transition-all !duration-300 hover:!translate-y-0.5 hover:!shadow-[0_4px_12px_rgba(0,0,0,0.15)] !text-white !rounded-full !py-1 !flex !items-center"
-        @click="openDialog"
-      >
+      <el-button type="primary" class="!rounded-full !py-1 !flex !items-center" @click="openDialog">
         <div class="!flex !items-center">
           <Icon name="mdi:plus" class="!mr-1 !text-xl" />
           <span class="hidden md:!block">提交工单</span>

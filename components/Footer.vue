@@ -48,19 +48,12 @@
           <h5 class="text-base font-semibold text-primary-500 mb-3 md:text-right">法律信息</h5>
           <div class="flex flex-col items-center md:items-end gap-4">
             <p
-              v-for="(legal, index) in legalInfo"
+              v-for="(text, index) in legalInfo"
               :key="index"
-              @click="openUrl(legal as string)"
+              @click="openUrl(text)"
               class="transition-colors text-black hover:cursor-pointer hover:text-blue-500 md:text-right w-full"
             >
-              {{
-                legal
-                  ? $t(legal as string, {
-                      RUNXIN_SYS_BEIAN: useSysBaseConfig('RUNXIN_SYS_BEIAN') || '',
-                      RUNXIN_SYS_NAME: useSysBaseConfig('RUNXIN_SYS_NAME') || '',
-                    })
-                  : ''
-              }}
+              {{ text }}
             </p>
           </div>
         </div>
@@ -177,15 +170,24 @@ const companyInfo = computed(() => {
 });
 
 // 法律信息
+// 法律信息
 const legalInfo = computed(() => {
   return [
-    'legal_info_miit_filing',
-    // t('legal_info_public_security', {
-    //   an_text: useSysBaseConfig('RUNXIN_SYS_BEIAN'),
-    // }),
+    // 1. 这是一个 Key，在这里就翻译好
+    t('legal_info_miit_filing', {
+      RUNXIN_SYS_BEIAN: useSysBaseConfig('RUNXIN_SYS_BEIAN') || '',
+    }),
+
+    // 2. 这是数据库读出来的直接文本，直接放进去，不要包 t()
     useSysBaseConfig('RUNXIN_FOOTER_INFO'),
+
+    // 3. 这也是配置的直接文本
     useSysBaseConfig('RUNXIN_SYS_COPYRIGHT_URL'),
-    'legal_info_copyright_ownership',
+
+    // 4. 这是一个 Key，在这里翻译好
+    t('legal_info_copyright_ownership', {
+      RUNXIN_SYS_NAME: useSysBaseConfig('RUNXIN_SYS_NAME') || '',
+    }),
   ];
 });
 

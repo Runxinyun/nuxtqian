@@ -1,11 +1,5 @@
 <template>
-  <el-menu
-    :default-active="$route.path"
-    class="el-menu-vertical-demo"
-    @open="handleOpen"
-    @close="handleClose"
-    @select="handleSelect"
-  >
+  <el-menu :default-active="$route.path" class="el-menu-vertical-demo" @select="handleSelect">
     <template v-for="(menu, index) in menuData" :key="index">
       <!-- 一级菜单（无子菜单） -->
       <el-menu-item v-if="!menu.children || menu.children.length === 0" :index="menu.path">
@@ -47,7 +41,6 @@
 </template>
 
 <script lang="ts" setup>
-// 导入 menuData 和 Icon
 import { menuData } from '@/constant/header';
 const { myPush } = useLocaleRouter();
 
@@ -79,16 +72,7 @@ const getIcon = (name: string) => {
   return iconMap[name] || 'uil:circle'; // 默认图标
 };
 
-// 菜单打开和关闭事件
-const handleOpen = (key: string, keyPath: string[]) => {
-  console.log('Menu opened:', key, keyPath);
-};
-
-const handleClose = (key: string, keyPath: string[]) => {
-  console.log('Menu closed:', key, keyPath);
-};
 const handleSelect = (item: any) => {
-  console.log(item);
   myPush(item);
 };
 </script>

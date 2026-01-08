@@ -6,22 +6,31 @@
 import { ref } from 'vue';
 import { useDynamicPageComponent } from '@/composables/common/useDynamicComponent';
 const { component } = useDynamicPageComponent('cloud_server');
+const siteName = useSysBaseConfig('RUNXIN_SYS_NAME');
+const route = useRoute();
+const runtimeConfig = useRuntimeConfig();
+
+const title = `${siteName}云服务器（弹性云主机）_按需购买_分钟开通`;
+const description = `${siteName}云服务器提供高性能可扩展计算资源，支持按需/包年包月，分钟级开通，适用于网站、应用、数据库与企业上云；提供7×24技术支持与稳定SLA保障。`;
+
+const canonical = `/public/logo.png`;
+
+useSeoMeta({
+  title,
+  description,
+  keywords: `${siteName}云服务器,${siteName}云主机,弹性云服务器,云服务器购买,云服务器租用,ECS,高性能云计算`,
+  ogTitle: title,
+  ogDescription: description,
+  ogType: 'website',
+  ogUrl: canonical,
+  ogImage: canonical,
+  twitterCard: 'summary_large_image',
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: canonical,
+});
 useHead({
-  title: `${useSysBaseConfig('RUNXIN_SYS_NAME')}-云服务器`,
-  meta: [
-    {
-      name: 'description',
-      content: `${useSysBaseConfig(
-        'RUNXIN_SYS_NAME'
-      )}云服务器（云主机/弹性计算）提供高性能、可弹性扩展的计算资源，支持按需购买与快速部署，适用于网站、应用、数据库与企业业务上云，便捷管理您的云服务器与账户信息。`,
-    },
-    {
-      name: 'keywords',
-      content: `${useSysBaseConfig('RUNXIN_SYS_NAME')}云服务器, ${useSysBaseConfig(
-        'RUNXIN_SYS_NAME'
-      )}云主机, 弹性云服务器购买, 云服务器租用, ECS实例, 高性能云计算`,
-    },
-  ],
+  link: [{ rel: 'canonical', href: canonical }],
 });
 </script>
 

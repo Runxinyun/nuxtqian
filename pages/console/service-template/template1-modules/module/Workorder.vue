@@ -11,6 +11,7 @@
       </div>
 
       <!-- 产品选择 -->
+      <!-- 产品选择 -->
       <el-form-item v-if="isRelevance !== 0" label="产品选择" prop="product" class="flex flex-col">
         <div class="flex space-x-10 w-full">
           <el-select
@@ -87,7 +88,7 @@ const getServerListH = async () => {
   });
   if (res.code == 200) {
     console.log(res, 'KKKKKK');
-    form.products = res.data.records.map((item: any) => ({ label: item.publicIp, value: item.id }));
+    form.products = res.data.records.map((item: any) => ({ label: item.publicIp || '暂无数据', value: item.id }));
     console.log(form.products, ' form.products form.products');
   }
 };

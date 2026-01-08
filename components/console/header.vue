@@ -137,7 +137,6 @@ const route = useRoute();
 // 处理语言切换
 function switchLocale(newLocale: any) {
   setLocale(newLocale);
-  console.log('当前语言:', locale.value);
 }
 
 // 处理个人中心命令

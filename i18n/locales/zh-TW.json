@@ -1,4 +1,7 @@
 {
+  "header": {
+    "language": "語言"
+  },
   "hello": "妳好",
   "home": "首頁",
   "products": "產品中心",

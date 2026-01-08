@@ -1,4 +1,7 @@
 {
+  "header": {
+    "language": "Language"
+  },
   "hello": "Hello",
   "home": "Home",
   "products": "Products",

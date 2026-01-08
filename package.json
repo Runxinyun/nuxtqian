@@ -43,6 +43,9 @@
   },
   "devDependencies": {
     "@element-plus/nuxt": "^1.0.10",
+    "@iconify-json/devicon": "^1.2.56",
+    "@iconify-json/mdi": "^1.2.3",
+    "@iconify-json/twemoji": "^1.2.5",
     "@nuxtjs/tailwindcss": "^6.13.1",
     "sass-embedded": "^1.85.1",
     "terser": "^5.43.1"

@@ -96,7 +96,7 @@
         <div
           v-for="(functionItem, index) in functions.items"
           :key="index"
-          class="function-card flex flex-col items-center text-center bg-white/90 backdrop-blur-md border border-white/20 rounded-xl p-8 shadow-lg transition-all duration-300 hover:-translate-y- Conversion hover:shadow-xl hover:border-blue-500/50"
+          class="function-card flex flex-col items-center text-center bg-white/90 backdrop-blur-md border border-white/20 rounded-xl p-8 shadow-lg transition-all duration-300 over:-translate-y-1 hover:shadow-xl hover:border-blue-500/50"
         >
           <Icon
             :name="functionItem.icon"

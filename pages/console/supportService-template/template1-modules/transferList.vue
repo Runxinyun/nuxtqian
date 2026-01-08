@@ -222,64 +222,6 @@ const detailClick = (row: any, index: number) => {
     });
   }
 };
-
-// 提交工单
-const openDialog = () => {
-  window.$messagebox({
-    title: '提交新工单',
-    message: '888',
-    showCancelButton: true,
-    showConfirmButton: true,
-    cancelButtonText: '取消',
-    confirmButtonText: '确认',
-    customClass: 'message-box-custom-class0',
-    beforeClose: async (action, instance: any, done) => {
-      if (action === 'confirm') {
-        //  异步
-
-        const rs = await new Promise((resolve, reject) => {
-          instance.message.component.exposed.workorderForm.value.validate((valid: any, fields: any) => {
-            if (valid) {
-              resolve(true);
-            } else {
-              window.$message?.error('请检查表单是否填写正确');
-              resolve(false);
-            }
-          });
-        });
-        console.log(rs);
-        if (rs) {
-          instance.confirmButtonLoading = true;
-          instance.confirmButtonText = 'Loading...';
-          console.log(instance.message.component.exposed.form);
-          const { data: res } = await useApiFetch('/workorder/save', {
-            method: 'post',
-            body: {
-              typeId: instance.message.component.exposed.form.consultType,
-              clientId: home.userInfo?.id,
-              title: instance.message.component.exposed.form.title,
-              content: instance.message.component.exposed.form.content,
-              productName: instance.message.component.exposed.form.productCategory,
-              productIp: instance.message.component.exposed.form.product,
-            },
-          });
-          if (res.code === 200) {
-            window.$message?.success('提交成功');
-          } else {
-            instance.confirmButtonLoading = false;
-            instance.confirmButtonText = '确认';
-            return false;
-          }
-          done();
-        } else {
-          return false;
-        }
-      } else {
-        done();
-      }
-    },
-  });
-};
 </script>
 
 <style lang="scss" scoped>

@@ -1,4 +1,0 @@
-const PcMenu_vue_vue_type_style_index_0_scoped_c6ecefca_lang = '.menu-item[data-v-c6ecefca]{padding:8px 0;position:relative}.menu-link[data-v-c6ecefca]{display:inline-block;position:relative;transition:color .3s ease}.menu-link[data-v-c6ecefca]:after{background-color:#409eff;bottom:-2px;content:"";height:2px;left:0;position:absolute;transform:scaleX(0);transform-origin:bottom left;transition:transform .3s ease;width:100%}.menu-link[data-v-c6ecefca]:hover:after{transform:scaleX(1)}.dropdown-box[data-v-c6ecefca]{opacity:0;top:calc(100% + 4px);transform:scaleY(0);transform-origin:top;transition:transform .5s ease-in-out,opacity .3s ease-in-out;width:100vw}.group:hover .dropdown-box[data-v-c6ecefca]{opacity:1;transform:scaleY(1)}';
-
-export { PcMenu_vue_vue_type_style_index_0_scoped_c6ecefca_lang as P };
-//# sourceMappingURL=PcMenu-styles-1.mjs-BrjrVzdM.mjs.map

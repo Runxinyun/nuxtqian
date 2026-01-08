@@ -12,7 +12,6 @@ const getBaseURL = () => {
       return `https://${window.location.host}/member-api/member`;
     } else {
       const headers = useRequestHeaders(['host']);
-      console.log(headers, '>>>>');
       const host = headers.host; // 默认值兜底
       return `https://${host}/member-api/member`;
     }
@@ -24,7 +23,6 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
   const baseUrl = getBaseURL();
   const fullUrl = `${baseUrl}${url}`;
   const token = useCookie('token');
-  console.log(fullUrl, 'fullUrlfullUrlfullUrl');
   if (token.value) {
     options.headers = { ...options.headers, token: token.value };
   }
@@ -48,9 +46,7 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
           if (response._data?.code !== 200) {
             if (response._data?.msg !== '认证不通过') {
               window.$message?.error(response._data.msg);
-              console.log(response, 'responseresponse');
               if (response._data.code === 401) {
-                console.log('HHHHHHHHHHHHHHHHHHHHHH');
                 // window.location.reload();
                 navigateTo('/login');
               }

@@ -1,1 +1,0 @@
-import{u as n}from"./BtetOU1i.js";import{d as o,o as a,i as s,j as t,f as r}from"./BITriWvl.js";const f=o({__name:"index",setup(p){const{component:e}=n("partnerships");return(c,m)=>(a(),s(t(r(e))))}});export{f as default};

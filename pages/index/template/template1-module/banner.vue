@@ -35,11 +35,9 @@
             </component>
             <NuxtLink
               :to="localePath('/products/cloud-server-buy')"
-              class="w-[140px] xl:w-[180px] xl:min-h-[40px] min-h-[35px] transition-all duration-500 delay-200 inline-block"
+              class="min-w-[140px] xl:min-w-[180px] xl:min-h-[40px] transition-all duration-500 delay-100 inline-block px-3 bg-primary-500 hover:bg-primary-800 text-white text-center leading-10 rounded-xl"
             >
-              <ElButton type="primary" class="w-full h-full">
-                <span class="xl:text-xl">{{ $t(item.h3) }}</span>
-              </ElButton>
+              <span class="xl:text-xl">{{ $t(item.h3) }}</span>
             </NuxtLink>
           </div>
         </div>

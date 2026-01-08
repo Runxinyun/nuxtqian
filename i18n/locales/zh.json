@@ -1,4 +1,7 @@
 {
+  "header": {
+    "language": "语言"
+  },
   "hello": "你好",
   "home": "首页",
   "products": "产品中心",
@@ -176,10 +179,10 @@
   "company_info_address": "公司地址：{RUNXIN_COMPANY_ADDRESS}",
   "company_info_hotline": "售前咨询热线：{RUNXIN_SERVICE_HOTLINE}",
   "legal_info_miit_filing": "工信部备案：{RUNXIN_SYS_BEIAN}",
+  "legal_info_copyright_ownership": "版权所有：{RUNXIN_SYS_NAME}",
   "legal_info_public_security": "公安备案号 {an_text}",
   "legal_info_telecom_license": "《中华人民共和国增值电信业务经营许可证》云牌照/IDC/ISP：B1-20224628",
   "legal_info_copyright": "Copyright © 2016-2025 www.shiwaiyun.net. All Rights Reserved.",
-  "legal_info_copyright_ownership": "{RUNXIN_SYS_NAME}版权所有",
   "brand_title": "Cloud Server",
   "brand_subtitle": "新一代云服务器平台",
   "feature_high_performance_title": "高性能计算",

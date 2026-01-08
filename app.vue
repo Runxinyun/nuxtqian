@@ -8,7 +8,7 @@
       <NuxtPage />
       <!-- 右下角固钉 -->
       <div class="hidden md:block">
-        <Affix v-if="!route.path.includes('console') || !route.path.includes('/auth')" />
+        <Affix v-if="!route.path.includes('console') && !route.path.includes('/auth')" />
       </div>
       <CaptchaButton />
     </NuxtLayout>
@@ -29,11 +29,23 @@ const route = useRoute();
 // app.vue
 
 // 站点基础信息（建议根据自己修改）
-const siteUrl = `https://${useRequestHeaders(['host']).host}`; // 线上正式域名
+// 【核心修复】完美的域名获取逻辑
+// =======================================================
+const siteUrl = computed(() => {
+  // 1. 如果是在服务端 (SSR)
+  if (import.meta.server) {
+    // 尝试获取 host，如果获取不到（比如本地开发），给个默认值防止 undefined
+    const headers = useRequestHeaders(['host']);
+    return headers?.host ? `https://${headers.host}` : 'https://runxinyun.com';
+  } else {
+    // 2. 如果是在客户端 (Browser)
+    // 直接用浏览器自带的 API，绝对不会错
+    return window.location.origin;
+  }
+});
 const siteName = useSysBaseConfig('RUNXIN_SYS_NAME'); // 站点/产品名
 const siteDescription = useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'); // 简短介绍
 const siteLogo = useSysBaseConfig('RUNXIN_WEBSITE_ICON_URL'); // 建议是一张 512x512 或类似的 PNG
-console.log(siteUrl, siteLogo, 'siteUrlsiteUrlsiteUrlsiteUrl');
 useHead({
   // ① 页面标题模板 —— 影响搜索结果“蓝色标题”怎么显示
   //    跟按钮没关系，只是把所有页面标题都统一成「具体页面 - 站点名」这种形式。
@@ -60,7 +72,7 @@ useHead({
     { property: 'og:site_name', content: siteName },
     { property: 'og:title', content: siteName },
     { property: 'og:description', content: siteDescription },
-    { property: 'og:url', content: siteUrl },
+    { property: 'og:url', content: siteUrl.value },
     { property: 'og:image', content: siteLogo },
   ],
 
@@ -81,7 +93,7 @@ useHead({
         '@type': 'Organization',
         name: siteName,
         alternateName: 'ReckonKVM',
-        url: siteUrl,
+        url: siteUrl.value,
         logo: '/logo.png', // 必须是正方形！建议 512x512 PNG
         sameAs: [
           'https://github.com/qingyede', // 你的真实仓库！别放 nuxt/nuxt 了！
@@ -118,11 +130,16 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '首页', item: siteUrl },
-          { '@type': 'ListItem', position: 2, name: '云服务器', item: `${siteUrl}/products/cloud-server` },
-          { '@type': 'ListItem', position: 3, name: '裸金属服务器', item: `${siteUrl}/products/dedicatedCloudServer` },
-          { '@type': 'ListItem', position: 4, name: '公司简介', item: `${siteUrl}/about/intro` },
-          { '@type': 'ListItem', position: 5, name: '联系我们', item: `${siteUrl}/about/contact` },
+          { '@type': 'ListItem', position: 1, name: '首页', item: siteUrl.value },
+          { '@type': 'ListItem', position: 2, name: '云服务器', item: `${siteUrl.value}/products/cloud-server` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: '裸金属服务器',
+            item: `${siteUrl.value}/products/dedicatedCloudServer`,
+          },
+          { '@type': 'ListItem', position: 4, name: '公司简介', item: `${siteUrl.value}/about/intro` },
+          { '@type': 'ListItem', position: 5, name: '联系我们', item: `${siteUrl.value}/about/contact` },
         ],
       }),
     },
