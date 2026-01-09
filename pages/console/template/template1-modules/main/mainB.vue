@@ -46,8 +46,11 @@
           animated
         />
         <div v-else class="rli" v-for="(item, index) in newsData" :key="index" @click="toNewsDetail(item)">
-          <span class="span0"> <Icon :name="item.icon" /></span>
-          <span class="span1">[{{ item.time }}]</span>{{ item.t }}
+          <span class="span0"><Icon :name="item.icon" /></span>
+          <div class="rli-content">
+            <span class="span1">[{{ item.time }}]</span>
+            <span class="span2">{{ item.t }}</span>
+          </div>
         </div>
       </el-scrollbar>
     </div>
@@ -335,7 +338,7 @@ const toNewsDetail = (item: any) => {
 
       .rli {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         width: 100%;
         min-height: 48px;
         padding: 8px 12px;
@@ -356,13 +359,29 @@ const toNewsDetail = (item: any) => {
           width: 20px;
           height: 20px;
           margin-right: 12px;
+          margin-top: 2px;
           color: #3b82f6;
+          flex-shrink: 0;
+        }
+
+        .rli-content {
+          flex: 1;
+          display: flex;
+          align-items: baseline;
+          flex-wrap: wrap;
+          line-height: 1.5;
         }
 
         .span1 {
           margin-right: 8px;
           color: #9ca3af;
           font-size: 12px;
+          flex-shrink: 0;
+        }
+
+        .span2 {
+          flex: 1;
+          word-break: break-word;
         }
       }
     }
