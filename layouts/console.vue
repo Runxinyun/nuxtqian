@@ -26,11 +26,10 @@
 <script setup lang="ts">
 import ConsoleNav from '@/components/console-nav/index.vue';
 import MyHeader from '@/components/console/header.vue';
-import { homeStore } from '~/store/modules/home';
-const home = homeStore();
 
-// 初始化用户数据
-home.getUserInfo();
+// ✅ 移除重复的 getUserInfo 调用
+// middleware/auth.global.ts 中已经处理了用户信息获取
+// 避免重复请求导致性能问题
 </script>
 
 <style scoped>

@@ -27,10 +27,18 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
     options.headers = { ...options.headers, token: token.value };
   }
 
+  // 添加默认超时配置,防止请求卡死
+  const defaultOptions = {
+    timeout: 30000, // 30秒超时
+    retry: 1, // 失败重试1次
+    retryDelay: 500, // 重试延迟500ms
+    ...options,
+  };
+
   // 服务端用 useFetch，客户端用 $fetch
   if (process.server) {
     const { data, pending, error, refresh } = await useFetch<T>(fullUrl, {
-      ...options,
+      ...defaultOptions,
       onResponse: ({ response }: any) => {
         if (process.client && response._data?.code !== 200) {
           window.$message?.error(response._data.msg);
@@ -41,7 +49,7 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
   } else {
     try {
       const data = await $fetch<T>(fullUrl, {
-        ...options,
+        ...defaultOptions,
         onResponse: ({ response }: any) => {
           if (response._data?.code !== 200) {
             if (response._data?.msg !== '认证不通过') {

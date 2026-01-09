@@ -13,6 +13,13 @@ export default defineNuxtConfig({
   routeRules: {
     '/console/**': { ssr: false }, // 匹配 /console 及其所有子路由
   },
+
+  // 性能优化配置
+  experimental: {
+    payloadExtraction: false, // 禁用 payload 提取,减少请求数
+    renderJsonPayloads: true, // 优化 JSON payload 渲染
+    viewTransition: true, // 启用视图过渡动画
+  },
   site: {
     url: 'https://www.runxinyun.com', // 替换成你真实的线上域名
     name: '润信云',
@@ -73,14 +80,22 @@ export default defineNuxtConfig({
       },
     },
 
-    // build: {
-    //   minify: 'terser',
-    //   terserOptions: {
-    //     compress: {
-    //       drop_debugger: true,
-    //       pure_funcs: ['console.log', 'console.info'], // 更安全
-    //     },
-    //   },
-    // },
+    // 性能优化配置
+    build: {
+      // 生产环境启用代码压缩
+      minify: process.env.NODE_ENV === 'production' ? 'terser' : false,
+      terserOptions: {
+        compress: {
+          drop_debugger: true,
+          drop_console: false, // 保留 console.error 等重要日志
+          pure_funcs: ['console.log', 'console.info'],
+        },
+      },
+    },
+
+    // 优化依赖预构建
+    optimizeDeps: {
+      include: ['element-plus', 'dayjs'],
+    },
   },
 });
