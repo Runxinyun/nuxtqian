@@ -175,30 +175,35 @@ const workorderData = reactive({
 
 // 初始化分页数据
 const initPageData = async () => {
-  const { data: res } = await useApiFetch('/cloud/server/transfer/page', {
-    params: { current: workorderData.current, size: workorderData.size },
-  });
-  if (res.code === 200) {
-    console.log(res, 'res');
-    workorderData.total = res.data.total;
-
-    workorderData.tableData = res.data.records.map((item: any) => {
-      console.log(item.status, 'item.statusitem.statusitem.statusitem.status');
-      return {
-        id: item.id,
-        hostName: item.hostName,
-        memberNo: item.memberNo,
-        targetMemberNo: item.targetMemberNo,
-        payAmount: item.payAmount ? item.payAmount.toFixed(2) : '0.00',
-        operateTime: useDateFormat(item.operateTime, 'YYYY-MM-DD HH:mm:ss').value,
-        createTime: useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss').value,
-        // 转让云服务器操作状态, 默认为0转让中, 1是成功, 2是失败
-        status: item.status === 0 ? '转让中' : item.status === 1 ? '成功' : '失败',
-        // <!-- // 默认为0转让中, 1是成功, 2是失败 -->
-
-        textColor: item.status === 0 ? 'text-warning-500' : item.status === 1 ? 'text-success-500' : 'text-error-500',
-      };
+  workorderData.loading = true;
+  try {
+    const { data: res } = await useApiFetch('/cloud/server/transfer/page', {
+      params: { current: workorderData.current, size: workorderData.size },
     });
+    if (res.code === 200) {
+      console.log(res, 'res');
+      workorderData.total = res.data.total;
+
+      workorderData.tableData = res.data.records.map((item: any) => {
+        console.log(item.status, 'item.statusitem.statusitem.statusitem.status');
+        return {
+          id: item.id,
+          hostName: item.hostName,
+          memberNo: item.memberNo,
+          targetMemberNo: item.targetMemberNo,
+          payAmount: item.payAmount ? item.payAmount.toFixed(2) : '0.00',
+          operateTime: useDateFormat(item.operateTime, 'YYYY-MM-DD HH:mm:ss').value,
+          createTime: useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss').value,
+          // 转让云服务器操作状态, 默认为0转让中, 1是成功, 2是失败
+          status: item.status === 0 ? '转让中' : item.status === 1 ? '成功' : '失败',
+          // <!-- // 默认为0转让中, 1是成功, 2是失败 -->
+
+          textColor: item.status === 0 ? 'text-warning-500' : item.status === 1 ? 'text-success-500' : 'text-error-500',
+        };
+      });
+    }
+  } finally {
+    workorderData.loading = false;
   }
 };
 initPageData();

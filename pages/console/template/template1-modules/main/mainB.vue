@@ -37,15 +37,8 @@
         </el-link>
       </div>
 
-      <el-scrollbar class="ritembox" height="345px">
-        <el-skeleton
-          :rows="5"
-          class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6"
-          loading
-          v-if="newsData.length <= 0"
-          animated
-        />
-        <div v-else class="rli" v-for="(item, index) in newsData" :key="index" @click="toNewsDetail(item)">
+      <el-scrollbar class="ritembox" height="345px" v-loading="newsLoading" element-loading-text="加载新闻中...">
+        <div class="rli" v-for="(item, index) in newsData" :key="index" @click="toNewsDetail(item)">
           <span class="span0"><Icon :name="item.icon" /></span>
           <div class="rli-content">
             <span class="span1">[{{ item.time }}]</span>
@@ -157,25 +150,31 @@ let cardData = ref([
 
 // rightData
 let newsData: any = ref([]);
+let newsLoading = ref(true);
 
 // 获取新闻列表数据
 const initNewsData = async () => {
-  const { data: res } = await useApiFetch('/news/noticePage', {
-    params: {
-      current: 1,
-      size: 999999,
-    },
-  });
-  if (res.code === 200) {
-    console.log(res, '获取新闻列表数据');
-    newsData.value = res.data.records.map((item: any) => {
-      return {
-        id: item.id,
-        icon: 'hugeicons:news',
-        time: useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss'),
-        t: item.title,
-      };
+  newsLoading.value = true;
+  try {
+    const { data: res } = await useApiFetch('/news/noticePage', {
+      params: {
+        current: 1,
+        size: 999999,
+      },
     });
+    if (res.code === 200) {
+      console.log(res, '获取新闻列表数据');
+      newsData.value = res.data.records.map((item: any) => {
+        return {
+          id: item.id,
+          icon: 'hugeicons:news',
+          time: useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss'),
+          t: item.title,
+        };
+      });
+    }
+  } finally {
+    newsLoading.value = false;
   }
 };
 initNewsData();
