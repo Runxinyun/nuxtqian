@@ -110,7 +110,16 @@
   <el-drawer style="width: 100%" direction="ltr" v-model="drawer" :show-close="false" title="I am the title">
     <template #header="{ close, titleId, titleClass }">
       <div class="flex items-center">
-        <img class="w-[120px] h-[24px] object-cover" alt="logo" :src="useSysBaseConfig('RUNXIN_SYS_LOGO')" />
+        <el-image
+          class="w-[140px] h-[48px]"
+          fit="contain"
+          :src="useSysBaseConfig('RUNXIN_SYS_LOGO')"
+          alt="logo"
+        >
+          <template #error>
+            <el-skeleton variant="image" class="flex w-[140px] h-[48px]" :rows="0" animated />
+          </template>
+        </el-image>
       </div>
     </template>
     <ConsoleNav />
@@ -182,12 +191,16 @@ watch(
 
 /* Logo区域 */
 .logo-wrapper {
-  display: block;
+  display: none;
   padding: 6px 12px;
   background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
   border-radius: 8px;
   border: 1px solid #bae6fd;
   transition: all 0.3s ease;
+  
+  @media (min-width: 768px) {
+    display: block;
+  }
   
   &:hover {
     transform: translateY(-1px);
@@ -197,14 +210,9 @@ watch(
   }
   
   .logo-image {
-    display: none;
     width: 106px;
     height: 36px;
     cursor: pointer;
-    
-    @media (min-width: 768px) {
-      display: block;
-    }
   }
 }
 
