@@ -40,7 +40,9 @@
         <!-- 价格预估 -->
         <el-table-column prop="price" label="价格预估" align="center" min-width="120">
           <template #default="{ row }">
-            <span class="text-[#ef4444] text-sm">¥ {{ row.price }}/月</span>
+            <span class="font-semibold text-[#ef4444] text-base">{{ row.price }}</span>
+            <span class="text-xs text-[#94a3b8] ml-1">CNY</span>
+            <span class="text-xs text-[#94a3b8] ml-0.5">/月</span>
           </template>
         </el-table-column>
       </el-table>
@@ -74,7 +76,11 @@
             </div>
             <div class="flex justify-between">
               <span class="text-gray-500">价格预估</span>
-              <span class="text-red-600 !font-thin">¥ {{ row.price }}/月</span>
+              <span>
+                <span class="font-semibold text-[#ef4444] text-base">{{ row.price }}</span>
+                <span class="text-xs text-[#94a3b8] ml-1">CNY</span>
+                <span class="text-xs text-[#94a3b8] ml-0.5">/月</span>
+              </span>
             </div>
           </div>
         </div>

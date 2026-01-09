@@ -128,22 +128,23 @@
         </el-dropdown>
       </ClientOnly>
 
-      <!-- 登录按钮（文字链接样式） -->
+      <!-- 登录按钮 -->
       <NuxtLink v-if="!token" :to="localePath('/login')" class="inline-block">
-        <ElButton
-          link
-          type="primary"
-          class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500 transition-colors"
+        <ElButton 
+          class="!text-[15px] !px-5 !py-2 !h-[40px] !font-medium !bg-[#f8f9fa] hover:!bg-[#e9ecef] !text-[#495057] hover:!text-[#0158fd] !border !border-[#dee2e6] hover:!border-[#0158fd] !rounded-lg !transition-all !duration-200" 
           aria-label="登录"
         >
           {{ $t('login') }}
         </ElButton>
       </NuxtLink>
 
-      <!-- 注册按钮（主要按钮样式） -->
+      <!-- 注册按钮 -->
       <NuxtLink v-if="!token" :to="localePath('/regist')" class="inline-block">
-        <ElButton color="#0158FD" type="primary" class="min-h-[36px]" aria-label="注册">
-          <span class="!text-[16px] font-bold">{{ $t('register') }}</span>
+        <ElButton
+          class="!text-[15px] !px-5 !py-2 !h-[40px] !font-medium !bg-[#0158fd] hover:!bg-[#0146d6] !text-white hover:!text-white !border !border-[#0158fd] hover:!border-[#0146d6] !rounded-lg !transition-all !duration-200"
+          aria-label="注册"
+        >
+          {{ $t('register') }}
         </ElButton>
       </NuxtLink>
     </div>

@@ -26,14 +26,16 @@
       </div>
     </div>
     <div class="mainM-r">
-      <div class="m1T flex items-center gap-2">
-        <Icon name="mdi:newspaper-variant" class="text-xl text-orange-500" />
-        <span>{{ $t('console_index.newsNotices') }}</span>
+      <div class="flex items-center justify-between mb-5">
+        <div class="m1T flex items-center gap-2 !mb-0">
+          <Icon name="mdi:newspaper-variant" class="text-xl text-orange-500" />
+          <span>{{ $t('console_index.newsNotices') }}</span>
+        </div>
+        <el-link class="view-all-link" type="primary">
+          <Icon name="mdi:arrow-right" class="mr-1" />
+          {{ $t('console_index.viewAll') }}
+        </el-link>
       </div>
-      <el-link class="position" type="primary">
-        <Icon name="mdi:arrow-right" class="mr-1" />
-        {{ $t('console_index.viewAll') }}
-      </el-link>
 
       <el-scrollbar class="ritembox" height="345px">
         <el-skeleton
@@ -314,14 +316,13 @@ const toNewsDetail = (item: any) => {
       transform: translateY(-2px);
     }
 
-    .position {
-      position: absolute;
-      top: 24px;
-      right: 24px;
+    .view-all-link {
       font-size: 13px;
       display: flex;
       align-items: center;
       transition: all 0.3s;
+      flex-shrink: 0;
+      white-space: nowrap;
       
       &:hover {
         transform: translateX(3px);
@@ -331,7 +332,6 @@ const toNewsDetail = (item: any) => {
     .ritembox {
       display: flex;
       flex-direction: column;
-      margin-top: 8px;
 
       .rli {
         display: flex;
