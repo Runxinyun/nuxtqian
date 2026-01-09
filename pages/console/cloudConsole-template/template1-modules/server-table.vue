@@ -207,16 +207,20 @@
         </template>
       </el-table-column>
     </el-table>
-    <el-divider class="!my-4" />
-    <el-pagination
-      v-model:current-page="pageData.currentPage"
-      v-model:page-size="pageData.pageSize"
-      :page-sizes="[12, 24, 36, 48]"
-      layout="total, sizes, prev, pager, next"
-      :total="pageData.total"
-      @size-change="handleSizeChange"
-      @current-change="handleCurrentChange"
-    />
+    <div class="flex justify-end px-6 py-4 border-t border-gray-100 bg-gray-50/50">
+      <el-pagination
+        v-model:current-page="pageData.currentPage"
+        v-model:page-size="pageData.pageSize"
+        :pager-count="5"
+        :page-sizes="[12, 24, 36, 48]"
+        layout="total, sizes, prev, pager, next, jumper"
+        :total="pageData.total"
+        background
+        class="custom-pagination"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+      />
+    </div>
   </div>
 </template>
 
@@ -651,5 +655,16 @@ const handleEditRemark = (row: any) => {
   max-width: 300px;
   word-break: break-word;
 }
+
+/* 分页定制 */
+:deep(.custom-pagination.is-background .el-pager li:not(.is-disabled).is-active) {
+  background-color: var(--el-color-primary);
+}
+:deep(.custom-pagination.is-background .el-pager li) {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
 </style>
+
 

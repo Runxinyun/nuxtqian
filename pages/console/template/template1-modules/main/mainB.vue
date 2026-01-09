@@ -1,7 +1,10 @@
 <template>
   <div class="mainM grid grid-cols-1 2xl:grid-cols-[850.66px_1fr] gap-5">
     <div class="mainM-l">
-      <div class="m1T">{{ $t('console_index.activatedProducts') }}</div>
+      <div class="m1T flex items-center gap-2">
+        <Icon name="mdi:apps" class="text-xl text-purple-500" />
+        <span>{{ $t('console_index.activatedProducts') }}</span>
+      </div>
       <div class="itembox grid grid-cols-1 md:grid-cols-3">
         <div class="item" v-for="(item, index) in cardData" :key="index">
           <div
@@ -18,14 +21,19 @@
               <div class="l2title">{{ item1.title }}</div>
               <div class="l2text">{{ item1.text }}</div>
             </div>
-            <!-- <div class="l3"><my-svg :name="item1.icon2" /></div> -->
           </div>
         </div>
       </div>
     </div>
     <div class="mainM-r">
-      <div class="m1T">{{ $t('console_index.newsNotices') }}</div>
-      <el-link class="position">{{ $t('console_index.viewAll') }}</el-link>
+      <div class="m1T flex items-center gap-2">
+        <Icon name="mdi:newspaper-variant" class="text-xl text-orange-500" />
+        <span>{{ $t('console_index.newsNotices') }}</span>
+      </div>
+      <el-link class="position" type="primary">
+        <Icon name="mdi:arrow-right" class="mr-1" />
+        {{ $t('console_index.viewAll') }}
+      </el-link>
 
       <el-scrollbar class="ritembox" height="345px">
         <el-skeleton
@@ -37,7 +45,6 @@
         />
         <div v-else class="rli" v-for="(item, index) in newsData" :key="index" @click="toNewsDetail(item)">
           <span class="span0"> <Icon :name="item.icon" /></span>
-
           <span class="span1">[{{ item.time }}]</span>{{ item.t }}
         </div>
       </el-scrollbar>
@@ -142,12 +149,6 @@ let cardData = ref([
     ],
   },
 ]);
-// 卡片点击事件
-// const cardClick = (item) => {
-//   if (item.title == '云服务器') {
-//     router.push({ name: 'serverManage' })
-//   }
-// }
 
 // rightData
 let newsData: any = ref([]);
@@ -177,7 +178,6 @@ initNewsData();
 // 去往新闻详情页
 const toNewsDetail = (item: any) => {
   console.log(item);
-  // myPush(`newsDetail?id=${item.id}`);
   myPush(`/newsDetail?id=${item.id}`);
 };
 </script>
@@ -185,12 +185,10 @@ const toNewsDetail = (item: any) => {
 <style lang="scss" scoped>
 @mixin line-clamp($lines) {
   @if $lines == 1 {
-    // 单行文本截断
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
   } @else {
-    // 多行文本截断
     overflow: hidden;
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -199,11 +197,11 @@ const toNewsDetail = (item: any) => {
   }
 }
 .close {
-  opacity: 0.5 !important; /* 不透明度减少表示不可用 */
-  pointer-events: none !important; /* 禁用所有交互 */
-  background-color: #cccccc !important; /* 灰色背景，表示禁用 */
-  color: #666666; /* 文本颜色变淡 */
-  border: 1px solid #999999 !important; /* 边框颜色变淡 */
+  opacity: 0.5 !important;
+  pointer-events: none !important;
+  background-color: #f3f4f6 !important;
+  color: #9ca3af;
+  border: 1px solid #e5e7eb !important;
   &:hover {
     cursor: not-allowed !important;
   }
@@ -213,20 +211,26 @@ const toNewsDetail = (item: any) => {
 
   .m1T {
     width: 100%;
-    color: #a0a2a3;
-    font-size: 18px;
-    margin-bottom: 35px;
+    color: #1f2937;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
   }
 
   .mainM-l {
-    // display: grid;
-    // grid-template-columns: repeat(3, 1fr);
-    padding: 29px 24px;
+    padding: 24px;
     box-sizing: border-box;
-    transition: all 0.3s;
+    transition: all 0.3s ease;
     background-color: #fff;
-    border-radius: 8px;
+    border-radius: 12px;
     min-height: 345px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
 
     .itembox {
       .item {
@@ -240,53 +244,52 @@ const toNewsDetail = (item: any) => {
           justify-content: space-between;
           width: 100%;
           min-height: 72px;
-          padding: 0px 10px;
+          padding: 0px 12px;
           box-sizing: border-box;
-          border-radius: 3px;
+          border-radius: 8px;
+          background: #f9fafb;
+          border: 1px solid #e5e7eb;
+          margin-bottom: 8px;
+          transition: all 0.3s ease;
 
           &:hover {
             cursor: pointer;
-            border: 1px solid #409eff;
-          }
-
-          &:hover .l3 {
-            opacity: 1;
+            border-color: #3b82f6;
+            background: #eff6ff;
+            transform: translateX(4px);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
           }
 
           &:hover .l2 .l2title {
-            color: #409eff !important;
+            color: #3b82f6 !important;
           }
 
           .l1 {
             height: 40px;
+            color: #3b82f6;
           }
 
           .l2 {
             display: flex;
             justify-content: center;
             flex-direction: column;
-            gap: 5px 0;
+            gap: 4px 0;
             width: 160px;
             height: 50px;
 
             .l2title {
               font-size: 14px;
-              @include line-clamp(1); // 或者其他行数，例如 3
-              color: #000;
+              @include line-clamp(1);
+              color: #1f2937;
+              font-weight: 600;
               transition: all 0.3s;
             }
 
             .l2text {
               font-size: 12px;
-              @include line-clamp(1); // 或者其他行数，例如 3
+              @include line-clamp(1);
+              color: #6b7280;
             }
-          }
-
-          .l3 {
-            opacity: 0;
-            width: 30px;
-            height: 30px;
-            transition: all 0.3s;
           }
         }
       }
@@ -297,48 +300,69 @@ const toNewsDetail = (item: any) => {
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 29px 24px;
+    padding: 24px;
     box-sizing: border-box;
-    transition: all 0.3s;
+    transition: all 0.3s ease;
     background-color: #fff;
-    border-radius: 8px;
+    border-radius: 12px;
     max-height: 345px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
 
     .position {
       position: absolute;
-      top: 29px;
+      top: 24px;
       right: 24px;
-      font-size: 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s;
+      
+      &:hover {
+        transform: translateX(3px);
+      }
     }
 
     .ritembox {
       display: flex;
       flex-direction: column;
+      margin-top: 8px;
 
       .rli {
         display: flex;
         align-items: center;
         width: 100%;
         min-height: 48px;
-        border-top: 2px dashed var(--el-border-color);
-        font-size: 12px;
-        border-radius: 3px;
-        transition: all 0.5s;
+        padding: 8px 12px;
+        border-top: 1px solid #e5e7eb;
+        font-size: 13px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        color: #4b5563;
 
         &:hover {
           cursor: pointer;
+          background: #f9fafb;
           padding-left: 20px;
-          box-sizing: border-box;
+          color: #3b82f6;
         }
 
         .span0 {
           width: 20px;
           height: 20px;
-          margin-right: 25px;
+          margin-right: 12px;
+          color: #3b82f6;
         }
 
         .span1 {
-          margin-right: 5px;
+          margin-right: 8px;
+          color: #9ca3af;
+          font-size: 12px;
         }
       }
     }

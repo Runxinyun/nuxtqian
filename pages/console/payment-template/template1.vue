@@ -6,17 +6,25 @@
     style="height: calc(100vh - 90px)"
   >
     <template #header>
-      <div class="flex items-center gap-x-4">
-        <button
-          class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-blue-100 transition-all duration-300"
-          @click="router.back()"
-        >
-          <Icon
-            name="material-symbols:arrow-back"
-            class="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors duration-300"
-          />
-        </button>
-        <span class="font-bold text-gray-800">{{ $t('livePayHistory.recharge_center') }}</span>
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button
+            class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-primary-100 transition-all duration-300 flex-shrink-0"
+            @click="router.back()"
+          >
+            <Icon
+              name="material-symbols:arrow-back"
+              class="w-5 h-5 text-gray-600 hover:text-primary-600 transition-colors duration-300"
+            />
+          </button>
+          <div class="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
+            <Icon name="mdi:credit-card" class="w-6 h-6 text-green-500" />
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-gray-800">{{ $t('livePayHistory.recharge_center') }}</h2>
+            <p class="text-xs text-gray-500 mt-0.5">账户充值和充值记录管理</p>
+          </div>
+        </div>
       </div>
     </template>
     <el-scrollbar class="scrollbar p-3 pb-[10px]">

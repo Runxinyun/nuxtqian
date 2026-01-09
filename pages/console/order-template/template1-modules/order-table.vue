@@ -85,16 +85,23 @@
 
           <el-table-column prop="totalPrice" label="总价" min-width="120">
             <template #default="{ row }">
-              <span class="text-gray-400 font-mono text-xs line-through block" v-if="row.totalPrice > row.payPrice">
-                ¥{{ row.totalPrice.toFixed(2) }}
-              </span>
-              <span class="text-gray-600 font-mono" v-else> ¥{{ row.totalPrice.toFixed(2) }} </span>
+              <div v-if="row.totalPrice > row.payPrice" class="font-mono text-xs">
+                <span class="text-gray-400 line-through">{{ row.totalPrice.toFixed(2) }}</span>
+                <span class="text-gray-400 ml-1">CNY</span>
+              </div>
+              <div v-else class="font-mono text-sm">
+                <span class="text-gray-600">{{ row.totalPrice.toFixed(2) }}</span>
+                <span class="text-gray-400 text-xs ml-1">CNY</span>
+              </div>
             </template>
           </el-table-column>
 
           <el-table-column prop="payPrice" label="实付金额" min-width="120">
             <template #default="{ row }">
-              <span class="text-gray-900 font-bold font-mono"> ¥{{ row.payPrice.toFixed(2) }} </span>
+              <div class="font-mono text-sm">
+                <span class="text-gray-900 font-bold">{{ row.payPrice.toFixed(2) }}</span>
+                <span class="text-gray-400 text-xs ml-1">CNY</span>
+              </div>
             </template>
           </el-table-column>
 

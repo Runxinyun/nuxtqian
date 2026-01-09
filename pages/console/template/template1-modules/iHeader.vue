@@ -1,36 +1,42 @@
 <template>
-  <div class="box flex items-center gap-x-3 my-5">
-    <div class="flex items-center">
-      <el-avatar fit="cover" size="large" src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png" />
-      <span class="span0 hidden md:block mr-3">{{ $t('console_index.welcomeBack') }}</span>
-      <span class="span1 font-bold text-[16px] md:text-[21px]" style="color: var(--el-color-primary)">{{
-        home.userInfo?.account
-      }}</span>
+  <div class="box flex items-center justify-between gap-x-3 my-5 p-5 bg-white rounded-lg shadow-sm border border-gray-100">
+    <div class="flex items-center gap-3">
+      <el-avatar 
+        fit="cover" 
+        :size="48" 
+        src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png"
+        class="shadow-md"
+      />
+      <div class="flex flex-col">
+        <span class="span0 text-sm text-gray-500">{{ $t('console_index.welcomeBack') }}</span>
+        <span class="span1 font-bold text-xl text-primary-500">{{
+          home.userInfo?.account
+        }}</span>
+      </div>
     </div>
 
-    <div class="flex items-center">
-      <div class="right">
-        <el-tooltip placement="bottom" v-for="(item, index) in iconData" :key="index" effect="light">
-          <template #content>
-            <div class="flex">
-              <span :class="item.isSuccess ? 'successx' : 'infox'">{{ item.t }}</span>
-              <span
-                @click="myPush(item.url)"
-                class="text-primary-500 underline cursor-pointer"
-                v-if="!item.isSuccess"
-                type="primary"
-              >
-                {{ $t('console_index.clickToBind') }}
-              </span>
-            </div>
-          </template>
-          <el-link class="link0" :underline="false" target="_blank">
-            <el-icon class="el-icon--left">
-              <Icon :name="item.icon" :style="{ color: item.color }" />
-            </el-icon>
-          </el-link>
-        </el-tooltip>
-      </div>
+    <div class="flex items-center gap-2">
+      <el-tooltip placement="bottom" v-for="(item, index) in iconData" :key="index" effect="light">
+        <template #content>
+          <div class="flex items-center gap-2">
+            <span :class="item.isSuccess ? 'successx' : 'infox'">{{ item.t }}</span>
+            <span
+              @click="myPush(item.url)"
+              class="text-primary-500 underline cursor-pointer hover:text-primary-600"
+              v-if="!item.isSuccess"
+              type="primary"
+            >
+              {{ $t('console_index.clickToBind') }}
+            </span>
+          </div>
+        </template>
+        <div 
+          class="icon-badge"
+          :class="item.isSuccess ? 'icon-badge-success' : 'icon-badge-warning'"
+        >
+          <Icon :name="item.icon" class="text-xl" />
+        </div>
+      </el-tooltip>
     </div>
   </div>
 </template>
@@ -61,7 +67,6 @@ const iconData = computed<IconDataT[]>(() => {
       icon: verified ? 'solar:user-check-bold-duotone' : 'solar:user-cross-bold-duotone',
       t: verified ? t('console_index.authVerified') : t('console_index.authPending'),
       isSuccess: verified,
-      // 通过用绿色，未通过/未实名用橙色或灰色，看你产品风格
       color: verified ? '#28a745' : '#ffc107',
       url: '/console/verified',
     },
@@ -88,53 +93,52 @@ const iconData = computed<IconDataT[]>(() => {
 <style lang="scss" scoped>
 .box {
   font-family: 'han';
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+}
 
-  .left {
-    .el-icon {
-      font-size: 24px;
-    }
-
-    .link0 {
-      margin-right: 30px;
-    }
-
-    .text {
-      font-size: 13px;
-      color: #ff8400;
-
-      &:hover {
-        color: #409eff;
-      }
+.icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &-success {
+    background: #f0fdf4;
+    color: #22c55e;
+    
+    &:hover {
+      background: #dcfce7;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
     }
   }
-
-  .right {
-    display: flex;
-    align-items: center;
-    gap: 0px 8px;
-    margin-top: 8px;
-
-    .el-icon {
-      font-size: 16px;
+  
+  &-warning {
+    background: #fef3c7;
+    color: #f59e0b;
+    
+    &:hover {
+      background: #fde68a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
     }
-  }
-
-  .span0 {
-    color: #a0a2a3;
-    font-size: 14px;
-    margin-left: 15px;
   }
 }
 </style>
 <style>
 .successx {
   color: #67c23a;
+  font-weight: 500;
 }
 .infox {
   color: #909399;
-}
-.linktoauth {
-  font-size: var(--font0);
-  margin-left: 5px;
 }
 </style>

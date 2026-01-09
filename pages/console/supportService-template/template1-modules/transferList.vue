@@ -1,94 +1,157 @@
 <template>
-  <div class="mainBox py-4">
-    <el-table
-      :data="workorderData.tableData"
-      class="order-table !max-w-[88vw] md:!max-w-[99%]"
-      fit
-      v-loading="workorderData.loading"
-    >
-      <el-table-column prop="id" label="ID" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <span>{{ row.id }}</span>
+  <div class="w-full h-full animate-emerge-up">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full">
+      <!-- 标题区域 -->
+      <div class="flex-none px-6 py-5 border-b border-gray-100 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <!-- 返回按钮 -->
+          <button
+            class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-primary-100 transition-all duration-300"
+            @click="router.back()"
+          >
+            <Icon
+              name="material-symbols:arrow-back"
+              class="w-5 h-5 text-gray-600 hover:text-primary-600 transition-colors duration-300"
+            />
+          </button>
+          <div class="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center">
+            <Icon name="mdi:transfer" class="w-6 h-6 text-primary-500" />
           </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="hostName" label="云服务器主机名" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <span>{{ row.hostName }}</span>
+          <div>
+            <h2 class="text-lg font-bold text-gray-800">过户记录</h2>
+            <p class="text-xs text-gray-500 mt-0.5">管理云服务器转让记录</p>
           </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="memberNo" label="发送方" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <span>{{ row.memberNo }}</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="targetMemberNo" label="接收方" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <span>{{ row.targetMemberNo }}</span>
-          </div>
-        </template>
-      </el-table-column>
+        </div>
+      </div>
 
-      <el-table-column prop="payAmount" label="金额" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <span>{{ row.payAmount }}</span>
-          </div>
-        </template>
-      </el-table-column>
+      <!-- 表格区域 -->
+      <div class="flex-1 min-h-0 p-0 relative">
+        <el-table
+          :data="workorderData.tableData"
+          v-loading="workorderData.loading"
+          class="custom-table w-full"
+          height="100%"
+          :header-cell-style="{
+            background: '#f9fafb',
+            color: '#6b7280',
+            fontWeight: '600',
+            fontSize: '12px',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+          }"
+        >
+          <el-table-column prop="id" label="ID" min-width="100">
+            <template #default="{ row }">
+              <span class="font-mono text-sm text-gray-700">{{ row.id }}</span>
+            </template>
+          </el-table-column>
 
-      <el-table-column prop="operateTime" label="发送时间" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <span>{{ row.operateTime }}</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="createTime" label="操作时间" min-width="200px">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-1">
-            <span>{{ row.createTime }}</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="状态" width="110">
-        <template #default="{ row }">
-          <!-- item.status === 0 ? '转让中' : item.status === 1 ? '成功' : '失败' -->
-          <div class="flex items-center gap-x-1" :class="row.textColor">
-            <!-- // 默认为0转让中, 1是成功, 2是失败 -->
-            {{ row.status }}
-          </div>
-        </template>
-      </el-table-column>
+          <el-table-column prop="hostName" label="云服务器主机名" min-width="180">
+            <template #default="{ row }">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 shrink-0">
+                  <Icon name="mdi:server" class="text-base" />
+                </div>
+                <span class="text-sm font-medium text-gray-800 truncate">{{ row.hostName }}</span>
+              </div>
+            </template>
+          </el-table-column>
 
-      <el-table-column label="操作" width="160" fixed="right">
-        <template #default="{ row }">
-          <div class="flex items-center gap-x-3">
-            <el-button :disabled="row.status !== '转让中'" type="success" @click="detailClick(row, 1)">
-              通过
-            </el-button>
+          <el-table-column prop="memberNo" label="发送方" min-width="140">
+            <template #default="{ row }">
+              <span class="text-sm text-gray-700 font-mono">{{ row.memberNo }}</span>
+            </template>
+          </el-table-column>
 
-            <el-button :disabled="row.status !== '转让中'" type="danger" @click="detailClick(row, 0)"> 拒绝 </el-button>
-          </div>
-        </template>
-      </el-table-column>
-    </el-table>
-    <el-divider />
-    <el-pagination
-      v-model:current-page="workorderData.current"
-      v-model:page-size="workorderData.size"
-      :page-sizes="[12, 24, 36, 48]"
-      layout="total, sizes, prev, pager, next"
-      :total="workorderData.total"
-      @size-change="handleSizeChange"
-      @current-change="handleCurrentChange"
-    />
+          <el-table-column prop="targetMemberNo" label="接收方" min-width="140">
+            <template #default="{ row }">
+              <span class="text-sm text-gray-700 font-mono">{{ row.targetMemberNo }}</span>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="payAmount" label="金额" min-width="120">
+            <template #default="{ row }">
+              <div class="font-mono text-sm">
+                <span class="text-gray-900 font-bold">{{ row.payAmount }}</span>
+                <span class="text-gray-400 text-xs ml-1">CNY</span>
+              </div>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="operateTime" label="发送时间" min-width="170">
+            <template #default="{ row }">
+              <div class="flex flex-col">
+                <span class="text-xs text-gray-700 font-mono">{{ row.operateTime.split(' ')[0] }}</span>
+                <span class="text-[10px] text-gray-400 font-mono">{{ row.operateTime.split(' ')[1] }}</span>
+              </div>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="createTime" label="操作时间" min-width="170">
+            <template #default="{ row }">
+              <div class="flex flex-col">
+                <span class="text-xs text-gray-700 font-mono">{{ row.createTime.split(' ')[0] }}</span>
+                <span class="text-[10px] text-gray-400 font-mono">{{ row.createTime.split(' ')[1] }}</span>
+              </div>
+            </template>
+          </el-table-column>
+
+          <el-table-column label="状态" width="100">
+            <template #default="{ row }">
+              <span
+                class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium"
+                :class="{
+                  'bg-yellow-50 text-yellow-600 border border-yellow-200': row.status === '转让中',
+                  'bg-green-50 text-green-600 border border-green-200': row.status === '成功',
+                  'bg-red-50 text-red-600 border border-red-200': row.status === '失败'
+                }"
+              >
+                {{ row.status }}
+              </span>
+            </template>
+          </el-table-column>
+
+          <el-table-column label="操作" width="180" fixed="right">
+            <template #default="{ row }">
+              <div v-if="row.status === '转让中'" class="flex items-center justify-end gap-2">
+                <el-button
+                  class="table-action-btn action-btn-success"
+                  @click="detailClick(row, 1)"
+                >
+                  <Icon name="mdi:check-circle" />
+                  通过
+                </el-button>
+
+                <el-button
+                  class="table-action-btn action-btn-danger"
+                  @click="detailClick(row, 0)"
+                >
+                  <Icon name="mdi:close-circle" />
+                  拒绝
+                </el-button>
+              </div>
+              <span v-else class="text-sm text-gray-400">-</span>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+
+      <!-- 分页区域 -->
+      <div class="flex-none px-6 py-4 border-t border-gray-100 flex justify-end bg-gray-50/50">
+        <el-pagination
+          v-model:current-page="workorderData.current"
+          v-model:page-size="workorderData.size"
+          :pager-count="5"
+          :page-sizes="[12, 24, 36, 48]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="workorderData.total"
+          background
+          class="custom-pagination"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+        />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -98,6 +161,7 @@ import { useDateFormat, useNow } from '@vueuse/core';
 import { homeStore } from '@/store/modules/home';
 
 const home = homeStore();
+const router = useRouter();
 
 const workorderData = reactive({
   current: 1, // 当前页码，分页查询时的当前页码
@@ -224,47 +288,69 @@ const detailClick = (row: any, index: number) => {
 };
 </script>
 
-<style lang="scss" scoped>
-:deep(.el-tabs__item) {
-  font-size: 16px;
+<style scoped>
+/* 表格定制 */
+:deep(.custom-table) {
+  --el-table-border-color: #f3f4f6;
+  --el-table-row-hover-bg-color: #f8fafc;
 }
-:deep(.el-card__header) {
-  font-size: 17px;
+:deep(.el-table__inner-wrapper::before) {
+  background-color: transparent;
 }
 
-.payment {
-  color: #636566;
-  font-family: 'han';
-
-  .header {
-    height: 76px;
-    font-size: 22px;
-    gap: 0px 8px;
-
-    span {
-      width: 25px;
-      height: 25px;
-      margin-left: 12px;
-    }
-  }
-
-  .main {
-    .mainBox {
-      position: relative;
-      background-color: #fff;
-      padding: 20px;
-    }
-  }
+/* 分页定制 */
+:deep(.custom-pagination.is-background .el-pager li:not(.is-disabled).is-active) {
+  background-color: var(--el-color-primary);
+}
+:deep(.custom-pagination.is-background .el-pager li) {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
 }
 </style>
+
 <style>
-.systemDialog0 {
-  width: 600px;
+/* 通过按钮 - 绿色 (全局样式，更高优先级) */
+.el-table .el-button.table-action-btn.action-btn-success,
+.el-button.table-action-btn.action-btn-success {
+  color: #16a34a !important; /* green-600 */
+  border-color: #bbf7d0 !important; /* green-200 */
+  background: #f0fdf4 !important; /* green-50 */
 }
-.systemDialog1 {
-  width: 450px;
+
+.el-table .el-button.table-action-btn.action-btn-success:hover:not(:disabled),
+.el-button.table-action-btn.action-btn-success:hover:not(:disabled) {
+  color: #15803d !important; /* green-700 */
+  border-color: #86efac !important; /* green-300 */
+  background: #dcfce7 !important; /* green-100 */
 }
-.systemDialog2 {
-  width: 600px;
+
+.el-table .el-button.table-action-btn.action-btn-success:disabled,
+.el-button.table-action-btn.action-btn-success:disabled {
+  color: #9ca3af !important; /* gray-400 */
+  border-color: #e5e7eb !important; /* gray-200 */
+  background: #f9fafb !important; /* gray-50 */
+}
+
+/* 拒绝按钮 - 红色 (全局样式，更高优先级) */
+.el-table .el-button.table-action-btn.action-btn-danger,
+.el-button.table-action-btn.action-btn-danger {
+  color: #dc2626 !important; /* red-600 */
+  border-color: #fecaca !important; /* red-200 */
+  background: #fef2f2 !important; /* red-50 */
+}
+
+.el-table .el-button.table-action-btn.action-btn-danger:hover:not(:disabled),
+.el-button.table-action-btn.action-btn-danger:hover:not(:disabled) {
+  color: #b91c1c !important; /* red-700 */
+  border-color: #fca5a5 !important; /* red-300 */
+  background: #fee2e2 !important; /* red-100 */
+}
+
+.el-table .el-button.table-action-btn.action-btn-danger:disabled,
+.el-button.table-action-btn.action-btn-danger:disabled {
+  color: #9ca3af !important; /* gray-400 */
+  border-color: #e5e7eb !important; /* gray-200 */
+  background: #f9fafb !important; /* gray-50 */
 }
 </style>

@@ -6,17 +6,25 @@
     style="height: calc(100vh - 90px)"
   >
     <template #header>
-      <div class="flex items-center gap-x-4">
-        <button
-          class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-blue-100 transition-all duration-300"
-          @click="router.back()"
-        >
-          <Icon
-            name="material-symbols:arrow-back"
-            class="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors duration-300"
-          />
-        </button>
-        <span class="font-bold text-gray-800">{{ $t('server_main.cloud_server_details') }}</span>
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button
+            class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-primary-100 transition-all duration-300 flex-shrink-0"
+            @click="router.back()"
+          >
+            <Icon
+              name="material-symbols:arrow-back"
+              class="w-5 h-5 text-gray-600 hover:text-primary-600 transition-colors duration-300"
+            />
+          </button>
+          <div class="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center flex-shrink-0">
+            <Icon name="mdi:server-network" class="w-6 h-6 text-primary-500" />
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-gray-800">{{ $t('server_list.cloud_server') }}</h2>
+            <p class="text-xs text-gray-500 mt-0.5">管理和监控您的云服务器实例</p>
+          </div>
+        </div>
       </div>
     </template>
     <el-scrollbar class="scrollbar p-3 pb-[10px]">
@@ -74,5 +82,40 @@ const tabs = computed(() => {
   /* 减去 Header 高度 (mt-16 = 4rem) */
   padding: 0px !important;
   padding-bottom: 116px !important;
+}
+
+/* 修复移动端tabs左右切换按钮 */
+.demo-tabs {
+  :deep(.el-tabs__nav-wrap) {
+    overflow: hidden !important;
+  }
+  
+  :deep(.el-tabs__nav-scroll) {
+    overflow: hidden !important;
+  }
+  
+  /* 优化左右箭头按钮样式 */
+  :deep(.el-tabs__nav-prev),
+  :deep(.el-tabs__nav-next) {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    background: #3b82f6;
+    border-radius: 6px;
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+    transition: all 0.3s;
+    
+    &:hover {
+      background: #2563eb;
+      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.4);
+    }
+    
+    &.is-disabled {
+      background: #e5e7eb;
+      color: #9ca3af;
+      box-shadow: none;
+    }
+  }
 }
 </style>

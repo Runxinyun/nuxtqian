@@ -1,40 +1,45 @@
 <template>
-  <!-- display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  gap: 0px 20px; -->
   <div class="main1 grid grid-cols-1 sm:grid-cols-2 gap-5">
-    <!-- 1 -->
+    <!-- 1 账户概览 -->
     <div class="m1item">
-      <div class="m1T">{{ $t('console_index.accountOverview') }}</div>
+      <div class="m1T flex items-center gap-2">
+        <Icon name="mdi:account-cash" class="text-xl text-blue-500" />
+        <span>{{ $t('console_index.accountOverview') }}</span>
+      </div>
       <div class="m1M">
         <div class="m1M-l">
           <span class="st">{{ $t('console_index.accountBalance') }}</span>
           <span class="sb sb2">
-            <count-to :startVal="0" :endVal="balance" :decimals="2" :duration="5000"></count-to
-          ></span>
+            <count-to :startVal="0" :endVal="balance" :decimals="2" :duration="5000"></count-to>
+          </span>
         </div>
         <div class="m1M-r">
           <el-empty class="empty0" :description="$t('console_index.noData')" />
         </div>
       </div>
       <div class="m1B">
-        <el-button @click="myPush('/console/payment')" class="m1btn" type="primary">{{
-          $t('console_index.recharge')
-        }}</el-button>
+        <el-button @click="myPush('/console/payment')" class="m1btn" type="primary">
+          <Icon name="mdi:cash-plus" class="mr-1" />
+          {{ $t('console_index.recharge') }}
+        </el-button>
 
-        <el-link class="link" type="primary">{{ $t('console_index.invoiceRequest') }}</el-link>
-        <el-link class="link" type="primary">{{ $t('console_index.contractRequest') }}</el-link>
+        <el-link class="link" type="primary">
+          <Icon name="mdi:file-document" class="mr-1" />
+          {{ $t('console_index.invoiceRequest') }}
+        </el-link>
+        <el-link class="link" type="primary">
+          <Icon name="mdi:file-certificate" class="mr-1" />
+          {{ $t('console_index.contractRequest') }}
+        </el-link>
       </div>
     </div>
-    <!-- 2 -->
+    <!-- 2 消费趋势 -->
     <div class="m1item">
-      <div class="m1T">{{ $t('console_index.spendingTrend') }}</div>
+      <div class="m1T flex items-center gap-2">
+        <Icon name="mdi:chart-line" class="text-xl text-green-500" />
+        <span>{{ $t('console_index.spendingTrend') }}</span>
+      </div>
       <div class="m2B" ref="domRef"></div>
-
-      <!-- <div class="position px-5 md:px-36">
-        <span>本月消费：￥0.00</span>
-        <span>本月收入：￥0.00</span>
-      </div> -->
     </div>
   </div>
 </template>
@@ -216,18 +221,26 @@ init();
     position: relative;
     display: flex;
     flex-direction: column;
-
     min-height: 240px;
     background-color: #fff;
-    border-radius: 8px;
-    padding: 29px 24px;
+    border-radius: 12px;
+    padding: 24px;
     box-sizing: border-box;
-    transition: all 0.3s;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
 
     .m1T {
       width: 100%;
-      color: #a0a2a3;
-      font-size: 18px;
+      color: #1f2937;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
     }
 
     .m1M {
@@ -236,22 +249,24 @@ init();
       align-items: center;
       width: 100%;
       min-height: 63px;
-      margin-top: 35px;
+      margin-top: 20px;
 
       .st {
         width: 100%;
-        color: #636566;
-        font-size: 12px;
+        color: #6b7280;
+        font-size: 13px;
+        font-weight: 500;
       }
 
       .sb {
         width: 100%;
-        font-size: 26px;
+        font-size: 28px;
         font-family: 'ys';
+        font-weight: 700;
       }
 
       .sb2 {
-        color: #ff8400;
+        color: #3b82f6;
       }
 
       .m1M-l {
@@ -261,6 +276,7 @@ init();
         align-items: center;
         flex: 1;
         height: 100%;
+        gap: 8px;
       }
 
       .m1M-r {
@@ -270,83 +286,44 @@ init();
         align-items: center;
         flex: 1;
         height: 100%;
-        border-left: 1px solid var(--el-border-color);
-        padding-left: 50px;
+        border-left: 1px solid #e5e7eb;
+        padding-left: 30px;
       }
     }
 
     .m1B {
       display: flex;
       align-items: center;
-      gap: 0px 8px;
+      gap: 12px;
       width: 100%;
       flex: 1;
-      margin-top: 35px;
+      margin-top: 24px;
+      flex-wrap: wrap;
 
       .link {
-        font-size: 12.5px;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s;
+        
+        &:hover {
+          transform: translateX(2px);
+        }
       }
 
       .m1btn {
-        min-width: 96px;
+        display: flex;
+        align-items: center;
+        min-width: 100px;
+        font-weight: 500;
       }
     }
 
     .m2B {
       position: relative;
       margin-top: 15px;
-      // style="height: 129.98px; width: 367.34px"
       width: 100%;
       height: 100%;
-    }
-
-    .position {
-      display: flex;
-      justify-content: space-between;
-      position: absolute;
-      bottom: 27px;
-      left: 0;
-      width: 100%;
-      z-index: 9999;
-      font-size: 14px;
-      box-sizing: border-box;
-      font-size: 12.5px;
-    }
-
-    .lastMLiBox {
-      display: grid;
-      grid-template-columns: repeat(1, 1fr);
-      gap: 15px 0;
-      width: 100%;
-      height: 100%;
-      margin-top: 35px;
-
-      .li {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0px 15px;
-        box-sizing: border-box;
-        font-size: 12px;
-        background-color: #f5f7fa;
-        transition: all 0.3s;
-        border-radius: 3px;
-
-        &:hover {
-          cursor: pointer;
-          border: 1px solid #409eff;
-        }
-
-        .lil {
-          color: #636566;
-        }
-
-        .lir {
-          &:hover {
-            cursor: pointer;
-          }
-        }
-      }
     }
   }
 }

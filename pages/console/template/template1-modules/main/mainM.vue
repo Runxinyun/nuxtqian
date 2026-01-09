@@ -1,7 +1,10 @@
 <template>
   <div class="mainM grid grid-cols-1 2xl:grid-cols-[850.66px_1fr] gap-5">
     <div class="mainM-l">
-      <div class="m1T">{{ $t('console_index.todoList') }}</div>
+      <div class="m1T flex items-center gap-2">
+        <Icon name="mdi:clipboard-list" class="text-xl text-red-500" />
+        <span>{{ $t('console_index.todoList') }}</span>
+      </div>
       <div class="itembox grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="item" v-for="(item, index) in cardData" :key="index">
           <span class="span0">
@@ -11,8 +14,8 @@
             <div class="t" :style="{ color: item.color }">个</div>
           </span>
 
-          <div class="text-[13px] text-[#a0a2a3] transition-all flex items-center gap-x-2">
-            <Icon :name="item.icon" class="text-[16px]" />
+          <div class="text-[13px] text-[#6b7280] transition-all flex items-center gap-x-2">
+            <Icon :name="item.icon" class="text-[18px]" />
             <span class="text-nowrap">{{ item.t }}</span>
           </div>
         </div>
@@ -24,7 +27,10 @@
         <div class="t h-[70px] md:h-auto overflow-hidden text-ellipsis md:overflow-visible">
           {{ $t('console_index.noDownloadSlogan') }}
         </div>
-        <el-button class="btn" type="primary" plain>{{ $t('console_index.suggest') }}</el-button>
+        <el-button class="btn" type="primary" plain>
+          <Icon name="mdi:lightbulb-on" class="mr-1" />
+          {{ $t('console_index.suggest') }}
+        </el-button>
       </div>
     </div>
   </div>
@@ -49,18 +55,26 @@ let cardData = computed(() => {
   font-family: 'han';
 
   .mainM-l {
-    padding: 29px 24px;
+    padding: 24px;
     box-sizing: border-box;
-    transition: all 0.3s;
+    transition: all 0.3s ease;
     background-color: #fff;
-    border-radius: 8px;
+    border-radius: 12px;
     min-height: 176px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
 
     .m1T {
       width: 100%;
-      color: #a0a2a3;
-      font-size: 18px;
-      margin-bottom: 25px;
+      color: #1f2937;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
     }
 
     .itembox {
@@ -69,19 +83,24 @@ let cardData = computed(() => {
         justify-content: space-between;
         align-items: center;
         min-height: 78px;
-        padding: 0 24px;
+        padding: 0 20px;
         box-sizing: border-box;
-        border-radius: 3px;
-        transition: all 0.3s;
+        border-radius: 8px;
+        transition: all 0.3s ease;
         gap: 0px 15px;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
 
         &:hover {
           cursor: pointer;
-          border: 1px solid #409eff;
+          border-color: #3b82f6;
+          background: #eff6ff;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
         }
 
         &:hover .span1 {
-          color: #409eff;
+          color: #3b82f6;
         }
 
         .span0 {
@@ -89,14 +108,16 @@ let cardData = computed(() => {
           align-items: center;
 
           .n {
-            font-size: 26px;
+            font-size: 28px;
             font-family: 'ys';
+            font-weight: 700;
           }
 
           .t {
-            font-size: 13px;
+            font-size: 14px;
             margin-top: 5px;
             margin-left: 5px;
+            font-weight: 500;
           }
         }
       }
@@ -106,12 +127,19 @@ let cardData = computed(() => {
   .mainM-r {
     display: flex;
     align-items: center;
-    padding: 29px 24px;
+    padding: 24px;
     box-sizing: border-box;
-    transition: all 0.3s;
+    transition: all 0.3s ease;
     background-color: #fff;
-    border-radius: 8px;
+    border-radius: 12px;
     min-height: 176px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
 
     .mainM-rl {
       width: 120px;
@@ -128,13 +156,16 @@ let cardData = computed(() => {
       margin-left: 20px;
 
       .t {
-        color: #636566;
-        font-size: 12px;
-        line-height: 24px;
+        color: #4b5563;
+        font-size: 13px;
+        line-height: 22px;
       }
 
       .btn {
-        width: 94px;
+        width: auto;
+        display: flex;
+        align-items: center;
+        font-weight: 500;
       }
     }
   }
