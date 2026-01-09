@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 p-3 md:p-6">
+  <div class="min-h-screen bg-gray-50 p-3 md:p-6" v-loading="loading" element-loading-text="加载订单详情中..." element-loading-background="rgba(249, 250, 251, 0.8)">
     <!-- 订单信息卡片 -->
     <div class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 mb-4 md:mb-6 shadow-sm">
       <div class="flex items-center gap-3 mb-5">
@@ -137,8 +137,8 @@
       </div>
     </div>
 
-    <!-- 支付区域 -->
-    <OrderBottom :isShowOrder="isShowOrder" :detail="detail" />
+      <!-- 支付区域 -->
+      <OrderBottom :isShowOrder="isShowOrder" :detail="detail" />
   </div>
 </template>
 
@@ -153,6 +153,9 @@ const router = useRouter();
 const route = useRoute();
 const { t } = useI18n();
 
+// 加载状态
+const loading = ref(false);
+
 // 详情数据
 const detail = ref(null);
 
@@ -161,12 +164,19 @@ const orderArr = ref([]);
 
 // 初始化云服务器详情
 const getServerDetail = async () => {
-  const orderNo = route.query.id ? route.query.id : route.query.orderNo;
-  const { data: res } = await useApiFetch('/order/detail', {
-    params: { orderNo },
-  });
-  if (res.code === 200) {
-    detail.value = res.data;
+  loading.value = true;
+  try {
+    const orderNo = route.query.id ? route.query.id : route.query.orderNo;
+    const { data: res } = await useApiFetch('/order/detail', {
+      params: { orderNo },
+    });
+    if (res.code === 200) {
+      detail.value = res.data;
+    }
+  } catch (error) {
+    console.error('加载订单详情失败:', error);
+  } finally {
+    loading.value = false;
   }
 };
 
