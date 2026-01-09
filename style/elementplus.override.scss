@@ -730,7 +730,7 @@
 /* Select 空状态 */
 .el-select-dropdown__empty {
   padding: 16px 0 !important;
-  color: #9b9b9b !important; /* gray-500 */
+  color: #9b9b9b !important; /* gray-500  */
   font-size: 13px !important;
 }
 
@@ -763,10 +763,8 @@
   .el-textarea__inner {
     padding: 10px 12px;
   }
-  
+
   .el-form-item__label {
     font-size: 13px !important;
   }
 }
-
-
