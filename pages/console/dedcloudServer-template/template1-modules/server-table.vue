@@ -546,27 +546,22 @@ function computeButtonStatus(businessStatus: string, runStatus: string) {
     disabled: !enabledButtons.includes(btn.value), // 不在启用列表则禁用
   }));
 }
-// 打开下拉
+// 按钮状态(使用 ref 而不是 computed,以便在下拉菜单打开时动态修改)
+const buttonStatuses: any = ref(dropdownData.value);
+
 // 下拉菜单显示状态变更触发
 const handleDropdownVisible = (visible: boolean, row: any) => {
   // visible 为 true 代表下拉菜单正在打开
   if (visible) {
-    // console.log('菜单打开，计算数据...');
-
     // 1. 获取计算后的状态
     const statusData = computeButtonStatus(row.businessStatus.t, row.serverStatus().t);
 
     // 2. 赋值给响应式变量
-    // 【重要】请确保这里的变量名与你 template 中 v-for 遍历的变量名一致！
-    // 根据你提供的 Template，这里应该是 buttonStatuses
     buttonStatuses.value = statusData;
 
     console.log(statusData, '最终数据');
   }
 };
-
-// // 计算按钮状态
-const buttonStatuses: any = computed(() => dropdownData.value);
 
 // // 处理按钮点击事件
 const HandleClickBtn = async (value: string, row: any) => {

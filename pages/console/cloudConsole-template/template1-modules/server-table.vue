@@ -562,6 +562,9 @@ function computeButtonStatus(businessStatus: string, runStatus: string) {
   }));
 }
 
+// 按钮状态(使用 ref 而不是 computed,以便在下拉菜单打开时动态修改)
+const buttonStatuses: any = ref(dropdownData.value);
+
 // 处理下拉菜单显示/隐藏
 const handleDropdownVisible = (visible: boolean, row: any) => {
   // 只有当 visible 为 true (菜单即将打开) 时，才计算数据
@@ -569,13 +572,9 @@ const handleDropdownVisible = (visible: boolean, row: any) => {
     console.log('菜单打开，计算当前行权限:', row.hostname);
 
     // 计算状态并赋值给响应式变量
-    // 注意：确保 computeButtonStatus 返回的是一个数组
     buttonStatuses.value = computeButtonStatus(row.businessStatus.t, row.serverStatus().t);
   }
 };
-
-// // 计算按钮状态
-const buttonStatuses: any = computed(() => dropdownData.value);
 
 // // 处理按钮点击事件
 const HandleClickBtn = async (value: string, row: any) => {
