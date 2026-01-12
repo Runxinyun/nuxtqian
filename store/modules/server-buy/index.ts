@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { watchEffect, ref, reactive } from 'vue';
+import { watchEffect, ref, reactive, watch } from 'vue';
 import { useDebounceFn } from '@vueuse/core';
 
 export const serverBuyStore: any = defineStore('serverBuy', () => {
@@ -33,8 +33,8 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     systemClassId: null,
     loginPassword: '',
     loginPassword2: '',
-    number: 0,
-    months: 0,
+    number: 1,  // ✅ 默认购买数量为 1
+    months: 1,  // ✅ 默认购买时长为 1个月
     unit: 'm',
     // 新增系统盘
     systemDiskSize: 0,
@@ -65,10 +65,18 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
 
   const isValidValue = (value: any, key: string) => {
     if (['regionId', 'availableId', 'lineId', 'cpu', 'ram'].includes(key)) {
-      return value !== null && value !== undefined;
+      const valid = value !== null && value !== undefined;
+      if (!valid) {
+        console.log(`❌ 校验失败: ${key} = ${value}`);
+      }
+      return valid;
     }
     if (['bandwidth', 'number', 'months'].includes(key)) {
-      return value !== null && value !== undefined && value > 0;
+      const valid = value !== null && value !== undefined && value > 0;
+      if (!valid) {
+        console.log(`❌ 校验失败: ${key} = ${value}`);
+      }
+      return valid;
     }
     if (['loginPassword', 'loginPassword2'].includes(key)) {
       return value !== null && value !== undefined && value !== '';
@@ -80,8 +88,11 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
 
   // 定义防抖函数
   const debouncedCalculate = useDebounceFn(async () => {
+    console.log('🔍 开始校验配置:', { ...collectConfig });
     const allValid = Object.entries(collectConfig).every(([key, value]) => isValidValue(value, key));
+    console.log('✅ 校验结果 allValid:', allValid);
     if (allValid) {
+      console.log('🚀 准备调用计价接口...');
       const restConfig = Object.fromEntries(
         Object.entries(collectConfig).filter(
           ([key]) =>
@@ -106,6 +117,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         },
         method: 'POST',
       });
+      console.log('📡 计价接口返回:', res);
       if (res.code === 200) {
         console.log(res, '计算价格');
 
@@ -113,16 +125,21 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         isLoading.value = false;
       }
     } else {
-      console.log('Conditions not met, allValid:', allValid); // 调试：条件不满足时
+      console.log('❌ 条件不满足，不调用计价接口. allValid:', allValid);
+      isLoading.value = false;
     }
   }, 500); // 1000ms 防抖延迟
 
-  // 监听变化并触发防抖
-  watchEffect(async () => {
-    isLoading.value = true;
-    console.log('watchEffect triggered with config:', { ...collectConfig }); // 调试：确认 watchEffect 触发
-    await debouncedCalculate();
-  });
+  // 监听配置变化并触发计价
+  watch(
+    collectConfig,
+    async (newConfig) => {
+      isLoading.value = true;
+      console.log('📢 配置变化，触发计价:', JSON.parse(JSON.stringify(newConfig)));
+      await debouncedCalculate();
+    },
+    { deep: true, immediate: true }
+  );
 
   // 底部用户选择的数据
   const userServerConf = reactive({

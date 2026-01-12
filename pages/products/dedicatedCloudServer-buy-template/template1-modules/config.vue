@@ -1,5 +1,10 @@
 <template>
-  <section class="region-select p-6 bg-white rounded-xl shadow-sm w-full">
+  <section 
+    class="region-select p-6 bg-white rounded-xl shadow-sm w-full"
+    v-loading="loading"
+    element-loading-text="加载配置数据中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择规格</h2>
 
     <!-- 统一渲染选择组 -->
@@ -33,6 +38,8 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue';
+
+const loading = ref(false); // 加载状态
 
 interface SelectItem {
   name: string;

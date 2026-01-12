@@ -1,13 +1,10 @@
 <template>
-  <el-skeleton
-    :rows="5"
-    class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6 w-full"
-    loading
-    v-if="isPending"
-    animated
-  />
-
-  <section v-else class="region-select p-6 bg-white rounded-xl shadow-sm">
+  <section 
+    class="region-select p-6 bg-white rounded-xl shadow-sm" 
+    v-loading="loading" 
+    element-loading-text="加载区域数据中..." 
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择区域</h2>
     <!-- {{ serverBuy.collectConfig }} -->
 
@@ -100,15 +97,14 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useDateFormat, useNow } from '@vueuse/core';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 const serverBuy = serverBuyStore();
-import { useTimeoutFn } from '@vueuse/core';
 
-const { isPending, start, stop } = useTimeoutFn(() => {
-  /* ... */
-}, 1000);
+// 加载状态
+const loading = ref(true);
+
 // 区域选择数据
 const regions: any = ref([]);
 const zones: any = ref([]);
@@ -166,6 +162,7 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
     serverBuy.priceData = null;
   } else if (type === 'line') {
     // 点击线路
+    console.log('🔄 用户切换线路，selectedIndex:', selectedIndex);
     await getLineDetail(lines.value[selectedIndex].id);
 
     console.log('8888888888888888888888888888');
@@ -174,15 +171,21 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
       if (item.active) {
         serverBuy.collectConfig.lineId = item.id;
         serverBuy.collectConfig.lineName = item.name;
+        console.log('✅ 更新 lineId:', item.id, 'lineName:', item.name);
       }
     });
     serverBuy.collectConfig.bandwidth = serverBuy.lineDetail.bandwidthMinSize;
+    console.log('✅ 更新 bandwidth:', serverBuy.lineDetail.bandwidthMinSize);
     console.log(lines.value, '点击后');
     clearOS();
     serverBuy.collectConfig.defense = serverBuy.lineDetail?.defenseFreeSize;
 
     serverBuy.collectConfig.dataDiskFreeSize = serverBuy.lineDetail.dataDiskMinSize;
     serverBuy.collectConfig.systemDiskSize = serverBuy.lineDetail.systemDiskMinSize;
+    console.log('✅ 更新磁盘配置:', {
+      dataDisk: serverBuy.lineDetail.dataDiskMinSize,
+      systemDisk: serverBuy.lineDetail.systemDiskMinSize
+    });
 
     serverBuy.userServerConf.os = '暂无数据';
     serverBuy.userServerConf.version = '暂无数据';
@@ -289,7 +292,10 @@ const getLineDetail = async (id: string) => {
 
 // 初始化数据
 const initData = async () => {
-  await getRegion();
+  console.log('🎯 region.vue: 开始初始化数据...');
+  loading.value = true;
+  try {
+    await getRegion();
   if (regions.value.length > 0) {
     await getRightRegion(regions.value[0]?.id);
     regions.value[0].active = true;
@@ -297,6 +303,7 @@ const initData = async () => {
       if (item.active) {
         serverBuy.collectConfig.regionId = item.id;
         serverBuy.userServerConf.region = item.name;
+        console.log('✅ 设置 regionId:', item.id);
       }
     });
   }
@@ -307,6 +314,7 @@ const initData = async () => {
       if (item.active) {
         serverBuy.collectConfig.availableId = item.id;
         serverBuy.userServerConf.available = item.name;
+        console.log('✅ 设置 availableId:', item.id);
       }
     });
   }
@@ -317,15 +325,37 @@ const initData = async () => {
       if (item.active) {
         serverBuy.collectConfig.lineId = item.id;
         serverBuy.collectConfig.lineName = item.name;
+        console.log('✅ 设置 lineId:', item.id);
       }
     });
     serverBuy.collectConfig.dataDiskFreeSize = serverBuy.lineDetail.dataDiskMinSize;
     serverBuy.collectConfig.systemDiskSize = serverBuy.lineDetail.systemDiskMinSize;
+    serverBuy.collectConfig.bandwidth = serverBuy.lineDetail.bandwidthMinSize;
+    serverBuy.collectConfig.defense = serverBuy.lineDetail?.defenseFreeSize;
+    console.log('✅ 设置磁盘和带宽:', {
+      dataDisk: serverBuy.lineDetail.dataDiskMinSize,
+      systemDisk: serverBuy.lineDetail.systemDiskMinSize,
+      bandwidth: serverBuy.lineDetail.bandwidthMinSize
+    });
+    
+    // 默认选择第一个配置的 CPU 和内存
+    if (serverBuy.lineDetail.serverLineSkuList && serverBuy.lineDetail.serverLineSkuList.length > 0) {
+      const firstConfig = serverBuy.lineDetail.serverLineSkuList[0];
+      serverBuy.collectConfig.cpu = firstConfig.cpu;
+      serverBuy.collectConfig.ram = firstConfig.ram;
+      serverBuy.userServerConf.cpu = firstConfig.cpu;
+      serverBuy.userServerConf.ram = firstConfig.ram;
+      console.log('✅ 设置 CPU 和内存:', { cpu: firstConfig.cpu, ram: firstConfig.ram });
+    }
   }
 
-  console.log(lines.value, 'lines.value');
+  console.log('🎯 region.vue: 初始化完成，最终配置:', { ...serverBuy.collectConfig });
+  } finally {
+    loading.value = false;
+  }
 };
-watchEffect(() => {
+onMounted(() => {
+  console.log('🎯 region.vue: onMounted 触发');
   initData();
 });
 </script>

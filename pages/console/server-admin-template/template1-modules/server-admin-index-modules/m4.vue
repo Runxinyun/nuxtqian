@@ -1,5 +1,10 @@
 <template>
-  <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div 
+    class="w-full grid grid-cols-1 md:grid-cols-2 gap-4"
+    v-loading="loading"
+    element-loading-text="加载光驱配置中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <el-card class="h-full sm:grid-cols-1" v-for="(item, index) in cardTitle" :key="index">
       <!-- <el-select v-model:value="item.value" :options="item.options" /> -->
       <el-select v-model="item.value" :placeholder="item.placeholder" size="large">
@@ -20,6 +25,8 @@
 import { h, resolveComponent } from 'vue';
 defineOptions({ name: 'ServerLog' });
 const { t } = useI18n();
+
+const loading = ref(false);
 
 // 获取全局注册的 <Icon> 组件
 const Icon = resolveComponent('Icon');

@@ -1,5 +1,10 @@
 <template>
-  <el-card class="flex-1">
+  <el-card 
+    class="flex-1"
+    v-loading="loading"
+    element-loading-text="加载防火墙策略中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <div class="m7box">
       <div class="m7t grid grid-cols-1 md:grid-cols-5 gap-3 flex-wrap">
         <el-button @click="conf.addConfig" class="m7btn" type="primary">
@@ -64,6 +69,8 @@
 import { ref, reactive } from 'vue';
 import { confStore } from '@/store/modules/conf/index';
 const conf = confStore();
+
+const loading = ref(false);
 
 const handleSizeChange = (val: number) => {
   console.log(`${val} items per page`);

@@ -1,5 +1,10 @@
 <template>
-  <section class="region-select p-6 bg-white rounded-xl shadow-sm w-full relative z-0">
+  <section 
+    class="region-select p-6 bg-white rounded-xl shadow-sm w-full relative z-0"
+    v-loading="loading"
+    element-loading-text="加载区域数据中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择区域</h2>
 
     <!-- 统一渲染选择组 -->
@@ -297,12 +302,34 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { independentStore } from '@/store/modules/independent/index';
 
+const loading = ref(false); // 加载状态
 const independent = independentStore();
+
+// 监听 selectGroups 的加载状态
+watch(
+  () => independent.selectGroups[0].options,
+  (newVal) => {
+    if (newVal && newVal.length > 0) {
+      loading.value = false;
+    }
+  },
+  { immediate: true }
+);
+
 // 初始化地域数据
-independent.getRegion();
+const initData = async () => {
+  loading.value = true;
+  try {
+    await independent.getRegion();
+  } finally {
+    // loading.value 会在 watch 中自动设置为 false
+  }
+};
+
+initData();
 
 // 当前选择的规格
 </script>

@@ -1,5 +1,10 @@
 <template>
-  <div class="network">
+  <div 
+    class="network"
+    v-loading="loading"
+    element-loading-text="加载网络配置中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <!-- top -->
     <div class="netT grid grid-cols-1 md:grid-cols-3 gap-4">
       <el-card shadow="never" class="h-full sm:col-span-2">
@@ -105,6 +110,7 @@ const route = useRoute();
 const { timeArr, upNet, upLine, downLine } = useResource(() => resource.getResourceData(route.query.id) as any, 1);
 
 const size = ref<ComponentSize>('small');
+const loading = ref(true);
 
 let t1Data = ref<any>([]);
 let t2Data = ref<any>([]);
@@ -160,8 +166,11 @@ const getPrivatePage = async () => {
 };
 
 onMounted(async () => {
-  getPublicPage();
-  getPrivatePage();
+  try {
+    await Promise.all([getPublicPage(), getPrivatePage()]);
+  } finally {
+    loading.value = false;
+  }
 });
 const handleSizeChange1 = (val: number) => {
   console.log(`${val} items per page`);

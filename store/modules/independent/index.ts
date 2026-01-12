@@ -127,10 +127,32 @@ export const independentStore = defineStore('independent', () => {
     // 开始逻辑
     if (key === 'region') {
       console.log(item, '选择的当前地域');
+      // 切换地域时，清空线路、机型、配置等数据
+      selectGroups.value[1].options = []; // 清空线路
+      selectGroups.value[3].options = []; // 清空机型规格
+      selectGroups.value[4].flag = false; // 隐藏独立IP
+      selectGroups.value[4].bandwidth = 0; // 重置IP数量
+      selectGroups.value[5].options = []; // 清空防御峰值选项
+      selectGroups.value[5].flag = false; // 隐藏防御峰值
+      selectGroups.value[6].flag = false; // 隐藏带宽
+      selectGroups.value[6].bandwidth = 0; // 重置带宽
+      // 重置操作系统
+      osTypes.value.forEach((item: any) => {
+        item.active = false;
+      });
+      osVersions.value = [];
+      // 获取新线路
       getLine(item.id);
     } else if (key === 'line') {
       console.log(item, '选择的当前线路');
-      getLineDetail(item.id);
+      // 切换线路时，清空机型规格和配置数据
+      selectGroups.value[3].options = []; // 清空机型规格
+      selectGroups.value[4].flag = false; // 隐藏独立IP
+      selectGroups.value[4].bandwidth = 0; // 重置IP数量
+      selectGroups.value[5].options = []; // 清空防御峰值选项
+      selectGroups.value[5].flag = false; // 隐藏防御峰值
+      selectGroups.value[6].flag = false; // 隐藏带宽
+      selectGroups.value[6].bandwidth = 0; // 重置带宽
       // 重置操作系统和操作系统版本
       osTypes.value.forEach((item: any) => {
         item.active = false;
@@ -139,6 +161,8 @@ export const independentStore = defineStore('independent', () => {
         item.active = false;
       });
       osVersions.value = [];
+      // 获取机型规格
+      getLineDetail(item.id);
     } else if (key === 'conf') {
       console.log(item, '选择的当前机型规格');
       getMachineDetail(item.id);
@@ -171,12 +195,16 @@ export const independentStore = defineStore('independent', () => {
     const { data: res } = await useApiFetch(`/independent/line/region?regionId=${id}`);
     if (res.code === 200) {
       if (res.data.length === 0) {
+        // 没有线路时，清空所有后续配置
         selectGroups.value[1].options = [];
         selectGroups.value[3].options = [];
         selectGroups.value[4].flag = false;
+        selectGroups.value[4].bandwidth = 0;
         selectGroups.value[5].options = [];
+        selectGroups.value[5].flag = false;
         selectGroups.value[6].flag = false;
-        window.$message.warning('当前线路没有可用的线路');
+        selectGroups.value[6].bandwidth = 0;
+        window.$message.warning('当前地域下没有可用的线路');
       } else {
         selectGroups.value[1].options = res.data.map((item: any, index: number) => {
           if (index === 0) {
@@ -235,12 +263,15 @@ export const independentStore = defineStore('independent', () => {
           }
         });
       } else {
+        // 没有机型规格时，清空所有后续配置
         selectGroups.value[3].options = [];
-
         selectGroups.value[4].flag = false;
+        selectGroups.value[4].bandwidth = 0;
         selectGroups.value[5].options = [];
+        selectGroups.value[5].flag = false;
         selectGroups.value[6].flag = false;
-        window.$message.warning('当前线路没有可用的机型规格');
+        selectGroups.value[6].bandwidth = 0;
+        window.$message.warning('当前线路下没有可用的机型规格');
       }
     }
   };

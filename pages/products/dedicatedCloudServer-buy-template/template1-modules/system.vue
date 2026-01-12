@@ -1,5 +1,11 @@
 <template>
-  <section class="os-select p-6 bg-white rounded-xl shadow-sm" id="os-selectx">
+  <section 
+    class="os-select p-6 bg-white rounded-xl shadow-sm" 
+    id="os-selectx"
+    v-loading="loading"
+    element-loading-text="加载操作系统数据中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择操作系统</h2>
     <div class="os-container mt-5">
       <el-divider content-position="left">操作系统</el-divider>
@@ -52,6 +58,8 @@ import { ref, computed, watchEffect, watch } from 'vue';
 import { independentStore } from '@/store/modules/independent/index';
 import GenaratePwd from '@/pages/products/cloud-server-buy-template/template1-modules/genarate-pwd.vue';
 
+const loading = ref(false); // 加载状态
+
 const independent = independentStore();
 // 图标映射
 const iconMap: any = {
@@ -96,21 +104,26 @@ const getIcon = computed(() => {
 
 // 初始化操作系统
 const init = async () => {
-  independent.osVersions = [];
-  independent.osTypes = [];
-  const { data: res } = await useApiFetch(`/independent/os/class/osTypeList`, {
-    params: { current: 1, size: 999 },
-  });
-  if (res.code === 200) {
-    console.log(res, '初始化操作系统');
-    if (res.data.length === 0) {
-      independent.osTypes = [];
-    } else {
-      independent.osTypes = res.data.map((item: any, index: number) => {
-        console.log(item, '操作系统');
-        return { name: item.osClassName, icon: iconMap[item.osClassName], active: false, id: item.id };
-      });
+  loading.value = true;
+  try {
+    independent.osVersions = [];
+    independent.osTypes = [];
+    const { data: res } = await useApiFetch(`/independent/os/class/osTypeList`, {
+      params: { current: 1, size: 999 },
+    });
+    if (res.code === 200) {
+      console.log(res, '初始化操作系统');
+      if (res.data.length === 0) {
+        independent.osTypes = [];
+      } else {
+        independent.osTypes = res.data.map((item: any, index: number) => {
+          console.log(item, '操作系统');
+          return { name: item.osClassName, icon: iconMap[item.osClassName], active: false, id: item.id };
+        });
+      }
     }
+  } finally {
+    loading.value = false;
   }
 };
 

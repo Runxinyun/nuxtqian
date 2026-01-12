@@ -1,12 +1,10 @@
 <template>
-  <el-skeleton
-    :rows="5"
-    class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6 w-full"
-    loading
-    v-if="isPending"
-    animated
-  />
-  <section v-else class="login-select p-6 bg-white rounded-xl shadow-sm">
+  <section
+    class="login-select p-6 bg-white rounded-xl shadow-sm"
+    v-loading="loading"
+    element-loading-text="初始化登录方式中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">登录方式</h2>
 
     <el-form ref="formRef" :model="form" :rules="rules" label-width="0" class="login-container mt-6">
@@ -72,13 +70,11 @@
 
 <script setup lang="ts">
 import { ref, reactive, watch } from 'vue';
-import { useTimeoutFn } from '@vueuse/core';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 
+const loading = ref(false); // 加载状态
+
 const serverBuy = serverBuyStore();
-const { isPending, start, stop } = useTimeoutFn(() => {
-  /* ... */
-}, 1000);
 // 模式：自动 or 自定义
 const passwordMode = ref<'auto' | 'custom'>('auto');
 

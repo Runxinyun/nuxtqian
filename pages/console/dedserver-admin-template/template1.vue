@@ -4,6 +4,9 @@
     body-class="!p-2 md:!px-4 md:!py-1"
     class="!bg-white !rounded-[8px] !border-0"
     style="height: calc(100vh - 90px)"
+    v-loading="loading"
+    element-loading-text="加载服务器详情中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
   >
     <template #header>
       <div class="flex items-center justify-between gap-4">
@@ -27,10 +30,10 @@
         </div>
       </div>
     </template>
-    <el-scrollbar class="scrollbar p-3 pb-[10px]">
+    <el-scrollbar class="scrollbar p-3 pb-[10px]" v-if="!loading">
       <el-tabs v-model="activeName" class="demo-tabs max-w-[88vw]" @tab-click="handleClick">
         <el-tab-pane v-for="(item, index) in tabs" :key="index" :label="item.name" :name="item.name">
-          <component v-if="activeName === item.name" :is="item.vc" :key="index" />
+          <component v-if="activeName === item.name" :is="item.vc" :key="componentKey" />
         </el-tab-pane>
       </el-tabs>
     </el-scrollbar>
@@ -38,24 +41,60 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, defineAsyncComponent } from 'vue';
+import { ref, defineAsyncComponent, watch } from 'vue';
+import { serverStore } from '@/store/modules/server/dedserver';
+
 const m1 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m1.vue'));
 const m2 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m2.vue'));
 const m3 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m3.vue'));
 const m7 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m7.vue'));
 const m8 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m8.vue'));
 const m9 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m9.vue'));
-const { t } = useI18n();
-const activeName = ref(t('server_main.server_overview'));
 
+const { t } = useI18n();
+const server = serverStore();
 const route = useRoute();
+const router = useRouter();
+
+const activeName = ref(t('server_main.server_overview'));
+const loading = ref(true);
+const componentKey = ref(0);
+
+// 初始化服务器详情
+const initServerDetail = async () => {
+  loading.value = true;
+  // 清空旧数据，避免显示上一个服务器的详情
+  server.serverDetail = null;
+  componentKey.value++;
+  
+  try {
+    await server.getServerDetail(route.query.id as string);
+  } finally {
+    loading.value = false;
+  }
+};
+
+// 监听路由查询参数变化（切换服务器时）
+watch(
+  () => route.query.id,
+  (newId, oldId) => {
+    if (newId && newId !== oldId) {
+      // 切换服务器时，重置到第一个 tab
+      activeName.value = t('server_main.server_overview');
+      initServerDetail();
+    }
+  },
+  { immediate: true }
+);
+
 const handleClick = (tab: any, event: Event) => {
   console.log(tab, event);
 };
-const router = useRouter();
+
 onMounted(() => {
   console.log(route.query.shareIp, 'MMMM');
 });
+
 // tabs数据
 const tabs = computed(() => {
   return [

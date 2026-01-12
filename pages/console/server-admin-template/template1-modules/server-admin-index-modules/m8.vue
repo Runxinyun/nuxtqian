@@ -1,5 +1,10 @@
 <template>
-  <div class="m7box">
+  <div 
+    class="m7box"
+    v-loading="loading"
+    element-loading-text="加载操作日志中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <div class="m7t flex">
       <el-alert :title="$t('m8.operation_log_notice')" type="success" :closable="false" show-icon />
     </div>
@@ -30,6 +35,8 @@
 import { ref, reactive } from 'vue';
 import { logStore } from '@/store/modules/log/index';
 const log = logStore();
+
+const loading = ref(false);
 
 const handleSizeChange = (val: number) => {
   console.log(`${val} items per page`);

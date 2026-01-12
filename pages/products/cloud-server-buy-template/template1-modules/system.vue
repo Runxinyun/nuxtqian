@@ -1,12 +1,11 @@
 <template>
-  <el-skeleton
-    :rows="5"
-    class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6 w-full"
-    loading
-    v-if="isPending"
-    animated
-  />
-  <section v-else class="os-select p-6 bg-white rounded-xl shadow-sm" id="os-selectx2">
+  <section
+    class="os-select p-6 bg-white rounded-xl shadow-sm"
+    id="os-selectx2"
+    v-loading="loading"
+    element-loading-text="加载操作系统数据中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择操作系统</h2>
     <div class="os-container mt-5" v-if="serverBuy.lineDetail">
       <el-divider content-position="left">操作系统</el-divider>
@@ -59,15 +58,13 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import GenaratePwd from './genarate-pwd.vue';
-import { useTimeoutFn } from '@vueuse/core';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 import { upCpuStore } from '@/store/modules/update/cpu';
 
+const loading = ref(false); // 加载状态
+
 const serverBuy = serverBuyStore();
 const upCpu = upCpuStore();
-const { isPending, start, stop } = useTimeoutFn(() => {
-  /* ... */
-}, 1000);
 // 图标映射
 const iconMap: any = {
   windows: 'devicon:windows8', // Windows

@@ -1,12 +1,10 @@
 <template>
-  <el-skeleton
-    :rows="5"
-    class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6 w-full"
-    loading
-    v-if="isPending"
-    animated
-  />
-  <section v-else class="config-select p-6 bg-white rounded-xl">
+  <section 
+    class="config-select p-6 bg-white rounded-xl"
+    v-loading="loading"
+    element-loading-text="加载配置数据中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择配置</h2>
 
     <el-card shadow="never">
@@ -92,12 +90,9 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
-import { useTimeoutFn } from '@vueuse/core';
 import type { TabsPaneContext } from 'element-plus';
 
-const { isPending, start, stop } = useTimeoutFn(() => {
-  /* ... */
-}, 1000);
+const loading = ref(false); // 加载状态
 const serverBuy = serverBuyStore();
 let input = ref('');
 
@@ -148,6 +143,7 @@ watch(
 watch(
   () => selectedSpec.value,
   () => {
+    console.log('🔄 用户切换配置规格, selectedSpec:', selectedSpec.value);
     if (serverBuy.lineDetail && serverBuy.lineDetail.serverLineSkuList.length !== 0) {
       const matchedItem = serverBuy.lineDetail.serverLineSkuList.find((item: any) => item.id === selectedSpec.value);
       console.log(matchedItem, 'matchedItemccccc');
@@ -156,6 +152,7 @@ watch(
         serverBuy.collectConfig.ram = matchedItem.ram;
         serverBuy.userServerConf.cpu = matchedItem.cpu;
         serverBuy.userServerConf.ram = matchedItem.ram;
+        console.log('✅ 更新 CPU/RAM:', { cpu: matchedItem.cpu, ram: matchedItem.ram });
       }
     }
   },

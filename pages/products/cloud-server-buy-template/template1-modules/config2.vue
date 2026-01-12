@@ -1,13 +1,11 @@
 <template>
   <!-- <h1>{{ serverBuy.collectConfig }}</h1> -->
-  <el-skeleton
-    :rows="5"
-    class="p-6 bg-white rounded-xl shadow-sm min-h-[300px] mb-6 w-full"
-    loading
-    v-if="isPending"
-    animated
-  />
-  <section v-else class="config-select p-6 bg-white rounded-xl">
+  <section
+    class="config-select p-6 bg-white rounded-xl"
+    v-loading="loading"
+    element-loading-text="加载通用配置中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <!-- 一级标题 -->
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">通用配置</h2>
 
@@ -165,12 +163,9 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
-import { useTimeoutFn } from '@vueuse/core';
 import type { TabsPaneContext } from 'element-plus';
 
-const { isPending, start, stop } = useTimeoutFn(() => {
-  /* ... */
-}, 1000);
+const loading = ref(false); // 加载状态
 const serverBuy = serverBuyStore();
 
 const defensesInitialized = ref(false);

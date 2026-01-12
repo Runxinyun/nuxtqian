@@ -1,5 +1,10 @@
 <template>
-  <div class="m7box p-4 bg-white rounded-lg shadow">
+  <div 
+    class="m7box p-4 bg-white rounded-lg shadow"
+    v-loading="loading"
+    element-loading-text="加载端口映射中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <!-- 添加按钮 -->
     <div class="mb-4">
       <el-button type="primary" class="px-4 py-2" @click="handleAddPort">
@@ -73,7 +78,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive, h } from 'vue';
+import { ref, reactive, h, onMounted } from 'vue';
 import AddPort from './dialog-modules/addPort.vue';
 import { useRouter, useRoute } from 'vue-router';
 import { serverStore } from '@/store/modules/server/index';
@@ -82,6 +87,9 @@ const { t } = useI18n();
 
 const router = useRouter();
 const route = useRoute();
+
+const loading = ref(true);
+
 // 表格数据
 const tableData = ref([]);
 
@@ -97,20 +105,29 @@ const headerClass = () => 'bg-gray-50 text-gray-700';
 
 // 初始化分页数据
 const getPortPageH = async () => {
-  const { data: res } = await useApiFetch('/cloud/port/page', {
-    params: {
-      serverId: route.query.id,
-      current: pageObj.currentPage,
-      size: pageObj.pageSize,
-    },
-  });
-  if (res.code === 200) {
-    tableData.value = res.data.records;
-    pageObj.total = res.data.total;
-    console.log(res, '分页数据');
+  loading.value = true;
+  try {
+    const { data: res } = await useApiFetch('/cloud/port/page', {
+      params: {
+        serverId: route.query.id,
+        current: pageObj.currentPage,
+        size: pageObj.pageSize,
+      },
+    });
+    if (res.code === 200) {
+      tableData.value = res.data.records;
+      pageObj.total = res.data.total;
+      console.log(res, '分页数据');
+    }
+  } finally {
+    loading.value = false;
   }
 };
-getPortPageH();
+
+onMounted(() => {
+  getPortPageH();
+});
+
 // 事件处理函数
 const handleAddPort = () => {
   window.$messagebox({

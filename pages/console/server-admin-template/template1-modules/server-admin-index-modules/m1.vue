@@ -1,6 +1,11 @@
 <!-- components/ServerOverview.vue -->
 <template>
-  <div class="server-overview bg-white rounded-lg border border-gray-200">
+  <div 
+    class="server-overview bg-white rounded-lg border border-gray-200"
+    v-loading="loading"
+    element-loading-text="加载服务器概览中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <!-- 头部：状态 + 按钮 -->
     <div class="px-5 py-4 border-b border-gray-100">
       <!-- 状态指示器 - 统一列表页样式 -->
@@ -102,7 +107,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, getCurrentInstance } from 'vue';
+import { ref, computed, getCurrentInstance, watch } from 'vue';
 import { useClipboard } from '@vueuse/core';
 import { serverStore } from '@/store/modules/server/index';
 import { useDateFormat } from '@vueuse/core';
@@ -113,8 +118,9 @@ const { appContext } = getCurrentInstance()!;
 const server = serverStore();
 const router = useRouter();
 const route = useRoute();
-// 初始化云服务器详情
-server.getServerDetail(route.query.id as any);
+
+const loading = ref(false);
+
 // 服务器状态
 const serverStatusData = computed(() => {
   const status = server.serverDetail?.serverStatus;
@@ -568,6 +574,17 @@ const copyToClipboard = async (value: any) => {
     window.$message.success('复制成功');
   }
 };
+
+// 监听 serverDetail 变化，控制 loading 状态
+watch(
+  () => server.serverDetail,
+  (newVal) => {
+    if (newVal !== null) {
+      loading.value = false;
+    }
+  },
+  { immediate: true }
+);
 
 // 操作按钮点击事件
 const handleAction = (action: any) => {

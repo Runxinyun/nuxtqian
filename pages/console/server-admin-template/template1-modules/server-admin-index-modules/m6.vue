@@ -1,5 +1,10 @@
 <template>
-  <el-card class="flex-1">
+  <el-card 
+    class="flex-1"
+    v-loading="loading"
+    element-loading-text="加载备份数据中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <template #header> <component :is="cardTitle.render"></component> </template>
 
     <el-table :data="data" style="width: 100%">
@@ -26,6 +31,8 @@ import { ElButton } from 'element-plus';
 // 获取全局注册的 <Icon> 组件
 const Icon = resolveComponent('Icon');
 const { t } = useI18n();
+
+const loading = ref(false);
 
 const data: any = ref([]);
 // 可创建快照份数 1

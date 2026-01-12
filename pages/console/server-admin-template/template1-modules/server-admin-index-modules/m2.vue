@@ -1,5 +1,10 @@
 <template>
-  <div class="flex-col cardbox grid grid-cols-1 md:grid-cols-2">
+  <div 
+    class="flex-col cardbox grid grid-cols-1 md:grid-cols-2"
+    v-loading="loading"
+    element-loading-text="加载资源监控数据中..."
+    element-loading-background="rgba(255, 255, 255, 0.9)"
+  >
     <el-card class="flex-col" shadow="never">
       <div class="containerBox flex-center">
         <img class="h-100 w-full object-cover" :src="img" alt="" />
@@ -54,12 +59,19 @@ import { useRouter, useRoute } from 'vue-router';
 
 const router = useRouter();
 const route = useRoute();
+
+const loading = ref(true);
 let img = ref('');
+
 onMounted(async () => {
-  const { data: res } = await resource.getSnapshotH(route.query.id);
-  if (res.code === 200) {
-    console.log(res);
-    img.value = `data:image/png;base64,${res.data.pic}`;
+  try {
+    const { data: res } = await resource.getSnapshotH(route.query.id);
+    if (res.code === 200) {
+      console.log(res);
+      img.value = `data:image/png;base64,${res.data.pic}`;
+    }
+  } finally {
+    loading.value = false;
   }
 });
 
