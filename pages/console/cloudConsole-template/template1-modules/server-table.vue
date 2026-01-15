@@ -128,7 +128,7 @@
       <!-- 业务状态 -->
       <el-table-column
         min-width="90px"
-        :fixed="isMobile ? 'undefined ' : 'right'"
+        :fixed="isMobile ? false : 'right'"
         :label="$t('server_list.business_status')"
       >
         <template #default="{ row }">
@@ -149,7 +149,7 @@
       <!-- 运行状态 -->
       <el-table-column
         min-width="110px"
-        :fixed="isMobile ? 'undefined ' : 'right'"
+        :fixed="isMobile ? false : 'right'"
         :label="$t('server_list.running_status')"
       >
         <template #default="{ row }">

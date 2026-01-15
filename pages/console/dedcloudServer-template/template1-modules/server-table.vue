@@ -94,7 +94,7 @@
       <el-table-column min-width="180px" prop="endTime" :label="$t('server_list.expiration_time')" />
 
       <!-- 业务状态 -->
-      <el-table-column min-width="100px" fixed="right" :label="$t('server_list.business_status')">
+      <el-table-column min-width="100px" :fixed="isMobile ? false : 'right'" :label="$t('server_list.business_status')">
         <template #default="{ row }">
           <span
             class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-semibold leading-4"
@@ -111,7 +111,7 @@
       </el-table-column>
 
       <!-- 运行状态 -->
-      <el-table-column min-width="100px" fixed="right" :label="$t('server_list.running_status')">
+      <el-table-column min-width="100px" :fixed="isMobile ? false : 'right'" :label="$t('server_list.running_status')">
         <template #default="{ row }">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5">
             <Icon :name="row.serverStatus().icon" class="text-[16px] text-gray-500" />
@@ -123,7 +123,7 @@
       </el-table-column>
 
       <!-- 操作列 -->
-      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" min-width="150" width="150" fixed="right">
+      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" min-width="150" width="150" :fixed="isMobile ? false : 'right'">
         <template #default="{ row }">
           <div class="flex items-center justify-end gap-2">
             <!-- 管理按钮：使用全局样式类 -->
@@ -181,6 +181,9 @@
 <script lang="ts" setup>
 import { ref, computed, getCurrentInstance } from 'vue';
 import { useDateFormat, useDebounceFn } from '@vueuse/core';
+import { useMediaQuery } from '@vueuse/core';
+
+const isMobile = useMediaQuery('(max-width: 767px)');
 const { myPush } = useLocaleRouter();
 import { serverStore } from '@/store/modules/server/dedserver';
 import AddRemarkDialog from './dialog/addRemarkDialog.vue';
