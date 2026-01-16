@@ -1,78 +1,111 @@
 <template>
-  <div class="bg-white min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+  <div class="bg-gray-50 min-h-screen py-6 px-4">
     <div class="max-w-7xl mx-auto">
       <!-- Header -->
-      <div class="text-center mb-12">
-        <h1 class="text-4xl font-bold text-gray-900 sm:text-5xl flex items-center justify-center gap-3">
-          <Icon name="mdi:bullhorn" class="text-blue-600 w-10 h-10" />
-          {{ $t('officialAnnouncement') }}
-        </h1>
-        <p class="mt-3 text-gray-600 text-lg">{{ $t('latestSecurityServiceUpdates') }}</p>
+      <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+        <div class="flex items-center gap-3">
+          <Icon name="mdi:bullhorn" class="text-primary w-8 h-8" />
+          <div>
+            <h1 class="text-2xl font-bold text-gray-900">{{ $t('officialAnnouncement') }}</h1>
+            <p class="text-sm text-gray-500 mt-1">{{ $t('latestSecurityServiceUpdates') }}</p>
+          </div>
+        </div>
       </div>
 
-      <!-- Tabs -->
-      <el-tabs v-if="categoryData.length !== 0" :lazy="true" v-model="activeTab" class="announcement-tabs">
-        <el-tab-pane v-for="(item, index) in categoryData" :key="item.value" :label="item.label" :name="item.value">
-          <MyList :newsId="item.value" v-if="activeTab === item.value" />
-        </el-tab-pane>
-      </el-tabs>
+      <!-- Main Content with Sidebar -->
+      <ClientOnly>
+        <div v-if="categoryData.length > 0" class="flex gap-6">
+          <!-- Left Sidebar - Custom Nav -->
+          <div class="w-52 flex-shrink-0">
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+              <div
+                v-for="item in categoryData"
+                :key="item.value"
+                @click="activeTab = item.value"
+                :class="[
+                  'px-5 py-3 text-sm cursor-pointer transition-colors border-l-3',
+                  activeTab === item.value
+                    ? 'text-primary bg-primary/5 font-medium border-primary'
+                    : 'text-gray-600 hover:text-primary hover:bg-gray-50 border-transparent',
+                ]"
+              >
+                {{ item.label }}
+              </div>
+            </div>
+          </div>
 
-      <!-- 没有数据 -->
-      <el-empty v-else description="暂无数据" />
+          <!-- Right Content -->
+          <div class="flex-1 bg-white rounded-lg shadow-sm p-6">
+            <MyList :newsId="activeTab" :key="activeTab" />
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div v-else class="bg-white rounded-lg shadow-sm p-12">
+          <el-empty description="加载中..." />
+        </div>
+      </ClientOnly>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
 import MyList from './list.vue';
-// 获取类别
+
+const route = useRoute();
 const categoryData: any = ref([]);
-// 永远的第一位
 const activeTab = ref('');
 
-const getCategory = async () => {
-  const { data: res } = await useApiFetch('/news/newsTypeList');
-  if (res.code === 200) {
-    console.log(res, 'KKK');
-    if (res.data.length === 0) return;
-    activeTab.value = res.data[0].id;
-    categoryData.value = res.data.map((item: any) => {
-      return {
+const loadCategories = async () => {
+  try {
+    const { data: res } = await useApiFetch('/news/newsTypeList');
+    
+    if (res && res.code === 200 && res.data && res.data.length > 0) {
+      categoryData.value = res.data.map((item: any) => ({
         label: item.name,
         value: item.id,
-      };
-    });
+      }));
+
+      // 检查 URL 参数中是否有 category
+      const categoryFromUrl = route.query.category as string;
+      
+      if (categoryFromUrl) {
+        // 如果 URL 中有 category 参数,使用它
+        activeTab.value = categoryFromUrl;
+      } else {
+        // 否则使用第一个分类
+        activeTab.value = res.data[0].id;
+      }
+    }
+  } catch (error) {
+    console.error('Failed to load categories:', error);
   }
 };
 
-getCategory();
+// 只在客户端挂载时加载
+onMounted(() => {
+  loadCategories();
+});
 </script>
 
 <style scoped>
-.announcement-tabs :deep(.el-tabs__item) {
-  @apply text-lg font-medium text-gray-600 hover:text-blue-600;
+.border-l-3 {
+  border-left-width: 3px;
 }
 
-.announcement-tabs :deep(.el-tabs__item.is-active) {
-  @apply text-blue-600 font-semibold;
-}
+@media (max-width: 1024px) {
+  .flex {
+    @apply flex-col;
+  }
 
-.announcement-tabs :deep(.el-tabs__active-bar) {
-  @apply bg-blue-600;
-}
+  .w-52 {
+    @apply w-full;
+  }
 
-.announcement-pagination :deep(.el-pager li) {
-  @apply mx-1 bg-gray-50 hover:bg-blue-50 text-gray-700;
-}
-
-.announcement-pagination :deep(.el-pager li.is-active) {
-  @apply bg-blue-600 text-white;
-}
-
-@media (max-width: 640px) {
-  .announcement-tabs :deep(.el-tabs__item) {
-    @apply text-base;
+  .bg-white.rounded-lg > div {
+    @apply inline-block;
   }
 }
 </style>

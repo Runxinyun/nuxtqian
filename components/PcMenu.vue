@@ -31,40 +31,42 @@
     <!-- 右侧按钮 -->
     <div class="right flex-[2] flex justify-end gap-x-6 items-center">
       <!-- 语言切换下拉菜单 -->
-      <el-dropdown trigger="click" class="relative" aria-label="语言选择菜单">
-        <!-- 增加 aria-label -->
-        <span
-          class="el-dropdown-link text-[16px] font-bold text-gray-800 cursor-pointer px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-all duration-300 flex items-center gap-1.5 shadow-sm"
-        >
-          <span class="text-nowrap"> {{ $t('header.language') }}</span>
-          <Icon name="mdi:chevron-down" class="w-4 h-4 text-gray-600" />
-        </span>
-        <template #dropdown>
-          <el-dropdown-menu class="mt-2 p-1 bg-white shadow-md rounded-lg border border-gray-100">
-            <el-dropdown-item
-              @click="switchLocale('zh')"
-              class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
-              :aria-label="'切换到简体中文'"
-            >
-              简体中文
-            </el-dropdown-item>
-            <el-dropdown-item
-              @click="switchLocale('zh-TW')"
-              class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
-              :aria-label="'切换到繁體中文'"
-            >
-              繁體中文
-            </el-dropdown-item>
-            <el-dropdown-item
-              @click="switchLocale('en')"
-              class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
-              :aria-label="'Switch to English'"
-            >
-              English
-            </el-dropdown-item>
-          </el-dropdown-menu>
-        </template>
-      </el-dropdown>
+      <ClientOnly>
+        <el-dropdown trigger="click" class="relative" aria-label="语言选择菜单">
+          <!-- 增加 aria-label -->
+          <span
+            class="el-dropdown-link text-[16px] font-bold text-gray-800 cursor-pointer px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-all duration-300 flex items-center gap-1.5 shadow-sm"
+          >
+            <span class="text-nowrap"> {{ $t('header.language') }}</span>
+            <Icon name="mdi:chevron-down" class="w-4 h-4 text-gray-600" />
+          </span>
+          <template #dropdown>
+            <el-dropdown-menu class="mt-2 p-1 bg-white shadow-md rounded-lg border border-gray-100">
+              <el-dropdown-item
+                @click="switchLocale('zh')"
+                class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
+                :aria-label="'切换到简体中文'"
+              >
+                简体中文
+              </el-dropdown-item>
+              <el-dropdown-item
+                @click="switchLocale('zh-TW')"
+                class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
+                :aria-label="'切换到繁體中文'"
+              >
+                繁體中文
+              </el-dropdown-item>
+              <el-dropdown-item
+                @click="switchLocale('en')"
+                class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
+                :aria-label="'Switch to English'"
+              >
+                English
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
+      </ClientOnly>
 
       <!-- 现有按钮 -->
       <ElButton

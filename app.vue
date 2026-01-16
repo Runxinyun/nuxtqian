@@ -46,6 +46,7 @@ const siteUrl = computed(() => {
 const siteName = useSysBaseConfig('RUNXIN_SYS_NAME'); // 站点/产品名
 const siteDescription = useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'); // 简短介绍
 const siteLogo = useSysBaseConfig('RUNXIN_WEBSITE_ICON_URL'); // 建议是一张 512x512 或类似的 PNG
+const qqNumber = useSysBaseConfig('RUNXIN_QQ_NUMBER'); // QQ 号码(逗号分隔)
 useHead({
   // ① 页面标题模板 —— 影响搜索结果“蓝色标题”怎么显示
   //    跟按钮没关系，只是把所有页面标题都统一成「具体页面 - 站点名」这种形式。
@@ -85,21 +86,19 @@ useHead({
     { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
   ],
   script: [
-    // ② Organization —— 利用 GitHub + QQ 群链接作为实体证明
+    // ② Organization —— 组织信息(用于 SEO 优化)
     {
       type: 'application/ld+json',
       children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
         name: siteName,
-        alternateName: 'ReckonKVM',
         url: siteUrl.value,
-        logo: '/logo.png', // 必须是正方形！建议 512x512 PNG
-        sameAs: [
-          'https://github.com/qingyede', // 你的真实仓库！别放 nuxt/nuxt 了！
-          'https://qm.qq.com/q/28d6Aou1Ys', // QQ 群（Bing 能识别为社区）
-          // 如果以后有微信公众号、知乎机构号、Twitter，一并加上
-        ],
+        logo: siteLogo, // 公司 Logo
+        // 动态构建社交链接: 如果有配置 QQ 号码,则生成 QQ 群链接
+        sameAs: qqNumber
+          ? qqNumber.split(',').map((qq: string) => `https://qm.qq.com/cgi-bin/qm/qr?k=${qq.trim()}`)
+          : [],
       }),
     },
 
