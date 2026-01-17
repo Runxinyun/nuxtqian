@@ -20,91 +20,35 @@
             class="feature-icon w-20 h-20 text-blue-500 hover:text-blue-400 drop-shadow-lg transition-all duration-400 transform hover:scale-110 hover:-translate-y-1 hover:rotate-3"
           />
           <div class="feature-content">
-            <h3 class="text-lg font-semibold text-gray-900">{{ $t(`cloudServerFeature${index + 1}Title`) }}</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">{{ $t(`cloudServerFeature${index + 1}Description`) }}</p>
+            <h3 class="text-lg font-semibold text-gray-900">{{ $t(`dedicatedServerFeature${index + 1}Title`) }}</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">{{ $t(`dedicatedServerFeature${index + 1}Description`) }}</p>
           </div>
-        </div>
-      </div>
-    </section>
-    <!-- 推荐套餐 -->
-    <section class="plans-section relative py-20 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
-      <div
-        class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_50%)] pointer-events-none"
-      ></div>
-      <h2 class="section-title text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-12">
-        {{ $t('cloudServerPlansTitle') }}
-      </h2>
-      <div
-        class="plans-grid max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-      >
-        <div
-          v-for="(plan, index) in plans.items"
-          :key="index"
-          class="plan-card flex flex-col bg-white/90 backdrop-blur-md border border-white/20 rounded-xl p-8 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div class="plan-content flex flex-col flex-1">
-            <div class="plan-header text-center mb-6 pb-6 border-b border-gray-200">
-              <h3 class="text-2xl font-semibold text-gray-900 mb-3 h-9 flex items-center justify-center">
-                {{ $t(`cloudServerPlan${index + 1}Title`) }}
-              </h3>
-              <p class="text-sm text-gray-600 leading-relaxed min-h-11 flex items-center justify-center">
-                {{ $t(`cloudServerPlan${index + 1}Description`) }}
-              </p>
-              <div class="plan-price mt-5 py-4 bg-blue-500/5 rounded-xl h-20 flex flex-col items-center justify-center">
-                <span class="amount text-4xl font-bold text-blue-500">{{
-                  $t(`cloudServerPlan${index + 1}Price`)
-                }}</span>
-                <span class="unit text-sm text-gray-600 ml-1">{{ $t(`cloudServerPlan${index + 1}Unit`) }}</span>
-              </div>
-            </div>
-            <div class="plan-specs flex flex-col justify-between flex-1 pt-6">
-              <div
-                v-for="(spec, specIndex) in plan.specs"
-                :key="specIndex"
-                class="spec-item flex items-center gap-3 py-3 h-12"
-              >
-                <Icon
-                  :name="spec.icon"
-                  class="spec-icon w-9 h-9 text-blue-500 hover:text-blue-400 drop-shadow-md transition-transform duration-300 hover:scale-110 hover:rotate-2"
-                />
-                <span class="text-sm text-gray-700">{{
-                  $t(`cloudServerPlan${index + 1}Spec${specIndex + 1}Text`)
-                }}</span>
-              </div>
-            </div>
-          </div>
-          <button
-            class="buy-button w-full h-12 mt-6 bg-blue-500 text-white font-semibold rounded-xl hover:bg-blue-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
-          >
-            {{ $t(`cloudServerPlan${index + 1}ButtonText`) }}
-          </button>
         </div>
       </div>
     </section>
 
     <!-- 产品功能 -->
-    <section class="functions-section relative py-20 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
-      <div
-        class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_50%)] pointer-events-none"
-      ></div>
+    <section class="functions-section py-20 bg-white">
       <h2 class="section-title text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-12">
         {{ $t('cloudServerFunctionsTitle') }}
       </h2>
-      <div
-        class="functions-grid max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-      >
+      <div class="functions-grid max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div
           v-for="(functionItem, index) in functions.items"
           :key="index"
-          class="function-card flex flex-col items-center text-center bg-white/90 backdrop-blur-md border border-white/20 rounded-xl p-8 shadow-lg transition-all duration-300 hover:-translate-y- Conversion hover:shadow-xl hover:border-blue-500/50"
+          class="function-card bg-white border border-gray-200 rounded-xl p-6 transition-all duration-200 hover:shadow-md"
         >
-          <Icon
-            :name="functionItem.icon"
-            class="function-icon w-20 h-20 mb-6 text-blue-500 hover:text-blue-400 drop-shadow-lg transition-all duration-400 transform hover:scale-110 hover:-translate-y-1"
-          />
-          <div class="function-content">
-            <h3 class="text-xl font-semibold text-gray-900 mb-4">{{ $t(`cloudServerFunction${index + 1}Title`) }}</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">{{ $t(`cloudServerFunction${index + 1}Description`) }}</p>
+          <div class="flex items-start gap-4">
+            <div class="icon-wrapper flex-shrink-0 w-14 h-14 bg-primary-50 rounded-lg flex items-center justify-center">
+              <Icon
+                :name="functionItem.icon"
+                class="function-icon w-8 h-8 text-primary-500"
+              />
+            </div>
+            <div class="function-content flex-1">
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">{{ $t(`dedicatedServerFunction${index + 1}Title`) }}</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">{{ $t(`dedicatedServerFunction${index + 1}Description`) }}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -151,44 +95,14 @@ const features = ref([
   { icon: 'carbon:terminal' }, // Linux
 ]);
 
-const plans = ref({
-  items: [
-    {
-      specs: [
-        { icon: 'carbon:kubernetes' }, // Kubernetes
-        { icon: 'carbon:data-base-alt' }, // Redis
-        { icon: 'carbon:network-3' }, // Nginx
-      ],
-    },
-    {
-      specs: [
-        { icon: 'carbon:kubernetes' }, // Kubernetes
-        { icon: 'carbon:data-base-alt' }, // Redis
-        { icon: 'carbon:network-3' }, // Nginx
-      ],
-    },
-    {
-      specs: [
-        { icon: 'carbon:kubernetes' }, // Kubernetes
-        { icon: 'carbon:data-base-alt' }, // Redis
-        { icon: 'carbon:network-3' }, // Nginx
-      ],
-    },
-    {
-      specs: [
-        { icon: 'carbon:kubernetes' }, // Kubernetes
-        { icon: 'carbon:data-base-alt' }, // Redis
-        { icon: 'carbon:network-3' }, // Nginx
-      ],
-    },
-  ],
-});
-
 const functions = ref({
   items: [
-    { icon: 'mdi:database' }, // MongoDB
-    { icon: 'carbon:cloud' }, // GCP
-    { icon: 'carbon:cloud-service-management' }, // DigitalOcean
+    { icon: 'carbon:bare-metal-server' }, // 独享资源 - 物理服务器
+    { icon: 'carbon:flash' }, // 高性能 - 极致性能
+    { icon: 'carbon:security' }, // 数据隔离 - 安全隔离
+    { icon: 'carbon:network-4' }, // 专线网络 - 独立带宽
+    { icon: 'carbon:settings-adjust' }, // 自由配置 - 自定义配置
+    { icon: 'carbon:catalog' }, // 托管服务 - 专业运维
   ],
 });
 
@@ -234,9 +148,6 @@ const services = ref([
 
 /* 响应式调整 */
 @media (max-width: 1200px) {
-  .plans-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .functions-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -246,7 +157,6 @@ const services = ref([
 }
 
 @media (max-width: 768px) {
-  .plans-grid,
   .functions-grid,
   .service-grid,
   .features-grid {

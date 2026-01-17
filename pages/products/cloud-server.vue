@@ -10,8 +10,8 @@ const siteName = useSysBaseConfig('RUNXIN_SYS_NAME');
 const route = useRoute();
 const runtimeConfig = useRuntimeConfig();
 
-const title = `${siteName}云服务器（弹性云主机）_按需购买_分钟开通`;
-const description = `${siteName}云服务器提供高性能可扩展计算资源，支持按需/包年包月，分钟级开通，适用于网站、应用、数据库与企业上云；提供7×24技术支持与稳定SLA保障。`;
+const title = `${siteName}-云服务器（弹性云主机）按需购买分钟开通`;
+const description = `${siteName}-云服务器提供高性能可扩展计算资源，支持按需/包年包月，分钟级开通，适用于网站、应用、数据库与企业上云；提供7×24技术支持与稳定SLA保障。`;
 
 const canonical = `/public/logo.png`;
 

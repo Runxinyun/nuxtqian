@@ -73,22 +73,16 @@
         <div class="hero-buttons flex flex-col sm:flex-row gap-4">
           <NuxtLink
             :to="localePath('/products/dedicatedCloudServer-buy')"
-            class="primary-button flex items-center justify-center gap-2 px-8 py-4 bg-white text-blue-800 font-semibold rounded-xl shadow-md hover:bg-gray-100 hover:shadow-lg transition-all duration-300"
+            class="primary-button flex items-center justify-center px-8 py-4 bg-white text-blue-800 font-semibold rounded-xl shadow-md hover:bg-gray-100 hover:shadow-lg transition-all duration-300"
           >
-            <button>
-              {{ $t('cloudServerIntroPrimaryButton') }}
-              <span class="button-icon text-lg transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </button>
+            {{ $t('cloudServerIntroPrimaryButton') }}
           </NuxtLink>
 
           <NuxtLink
             :to="localePath('/products/dedicatedCloudServer-buy')"
-            class="outline-button flex items-center justify-center gap-2 px-8 py-4 bg-transparent text-white border-2 border-white/50 rounded-xl hover:border-white hover:bg-white/10 transition-all duration-300"
+            class="outline-button flex items-center justify-center px-8 py-4 bg-transparent text-white border-2 border-white/50 rounded-xl hover:border-white hover:bg-white/10 transition-all duration-300"
           >
-            <button>
-              {{ $t('cloudServerIntroOutlineButton') }}
-              <span class="button-icon text-lg transition-transform duration-300 group-hover:translate-y-1">↓</span>
-            </button>
+            {{ $t('cloudServerIntroOutlineButton') }}
           </NuxtLink>
         </div>
       </div>

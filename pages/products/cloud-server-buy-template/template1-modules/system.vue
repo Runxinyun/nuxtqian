@@ -31,21 +31,21 @@
       <!-- 系统版本选择 -->
 
       <el-divider content-position="left">操作系统版本</el-divider>
-      <div class="os-versions grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="os-versions flex flex-wrap gap-3">
         <div
           v-for="(version, index) in serverBuy.osVersions"
           :key="index"
           @click="setActive(index, serverBuy.osVersions, 'version')"
           :class="[
             version.active ? 'isactive' : '',
-            'version-card flex items-center gap-4 p-4 border border-[#e2e8f0] bg-white rounded-lg cursor-pointer transition-all',
+            'version-card flex items-center gap-3 px-3 py-2.5 border border-[#e2e8f0] bg-white rounded-lg cursor-pointer transition-all',
             'hover:-translate-y-0.5 hover:border-[#0066ff] hover:shadow-md',
           ]"
         >
-          <Icon :name="getIcon" alt="" class="version-icon w-9 h-9" />
-          <div class="version-info flex flex-col gap-1">
-            <span class="version-name text-sm font-medium text-[#1e293b]">{{ version.name }}</span>
-            <span class="version-arch text-xs text-[#64748b]">{{ version.arch }}</span>
+          <Icon :name="getIcon" alt="" class="version-icon w-7 h-7 flex-shrink-0" />
+          <div class="version-info flex flex-col gap-0.5">
+            <span class="version-name text-sm font-medium text-[#1e293b] leading-tight whitespace-nowrap">{{ version.name }}</span>
+            <span class="version-arch text-xs text-[#64748b] leading-tight whitespace-nowrap">{{ version.arch }}</span>
           </div>
         </div>
       </div>
