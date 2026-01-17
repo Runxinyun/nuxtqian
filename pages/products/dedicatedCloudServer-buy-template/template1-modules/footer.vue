@@ -190,24 +190,24 @@ const independent = independentStore();
 const serverInfo = ref([
   { label: '地域', value: '华东-上海可用区A' },
   { label: '线路', value: 'BGP' },
+  { label: '规格名称', value: 'BGP' },
   { label: '公网带宽', value: '2个' },
   { label: '防御峰值', value: '2G' },
+  { label: 'IP数量', value: '0' },
   { label: '操作系统', value: '--' },
-  { label: '规格名称', value: 'BGP' },
-  { label: ' ip 数量', value: '0' },
 ]);
 watch(
   () => independent.userSelectData2,
   () => {
     serverInfo.value[0].value = independent.userSelectData2.region as any;
     serverInfo.value[1].value = independent.userSelectData2.line as any;
-    serverInfo.value[2].value = independent.userSelectData2.bandwidth as any;
-    serverInfo.value[3].value = independent.userSelectData2.defense as any;
-    // serverInfo.value[4].value = `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
+    serverInfo.value[2].value = independent.userSelectData2.machine as any;
+    serverInfo.value[3].value = independent.userSelectData2.bandwidth as any;
+    serverInfo.value[4].value = independent.userSelectData2.defense as any;
+    serverInfo.value[5].value = independent.userSelectData2.ipQuantity as any;
+    // serverInfo.value[6].value = `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
     //   independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
     // }`;
-    serverInfo.value[5].value = independent.userSelectData2.machine as any;
-    serverInfo.value[6].value = independent.userSelectData2.ipQuantity as any;
 
     // console.log(independent.userSelectData2.os(), 'MMMMMMM');
   },

@@ -18,8 +18,8 @@
             class="dropdown-box cursor-pointer fixed left-0 rounded-b-lg overflow-hidden z-50"
             :aria-labelledby="`submenu-${index}`"
           >
-            <div class="dropdown-content p-4">
-              <el-scrollbar height="410px" class="px-4 md:px-16">
+            <div class="dropdown-content">
+              <el-scrollbar height="410px">
                 <component :is="getDom(item)" :data="item" />
               </el-scrollbar>
             </div>

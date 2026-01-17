@@ -47,63 +47,70 @@
           </div>
         </div>
 
-        <!-- 面包屑导航 -->
-        <div class="mb-6 flex items-center gap-2 text-sm">
-          <span class="text-gray-600 cursor-pointer hover:text-primary transition-colors" @click="goBack">
-            {{ $t('officialAnnouncement') }}
-          </span>
-          <Icon name="mdi:chevron-right" class="text-gray-400 text-xs" />
-          <span class="text-gray-900 font-medium max-w-3xl truncate">{{ notices?.title || '公告详情' }}</span>
-        </div>
-
         <ClientOnly>
           <div class="flex gap-6">
             <!-- Left Sidebar - Categories -->
             <div class="w-52 flex-shrink-0">
               <div class="bg-white rounded-lg shadow-sm overflow-hidden sticky top-4">
-                <div class="px-4 py-3 border-b border-gray-100">
+                <div class="px-4 py-3 border-b border-gray-100 lg:block hidden">
                   <h3 class="text-sm font-semibold text-gray-900">新闻分类</h3>
                 </div>
-                <div
-                  v-for="item in categoryData"
-                  :key="item.value"
-                  @click="switchCategory(item.value)"
-                  :class="[
-                    'px-4 py-3 text-sm cursor-pointer transition-colors border-l-3',
-                    currentCategoryId === item.value
-                      ? 'text-primary bg-primary/5 font-medium border-primary'
-                      : 'text-gray-600 hover:text-primary hover:bg-gray-50 border-transparent',
-                  ]"
-                >
-                  {{ item.label }}
+                <div class="category-list">
+                  <div
+                    v-for="item in categoryData"
+                    :key="item.value"
+                    @click="switchCategory(item.value)"
+                    :class="[
+                      'category-item px-4 py-3 text-sm cursor-pointer transition-colors border-l-3',
+                      currentCategoryId === item.value
+                        ? 'text-primary bg-primary/5 font-medium border-primary'
+                        : 'text-gray-600 hover:text-primary hover:bg-gray-50 border-transparent',
+                    ]"
+                  >
+                    {{ item.label }}
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Right Content - News Detail -->
-            <div class="flex-1 bg-white rounded-lg shadow-sm">
-              <div class="p-8">
-                <!-- 标题 -->
-                <h1 class="text-2xl font-bold text-gray-900 mb-4 text-center">{{ notices?.title }}</h1>
-
-                <!-- 发布时间 -->
-                <div class="text-sm text-gray-500 mb-8 flex items-center justify-center gap-2">
-                  <span>发布时间：</span>
-                  <span>{{ notices?.createTime ? useDateFormat(notices?.createTime, 'YYYY-MM-DD HH:mm:ss') : '------' }}</span>
-                </div>
-
-                <!-- 分割线 -->
-                <div class="border-t border-gray-200 mb-8"></div>
-
-                <!-- 内容 -->
-                <div class="prose max-w-none text-gray-700 leading-relaxed" v-html="notices?.content"></div>
+            <!-- Right Content Area -->
+            <div class="flex-1">
+              <!-- 面包屑导航 -->
+              <div class="mb-6 flex items-center gap-2 text-sm flex-wrap">
+                <span class="text-gray-600 cursor-pointer hover:text-primary transition-colors" @click="goBack">
+                  {{ $t('officialAnnouncement') }}
+                </span>
+                <Icon name="mdi:chevron-right" class="text-gray-400 text-xs" />
+                <span v-if="currentCategoryName" class="text-gray-600">{{ currentCategoryName }}</span>
+                <Icon v-if="currentCategoryName" name="mdi:chevron-right" class="text-gray-400 text-xs" />
+                <span class="text-gray-900 font-medium max-w-3xl truncate">{{ notices?.title || '公告详情' }}</span>
               </div>
 
-              <!-- 底部署名和日期 -->
-              <div v-if="notices?.author || notices?.signDate" class="px-8 pb-8">
-                <div class="text-right text-sm text-gray-600 space-y-1">
-                  <div v-if="notices?.author">{{ notices.author }}</div>
-                  <div v-if="notices?.signDate">{{ notices.signDate }}</div>
+              <!-- Right Content - News Detail -->
+              <div class="bg-white rounded-lg shadow-sm">
+                <div class="p-8">
+                  <!-- 标题 -->
+                  <h1 class="text-2xl font-bold text-gray-900 mb-4 text-center">{{ notices?.title }}</h1>
+
+                  <!-- 发布时间 -->
+                  <div class="text-sm text-gray-500 mb-8 flex items-center justify-center gap-2">
+                    <span>发布时间：</span>
+                    <span>{{ notices?.createTime ? useDateFormat(notices?.createTime, 'YYYY-MM-DD HH:mm:ss') : '------' }}</span>
+                  </div>
+
+                  <!-- 分割线 -->
+                  <div class="border-t border-gray-200 mb-8"></div>
+
+                  <!-- 内容 -->
+                  <div class="prose max-w-none text-gray-700 leading-relaxed" v-html="notices?.content"></div>
+                </div>
+
+                <!-- 底部署名和日期 -->
+                <div v-if="notices?.author || notices?.signDate" class="px-8 pb-8">
+                  <div class="text-right text-sm text-gray-600 space-y-1">
+                    <div v-if="notices?.author">{{ notices.author }}</div>
+                    <div v-if="notices?.signDate">{{ notices.signDate }}</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -221,12 +228,33 @@ onMounted(() => {
 }
 
 @media (max-width: 1024px) {
-  .flex {
+  .max-w-7xl > .flex {
     @apply flex-col;
   }
 
-  .w-52 {
+  .max-w-7xl .w-52 {
     @apply w-full;
+  }
+
+  .category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .category-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem !important;
+    border-radius: 9999px;
+    border-left-width: 0 !important;
+    white-space: nowrap;
+  }
+
+  .category-item.text-primary {
+    background: var(--el-color-primary);
+    color: white !important;
   }
   
   .hero-section {

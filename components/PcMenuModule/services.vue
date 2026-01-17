@@ -1,129 +1,14 @@
 <template>
-  <div class="flex gap-x-8 h-[240px] p-6 bg-gradient-to-r from-blue-100 to-indigo-100">
-    <!-- 左边对父菜单的介绍 -->
-    <div
-      class="left w-[300px] h-full bg-gradient-to-br from-blue-600/30 to-indigo-500/30 backdrop-blur-md shadow-xl rounded-lg p-6 flex flex-col justify-center items-start relative overflow-hidden transform transition-all duration-500 ease-in-out hover:scale-105 hover:shadow-2xl"
-    >
-      <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-600 to-indigo-500 animate-pulse"></div>
-      <h2
-        class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-500 text-transparent bg-clip-text mb-4 relative z-10 animate-fade-in-down"
-      >
-        {{ $t(data.name) }}
-      </h2>
-      <p class="text-gray-100 text-base relative z-10 animate-fade-in-up delay-200">
-        {{ $t(data.description) || $t('default_parent_description') }}
-      </p>
-    </div>
-
-    <!-- 右边对父菜单下的子菜单的渲染，卡片形式渲染 -->
-    <div class="right flex-[5] overflow-y-auto grid grid-cols-2 gap-6 p-4">
-      <div
-        v-for="(child, index) in data.children"
-        :key="index"
-        class="card bg-white/80 backdrop-blur-sm border border-blue-200/50 shadow-md rounded-lg p-4 relative transform transition-all duration-500 ease-in-out hover:shadow-2xl hover:-translate-y-2 hover:bg-gradient-to-br from-blue-100/50 to-indigo-100/50 animate-slide-in-right"
-        :style="{ animationDelay: `${index * 150}ms` }"
-      >
-        <!-- 热销推荐标签 -->
-        <div
-          v-if="index === 0"
-          class="absolute -top-3 left-4 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs px-2 py-1 rounded-full shadow-md z-10"
-        >
-          {{ $t('hot_recommendation') }}
-        </div>
-        <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ $t(child.name) }}</h3>
-        <p class="text-gray-600 text-sm mb-4">{{ $t(child.description) || $t('default_child_description') }}</p>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <NuxtLink
-            :to="localePath(child.path)"
-            class="text-blue-600 font-semibold hover:text-indigo-600 transition-colors duration-300 text-sm"
-          >
-            {{ $t('product_details') }}
-          </NuxtLink>
-
-          <NuxtLink
-            :to="localePath(child.path)"
-            class="text-blue-600 font-semibold hover:text-indigo-600 transition-colors duration-300 text-sm"
-          >
-            {{ $t('help_docs') }}
-          </NuxtLink>
-          <NuxtLink
-            :to="localePath(child.path)"
-            class="bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-indigo-600 transition-colors duration-300 text-sm text-center"
-          >
-            {{ $t('console') }}
-          </NuxtLink>
-        </div>
-      </div>
-    </div>
-  </div>
+  <MenuCardLayout :data="data" :show-hot-tag="false" />
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
-const localePath = useLocalePath();
+import MenuCardLayout from './MenuCardLayout.vue';
 
 const props = defineProps({
   data: {
     type: Object,
-    default: {},
+    default: () => ({}),
   },
 });
 </script>
-
-<style lang="scss" scoped>
-/* 自定义动画 keyframes */
-@keyframes fade-in-down {
-  0% {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in-up {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slide-in-right {
-  0% {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Tailwind 动画类 */
-.animate-fade-in-down {
-  animation: fade-in-down 0.5s ease-in-out forwards;
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.5s ease-in-out forwards;
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.5s ease-in-out forwards;
-}
-
-/* 延迟类 */
-.delay-200 {
-  animation-delay: 200ms;
-}
-
-.delay-400 {
-  animation-delay: 400ms;
-}
-</style>

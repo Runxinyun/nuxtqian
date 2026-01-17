@@ -38,7 +38,7 @@
 
                   <div class="col-span-1 text-[#64748b]">硬盘：</div>
                   <div class="col-span-3">{{ item.specs.disk }}</div>
-                  <div class="col-span-1 text-[#64748b]">赠送ip数量：</div>
+                  <div class="col-span-1 text-[#64748b]">IP数量：</div>
                   <div class="col-span-3">{{ item.specs.cpu }}</div>
 
                   <div class="col-span-1 text-[#64748b]">价格预估：</div>
@@ -127,7 +127,7 @@
                         </el-table-column>
 
                         <!-- 赠送 IP 数量（保持 specs.cpu 不改） -->
-                        <el-table-column label="赠送IP数量" align="center" min-width="120">
+                        <el-table-column label="IP数量" align="center" min-width="120">
                           <template #default="{ row }">
                             <span>{{ row.specs?.cpu }}</span>
                           </template>
