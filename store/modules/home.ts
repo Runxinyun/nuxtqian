@@ -2,8 +2,8 @@
 import { defineStore } from 'pinia';
 
 export const homeStore = defineStore('home', () => {
-  // 用户信息
-  const userInfo: any = ref(null);
+  // 从全局状态中获取用户信息 (middleware 已经设置好)
+  const userInfo: any = useState('userInfo', () => null);
 
   // 获取用户数据
   const getUserInfo = async () => {

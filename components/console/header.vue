@@ -65,7 +65,7 @@
                 <div class="flex flex-col text-gray-800 py-2" @click.stop>
                   <div class="flex items-center gap-2">
                     <Icon name="mdi:account" class="text-lg text-blue-500" />
-                    <span class="text-sm">{{ $t('console_index.username') }}: {{ home.userInfo?.name }}</span>
+                    <span class="text-sm">{{ $t('console_index.username') }}: {{ home.userInfo?.account }}</span>
                   </div>
 
                   <el-divider class="!my-2" />
