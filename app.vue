@@ -150,11 +150,22 @@ const nuxtApp = useNuxtApp();
 // 是否首次加载
 const isFullLoading = ref(true);
 const { locale } = useI18n();
+
+let loadingTimer: NodeJS.Timeout | null = null;
+
 nuxtApp.hook('page:start', () => {
+  // 清除之前的定时器
+  if (loadingTimer) {
+    clearTimeout(loadingTimer);
+    loadingTimer = null;
+  }
   isFullLoading.value = true;
 });
 
 nuxtApp.hook('page:finish', () => {
-  isFullLoading.value = false;
+  // 确保加载动画至少显示 300ms，避免闪烁
+  loadingTimer = setTimeout(() => {
+    isFullLoading.value = false;
+  }, 300);
 });
 </script>
