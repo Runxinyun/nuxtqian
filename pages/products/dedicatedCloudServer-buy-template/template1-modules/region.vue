@@ -336,9 +336,9 @@ initData();
 
 <style lang="scss" scoped>
 .isactive {
-  border: 1px solid var(--el-color-primary-light-5);
-  background: #f0f7ff;
-  color: var(--el-color-primary);
+  background: #f0f7ff !important;
+  border: 1px solid #bfdbfe !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15) !important;
 }
 
 :deep(.el-button + .el-button) {

@@ -7,7 +7,7 @@
       <div class="flex mt-16">
         <!-- mt-16 留出 Header 高度 -->
         <!-- Left Sidebar (Fixed) -->
-        <nav class="w-60 shrink-0 fixed top-16 bottom-0 hidden md:block border-r border-gray-300 shadow-sm">
+        <nav class="w-60 shrink-0 fixed top-16 bottom-0 hidden md:block border-r border-gray-300 shadow-sm pt-3">
           <ConsoleNav />
         </nav>
 
