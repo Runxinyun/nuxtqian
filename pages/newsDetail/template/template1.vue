@@ -207,6 +207,9 @@ onMounted(() => {
 /* 优化内容样式 */
 .prose :deep(p) {
   margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
 }
 
 .prose :deep(ol),
@@ -217,6 +220,20 @@ onMounted(() => {
 
 .prose :deep(li) {
   margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.prose :deep(a),
+.prose :deep(span) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.prose :deep(code),
+.prose :deep(pre) {
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .prose :deep(h1),
