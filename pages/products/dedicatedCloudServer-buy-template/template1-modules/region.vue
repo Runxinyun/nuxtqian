@@ -44,7 +44,7 @@
                   <div class="col-span-1 text-[#64748b]">价格预估：</div>
                   <div class="col-span-3">
                     <span class="font-semibold text-[#ef4444] text-base">{{ item.specs?.monthlyPrice }}</span>
-                    <span class="text-xs text-[#94a3b8] ml-1">CNY</span>
+                    <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
                     <span class="text-xs text-[#94a3b8] ml-0.5">/月</span>
                   </div>
                 </div>
@@ -137,7 +137,7 @@
                         <el-table-column label="价格预估" align="center" min-width="140">
                           <template #default="{ row }">
                             <span class="font-semibold text-[#ef4444] text-base">{{ row.specs?.monthlyPrice }}</span>
-                            <span class="text-xs text-[#94a3b8] ml-1">CNY</span>
+                            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
                             <span class="text-xs text-[#94a3b8] ml-0.5">/月</span>
                           </template>
                         </el-table-column>

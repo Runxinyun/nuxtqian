@@ -557,7 +557,7 @@ const otherInfo = computed(() => {
       },
       {
         label: t('server_main.renewal_price'),
-        value: server.serverDetail?.renewPrice ? `${server.serverDetail?.renewPrice.toFixed(2)}元` : '暂无数据',
+        value: server.serverDetail?.renewPrice ? `${server.serverDetail?.renewPrice.toFixed(2)}${useSysBaseConfig('PAYMENT_AMOUNT_UNIT') ? ' ' + useSysBaseConfig('PAYMENT_AMOUNT_UNIT') : ''}` : '暂无数据',
         icon: 'mdi:cash',
       },
     ];

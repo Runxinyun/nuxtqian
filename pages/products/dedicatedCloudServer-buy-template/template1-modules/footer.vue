@@ -5,17 +5,16 @@
   >
     <div class="purchase-info max-w-7xl mx-auto px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-6">
       <!-- 服务器信息展示 -->
-      <div class="info-group grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-y-3 gap-x-8 w-full">
-        <div v-for="(item, index) in serverInfo" :key="index" class="info-item flex flex-col">
-          <span class="info-label text-xs text-[#64748b] whitespace-nowrap">{{ item.label }}</span>
-          <span class="info-value text-xs text-[#1e293b] font-medium break-all">
+      <div class="info-group flex flex-wrap gap-x-6 gap-y-2 w-full">
+        <div v-for="(item, index) in serverInfo" :key="index" class="info-item flex items-center gap-2">
+          <span class="info-label text-xs text-[#64748b] whitespace-nowrap">{{ item.label }}:</span>
+          <span class="info-value text-xs text-[#1e293b] font-medium">
             <span v-if="item.label === '操作系统'">{{
               `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
                 independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
               }`
             }}</span>
-
-            <span v-else>{{ item.value }}</span>
+            <span v-else>{{ item.value || '--' }}</span>
           </span>
         </div>
       </div>
@@ -59,13 +58,13 @@
               <span class="font-semibold text-[#ef4444]">{{
                 independent.priceDada?.payPrice.toFixed(2) || 0.0
               }}</span>
-              <span class="text-sm text-[#94a3b8] ml-1">CNY</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
             </div>
 
             <!-- <span class="price-value text-2xl font-semibold text-[#ef4444]">¥{{ totalPrice }}</span> -->
           </div>
           <div class="original-price text-xs text-[#94a3b8] line-through flex items-center whitespace-nowrap font-mono">
-            原价：{{ independent.priceDada?.totalPrice.toFixed(2) }} CNY
+            原价：{{ independent.priceDada?.totalPrice.toFixed(2) }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </div>
         </div>
         <el-button
@@ -154,11 +153,11 @@
             <span class="font-semibold text-[#ef4444]">{{
               independent.priceDada?.payPrice.toFixed(2) || 0.0
             }}</span>
-            <span class="text-sm text-[#94a3b8] ml-1">CNY</span>
+            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </div>
 
           <span class="text-xs text-[#94a3b8] line-through font-mono">
-            原价：{{ independent.priceDada?.totalPrice.toFixed(2) }} CNY
+            原价：{{ independent.priceDada?.totalPrice.toFixed(2) }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </span>
         </div>
         <el-button

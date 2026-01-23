@@ -36,7 +36,7 @@
             <div class="relative z-10">
               <div class="flex items-baseline gap-1.5">
                 <span class="text-3xl font-bold text-gray-800 font-mono tracking-tight">{{ balance }}</span>
-                <span class="text-xs font-semibold text-gray-400 bg-white/50 px-1.5 py-0.5 rounded">CNY</span>
+                <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs font-semibold text-gray-400 bg-white/50 px-1.5 py-0.5 rounded whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               </div>
             </div>
           </div>
@@ -63,9 +63,7 @@
             <div
               class="flex items-baseline border-b border-gray-200 focus-within:border-primary-500 transition-colors pb-1"
             >
-              <span class="text-4xl font-medium text-gray-400 mr-2 transition-colors group-focus-within:text-gray-900"
-                >¥</span
-              >
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-4xl font-medium text-gray-400 mr-2 transition-colors group-focus-within:text-gray-900 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               <el-input
                 v-model="rechargeAmount"
                 type="number"
@@ -74,7 +72,7 @@
                 step="1"
                 class="clean-input !w-full"
               />
-              <span v-if="rechargeAmount" class="text-sm text-gray-500 font-medium ml-2 select-none">RMB</span>
+              <span v-if="rechargeAmount && useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-gray-500 font-medium ml-2 select-none whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
             </div>
           </div>
         </div>
@@ -115,7 +113,9 @@
           <div class="flex items-center gap-6">
             <div class="text-right">
               <div class="text-xs text-gray-400 mb-0.5">充值金额</div>
-              <div class="text-xl font-bold text-gray-900 font-mono">¥ {{ Number(rechargeAmount) || 0 }}</div>
+              <div class="text-xl font-bold text-gray-900 font-mono">
+                {{ Number(rechargeAmount) || 0 }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+              </div>
             </div>
             <el-button
               type="primary"
@@ -136,7 +136,9 @@
       <div class="flex items-center justify-between gap-4 max-w-lg mx-auto">
         <div class="flex flex-col">
           <span class="text-[10px] text-gray-400 font-medium">Pay Amount</span>
-          <span class="text-2xl font-bold text-gray-900 font-mono">¥ {{ Number(rechargeAmount) || 0 }}</span>
+          <span class="text-2xl font-bold text-gray-900 font-mono">
+            {{ Number(rechargeAmount) || 0 }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+          </span>
         </div>
         <el-button
           type="primary"
@@ -187,7 +189,7 @@ const paymentMethods = computed(() => {
 const handleRecharge = () => {
   window.$messagebox({
     title: t('livePay.prompt'),
-    message: `${t('livePay.confirm_payment')}${rechargeAmount.value}￥`,
+    message: `${t('livePay.confirm_payment')}${rechargeAmount.value}${useSysBaseConfig('PAYMENT_AMOUNT_UNIT') ? ' ' + useSysBaseConfig('PAYMENT_AMOUNT_UNIT') : ''}`,
     confirmButtonText: '确认',
     cancelButtonText: '取消',
     showCancelButton: true,

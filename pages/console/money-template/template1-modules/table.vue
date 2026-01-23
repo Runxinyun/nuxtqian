@@ -63,7 +63,7 @@
           <el-table-column prop="payAmount" :label="$t('交易金额')" min-width="120">
             <template #default="{ row }">
               <span class="text-gray-900 font-bold font-mono">
-                {{ row.payAmount }} <span class="text-xs font-normal text-gray-400">CNY</span>
+                {{ row.payAmount }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs font-normal text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               </span>
             </template>
           </el-table-column>

@@ -35,7 +35,7 @@
               <template #default="{ row }">
                 <span class="inline-flex items-center font-bold text-gray-800 bg-gray-50 px-2.5 py-1 rounded-md">
                   <Icon name="mdi:cash" class="w-4 h-4 mr-1.5 text-success-500" />
-                  {{ row.amount }} ￥
+                  {{ row.amount }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
                 </span>
               </template>
             </el-table-column>

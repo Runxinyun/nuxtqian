@@ -73,7 +73,7 @@
             <template #default="{ row }">
               <div class="font-mono text-sm">
                 <span class="text-gray-900 font-bold">{{ row.payAmount }}</span>
-                <span class="text-gray-400 text-xs ml-1">CNY</span>
+                <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-gray-400 text-xs ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               </div>
             </template>
           </el-table-column>

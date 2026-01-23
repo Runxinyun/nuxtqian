@@ -53,6 +53,11 @@ const { domRef, updateOptions } = useEcharts(() => ({
   },
   yAxis: {
     type: 'value',
+    min: 0,
+    max: 100,
+    axisLabel: {
+      formatter: '{value}%'
+    }
   },
   series: [
     {
@@ -100,12 +105,11 @@ async function init() {
   mockData();
 }
 watch(
-  () => props.timeArr,
+  () => [props.timeArr, props.cpuArr],
   () => {
     init();
-    console.log('666666');
   },
-  { immediate: true }
+  { immediate: true, deep: true }
 );
 </script>
 

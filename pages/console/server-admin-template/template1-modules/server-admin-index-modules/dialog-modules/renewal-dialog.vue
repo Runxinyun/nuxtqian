@@ -45,12 +45,12 @@
 
           <el-col :span="24">
             <el-form-item label="原价：">
-              <p class="text-gray-500 line-through mb-3">{{ formData.orderOriginalPrice }}元</p></el-form-item
+              <p class="text-gray-500 line-through mb-3">{{ formData.orderOriginalPrice }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span></p></el-form-item
             ></el-col
           >
           <el-col :span="24">
             <el-form-item label="费用：">
-              <p class="text-xl text-red-600 font-bold">{{ formData.renewPrice }}元</p></el-form-item
+              <p class="text-xl text-red-600 font-bold">{{ formData.renewPrice }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span></p></el-form-item
             ></el-col
           >
         </el-row>

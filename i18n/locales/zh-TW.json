@@ -395,7 +395,7 @@
     "unrealNamed": "未實名",
     "logout": "退出登錄",
     "accountOverview": "賬戶概覽",
-    "accountBalance": "賬戶餘額 (元)",
+    "accountBalance": "賬戶餘額",
     "noData": "暫無數據",
     "recharge": "充值",
     "invoiceRequest": "發票申請",
@@ -754,7 +754,9 @@
     "snapshot": "快照",
     "cpu": "CPU",
     "network": "網路",
-    "memory": "記憶體"
+    "memory": "記憶體",
+    "realtime_monitoring": "即時監控",
+    "history_monitoring": "歷史監控"
   },
   "m3": {
     "public_ip_list": "公網IP列表",

@@ -87,11 +87,11 @@
             <template #default="{ row }">
               <div v-if="row.totalPrice > row.payPrice" class="font-mono text-xs">
                 <span class="text-gray-400 line-through">{{ row.totalPrice.toFixed(2) }}</span>
-                <span class="text-gray-400 ml-1">CNY</span>
+                <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               </div>
               <div v-else class="font-mono text-sm">
                 <span class="text-gray-600">{{ row.totalPrice.toFixed(2) }}</span>
-                <span class="text-gray-400 text-xs ml-1">CNY</span>
+                <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-gray-400 text-xs ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               </div>
             </template>
           </el-table-column>
@@ -100,7 +100,7 @@
             <template #default="{ row }">
               <div class="font-mono text-sm">
                 <span class="text-gray-900 font-bold">{{ row.payPrice.toFixed(2) }}</span>
-                <span class="text-gray-400 text-xs ml-1">CNY</span>
+                <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-gray-400 text-xs ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               </div>
             </template>
           </el-table-column>

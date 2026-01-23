@@ -51,7 +51,7 @@
               <span> 扣除金额:</span>
               <div>
                 <span class="text-2xl text-error-500" v-show="!loading"
-                  >{{ upCpu.ruleForm.reducePrice.toFixed(2) }} <span class="text-base">元</span></span
+                  >{{ upCpu.ruleForm.reducePrice.toFixed(2) }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-base ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span></span
                 >
 
                 <!-- 费用计算中 -->

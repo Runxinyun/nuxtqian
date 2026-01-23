@@ -395,7 +395,7 @@
     "unrealNamed": "未实名",
     "logout": "退出登录",
     "accountOverview": "账户概览",
-    "accountBalance": "账户余额 (元)",
+    "accountBalance": "账户余额",
     "noData": "暂无数据",
     "recharge": "充值",
     "invoiceRequest": "发票申请",
@@ -754,7 +754,9 @@
     "snapshot": "快照",
     "cpu": "CPU",
     "network": "网络",
-    "memory": "内存"
+    "memory": "内存",
+    "realtime_monitoring": "实时监控",
+    "history_monitoring": "历史监控"
   },
   "m3": {
     "public_ip_list": "公网IP列表",

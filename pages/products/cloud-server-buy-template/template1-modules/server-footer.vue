@@ -61,11 +61,11 @@
             </div>
             <span v-show="!serverBuy.isLoading" class="text-lg font-mono">
               <span class="font-semibold text-[#ef4444]">{{ serverBuy.priceData?.payPrice || 0.0 }}</span>
-              <span class="text-sm text-[#94a3b8] ml-1">CNY</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
             </span>
           </div>
           <div class="original-price text-xs text-[#94a3b8] line-through font-mono">
-            原价：{{ serverBuy.priceData?.totalPrice || 0.0 }} CNY
+            原价：{{ serverBuy.priceData?.totalPrice || 0.0 }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </div>
         </div>
         <!-- 购买按钮 -->
@@ -152,11 +152,11 @@
             </div>
             <span v-show="!serverBuy.isLoading" class="text-lg font-mono">
               <span class="font-semibold text-[#ef4444]">{{ serverBuy.priceData?.payPrice || 0.0 }}</span>
-              <span class="text-sm text-[#94a3b8] ml-1">CNY</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
             </span>
           </div>
           <span class="text-xs text-[#94a3b8] line-through font-mono">
-            原价：{{ serverBuy.priceData?.totalPrice || 0.0 }} CNY
+            原价：{{ serverBuy.priceData?.totalPrice || 0.0 }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </span>
         </div>
         <el-button

@@ -1,65 +1,27 @@
 <template>
-  <div 
-    class="flex-col cardbox grid grid-cols-1 md:grid-cols-2"
-    v-loading="loading"
-    element-loading-text="加载资源监控数据中..."
-    element-loading-background="rgba(255, 255, 255, 0.9)"
-  >
-    <el-card class="flex-col" shadow="never">
-      <div class="containerBox flex-center">
-        <img class="h-100 w-full object-cover" :src="img" alt="" />
-      </div>
-      <template #header>
-        <div class="card-header">
-          <span>{{ $t('m2.snapshot') }}</span>
-        </div>
-      </template>
-    </el-card>
-    <el-card shadow="never">
-      <template #header>
-        <div class="card-header">
-          <span>{{ $t('m2.cpu') }}</span>
-        </div>
-      </template>
-      <LineChart1 :timeArr="timeArr" :cpuArr="cpuArr" />
-    </el-card>
-    <el-card shadow="never">
-      <template #header>
-        <div class="card-header">
-          <span>{{ $t('m2.network') }}</span>
-        </div>
-      </template>
-      <LineChart2
-        :timeArr="timeArr"
-        :BytesSentPersecArr="BytesSentPersecArr"
-        :BytesReceivedPersecArr="BytesReceivedPersecArr"
-      />
-    </el-card>
-    <el-card shadow="never">
-      <template #header>
-        <div class="card-header">
-          <span>{{ $t('m2.memory') }}</span>
-        </div>
-      </template>
-      <LineChart3 :timeArr="timeArr" :memArr="memArr" />
-    </el-card>
+  <div>
+    <el-tabs v-model="activeTab">
+      <el-tab-pane :label="$t('m2.realtime_monitoring')" name="realtime">
+        <m2-realtime v-if="activeTab === 'realtime'" :img="img" :loading="loading" />
+      </el-tab-pane>
+      <el-tab-pane :label="$t('m2.history_monitoring')" name="history">
+        <m2-history v-if="activeTab === 'history'" />
+      </el-tab-pane>
+    </el-tabs>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
-import LineChart1 from './charts/line-chart.vue';
-import LineChart2 from './charts/line-chart2.vue';
-import LineChart3 from './charts/line-chart3.vue';
+import m2History from './m2-history.vue';
+import m2Realtime from './m2-realtime.vue';
 import { resorceStore } from '@/store/modules/resource/index';
-// 初始化资源监控图标数据
-import { useResource } from '@/composables/business/resource';
-const resource = resorceStore();
-import { useRouter, useRoute } from 'vue-router';
+import { useRoute } from 'vue-router';
 
-const router = useRouter();
 const route = useRoute();
+const resource = resorceStore();
 
+const activeTab = ref('realtime');
 const loading = ref(true);
 let img = ref('');
 
@@ -74,11 +36,6 @@ onMounted(async () => {
     loading.value = false;
   }
 });
-
-const { timeArr, cpuArr, memArr, BytesSentPersecArr, BytesReceivedPersecArr } = useResource(
-  () => resource.getResourceData(route.query.id) as any,
-  100
-);
 </script>
 
 <style lang="scss" scoped>

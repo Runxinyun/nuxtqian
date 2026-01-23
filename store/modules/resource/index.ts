@@ -13,5 +13,13 @@ export const resorceStore: any = defineStore('resorce', () => {
     loading.value = false;
     return res;
   };
-  return { getSnapshotH, getResourceData, loading };
+  // 获取历史CPU数据
+  const getCpuHistory = async (id: any) => {
+    return await useApiFetch('/cloud/server/cpuHistory', { method: 'post', body: { id } });
+  };
+  // 获取历史网络数据
+  const getNetworkHistory = async (id: any) => {
+    return await useApiFetch('/cloud/server/networkHistory', { method: 'post', body: { id } });
+  };
+  return { getSnapshotH, getResourceData, getCpuHistory, getNetworkHistory, loading };
 });

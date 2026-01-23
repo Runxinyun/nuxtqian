@@ -45,7 +45,7 @@
           <div class="text-xs text-gray-600 mb-0.5">{{ $t('order_detail.actual_total_payment') }}</div>
           <div class="text-2xl md:text-3xl font-mono">
             <span class="text-green-600 font-semibold">{{ totalAmount }}</span>
-            <span class="text-base md:text-xl text-gray-400 ml-1">CNY</span>
+            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-base md:text-xl text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </div>
         </div>
       </div>
@@ -101,7 +101,7 @@ const paymentMethods = computed(() => {
       label: `${t('order_detail.balance_payment')}`,
       icon: 'mdi:wallet-outline',
       iconColor: 'text-yellow-500',
-      extra: `(${t('order_detail.current_balance')}: ${balance.value} CNY)`,
+      extra: `(${t('order_detail.current_balance')}: ${balance.value}${useSysBaseConfig('PAYMENT_AMOUNT_UNIT') ? ' ' + useSysBaseConfig('PAYMENT_AMOUNT_UNIT') : ''})`,
     },
   ];
 });

@@ -395,7 +395,7 @@
     "unrealNamed": "Unverified",
     "logout": "Log Out",
     "accountOverview": "Account Overview",
-    "accountBalance": "Account Balance (CNY)",
+    "accountBalance": "Account Balance",
     "noData": "No Data",
     "recharge": "Recharge",
     "invoiceRequest": "Invoice Request",
@@ -754,7 +754,9 @@
     "snapshot": "Snapshot",
     "cpu": "CPU",
     "network": "Network",
-    "memory": "Memory"
+    "memory": "Memory",
+    "realtime_monitoring": "Realtime Monitoring",
+    "history_monitoring": "History Monitoring"
   },
   "m3": {
     "public_ip_list": "Public IP List",

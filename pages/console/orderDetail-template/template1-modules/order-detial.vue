@@ -110,7 +110,7 @@
             <template #default="{ row }">
               <div class="text-sm font-mono">
                 <span class="text-gray-900 font-semibold">{{ row.renewPrice }}</span>
-                <span class="text-xs text-gray-400 ml-1">CNY</span>
+                <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               </div>
             </template>
           </el-table-column>
@@ -131,7 +131,7 @@
           <span class="text-sm font-medium text-gray-700">订单实付：</span>
           <span class="text-xl font-mono">
             <span class="text-gray-900 font-semibold">{{ payPrice }}</span>
-            <span class="text-base text-gray-400 ml-1">CNY</span>
+            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-base text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </span>
         </div>
       </div>
