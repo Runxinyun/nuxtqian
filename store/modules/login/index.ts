@@ -46,6 +46,26 @@ export const loginStore = defineStore('login', () => {
     });
   };
 
+  // 发送邮箱验证码（C端注册）
+  const sendEmailCode = async (params: { email: string; validCode: string; validCodeReqNo: string }) => {
+    return await useApiFetch('/auth/c/getRegisterEmailValidCode', { params });
+  };
+
+  // 发送邮箱验证码（C端找回密码）
+  const sendEmailResetCode = async (params: { email: string; validCode: string; validCodeReqNo: string }) => {
+    return await useApiFetch('/auth/c/getResetPasswordEmailValidCode', { params });
+  };
+
+  // 发送邮箱验证码（C端绑定邮箱）
+  const sendBindEmailCode = async (params: { email: string; validCode: string; validCodeReqNo: string }) => {
+    return await useApiFetch('/auth/c/getBindEmailValidCode', { params });
+  };
+
+  // 发送手机验证码（C端绑定手机）
+  const sendBindPhoneCode = async (params: { phone: string; validCode: string; validCodeReqNo: string }) => {
+    return await useApiFetch('/auth/c/getBindPhoneValidCode', { params });
+  };
+
   // 账号密码登录
   const handleLogin = (data: any) => {
     // CaptchaButton.showCaptcha();
@@ -217,5 +237,16 @@ export const loginStore = defineStore('login', () => {
     console.log(userInfo2.value, 'userInfo2.valueuserInfo2.value');
   };
 
-  return { getPhoneCode, handleLogin, logout, sendPhoneCode, handleLoginByPhone, getUserInfo };
+  return {
+    getPhoneCode,
+    handleLogin,
+    logout,
+    sendPhoneCode,
+    sendEmailCode,
+    sendEmailResetCode,
+    sendBindEmailCode,
+    sendBindPhoneCode,
+    handleLoginByPhone,
+    getUserInfo,
+  };
 });

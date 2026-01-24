@@ -11,7 +11,7 @@
             clearable
           >
             <template #prefix>
-              <i class="text-xl text-gray-500">📱</i>
+              <Icon name="mdi:cellphone" class="text-xl text-gray-500" />
             </template>
           </el-input>
         </el-form-item>
@@ -26,7 +26,7 @@
               clearable
             >
               <template #prefix>
-                <i class="text-xl text-gray-500">🔑</i>
+                <Icon name="mdi:key-variant" class="text-xl text-gray-500" />
               </template>
             </el-input>
             <button

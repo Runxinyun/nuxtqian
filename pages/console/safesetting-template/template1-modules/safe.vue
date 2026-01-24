@@ -77,7 +77,10 @@
                 <p class="text-xs text-gray-500 truncate">{{ $t('safe.wechat_binding_tip') }}</p>
               </div>
             </div>
-            <el-button type="primary" size="small" class="!h-8 !px-4 !rounded-lg flex-shrink-0">
+            <el-button
+              type="primary"
+              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
+            >
               {{ $t('safe.bind_now_1') }}
             </el-button>
           </div>
@@ -91,14 +94,28 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 mb-0.5">
                   <p class="text-sm font-medium text-gray-800">{{ $t('safe.email_binding') }}</p>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-50 text-red-600 border border-red-200">
-                    {{ $t('safe.not_bound_2') }}
+                  <span
+                    class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border"
+                    :class="
+                      home.userInfo?.email
+                        ? 'bg-green-50 text-green-600 border-green-200'
+                        : 'bg-red-50 text-red-600 border-red-200'
+                    "
+                  >
+                    {{ home.userInfo?.email ? $t('safe.bound_2') : $t('safe.not_bound_2') }}
                   </span>
                 </div>
-                <p class="text-xs text-gray-500 truncate">{{ $t('safe.email_binding_tip') }}</p>
+                <p class="text-xs truncate" :class="home.userInfo?.email ? 'text-green-600' : 'text-gray-500'">
+                  {{ home.userInfo?.email || $t('safe.email_binding_tip') }}
+                </p>
               </div>
             </div>
-            <el-button type="primary" size="small" class="!h-8 !px-4 !rounded-lg flex-shrink-0">
+            <el-button
+              v-if="!home.userInfo?.email"
+              type="primary"
+              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
+              @click="openBindEmailDialog"
+            >
               {{ $t('safe.bind_now_2') }}
             </el-button>
           </div>
@@ -119,7 +136,10 @@
                 <p class="text-xs text-gray-500 truncate">{{ $t('safe.security_lock_tip') }}</p>
               </div>
             </div>
-            <el-button type="info" size="small" class="!h-8 !px-4 !rounded-lg flex-shrink-0">
+            <el-button
+              type="info"
+              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-gray-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
+            >
               {{ $t('safe.disable') }}
             </el-button>
           </div>
@@ -147,8 +167,13 @@
                 </p>
               </div>
             </div>
-            <el-button type="primary" size="small" class="!h-8 !px-4 !rounded-lg flex-shrink-0">
-              {{ home.userInfo?.phone ? $t('safe.modify_1') : $t('safe.bind_now_3') }}
+            <el-button
+              v-if="!home.userInfo?.phone"
+              type="primary"
+              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
+              @click="openBindPhoneDialog"
+            >
+              {{ $t('safe.bind_now_3') }}
             </el-button>
           </div>
 
@@ -163,7 +188,11 @@
                 <p class="text-xs text-gray-500 truncate">{{ $t('safe.password_security_tip') }}</p>
               </div>
             </div>
-            <el-button type="primary" size="small" @click="changePassword" class="!h-8 !px-4 !rounded-lg flex-shrink-0">
+            <el-button
+              type="primary"
+              @click="changePassword"
+              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
+            >
               {{ $t('safe.modify_2') }}
             </el-button>
           </div>
@@ -179,7 +208,10 @@
                 <p class="text-xs text-gray-500 truncate">{{ $t('safe.wechat_login_tip') }}</p>
               </div>
             </div>
-            <el-button type="primary" size="small" class="!h-8 !px-4 !rounded-lg flex-shrink-0">
+            <el-button
+              type="primary"
+              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
+            >
               {{ $t('safe.bind_now_4') }}
             </el-button>
           </div>
@@ -223,7 +255,11 @@
                 </div>
               </div>
             </div>
-            <el-button type="primary" size="small" @click="myPush('/console/verified')" class="!h-8 !px-4 !rounded-lg flex-shrink-0">
+            <el-button
+              type="primary"
+              @click="myPush('/console/verified')"
+              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
+            >
               {{
                 setting.isRealName === '0'
                   ? $t('safe.authenticate_now_1')
@@ -263,7 +299,11 @@
                 </div>
               </div>
             </div>
-            <el-button type="primary" size="small" @click="myPush('/console/verified')" class="!h-8 !px-4 !rounded-lg flex-shrink-0">
+            <el-button
+              type="primary"
+              @click="myPush('/console/verified')"
+              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
+            >
               {{
                 setting.isRealName === '0'
                   ? $t('safe.authenticate_now_3')
@@ -293,19 +333,54 @@
               <p class="text-xs text-gray-600 truncate">{{ $t('safe.account_cancellation_tip') }}</p>
             </div>
           </div>
-          <el-button type="danger" size="small" class="!h-8 !px-4 !rounded-lg flex-shrink-0">
+          <el-button
+            type="danger"
+            class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-red-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
+          >
             {{ $t('safe.cancel_now') }}
           </el-button>
         </div>
       </div>
     </div>
+
+    <!-- 绑定邮箱弹窗（用 el-dialog 避免与验证码 MessageBox 嵌套） -->
+    <el-dialog
+      v-model="bindEmailVisible"
+      :title="home.userInfo?.email ? '修改绑定邮箱' : '绑定邮箱'"
+      width="420px"
+      append-to-body
+      destroy-on-close
+    >
+      <BindEmailDialog ref="bindEmailFormRef" :initial-email="home.userInfo?.email" />
+      <template #footer>
+        <el-button @click="bindEmailVisible = false">取消</el-button>
+        <el-button type="primary" :loading="bindEmailSubmitting" @click="onBindEmailConfirm">确认</el-button>
+      </template>
+    </el-dialog>
+
+    <!-- 绑定手机弹窗 -->
+    <el-dialog
+      v-model="bindPhoneVisible"
+      :title="home.userInfo?.phone ? '修改绑定手机号' : '绑定手机号'"
+      width="420px"
+      append-to-body
+      destroy-on-close
+    >
+      <BindPhoneDialog ref="bindPhoneFormRef" :initial-phone="home.userInfo?.phone" />
+      <template #footer>
+        <el-button @click="bindPhoneVisible = false">取消</el-button>
+        <el-button type="primary" :loading="bindPhoneSubmitting" @click="onBindPhoneConfirm">确认</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 
 <script setup lang="ts">
-import { ref, h } from 'vue';
+import { ref, h, nextTick } from 'vue';
 import MyMessageBox from './module/message-box.vue';
+import BindEmailDialog from './module/bind-email-dialog.vue';
+import BindPhoneDialog from './module/bind-phone-dialog.vue';
 import { loginStore } from '@/store/modules/login/index';
 import { safeSettingStore } from '@/store/modules/safesetting/safesetting';
 import { homeStore } from '@/store/modules/home';
@@ -314,6 +389,109 @@ const { myPush } = useLocaleRouter();
 const home = homeStore();
 const login = loginStore();
 const setting = safeSettingStore();
+
+const bindEmailVisible = ref(false);
+const bindPhoneVisible = ref(false);
+const bindEmailSubmitting = ref(false);
+const bindPhoneSubmitting = ref(false);
+const bindEmailFormRef = ref<InstanceType<typeof BindEmailDialog> | null>(null);
+const bindPhoneFormRef = ref<InstanceType<typeof BindPhoneDialog> | null>(null);
+
+const openBindEmailDialog = async () => {
+  // 先刷新用户信息，确保获取最新数据
+  await home.getUserInfo();
+  bindEmailVisible.value = true;
+  // 确保在弹窗打开时重置表单
+  nextTick(() => {
+    bindEmailFormRef.value?.resetForm();
+  });
+};
+
+const openBindPhoneDialog = async () => {
+  // 先刷新用户信息，确保获取最新数据
+  await home.getUserInfo();
+  bindPhoneVisible.value = true;
+  // 确保在弹窗打开时重置表单
+  nextTick(() => {
+    bindPhoneFormRef.value?.resetForm();
+  });
+};
+
+const onBindEmailConfirm = async () => {
+  const comp = bindEmailFormRef.value;
+  if (!comp) return;
+
+  const { email, code, validCodeReqNo } = comp.ruleForm;
+  if (!validCodeReqNo) {
+    window.$message?.error('请先获取验证码');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '')) {
+    window.$message?.error('请输入正确的邮箱');
+    return;
+  }
+  if (!code || String(code).length !== 6) {
+    window.$message?.error('请输入6位验证码');
+    return;
+  }
+
+  bindEmailSubmitting.value = true;
+  try {
+    const { data: res } = await useApiFetch('/auth/c/bindEmail', {
+      method: 'post',
+      body: { email, validCode: code, validCodeReqNo },
+    });
+    if (res?.code === 200) {
+      window.$message?.success('操作成功');
+      await home.getUserInfo();
+      bindEmailVisible.value = false;
+    } else {
+      window.$message?.error(res?.msg || '绑定失败，请重试');
+    }
+  } catch (error) {
+    window.$message?.error('绑定失败，请重试');
+  } finally {
+    bindEmailSubmitting.value = false;
+  }
+};
+
+const onBindPhoneConfirm = async () => {
+  const comp = bindPhoneFormRef.value;
+  if (!comp) return;
+
+  const { phone, code, validCodeReqNo } = comp.ruleForm;
+  if (!validCodeReqNo) {
+    window.$message?.error('请先获取验证码');
+    return;
+  }
+  if (!/^1[3-9]\d{9}$/.test(phone || '')) {
+    window.$message?.error('请输入正确的手机号');
+    return;
+  }
+  if (!code || String(code).length !== 6) {
+    window.$message?.error('请输入6位验证码');
+    return;
+  }
+
+  bindPhoneSubmitting.value = true;
+  try {
+    const { data: res } = await useApiFetch('/auth/c/bindPhone', {
+      method: 'post',
+      body: { phone, validCode: code, validCodeReqNo },
+    });
+    if (res?.code === 200) {
+      window.$message?.success('操作成功');
+      await home.getUserInfo();
+      bindPhoneVisible.value = false;
+    } else {
+      window.$message?.error(res?.msg || '绑定失败，请重试');
+    }
+  } catch (error) {
+    window.$message?.error('绑定失败，请重试');
+  } finally {
+    bindPhoneSubmitting.value = false;
+  }
+};
 
 // 修改登录密码
 const changePassword = () => {

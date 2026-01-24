@@ -8,10 +8,12 @@
       </div>
       <div class="m1M">
         <div class="m1M-l">
-          <span class="st">{{ $t('console_index.accountBalance') }}</span>
+          <span class="st">
+            {{ $t('console_index.accountBalance') }}
+            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+          </span>
           <span class="sb sb2">
             <count-to :startVal="0" :endVal="balance" :decimals="2" :duration="5000"></count-to>
-            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </span>
         </div>
         <div class="m1M-r">

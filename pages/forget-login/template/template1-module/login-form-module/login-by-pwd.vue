@@ -4,7 +4,7 @@
       <el-form-item prop="username" class="mb-5">
         <el-input v-model="accountForm.username" :placeholder="$t('placeholder_username')" class="w-full" clearable>
           <template #prefix>
-            <i class="text-xl text-gray-500">👤</i>
+            <Icon name="mdi:account-outline" class="text-xl text-gray-500" />
           </template>
         </el-input>
       </el-form-item>
@@ -18,12 +18,14 @@
           clearable
         >
           <template #prefix>
-            <i class="text-xl text-gray-500">🔒</i>
+            <Icon name="mdi:lock-outline" class="text-xl text-gray-500" />
           </template>
           <template #suffix>
-            <i class="text-xl text-gray-500 cursor-pointer" @click="showPassword = !showPassword">
-              {{ showPassword ? '👁️' : '👁️‍🗨️' }}
-            </i>
+            <Icon 
+              :name="showPassword ? 'mdi:eye-outline' : 'mdi:eye-off-outline'" 
+              class="text-xl text-gray-500 cursor-pointer" 
+              @click="showPassword = !showPassword"
+            />
           </template>
         </el-input>
       </el-form-item>

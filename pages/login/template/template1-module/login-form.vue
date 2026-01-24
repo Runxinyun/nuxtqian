@@ -18,11 +18,7 @@
       <div class="login-content">
         <div class="login-tabs flex justify-around mb-6">
           <div
-            v-for="tab in [
-              { key: 'account', icon: account },
-              { key: 'phone', icon: code },
-              { key: 'wechat', icon: wx },
-            ]"
+            v-for="tab in availableTabs"
             :key="tab.key"
             class="tab-item relative flex flex-col items-center gap-1.5 p-3 cursor-pointer transition-all duration-300"
             :class="{ 'text-blue-600': activeTab === tab.key }"
@@ -54,17 +50,62 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 import LoginByPwd from './login-form-module/login-by-pwd.vue';
 import LoginByPhone from './login-form-module/login-by-phone.vue';
 import LoginByWx from './login-form-module/login-by-wx.vue';
 const { myPush } = useLocaleRouter();
-const activeTab = ref('account');
 import account from '@/assets/svg/account-login.svg';
 import code from '@/assets/svg/code-login.svg';
 import wx from '@/assets/svg/wx-login.svg';
+
+// 获取配置
+const accountEmailLoginEnabled = computed(() => {
+  const config = useSysBaseConfig('RUNXIN_SYS_ACCOUNT_EMAIL_LOGIN_ENABLE');
+  // 支持字符串 '1' 和数字 1
+  const enabled = config === '1' || config === 1 || String(config) === '1';
+  console.log('账号邮箱登录配置:', { config, enabled });
+  return enabled;
+});
+
+const phoneCodeLoginEnabled = computed(() => {
+  const config = useSysBaseConfig('RUNXIN_SYS_PHONE_CODE_LOGIN_ENABLE');
+  // 支持字符串 '1' 和数字 1
+  const enabled = config === '1' || config === 1 || String(config) === '1';
+  console.log('手机验证码登录配置:', { config, enabled });
+  return enabled;
+});
+
+// 根据配置生成可用的标签页
+const availableTabs = computed(() => {
+  const tabs = [];
+  
+  if (accountEmailLoginEnabled.value) {
+    tabs.push({ key: 'account', icon: account });
+  }
+  
+  if (phoneCodeLoginEnabled.value) {
+    tabs.push({ key: 'phone', icon: code });
+  }
+  
+  // 微信登录始终显示（如果需要也可以加配置）
+  tabs.push({ key: 'wechat', icon: wx });
+  
+  console.log('可用登录标签页:', tabs.map(t => t.key));
+  return tabs;
+});
+
+// 设置默认激活的标签页
+const activeTab = ref<string>('account');
+
+// 监听可用标签页变化，自动切换到第一个可用标签
+watch(availableTabs, (tabs) => {
+  if (tabs.length > 0 && !tabs.find(tab => tab.key === activeTab.value)) {
+    activeTab.value = tabs[0].key;
+  }
+}, { immediate: true });
 
 // 根据tab返回组件
 const getTabComponent = () => {

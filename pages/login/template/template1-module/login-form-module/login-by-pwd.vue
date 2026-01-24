@@ -5,7 +5,7 @@
         <el-form-item prop="username" class="mb-5">
           <el-input v-model="accountForm.username" :placeholder="$t('placeholder_username')" class="w-full" clearable>
             <template #prefix>
-              <i class="text-xl text-gray-500">👤</i>
+              <Icon name="mdi:account-outline" class="text-xl text-gray-500" />
             </template>
           </el-input>
         </el-form-item>
@@ -18,14 +18,16 @@
             class="w-full"
             clearable
           >
-            <template #prefix>
-              <i class="text-xl text-gray-500">🔒</i>
+          <template #prefix>
+              <Icon name="mdi:lock-outline" class="text-xl text-gray-500" />
             </template>
-            <template #suffix>
-              <i class="text-xl text-gray-500 cursor-pointer" @click="showPassword = !showPassword">
-                {{ showPassword ? '👁️' : '👁️‍🗨️' }}
-              </i>
-            </template>
+          <template #suffix>
+            <Icon 
+              :name="showPassword ? 'mdi:eye-outline' : 'mdi:eye-off-outline'" 
+              class="text-xl text-gray-500 cursor-pointer" 
+              @click="showPassword = !showPassword"
+            />
+          </template>
           </el-input>
         </el-form-item>
         <el-button
@@ -72,7 +74,6 @@ const accountForm = ref({
 const rememberMe = ref(false);
 const showPassword = ref(false);
 
-// 表单验证规则
 // 表单验证规则
 const rules = {
   username: [{ required: true, message: t('placeholder_username'), trigger: 'blur' }],
