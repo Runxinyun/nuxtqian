@@ -52,19 +52,19 @@
             </div>
             <div
               v-show="!independent.isLoading"
-              class="text-lg flex items-center flex-nowrap font-mono"
+              class="text-lg flex items-baseline flex-nowrap font-mono"
             >
               <span class="price-label text-sm text-[#64748b] whitespace-nowrap mr-1">总计:</span>
-              <span class="font-semibold text-[#ef4444]">{{
+              <span class="font-semibold text-[#ef4444] whitespace-nowrap">{{
                 independent.priceDada?.payPrice.toFixed(2) || 0.0
               }}</span>
-              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
             </div>
 
             <!-- <span class="price-value text-2xl font-semibold text-[#ef4444]">¥{{ totalPrice }}</span> -->
           </div>
-          <div class="original-price text-xs text-[#94a3b8] line-through flex items-center whitespace-nowrap font-mono">
-            原价：{{ independent.priceDada?.totalPrice.toFixed(2) }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+          <div class="original-price text-xs text-[#94a3b8] line-through flex items-baseline whitespace-nowrap font-mono">
+            原价：<span class="whitespace-nowrap">{{ independent.priceDada?.totalPrice.toFixed(2) }}</span><span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </div>
         </div>
         <el-button
@@ -147,17 +147,17 @@
           </div>
           <div
             v-show="!independent.isLoading"
-            class="text-lg flex items-center flex-nowrap font-mono"
+            class="text-lg flex items-baseline flex-nowrap font-mono"
           >
             <span class="price-label text-sm text-[#64748b] whitespace-nowrap mr-1">总计:</span>
-            <span class="font-semibold text-[#ef4444]">{{
+            <span class="font-semibold text-[#ef4444] whitespace-nowrap">{{
               independent.priceDada?.payPrice.toFixed(2) || 0.0
             }}</span>
-            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </div>
 
-          <span class="text-xs text-[#94a3b8] line-through font-mono">
-            原价：{{ independent.priceDada?.totalPrice.toFixed(2) }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+          <span class="text-xs text-[#94a3b8] line-through font-mono flex items-baseline whitespace-nowrap">
+            原价：<span class="whitespace-nowrap">{{ independent.priceDada?.totalPrice.toFixed(2) }}</span><span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </span>
         </div>
         <el-button

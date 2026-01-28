@@ -33,8 +33,8 @@
             class="feature-icon relative w-10 h-10 mr-4 flex items-center justify-center rounded-lg"
             :class="item.iconBgClass"
           >
-            <i class="icon text-xl z-10">{{ item.icon }}</i>
-            <div class="icon-glow absolute inset-0 animate-iconGlow" :class="item.glowBgClass"></div>
+            <!-- 使用统一的专业图标，替代表情符号，更偏企业化 -->
+            <Icon :name="item.icon" class="text-xl z-10" />
           </div>
           <div class="feature-text">
             <h3 class="text-base sm:text-lg font-semibold mb-1 text-gray-900">
@@ -82,6 +82,7 @@
 
 <script lang="ts" setup>
 interface FeatureItem {
+  // Iconify 图标名称，例如 'mdi:flash'
   icon: string;
   iconBgClass: string;
   glowBgClass: string;
@@ -103,25 +104,25 @@ interface StatItem {
 // 特性数据
 const featureList: FeatureItem[] = [
   {
-    icon: '⚡',
-    iconBgClass: 'bg-blue-100',
-    glowBgClass: 'bg-[radial-gradient(circle,rgba(59,130,246,0.3)_0%,transparent_70%)]',
+    icon: 'mdi:flash',
+    iconBgClass: 'bg-blue-50 text-blue-600',
+    glowBgClass: 'bg-[radial-gradient(circle,rgba(59,130,246,0.2)_0%,transparent_70%)]',
     titleKey: 'feature_high_performance_title',
     descKey: 'feature_high_performance_desc',
     delay: 100,
   },
   {
-    icon: '🛡️',
-    iconBgClass: 'bg-green-100',
-    glowBgClass: 'bg-[radial-gradient(circle,rgba(34,197,94,0.3)_0%,transparent_70%)]',
+    icon: 'mdi:shield-check-outline',
+    iconBgClass: 'bg-emerald-50 text-emerald-600',
+    glowBgClass: 'bg-[radial-gradient(circle,rgba(34,197,94,0.2)_0%,transparent_70%)]',
     titleKey: 'feature_security_title',
     descKey: 'feature_security_desc',
     delay: 200,
   },
   {
-    icon: '🔄',
-    iconBgClass: 'bg-yellow-100',
-    glowBgClass: 'bg-[radial-gradient(circle,rgba(234,179,8,0.3)_0%,transparent_70%)]',
+    icon: 'mdi:lock-reset',
+    iconBgClass: 'bg-indigo-50 text-indigo-600',
+    glowBgClass: 'bg-[radial-gradient(circle,rgba(129,140,248,0.2)_0%,transparent_70%)]',
     titleKey: 'feature_scalability_title',
     descKey: 'feature_scalability_desc',
     delay: 300,

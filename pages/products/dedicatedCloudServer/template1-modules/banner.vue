@@ -24,20 +24,20 @@
           <div class="hero-tags flex gap-3 mt-5">
             <span
               class="hero-tag px-4 py-1.5 bg-white/10 rounded-full text-sm font-medium text-white/90 backdrop-blur-md"
-              >{{ $t('cloudServerIntroTag1') }}</span
+              >{{ $t('dedicatedServerIntroTag1') }}</span
             >
             <span
               class="hero-tag px-4 py-1.5 bg-white/10 rounded-full text-sm font-medium text-white/90 backdrop-blur-md"
-              >{{ $t('cloudServerIntroTag2') }}</span
+              >{{ $t('dedicatedServerIntroTag2') }}</span
             >
             <span
               class="hero-tag px-4 py-1.5 bg-white/10 rounded-full text-sm font-medium text-white/90 backdrop-blur-md"
-              >{{ $t('cloudServerIntroTag3') }}</span
+              >{{ $t('dedicatedServerIntroTag3') }}</span
             >
           </div>
         </div>
         <p class="hero-desc text-base sm:text-lg leading-relaxed mb-8 text-white/90 max-w-xl">
-          {{ $t('cloudServerIntroDescription') }}
+          {{ $t('dedicatedServerIntroDescription') }}
         </p>
         <div class="hero-features flex flex-col md:flex-row gap-6 mb-10">
           <div
@@ -52,14 +52,14 @@
               :aria-label="$t('cloudServerIntroFeature1Alt')"
               class="feature-mini-icon w-5 h-5 brightness-0 invert"
             /> -->
-            <span class="text-sm text-white/90">{{ $t('cloudServerIntroFeature1Text') }}</span>
+            <span class="text-sm text-white/90">{{ $t('dedicatedServerIntroFeature1Text') }}</span>
           </div>
           <div
             class="hero-feature flex items-center gap-2 px-5 py-2.5 bg-white/10 rounded-xl backdrop-blur-md transition-all duration-300 hover:bg-white/15 hover:-translate-y-0.5"
           >
             <Icon name="mdi:shield-lock" />
             <!-- 多重安全防护 -->
-            <span class="text-sm text-white/90">{{ $t('cloudServerIntroFeature2Text') }}</span>
+            <span class="text-sm text-white/90">{{ $t('dedicatedServerIntroFeature2Text') }}</span>
           </div>
           <div
             class="hero-feature flex items-center gap-2 px-5 py-2.5 bg-white/10 rounded-xl backdrop-blur-md transition-all duration-300 hover:bg-white/15 hover:-translate-y-0.5"
@@ -67,7 +67,7 @@
             <Icon name="mdi:headset" />
             <!-- 7×24小时服务 -->
 
-            <span class="text-sm text-white/90">{{ $t('cloudServerIntroFeature3Text') }}</span>
+            <span class="text-sm text-white/90">{{ $t('dedicatedServerIntroFeature3Text') }}</span>
           </div>
         </div>
         <div class="hero-buttons flex flex-col sm:flex-row gap-4">
@@ -75,41 +75,19 @@
             :to="localePath('/products/dedicatedCloudServer-buy')"
             class="primary-button flex items-center justify-center px-8 py-4 bg-white text-blue-800 font-semibold rounded-xl shadow-md hover:bg-gray-100 hover:shadow-lg transition-all duration-300"
           >
-            {{ $t('cloudServerIntroPrimaryButton') }}
+            {{ $t('dedicatedServerIntroPrimaryButton') }}
           </NuxtLink>
 
           <NuxtLink
             :to="localePath('/products/dedicatedCloudServer-buy')"
             class="outline-button flex items-center justify-center px-8 py-4 bg-transparent text-white border-2 border-white/50 rounded-xl hover:border-white hover:bg-white/10 transition-all duration-300"
           >
-            {{ $t('cloudServerIntroOutlineButton') }}
+            {{ $t('dedicatedServerIntroOutlineButton') }}
           </NuxtLink>
         </div>
       </div>
       <div class="hero-right relative w-full max-w-md aspect-[4/3] mx-auto hidden md:block">
         <div class="server-illustration relative w-full max-w-xs h-80 mx-auto flex items-center justify-center">
-          <div class="data-center absolute top-1/5 right-1/5">
-            <img
-              :src="cloudServerIntro.dataCenterIcon"
-              :alt="$t('cloudServerIntroFeature1Alt')"
-              :aria-label="$t('cloudServerIntroFeature1Alt')"
-              class="data-center-icon w-1/4 max-w-24 brightness-0 invert animate-[float_6s_ease-in-out_infinite]"
-            />
-          </div>
-          <div
-            class="pulse-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 border-2 border-blue-500/50 rounded-full animate-[pulse_2s_ease-out_infinite]"
-          ></div>
-          <div class="cloud-computing absolute bottom-1/5 left-1/5">
-            <img
-              :src="cloudServerIntro.cloudIcon"
-              :alt="$t('cloudServerIntroFeature2Alt')"
-              :aria-label="$t('cloudServerIntroFeature2Alt')"
-              class="cloud-icon w-1/4 max-w-24 brightness-0 invert animate-[float_7s_ease-in-out_infinite_reverse]"
-            />
-          </div>
-          <div
-            class="data-flow absolute inset-0 bg-gradient-to-br from-transparent via-blue-500/30 to-transparent animate-[dataFlow_2s_linear_infinite]"
-          ></div>
         </div>
       </div>
     </div>

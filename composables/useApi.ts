@@ -55,7 +55,11 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
             if (response._data?.msg !== '认证不通过') {
               window.$message?.error(response._data.msg);
               if (response._data.code === 401) {
-                // window.location.reload();
+                // Token 失效：清理本地登录状态并跳转登录页
+                const token = useCookie('token');
+                token.value = null;
+                const userInfo = useState('userInfo');
+                userInfo.value = null;
                 navigateTo('/login');
               }
             }

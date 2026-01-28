@@ -75,7 +75,7 @@
                 name: $t('auth.enterprise_auth'),
               })
             "
-            class="!px-6 !h-10 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform"
+            class="!px-6 !h-10 !text-sm !font-medium !rounded-md !shadow-none hover:!shadow-sm hover:!bg-primary-600 !transition-colors"
           >
             <icon name="mdi:office-building" class="w-5 h-5 mr-2" />
             {{ $t('auth.to_enterprise_auth') }}
@@ -123,7 +123,7 @@
                 name: $t('auth.personal_auth'),
               })
             "
-            class="!px-6 !h-10 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform"
+            class="!px-6 !h-10 !text-sm !font-medium !rounded-md !shadow-none hover:!shadow-sm hover:!bg-primary-600 !transition-colors"
           >
             <icon name="mdi:account" class="w-5 h-5 mr-2" />
             {{ $t('auth.to_personal_auth') }}
@@ -139,7 +139,7 @@
             @click="toC(item)"
             v-for="(item, index) in authType"
             :key="index"
-            class="!px-8 !h-12 !text-base !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform"
+            class="!px-8 !h-11 !text-sm !font-medium !rounded-md !shadow-none hover:!shadow-sm hover:!bg-primary-600 !transition-colors"
           >
             <icon :name="item.icon" class="w-5 h-5 mr-2" />
             {{ item.name }}

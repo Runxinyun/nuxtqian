@@ -52,20 +52,20 @@
       <div class="price-action flex items-center gap-6 w-full lg:w-auto justify-between lg:justify-end">
         <!-- 价格信息 -->
         <div class="price-info text-right">
-          <div class="total-price flex items-baseline gap-2">
+          <div class="total-price flex items-baseline gap-2 flex-nowrap">
             <span class="price-label text-sm text-[#64748b] whitespace-nowrap" v-show="!serverBuy.isLoading">总计</span>
 
             <div class="rsc flex items-center flex-center" v-show="serverBuy.isLoading">
               <span class="text-[15px] text-nowrap">计算中</span>
               <div class="loader !max-w-[20px]"></div>
             </div>
-            <span v-show="!serverBuy.isLoading" class="text-lg font-mono">
-              <span class="font-semibold text-[#ef4444]">{{ serverBuy.priceData?.payPrice || 0.0 }}</span>
-              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            <span v-show="!serverBuy.isLoading" class="text-lg font-mono flex items-baseline flex-nowrap">
+              <span class="font-semibold text-[#ef4444] whitespace-nowrap">{{ serverBuy.priceData?.payPrice || 0.0 }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
             </span>
           </div>
-          <div class="original-price text-xs text-[#94a3b8] line-through font-mono">
-            原价：{{ serverBuy.priceData?.totalPrice || 0.0 }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+          <div class="original-price text-xs text-[#94a3b8] line-through font-mono flex items-baseline whitespace-nowrap">
+            原价：<span class="whitespace-nowrap">{{ serverBuy.priceData?.totalPrice || 0.0 }}</span><span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </div>
         </div>
         <!-- 购买按钮 -->
@@ -143,20 +143,20 @@
       <!-- 价格和购买按钮 -->
       <div class="flex items-center justify-between">
         <div class="flex flex-col">
-          <div class="flex items-baseline gap-1">
-            <span class="text-sm text-[#64748b]">总计</span>
+          <div class="flex items-baseline gap-1 flex-nowrap">
+            <span class="text-sm text-[#64748b] whitespace-nowrap">总计</span>
 
             <div class="rsc flex items-center flex-center" v-show="serverBuy.isLoading">
               费用计算中
               <div class="loader"></div>
             </div>
-            <span v-show="!serverBuy.isLoading" class="text-lg font-mono">
-              <span class="font-semibold text-[#ef4444]">{{ serverBuy.priceData?.payPrice || 0.0 }}</span>
-              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            <span v-show="!serverBuy.isLoading" class="text-lg font-mono flex items-baseline flex-nowrap">
+              <span class="font-semibold text-[#ef4444] whitespace-nowrap">{{ serverBuy.priceData?.payPrice || 0.0 }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
             </span>
           </div>
-          <span class="text-xs text-[#94a3b8] line-through font-mono">
-            原价：{{ serverBuy.priceData?.totalPrice || 0.0 }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+          <span class="text-xs text-[#94a3b8] line-through font-mono flex items-baseline whitespace-nowrap">
+            原价：<span class="whitespace-nowrap">{{ serverBuy.priceData?.totalPrice || 0.0 }}</span><span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
           </span>
         </div>
         <el-button

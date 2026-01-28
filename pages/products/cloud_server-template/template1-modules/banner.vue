@@ -82,28 +82,6 @@
       </div>
       <div class="hero-right relative w-full max-w-md aspect-[4/3] mx-auto hidden md:block">
         <div class="server-illustration relative w-full max-w-xs h-80 mx-auto flex items-center justify-center">
-          <div class="data-center absolute top-1/5 right-1/5">
-            <img
-              :src="cloudServerIntro.dataCenterIcon"
-              :alt="$t('cloudServerIntroFeature1Alt')"
-              :aria-label="$t('cloudServerIntroFeature1Alt')"
-              class="data-center-icon w-1/4 max-w-24 brightness-0 invert animate-[float_6s_ease-in-out_infinite]"
-            />
-          </div>
-          <div
-            class="pulse-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 border-2 border-blue-500/50 rounded-full animate-[pulse_2s_ease-out_infinite]"
-          ></div>
-          <div class="cloud-computing absolute bottom-1/5 left-1/5">
-            <img
-              :src="cloudServerIntro.cloudIcon"
-              :alt="$t('cloudServerIntroFeature2Alt')"
-              :aria-label="$t('cloudServerIntroFeature2Alt')"
-              class="cloud-icon w-1/4 max-w-24 brightness-0 invert animate-[float_7s_ease-in-out_infinite_reverse]"
-            />
-          </div>
-          <div
-            class="data-flow absolute inset-0 bg-gradient-to-br from-transparent via-blue-500/30 to-transparent animate-[dataFlow_2s_linear_infinite]"
-          ></div>
         </div>
       </div>
     </div>
