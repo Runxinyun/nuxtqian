@@ -147,6 +147,7 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
     serverBuy.priceData = null;
 
     serverBuy.lineDetail = null;
+    clearOS();
   } else if (type === 'zone') {
     // 点击可用区
     await getLine(zones.value[selectedIndex].id);
@@ -160,6 +161,7 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
     serverBuy.collectConfig.harddisks = 0;
     serverBuy.collectConfig.bandwidth = 0;
     serverBuy.priceData = null;
+    clearOS();
   } else if (type === 'line') {
     // 点击线路
     console.log('🔄 用户切换线路，selectedIndex:', selectedIndex);

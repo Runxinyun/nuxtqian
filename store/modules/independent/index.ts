@@ -53,30 +53,7 @@ export const independentStore = defineStore('independent', () => {
       label: '机型规格',
       key: 'conf',
       ipQuantity: 0,
-      options: [
-        {
-          name: 'E5-32G',
-          active: true,
-          specs: {
-            cpu: 'E5-2683 V3',
-            core: '14 核28线程 * 1',
-            memory: 'DDR4 2133 32GB',
-            disk: 'SSD 500GB *1',
-            monthlyPrice: 99,
-          },
-        },
-        {
-          name: 'E5-64G',
-          active: false,
-          specs: {
-            cpu: 'E5-2696 V3',
-            core: '18 核36线程 * 1',
-            memory: 'DDR4 2133 64GB',
-            disk: 'SSD 1TB *1',
-            monthlyPrice: 99,
-          },
-        },
-      ],
+      options: [],
     },
     {
       label: '独立IP',
@@ -108,6 +85,14 @@ export const independentStore = defineStore('independent', () => {
   let number = ref(1);
   let osTypes: any = ref([]);
   let osVersions: any = ref([]);
+
+  const setOsTypes = (data: any[]) => {
+    osTypes.value = data;
+  };
+  const setOsVersions = (data: any[]) => {
+    osVersions.value = data;
+  };
+
   // 下单
   const requiredFields = ['regionId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
   // 计算
@@ -494,6 +479,8 @@ export const independentStore = defineStore('independent', () => {
     userSelectData2,
     osTypes,
     osVersions,
+    setOsTypes,
+    setOsVersions,
     isLoading,
     priceDada,
     createOrderD,

@@ -13,9 +13,7 @@
 
       <!-- 购买信息栏 -->
       <ClientOnly>
-        <div class="sticky bottom-0">
-          <MyFooter />
-        </div>
+        <MyFooter />
       </ClientOnly>
     </div>
     <Footer />

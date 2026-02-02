@@ -1,94 +1,91 @@
 <template>
-  <!-- 桌面端购买栏 -->
   <section
-    class="purchase-bar hidden md:block sticky bottom-0 bg-white backdrop-blur-md border-t border-[#e2e8f0]/80 z-[9999999]"
+    class="purchase-bar hidden md:block sticky bottom-0 bg-white border-t border-[#e2e8f0] z-[9999999] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]"
   >
-    <div class="purchase-info max-w-7xl mx-auto px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-6">
-      <!-- 服务器信息展示 -->
-      <div class="info-group flex flex-wrap gap-x-6 gap-y-2 w-full">
-        <div v-for="(item, index) in serverInfo" :key="index" class="info-item flex items-center gap-2">
-          <span class="info-label text-xs text-[#64748b] whitespace-nowrap">{{ item.label }}:</span>
-          <span class="info-value text-xs text-[#1e293b] font-medium">
-            <span v-if="item.label === '操作系统'">{{
-              `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
-                independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
-              }`
-            }}</span>
-            <span v-else>{{ item.value || '--' }}</span>
-          </span>
+    <div class="purchase-info max-w-7xl mx-auto px-6">
+      <transition name="fade-slide">
+        <div v-if="configExpanded" class="config-content py-4 border-b border-[#e2e8f0]">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-1 h-4 bg-[#0066ff] rounded"></div>
+            <span class="text-sm font-medium text-[#1e293b]">当前配置</span>
+          </div>
+          <div class="grid grid-cols-4 gap-x-8 gap-y-3">
+            <div v-for="(item, index) in serverInfo" :key="index" class="flex items-center gap-2">
+              <span class="text-sm text-[#64748b] whitespace-nowrap">{{ item.label }}:</span>
+              <span class="text-sm text-[#1e293b] font-medium">
+                <span v-if="item.label === '操作系统'">{{
+                  `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
+                    independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
+                  }`
+                }}</span>
+                <span v-else>{{ item.value || '--' }}</span>
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
+      </transition>
 
-      <!-- 购买选项 -->
-      <div class="purchase-options flex flex-col sm:flex-row gap-6 w-full lg:w-auto">
-        <div class="quantity-select flex items-center gap-3">
-          <span class="option-label text-sm text-[#64748b] whitespace-nowrap">购买数量</span>
-          <el-input-number v-model="independent.number" :min="1" :max="10">
-            <template #suffix>
-              <span>台</span>
-            </template>
-          </el-input-number>
-        </div>
-
-        <div class="duration-select flex items-center gap-3">
-          <span class="option-label text-sm text-[#64748b] whitespace-nowrap">购买时长</span>
-          <el-select v-model="independent.months" class="duration-input min-w-[100px]" placeholder="请选择时长">
-            <el-option
-              v-for="option in durationOptions"
-              :key="option.value"
-              :label="option.label"
-              :value="option.value"
-            />
-          </el-select>
-        </div>
-      </div>
-
-      <!-- 价格与操作 -->
-      <div class="price-action flex items-center gap-6 w-full lg:w-auto justify-between lg:justify-end">
-        <div class="price-info text-right flex flex-col gap-2">
-          <div class="total-price flex items-baseline gap-2">
-            <div class="rsc flex items-center flex-center" v-show="independent.isLoading">
+      <!-- 底部：价格 + 当前配置按钮 + 购买按钮 -->
+      <div class="flex items-center gap-6 py-3">
+        <!-- 左侧：价格信息 -->
+        <div class="price-info">
+          <div class="flex items-baseline gap-3">
+            <span class="text-sm text-[#64748b]">总计</span>
+            <div class="rsc flex items-center" v-show="independent.isLoading">
               <div class="loader"></div>
             </div>
-            <div
-              v-show="!independent.isLoading"
-              class="text-lg flex items-baseline flex-nowrap font-mono"
-            >
-              <span class="price-label text-sm text-[#64748b] whitespace-nowrap mr-1">总计:</span>
-              <span class="font-semibold text-[#ef4444] whitespace-nowrap">{{
-                independent.priceDada?.payPrice.toFixed(2) || 0.0
-              }}</span>
-              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
-            </div>
-
-            <!-- <span class="price-value text-2xl font-semibold text-[#ef4444]">¥{{ totalPrice }}</span> -->
-          </div>
-          <div class="original-price text-xs text-[#94a3b8] line-through flex items-baseline whitespace-nowrap font-mono">
-            原价：<span class="whitespace-nowrap">{{ independent.priceDada?.totalPrice.toFixed(2) }}</span><span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1 whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            <span v-show="!independent.isLoading" class="text-2xl font-semibold text-[#ef4444] font-mono">
+              {{ independent.priceDada?.payPrice.toFixed(2) || 0.0 }}
+            </span>
+            <span v-show="!independent.isLoading" v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#64748b]">
+              {{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}
+            </span>
+            <span v-show="!independent.isLoading" class="text-xs text-[#94a3b8] ml-2">
+              原价：<span class="line-through font-mono">{{ independent.priceDada?.totalPrice.toFixed(2) }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-1">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            </span>
           </div>
         </div>
-        <el-button
-          type="primary"
-          size="large"
-          class="purchase-btn px-8 py-3 rounded-lg text-base text-white font-medium hover:-translate-y-0.5 hover:shadow-lg transition-all shadow shadow-[#0066ff]/20"
-          @click="handlePurchase"
-        >
-          立即购买
-        </el-button>
+
+        <div class="flex-1" />
+
+        <!-- 右侧：当前配置按钮 + 购买按钮 -->
+        <div class="flex items-center gap-3">
+          <!-- 当前配置按钮 -->
+          <button
+            class="config-toggle flex items-center gap-2 px-4 py-3 rounded-lg border border-[#e2e8f0] hover:bg-gray-50 transition-colors"
+            @click="configExpanded = !configExpanded"
+          >
+            <Icon
+              :name="configExpanded ? 'mdi:chevron-up' : 'mdi:chevron-down'"
+              class="w-4 h-4 text-[#64748b] transition-transform"
+            />
+            <span class="text-sm text-[#64748b] whitespace-nowrap">当前配置</span>
+          </button>
+
+          <!-- 购买按钮 -->
+          <el-button
+            type="primary"
+            size="large"
+            class="purchase-btn px-10 py-3 rounded-lg text-base font-medium hover:-translate-y-0.5 hover:shadow-lg transition-all shadow shadow-[#0066ff]/20"
+            @click="handlePurchase"
+          >
+            立即购买
+          </el-button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 移动端购买栏 -->
   <div
-    class="block md:hidden sticky bottom-0 bg-white/90 backdrop-blur-md border-t border-[#e2e8f0]/80 z-[100] px-4 py-3"
+    class="block md:hidden sticky bottom-0 bg-white border-t border-[#e2e8f0] z-[100] px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]"
   >
     <div class="mobile-purchase-info flex flex-col gap-4">
       <!-- 基础信息折叠展示 -->
       <div class="flex items-center justify-between" @click="toggleMobileInfo">
         <div class="flex flex-col text-sm text-[#1e293b] font-medium">
           <span>{{ serverInfo[0].value }}</span>
-          <span class="text-xs text-[#64748b]">{{ independent.number }} 台 / {{ independent.months }} 个月</span>
+          <span class="text-xs text-[#64748b]">{{ independent.number }} 台 / {{ independent.months >= 12 ? Math.floor(independent.months / 12) + '年' : independent.months + '个月' }}</span>
         </div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -102,7 +99,7 @@
         </svg>
       </div>
 
-      <!-- 展开的服务器详情 -->
+      <!-- 展开的当前配置 -->
       <transition name="fade">
         <div v-if="mobileInfoExpanded" class="grid grid-cols-1 gap-y-2">
           <div v-for="(item, index) in serverInfo" :key="index" class="flex justify-between items-center text-sm">
@@ -113,31 +110,11 @@
                   independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
                 }`
               }}</span>
-
-              <span v-else>{{ item.value }}</span>
+              <span v-else>{{ item.value || '--' }}</span>
             </span>
           </div>
         </div>
       </transition>
-
-      <!-- 数量与时长 -->
-      <div class="flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <span class="text-sm text-[#64748b]">购买数量</span>
-          <el-input-number v-model="independent.number" :min="1" :max="10" size="small" />
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-sm text-[#64748b]">购买时长</span>
-          <el-select v-model="independent.months" placeholder="请选择时长" size="small" class="min-w-[100px]">
-            <el-option
-              v-for="option in durationOptions"
-              :key="option.value"
-              :label="option.label"
-              :value="option.value"
-            />
-          </el-select>
-        </div>
-      </div>
 
       <!-- 价格与按钮 -->
       <div class="flex items-center justify-between">
@@ -176,16 +153,19 @@
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
 import { independentStore } from '@/store/modules/independent/index';
-import { useRouter, useRoute } from 'vue-router';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 
 const serverBuy = serverBuyStore();
 const token = useCookie('token');
 const { myPush } = useLocaleRouter();
-const router = useRouter();
-const route = useRoute();
 const independent = independentStore();
-// 静态模拟服务器信息数据
+
+// 配置折叠状态（默认展开）
+const configExpanded = ref(true);
+const durationText = computed(() => {
+  const m = independent.months;
+  return m >= 12 ? `${Math.floor(m / 12)}年` : `${m}个月`;
+});
 const serverInfo = ref([
   { label: '地域', value: '华东-上海可用区A' },
   { label: '线路', value: 'BGP' },
@@ -193,7 +173,9 @@ const serverInfo = ref([
   { label: '公网带宽', value: '2个' },
   { label: '防御峰值', value: '2G' },
   { label: 'IP数量', value: '0' },
-  { label: '操作系统', value: '--' },
+  { label: '购买数量', value: '' },
+  { label: '购买时长', value: '' },
+  { label: '操作系统', value: '暂无数据-暂无数据' },
 ]);
 watch(
   () => independent.userSelectData2,
@@ -204,30 +186,31 @@ watch(
     serverInfo.value[3].value = independent.userSelectData2.bandwidth as any;
     serverInfo.value[4].value = independent.userSelectData2.defense as any;
     serverInfo.value[5].value = independent.userSelectData2.ipQuantity as any;
-    // serverInfo.value[6].value = `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
-    //   independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
-    // }`;
-
-    // console.log(independent.userSelectData2.os(), 'MMMMMMM');
+    serverInfo.value[6].value = `${independent.number}台`;
+    serverInfo.value[7].value = durationText.value;
   },
-  {
-    immediate: true,
-    deep: true,
-  }
+  { immediate: true, deep: true }
+);
+watch(
+  () => [independent.number, independent.months],
+  () => {
+    serverInfo.value[6].value = `${independent.number}台`;
+    serverInfo.value[7].value = durationText.value;
+  },
+  { immediate: true }
+);
+// 监听操作系统变化，更新显示
+watch(
+  () => [independent.osTypes, independent.osVersions],
+  () => {
+    const osTypeName = independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据';
+    const osVersionName = independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据';
+    serverInfo.value[8].value = `${osTypeName}-${osVersionName}`;
+  },
+  { immediate: true, deep: true }
 );
 
-const durationOptions = ref([
-  { label: '1个月', value: 1 },
-  { label: '3个月', value: 3 },
-  { label: '6个月', value: 6 },
-  { label: '12个月', value: 12 },
-]);
-
-// 购买
 const handlePurchase = () => {
-  // 这里可以添加实际的购买逻辑
-  // router.push({ name: 'orderdetail' })
-  // 先判断是否登录
   if (token.value) {
     window.$messagebox.confirm('确定创建该订单', '提示', {
       confirmButtonText: '确认创建',
@@ -241,7 +224,6 @@ const handlePurchase = () => {
           } else {
             window.$message.warning('自定义密码格式不正确,请检查');
           }
-          // this.createOrderH();
         }
       },
     });
@@ -259,35 +241,50 @@ const toggleMobileInfo = () => {
 </script>
 
 <style lang="scss" scoped>
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all 0.3s ease;
+}
+
+.fade-slide-enter-from,
+.fade-slide-leave-to {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.fade-slide-enter-to,
+.fade-slide-leave-from {
+  opacity: 1;
+  max-height: 300px;
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition: all 0.3s ease;
 }
+
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
   transform: translateY(-10px);
 }
 
-:deep(.el-select) {
-  max-width: 120px !important;
-}
 .rsc {
   font-family: 'han';
   color: #ff8400;
-  gap: 0 20px;
-  /* HTML: <div class="loader"></div> */
+  gap: 0 8px;
   .loader {
     width: 15px;
     aspect-ratio: 1;
     border-radius: 50%;
     animation: l5 1s infinite linear alternate;
-    margin: 0px 20px 0 20px;
+    margin: 0px 8px;
   }
 
   @keyframes l5 {
     0% {
-      box-shadow: 20px 0 #ff7200, -20px 0 rgba(255, 114, 0, 0.13); /* 使用 rgba 来表示透明度 */
+      box-shadow: 20px 0 #ff7200, -20px 0 rgba(255, 114, 0, 0.13);
       background: #ff7200;
     }
     33% {

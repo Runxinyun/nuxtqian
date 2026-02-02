@@ -8,59 +8,117 @@
   >
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择操作系统</h2>
     <div class="os-container mt-5">
-      <el-divider content-position="left">操作系统</el-divider>
-      <div class="os-types flex flex-col sm:flex-row gap-4 mb-6 pb-5 border-b border-[#e2e8f0]">
-        <el-button
-          v-for="(osType, index) in independent.osTypes"
-          :key="index"
-          @click="setActive(index, independent.osTypes, 'os', osType)"
-          :class="[
-            osType.active ? 'isactive' : '',
-            'min-h-[39px]',
-            'os-type-btn flex items-center gap-3 px-6 py-3 border border-[#e2e8f0] bg-white text-[#64748b] rounded-lg transition-all',
-          ]"
-          :plain="true"
+      <!-- 系统镜像 - 标签和两个下拉框在同一行 -->
+      <div class="flex items-center gap-4 mb-6">
+        <span class="text-sm text-[#64748b] whitespace-nowrap">系统镜像</span>
+        <el-select 
+          v-model="selectedOsType" 
+          placeholder="请选择操作系统" 
+          @change="handleOsTypeChange"
+          class="os-type-select"
         >
-          <span class="flex items-center gap-x-1">
-            <Icon :name="osType.icon" alt="" class="os-type-icon w-6 h-6" />
-            <span>{{ osType.name }}</span>
-          </span>
-        </el-button>
+          <template #prefix>
+            <Icon v-if="getSelectedOsIcon" :name="getSelectedOsIcon" class="w-6 h-6 text-[#64748b]" />
+          </template>
+          <el-option
+            v-for="osType in independent.osTypes"
+            :key="osType.id"
+            :label="osType.name"
+            :value="osType.id"
+          >
+            <div class="flex items-center gap-2">
+              <Icon :name="osType.icon" class="w-5 h-5" />
+              <span>{{ osType.name }}</span>
+            </div>
+          </el-option>
+        </el-select>
+        <el-select 
+          v-model="selectedOsVersion" 
+          placeholder="请选择操作系统版本" 
+          @change="handleOsVersionChange"
+          class="os-version-select"
+          :disabled="!selectedOsType"
+        >
+          <template #prefix>
+            <Icon v-if="getSelectedOsIcon" :name="getSelectedOsIcon" class="w-6 h-6 text-[#64748b]" />
+          </template>
+          <el-option
+            v-for="version in independent.osVersions"
+            :key="version.id"
+            :label="version.name"
+            :value="version.id"
+          >
+            <div class="flex items-center gap-2">
+              <Icon :name="getSelectedOsIcon" class="w-5 h-5" />
+              <span>{{ version.name }}</span>
+            </div>
+          </el-option>
+        </el-select>
       </div>
-
-      <el-divider content-position="left">操作系统版本</el-divider>
-      <div class="os-versions flex flex-wrap gap-3">
-        <div
-          v-for="(version, index) in independent.osVersions"
-          :key="index"
-          @click="setActive(index, independent.osVersions, 'version', version)"
-          :class="[
-            version.active ? 'isactive' : '',
-            'version-card flex items-center gap-3 px-3 py-2.5 border border-[#e2e8f0] bg-white rounded-lg cursor-pointer transition-all',
-            'hover:-translate-y-0.5 hover:border-[#0066ff] hover:shadow-md',
-          ]"
-        >
-          <Icon :name="getIcon" alt="" class="version-icon w-7 h-7 flex-shrink-0" />
-          <div class="version-info flex flex-col gap-0.5">
-            <span class="version-name text-sm font-medium text-[#1e293b] leading-tight whitespace-nowrap">{{ version.name }}</span>
-            <span class="version-arch text-xs text-[#64748b] leading-tight whitespace-nowrap">{{ version.arch }}</span>
-          </div>
+      <!-- 登录方式：图二样式，与系统镜像同一块 -->
+      <div class="flex items-center gap-4 mb-4">
+        <span class="text-sm text-[#64748b] whitespace-nowrap">登录方式</span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            :class="[
+              loginMode === 'set'
+                ? 'border-[#0066ff] text-[#0066ff] bg-[#f0f7ff]'
+                : 'border-[#e2e8f0] text-[#64748b] bg-white hover:border-[#0066ff]/50',
+              'px-5 py-2.5 rounded-lg border text-sm font-medium transition-all',
+            ]"
+            @click="setLoginMode('set')"
+          >
+            设置密码
+          </button>
+          <button
+            type="button"
+            :class="[
+              loginMode === 'skip'
+                ? 'border-[#0066ff] text-[#0066ff] bg-[#f0f7ff]'
+                : 'border-[#e2e8f0] text-[#64748b] bg-white hover:border-[#0066ff]/50',
+              'px-5 py-2.5 rounded-lg border text-sm font-medium transition-all',
+            ]"
+            @click="setLoginMode('skip')"
+          >
+            自动生成
+          </button>
         </div>
       </div>
+      <GenaratePwd
+        only-content
+        :show-password-form="loginMode === 'set'"
+        @back-to-auto="setLoginMode('skip')"
+      />
     </div>
   </section>
 
-  <GenaratePwd />
+  <DedicatedPurchaseQuantity />
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, watchEffect, watch } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { independentStore } from '@/store/modules/independent/index';
+import { serverBuyStore } from '@/store/modules/server-buy/index';
 import GenaratePwd from '@/pages/products/cloud-server-buy-template/template1-modules/genarate-pwd.vue';
+import DedicatedPurchaseQuantity from './purchase-quantity.vue';
 
-const loading = ref(false); // 加载状态
+const loading = ref(false);
+const selectedOsType = ref('');
+const selectedOsVersion = ref('');
+const loginMode = ref<'set' | 'skip'>('skip'); // 登录方式：设置密码 | 自动生成
 
 const independent = independentStore();
+const serverBuy = serverBuyStore();
+
+const setLoginMode = (mode: 'set' | 'skip') => {
+  loginMode.value = mode;
+  // 自动生成：前端生成密码传给后端，不在这里清空（由 GenaratePwd 在 onMounted / switchToAuto 中设置）
+  if (mode === 'set') {
+    serverBuy.collectConfig.loginPassword = '';
+    serverBuy.collectConfig.loginPassword2 = '';
+  }
+};
 // 图标映射
 const iconMap: any = {
   windows: 'devicon:windows8', // Windows
@@ -85,66 +143,118 @@ const iconMap: any = {
   freebsd: 'logos:freebsd', // FreeBSD
 };
 
-const setActive = async (selectedIndex: number, arr: any, type: string, itemCurrent: any) => {
-  // 选中当前项目
-  arr.forEach((item: any, index: any) => {
-    item.active = index === selectedIndex;
-  });
-  if (type === 'os') {
-    console.log('根据操作系统类型获取操作系统版本数据', itemCurrent.id);
-    const firstActiveId = independent.selectGroups[1].options.find((item) => item.active === true)?.id; //线路id
-    getOsVersion(itemCurrent.id, firstActiveId);
+// 处理操作系统类型变化
+const handleOsTypeChange = async (value: string) => {
+  console.log('选择操作系统类型:', value);
+  selectedOsVersion.value = ''; // 清空版本选择
+  independent.setOsVersions([]); // 清空版本列表
+
+  // 更新 osTypes 的 active 状态
+  independent.setOsTypes(
+    independent.osTypes.map((item: any) => ({
+      ...item,
+      active: item.id === value
+    }))
+  );
+  
+  // 获取线路ID
+  const firstActiveId = independent.selectGroups[1].options.find((item) => item.active === true)?.id;
+  if (firstActiveId) {
+    await getOsVersion(value, firstActiveId);
   }
 };
 
-const getIcon = computed(() => {
-  const activeType = independent.osTypes.find((item: any) => item.active);
+// 处理操作系统版本变化
+const handleOsVersionChange = (value: string) => {
+  console.log('选择操作系统版本:', value);
+  
+  // 更新 osVersions 的 active 状态
+  independent.setOsVersions(
+    independent.osVersions.map((item: any) => ({
+      ...item,
+      active: item.id === value
+    }))
+  );
+};
+
+// 获取当前选中的操作系统图标
+const getSelectedOsIcon = computed(() => {
+  const activeType = independent.osTypes.find((item: any) => item.id === selectedOsType.value);
   return activeType?.icon || '';
 });
 
-// 初始化操作系统
+// 请求序号，用于忽略过时响应（刷新时可能触发多次 init，只应用最后一次结果）
+let initRequestId = 0;
+
+// 初始化操作系统：仅在 onMounted 执行，避免刷新时与 SSR/水合状态合并导致重复
 const init = async () => {
+  initRequestId += 1;
+  const currentId = initRequestId;
   loading.value = true;
   try {
-    independent.osVersions = [];
-    independent.osTypes = [];
+    independent.setOsVersions([]);
+    independent.setOsTypes([]);
     const { data: res } = await useApiFetch(`/independent/os/class/osTypeList`, {
       params: { current: 1, size: 999 },
     });
+    // 只应用本次请求的结果，避免过时响应覆盖
+    if (currentId !== initRequestId) return;
     if (res.code === 200) {
-      console.log(res, '初始化操作系统');
       if (res.data.length === 0) {
-        independent.osTypes = [];
+        independent.setOsTypes([]);
       } else {
-        independent.osTypes = res.data.map((item: any, index: number) => {
-          console.log(item, '操作系统');
-          return { name: item.osClassName, icon: iconMap[item.osClassName], active: false, id: item.id };
+        const list = res.data.map((item: any) => {
+          const key = (item.osClassName || '').toLowerCase();
+          return {
+            name: item.osClassName,
+            icon: iconMap[key] || iconMap[item.osClassName],
+            active: false,
+            id: item.id,
+          };
         });
+        independent.setOsTypes(list);
       }
     }
   } finally {
-    loading.value = false;
+    if (currentId === initRequestId) loading.value = false;
   }
 };
 
-init();
+onMounted(() => {
+  init();
+});
+
+// 切换地域/线路时，清空操作系统选择并刷新列表（与云服务器逻辑一致，监听 selectGroups 深层变化）
+watch(
+  () => independent.selectGroups,
+  () => {
+    selectedOsType.value = '';
+    selectedOsVersion.value = '';
+    independent.setOsVersions([]);
+    independent.setOsTypes([]);
+    init();
+  },
+  { deep: true }
+);
 
 // 根据操作系统类型获取操作系统版本
 const getOsVersion = async (id: string, lineId: string) => {
   const { data: res } = await useApiFetch(`/independent/os/version/osList/${id}/${lineId}`);
   if (res.code === 200) {
-    console.log(res, '初始化操作系统版本8888888888888888', res.data);
+    console.log(res, '初始化操作系统版本', res.data);
     if (res.data.length === 0) {
-      independent.osVersions = [];
+      independent.setOsVersions([]);
       window.$message.warning('当前操作系统没有可用的操作系统版本');
     } else {
-      independent.osVersions = res.data.map((item: any, index: number) => {
-        if (index === 0) {
-          return { name: item.osName, active: true, id: item.id };
-        } else {
-          return { name: item.osName, active: false, id: item.id };
-        }
-      });
+      const list = res.data.map((item: any, index: number) => ({
+        name: item.osName,
+        active: index === 0,
+        id: item.id,
+      }));
+      independent.setOsVersions(list);
+      if (list.length > 0) {
+        selectedOsVersion.value = list[0].id;
+      }
     }
   }
 };
@@ -159,5 +269,23 @@ const getOsVersion = async (id: string, lineId: string) => {
 
 :deep(.el-button + .el-button) {
   margin-left: 0;
+}
+
+/* 系统镜像、操作系统版本下拉框：与下方登录方式按钮同尺寸 */
+:deep(.os-type-select),
+:deep(.os-version-select) {
+  width: 180px !important;
+  min-width: 180px !important;
+  max-width: 180px !important;
+}
+:deep(.os-type-select .el-select__wrapper),
+:deep(.os-type-select .el-input__wrapper),
+:deep(.os-version-select .el-select__wrapper),
+:deep(.os-version-select .el-input__wrapper) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  font-size: 14px !important;
 }
 </style>

@@ -672,12 +672,14 @@
   font-size: 14px;
 }
 
-/* Select 下拉面板容器 */
+/* Select 下拉面板容器 - 只设置透明背景，避免重叠 */
 .el-popper.is-light.el-select__popper {
-  border: 1px solid #e3e3e3; /* gray-200 */
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
 }
 
-/* Select 下拉面板 */
+/* Select 下拉面板 - 真正的下拉内容样式 */
 .el-select-dropdown {
   border: 1px solid #e3e3e3 !important; /* gray-200 */
   border-radius: 10px !important;
