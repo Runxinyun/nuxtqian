@@ -17,20 +17,20 @@
       存储配置
     </h2>
 
-    <!-- I/O优化选项 -->
-    <div class="config-row flex mb-6 items-center">
-      <div class="row-label w-[80px] md:w-[100px] text-sm text-[#1e293b]">存储模式</div>
-      <div class="row-content flex-1">
+    <!-- 统一：标签左列固定宽，内容右列左对齐，手机和桌面一致 -->
+    <div class="config-row grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start">
+      <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">存储模式</div>
+      <div class="row-content min-w-0">
         <div class="io-option">
           <span class="io-text px-3 py-1.5 text-sm text-[#0066ff] bg-[#f0f7ff] rounded font-medium">本地存储</span>
         </div>
       </div>
     </div>
 
-    <!--系统盘 -->
-    <div class="config-row flex mb-6 items-center flex-wrap gap-y-4">
-      <div class="row-label w-[80px] md:w-[100px] text-sm text-[#1e293b]">系统盘：</div>
-      <div class="row-content flex-1">
+    <!-- 系统盘 -->
+    <div class="config-row grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start">
+      <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">系统盘：</div>
+      <div class="row-content min-w-0">
         <div class="slider-container flex items-center gap-4">
           <div class="flex flex-col gap-6 w-full">
             <el-slider
@@ -55,9 +55,9 @@
     </div>
 
     <!-- 数据盘选择 -->
-    <div class="config-row flex mb-6 items-center flex-wrap gap-y-4">
-      <div class="row-label w-[80px] md:w-[100px] text-sm text-[#1e293b]">数据盘：</div>
-      <div class="row-content flex-1">
+    <div class="config-row grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start">
+      <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">数据盘：</div>
+      <div class="row-content min-w-0">
         <div class="slider-container flex items-center gap-4">
           <div class="flex flex-col gap-6 w-full">
             <el-slider
@@ -87,9 +87,9 @@
       网络与安全
     </h2>
     <!-- 防御峰值选择 -->
-    <div class="config-row flex mb-6 items-center">
-      <div class="row-label w-[80px] md:w-[100px] text-sm text-[#1e293b]">防御峰值：</div>
-      <div class="row-content flex-1 flex flex-col gap-3">
+    <div class="config-row grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start">
+      <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">防御峰值：</div>
+      <div class="row-content min-w-0 flex flex-col gap-3">
         <div class="grid grid-cols-2 md:grid-cols-10 gap-3 w-full">
           <el-button
             v-if="serverBuy.lineDetail"
@@ -122,10 +122,10 @@
         </p>
       </div>
     </div>
-    <!-- 带宽选择 -->
-    <div class="config-row flex mb-6 items-center flex-wrap gap-y-4">
-      <div class="row-label w-[80px] md:w-[100px] text-sm text-[#1e293b]">公网带宽：</div>
-      <div class="row-content flex-1">
+    <!-- 公网带宽选择 -->
+    <div class="config-row grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start">
+      <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">公网带宽：</div>
+      <div class="row-content min-w-0">
         <div class="slider-container flex items-center gap-4">
           <div class="flex flex-col gap-6 w-full">
             <el-slider
@@ -148,10 +148,9 @@
       </div>
     </div>
     <!-- 下行带宽 -->
-
-    <div class="config-row flex mb-6 items-center">
-      <div class="row-label w-[80px] md:w-[100px] text-sm text-[#1e293b]">下行带宽</div>
-      <div class="row-content flex-1">
+    <div class="config-row grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start">
+      <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">下行带宽</div>
+      <div class="row-content min-w-0">
         <div class="io-option">
           <span class="io-text px-3 py-1.5 text-sm text-[#0066ff] bg-[#f0f7ff] rounded font-medium">上下对等</span>
         </div>
@@ -264,5 +263,28 @@ watch(
 }
 .el-slider__marks-text {
   margin-top: 42px;
+}
+
+/* 手机版：仅在本区块内生效，隐藏滑块拖动条、只保留输入框并加大 */
+@media screen and (max-width: 768px) {
+  .config-select .el-slider__runway {
+    display: none !important;
+  }
+  .config-select .el-slider__main {
+    display: block !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  .config-select .el-slider__input {
+    display: block !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .config-select .el-slider__input .el-input-number {
+    width: 100% !important;
+    min-width: 160px !important;
+    max-width: 200px !important;
+  }
 }
 </style>

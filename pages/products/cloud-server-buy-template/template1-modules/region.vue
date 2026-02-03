@@ -149,7 +149,7 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
     serverBuy.lineDetail = null;
     clearOS();
   } else if (type === 'zone') {
-    // 点击可用区
+    // 点击可用区：拉取新线路列表后，默认选中该可用区下第一条线路（复用点击线路的更新逻辑）
     await getLine(zones.value[selectedIndex].id);
     zones.value.forEach((item: any, index: any) => {
       item.active = index === selectedIndex;
@@ -162,6 +162,13 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
     serverBuy.collectConfig.bandwidth = 0;
     serverBuy.priceData = null;
     clearOS();
+    if (lines.value.length > 0) {
+      await setActive(0, lines.value, 'line');
+    } else {
+      serverBuy.collectConfig.lineId = null;
+      serverBuy.collectConfig.lineName = null;
+      serverBuy.lineDetail = null;
+    }
   } else if (type === 'line') {
     // 点击线路
     console.log('🔄 用户切换线路，selectedIndex:', selectedIndex);

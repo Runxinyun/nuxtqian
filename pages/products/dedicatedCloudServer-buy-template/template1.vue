@@ -1,12 +1,12 @@
 <template>
   <Header />
-  <div class="body pt-[60px] xl:pt-[67.8px]">
-    <div class="cloud-server-page bg-[#f5f7fa] !max-h-fit flex flex-col gap-y-14">
+  <div class="body w-full min-w-0 pt-[60px] xl:pt-[67.8px]">
+    <div class="cloud-server-page w-full min-w-0 bg-[#f5f7fa] !max-h-fit flex flex-col gap-y-14">
       <!-- 横幅图片 -->
       <MyBanner />
 
-      <!-- 主要内容区域 -->
-      <div class="main-content mx-auto md:w-[1300px] px-4 sm:px-6 flex flex-col gap-y-14">
+      <!-- 主要内容区域：移动端占满宽，防止右侧空白 -->
+      <div class="main-content w-full min-w-0 max-w-full mx-auto md:w-[1300px] px-4 sm:px-6 flex flex-col gap-y-14">
         <MyRegion />
         <MySystem />
       </div>

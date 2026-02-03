@@ -1,64 +1,66 @@
 <template>
   <section
-    class="os-select p-6 bg-white rounded-xl shadow-sm"
+    class="os-select p-6 bg-white rounded-xl shadow-sm min-w-0 overflow-hidden"
     id="os-selectx2"
     v-loading="loading"
     element-loading-text="加载操作系统数据中..."
     element-loading-background="rgba(255, 255, 255, 0.9)"
   >
     <h2 class="section-title text-2xl font-bold text-[#1e293b] mb-6 animate-fade-in-up">选择操作系统</h2>
-    <div class="os-container mt-5" v-if="serverBuy.lineDetail">
-      <!-- 系统镜像 - 与独立服务器一致：标签 + 两个下拉框同一行 -->
-      <div class="flex items-center gap-4 mb-6">
-        <span class="text-sm text-[#64748b] whitespace-nowrap">系统镜像</span>
-        <el-select
-          v-model="selectedOsType"
-          placeholder="请选择操作系统"
-          @change="handleOsTypeChange"
-          class="os-type-select"
-        >
-          <template #prefix>
-            <Icon v-if="getSelectedOsIcon" :name="getSelectedOsIcon" class="w-6 h-6 text-[#64748b]" />
-          </template>
-          <el-option
-            v-for="osType in serverBuy.osTypes"
-            :key="osType.id"
-            :label="osType.name"
-            :value="osType.id"
+    <div class="os-container mt-5 min-w-0" v-if="serverBuy.lineDetail">
+      <!-- 系统镜像：移动端垂直堆叠，避免横向溢出 -->
+      <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-4 mb-6">
+        <span class="text-sm text-[#64748b] whitespace-nowrap shrink-0">系统镜像</span>
+        <div class="flex flex-col sm:flex-row gap-3 w-full min-w-0">
+          <el-select
+            v-model="selectedOsType"
+            placeholder="请选择操作系统"
+            @change="handleOsTypeChange"
+            class="os-type-select w-full"
           >
-            <div class="flex items-center gap-2">
-              <Icon :name="osType.icon" class="w-5 h-5" />
-              <span>{{ osType.name }}</span>
-            </div>
-          </el-option>
-        </el-select>
-        <el-select
-          v-model="selectedOsVersion"
-          placeholder="请选择操作系统版本"
-          @change="handleOsVersionChange"
-          class="os-version-select"
-          :disabled="!selectedOsType"
-        >
-          <template #prefix>
-            <Icon v-if="getSelectedOsIcon" :name="getSelectedOsIcon" class="w-6 h-6 text-[#64748b]" />
-          </template>
-          <el-option
-            v-for="version in serverBuy.osVersions"
-            :key="version.id"
-            :label="version.name"
-            :value="version.id"
+            <template #prefix>
+              <Icon v-if="getSelectedOsIcon" :name="getSelectedOsIcon" class="w-6 h-6 text-[#64748b]" />
+            </template>
+            <el-option
+              v-for="osType in serverBuy.osTypes"
+              :key="osType.id"
+              :label="osType.name"
+              :value="osType.id"
+            >
+              <div class="flex items-center gap-2">
+                <Icon :name="osType.icon" class="w-5 h-5" />
+                <span>{{ osType.name }}</span>
+              </div>
+            </el-option>
+          </el-select>
+          <el-select
+            v-model="selectedOsVersion"
+            placeholder="请选择操作系统版本"
+            @change="handleOsVersionChange"
+            class="os-version-select w-full"
+            :disabled="!selectedOsType"
           >
-            <div class="flex items-center gap-2">
-              <Icon :name="getSelectedOsIcon" class="w-5 h-5" />
-              <span>{{ version.name }}</span>
-            </div>
-          </el-option>
-        </el-select>
+            <template #prefix>
+              <Icon v-if="getSelectedOsIcon" :name="getSelectedOsIcon" class="w-6 h-6 text-[#64748b]" />
+            </template>
+            <el-option
+              v-for="version in serverBuy.osVersions"
+              :key="version.id"
+              :label="version.name"
+              :value="version.id"
+            >
+              <div class="flex items-center gap-2">
+                <Icon :name="getSelectedOsIcon" class="w-5 h-5" />
+                <span>{{ version.name }}</span>
+              </div>
+            </el-option>
+          </el-select>
+        </div>
       </div>
-      <!-- 登录方式：图二样式，与系统镜像同一块 -->
-      <div class="flex items-center gap-4 mb-4">
-        <span class="text-sm text-[#64748b] whitespace-nowrap">登录方式</span>
-        <div class="flex items-center gap-2">
+      <!-- 登录方式：移动端标签在上、按钮组在下，避免裁切 -->
+      <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-4 mb-4">
+        <span class="text-sm text-[#64748b] whitespace-nowrap shrink-0">登录方式</span>
+        <div class="flex flex-wrap gap-2 min-w-0">
           <button
             type="button"
             :class="[
@@ -269,12 +271,20 @@ const getOsVersion = async (id: string) => {
   margin-left: 0;
 }
 
-/* 系统镜像、操作系统版本下拉框：与下方登录方式按钮同尺寸 */
+/* 系统镜像、操作系统版本下拉框：桌面固定宽，移动端占满宽 */
 :deep(.os-type-select),
 :deep(.os-version-select) {
   width: 180px !important;
   min-width: 180px !important;
   max-width: 180px !important;
+}
+@media (max-width: 768px) {
+  :deep(.os-type-select),
+  :deep(.os-version-select) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
 }
 :deep(.os-type-select .el-select__wrapper),
 :deep(.os-type-select .el-input__wrapper),

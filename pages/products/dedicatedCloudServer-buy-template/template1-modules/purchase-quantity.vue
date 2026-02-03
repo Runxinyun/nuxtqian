@@ -2,10 +2,10 @@
   <section class="purchase-quantity-section p-6 bg-white rounded-xl shadow-sm mt-6">
     <h3 class="text-lg font-bold text-[#1e293b] mb-5">购买量</h3>
     <div class="space-y-5">
-      <!-- 购买时长：横向 pill 选项（图二样式） -->
+      <!-- 购买时长：桌面横向换行，手机网格消除空白 -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-3">
         <span class="text-sm text-[#64748b] font-medium shrink-0">购买时长:</span>
-        <div class="duration-pills flex flex-wrap gap-2">
+        <div class="duration-pills gap-2 min-w-0">
           <button
             v-for="opt in durationOptions"
             :key="opt.value"
@@ -59,4 +59,17 @@ const durationOptions = computed(() => {
 </script>
 
 <style scoped>
+/* 桌面端：横向排列、自动换行 */
+.duration-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+/* 仅手机端：网格均分，最后一行也填满，避免右侧大块空白 */
+@media (max-width: 768px) {
+  .duration-pills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+}
 </style>

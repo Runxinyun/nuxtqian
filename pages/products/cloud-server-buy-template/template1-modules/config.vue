@@ -46,24 +46,24 @@
       </el-table>
 
       <!-- 优化后的移动端规格列表（去除暗黑模式支持） -->
-      <!-- 移动端卡片列表 -->
-      <div class="space-y-4 block md:hidden">
+      <!-- 移动端卡片列表：紧凑尺寸 -->
+      <div class="space-y-3 block md:hidden">
         <div
           v-for="(row, index) in tableData"
           :key="index"
-          class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:shadow-md"
+          class="rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition hover:shadow-md"
         >
           <!-- 顶部 标题 + 单选 -->
-          <div class="flex items-center justify-between mb-3">
-            <div class="text-base font-semibold text-gray-900 h-full">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-sm font-semibold text-gray-900 h-full">
               <el-radio v-model="selectedSpec" :label="row.id" size="small" class="mr-2 h-full">
-                <span class="font-bold text-base"> {{ row.name }}</span>
+                <span class="font-bold text-sm"> {{ row.name }}</span>
               </el-radio>
             </div>
           </div>
 
           <!-- 配置信息 -->
-          <div class="grid grid-cols-1 gap-2 text-sm text-gray-700">
+          <div class="grid grid-cols-1 gap-1.5 text-xs text-gray-700">
             <div class="flex justify-between">
               <span class="text-gray-500">vCPU</span>
               <span class="font-medium text-gray-900">{{ row.vcpu }} 核</span>
@@ -75,7 +75,7 @@
             <div class="flex justify-between">
               <span class="text-gray-500">价格预估</span>
               <span>
-                <span class="font-semibold text-[#ef4444] text-base">{{ row.price }}</span>
+                <span class="font-semibold text-[#ef4444] text-sm">{{ row.price }}</span>
                 <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
                 <span class="text-xs text-[#94a3b8] ml-0.5">/月</span>
               </span>

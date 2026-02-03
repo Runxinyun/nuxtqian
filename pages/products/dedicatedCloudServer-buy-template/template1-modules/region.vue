@@ -16,20 +16,27 @@
       >
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
         <div class="block md:hidden">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 w-full">
             <div
               v-for="(item, index) in group.options"
               :key="index"
               @click="independent.setActive(index, groupIndex, group.key, item)"
-              :class="[
-                item.active ? 'isactive' : '',
-                'select-item p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
-                'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
-              ]"
+              class="select-item rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition hover:shadow-md cursor-pointer"
             >
-              <div class="flex flex-col gap-2 text-sm text-[#1e293b]">
-                <div class="font-medium text-base">{{ item.name }}</div>
-                <div class="grid grid-cols-4 gap-2">
+              <div class="flex flex-col gap-1.5 text-xs text-[#1e293b]">
+                <!-- 顶部 标题 + 单选（小蓝圈） -->
+                <div class="flex items-center font-medium text-sm">
+                  <el-radio
+                    :model-value="getSelectedConfIndex(group)"
+                    :label="index"
+                    size="small"
+                    class="mr-2"
+                    @update:model-value="(idx) => independent.setActive(idx, groupIndex, group.key, group.options[idx])"
+                  >
+                    <span>{{ item.name }}</span>
+                  </el-radio>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
                   <div class="col-span-1 text-[#64748b]">处理器：</div>
                   <div class="col-span-3">{{ item.specs.core }}</div>
 
@@ -43,7 +50,7 @@
 
                   <div class="col-span-1 text-[#64748b]">价格预估：</div>
                   <div class="col-span-3">
-                    <span class="font-semibold text-[#ef4444] text-base">{{ item.specs?.monthlyPrice }}</span>
+                    <span class="font-semibold text-[#ef4444] text-sm">{{ item.specs?.monthlyPrice }}</span>
                     <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
                     <span class="text-xs text-[#94a3b8] ml-0.5">/月</span>
                   </div>
@@ -150,91 +157,78 @@
           </div>
         </div>
       </div>
-      <!-- 带宽 -->
+      <!-- 带宽：与云服务器一致，items-start + 标签 pt-0.5 -->
       <div
-        class="select-options flex flex-col md:flex-row gap-4 mb-6"
+        class="select-options grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start"
         v-else-if="group.key === 'bandwidth' && group.flag"
       >
-        <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
-
-        <div class="option-items grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-          <div class="row-content flex-1">
-            <div class="slider-container flex items-center gap-4">
-              <div class="flex flex-col gap-6 w-full">
-                <el-slider
-                  v-model="group.bandwidth"
-                  :min="group.bandwidthMinSize"
-                  :max="group.bandwidthMaxSize"
-                  show-input
-                />
-                <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
-                  最小可选择：
-                  <el-button type="primary" text size="small">{{ group.bandwidthMinSize }}Mbps</el-button>
-                  最大可选择
-                  <el-button type="primary" text size="small">{{ group.bandwidthMaxSize || 0 }}Mbps</el-button>
-                </p>
-              </div>
+        <div class="option-label text-sm text-[#64748b] shrink-0 pt-0.5">{{ group.label }}：</div>
+        <div class="row-content min-w-0">
+          <div class="slider-container flex items-center gap-4">
+            <div class="flex flex-col gap-6 w-full">
+              <el-slider
+                v-model="group.bandwidth"
+                :min="group.bandwidthMinSize"
+                :max="group.bandwidthMaxSize"
+                show-input
+              />
+              <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
+                最小可选择：
+                <el-button type="primary" text size="small">{{ group.bandwidthMinSize }}Mbps</el-button>
+                最大可选择
+                <el-button type="primary" text size="small">{{ group.bandwidthMaxSize || 0 }}Mbps</el-button>
+              </p>
             </div>
           </div>
         </div>
       </div>
-      <!-- 独立IP -->
-
-      <div class="select-options flex flex-col md:flex-row gap-4 mb-6" v-else-if="group.key === 'ip' && group.flag">
-        <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
-
-        <div class="option-items grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-          <div class="row-content flex-1">
-            <div class="slider-container flex items-center gap-4">
-              <div class="flex flex-col gap-6 w-full">
-                <el-slider
-                  v-model="group.bandwidth"
-                  :min="group.bandwidthMinSize"
-                  :max="group.bandwidthMaxSize"
-                  show-input
-                />
-                <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
-                  最小可选择：
-                  <el-button type="primary" text size="small">{{ group.bandwidthMinSize }}个</el-button>
-                  最大可选择
-                  <el-button type="primary" text size="small">{{ group.bandwidthMaxSize || 0 }}个</el-button>
-                </p>
-              </div>
+      <!-- 独立IP：与云服务器一致，items-start + 标签 pt-0.5 -->
+      <div
+        class="select-options grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start"
+        v-else-if="group.key === 'ip' && group.flag"
+      >
+        <div class="option-label text-sm text-[#64748b] shrink-0 pt-0.5">{{ group.label }}：</div>
+        <div class="row-content min-w-0">
+          <div class="slider-container flex items-center gap-4">
+            <div class="flex flex-col gap-6 w-full">
+              <el-slider
+                v-model="group.bandwidth"
+                :min="group.bandwidthMinSize"
+                :max="group.bandwidthMaxSize"
+                show-input
+              />
+              <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
+                最小可选择：
+                <el-button type="primary" text size="small">{{ group.bandwidthMinSize }}个</el-button>
+                最大可选择
+                <el-button type="primary" text size="small">{{ group.bandwidthMaxSize || 0 }}个</el-button>
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 防御峰值 -->
-
+      <!-- 防御峰值：与云服务器一致，items-start + 标签 pt-0.5，赠送防御与上下对齐 -->
       <div v-else-if="group.key === 'defen' && group.options.length !== 0 && group.flag">
-        <div class="select-options flex flex-col md:flex-row gap-4" v-if="group.options.length !== 0">
-          <!-- <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div> -->
-
-          <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
-
-          <div class="flex flex-col gap-4">
-            <div class="option-items grid grid-cols-2 md:grid-cols-8 gap-3 w-full">
-              <div
+        <div class="select-options grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start" v-if="group.options.length !== 0">
+          <div class="option-label text-sm text-[#64748b] shrink-0 pt-0.5">{{ group.label }}：</div>
+          <div class="row-content min-w-0 flex flex-col gap-4">
+            <div class="option-items grid grid-cols-2 md:grid-cols-10 gap-3 w-full">
+              <el-button
                 v-for="(item, index) in group.options"
                 :key="index"
                 @click="independent.setActive(index, groupIndex, group.key, item)"
                 :class="[
                   item.active ? 'isactive' : '',
-                  'select-item flex-1 p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
-                  'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
+                  'option-btn min-h-[39px] px-5 py-2 text-sm border border-[#e2e8f0]/80 bg-gradient-to-b from-white to-[#f8fafc] text-[#64748b] rounded-lg transition-all',
+                  'hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#0066ff]/10',
                 ]"
+                :plain="true"
               >
-                <div class="item-content flex items-center gap-3">
-                  <div class="item-main flex items-center gap-3 flex-1">
-                    <div class="item-info flex flex-col gap-1">
-                      <span class="item-name text-sm font-medium text-[#1e293b]">{{ item.name }}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                {{ item.name }}
+              </el-button>
             </div>
-            <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
+            <p class="bg-[#f8fafc] text-[#1e293b] text-sm p-1">
               赠送防御：
               <el-button type="primary" text size="small">{{ group.defense }}G</el-button>
             </p>
@@ -308,6 +302,10 @@ import { independentStore } from '@/store/modules/independent/index';
 const loading = ref(false); // 加载状态
 const independent = independentStore();
 
+// 机型规格手机端：当前选中的索引（与云服务器 el-radio 一致）
+const getSelectedConfIndex = (group: { options: { active: boolean }[] }) =>
+  group.options.findIndex((o) => o.active);
+
 // 监听 selectGroups 的加载状态
 watch(
   () => independent.selectGroups[0].options,
@@ -336,9 +334,9 @@ initData();
 
 <style lang="scss" scoped>
 .isactive {
-  background: #f0f7ff !important;
-  border: 1px solid #bfdbfe !important;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15) !important;
+  border: 1px solid var(--el-color-primary-light-5);
+  background: #f0f7ff;
+  color: var(--el-color-primary);
 }
 
 :deep(.el-button + .el-button) {
@@ -387,5 +385,28 @@ initData();
 }
 .el-slider__marks-text {
   margin-top: 42px;
+}
+
+/* 手机端：仅在本区块内生效，隐藏滑块拖动条、只保留输入框并加大 */
+@media screen and (max-width: 768px) {
+  .region-select .el-slider__runway {
+    display: none !important;
+  }
+  .region-select .el-slider__main {
+    display: block !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  .region-select .el-slider__input {
+    display: block !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .region-select .el-slider__input .el-input-number {
+    width: 100% !important;
+    min-width: 160px !important;
+    max-width: 200px !important;
+  }
 }
 </style>
