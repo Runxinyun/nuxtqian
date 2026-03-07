@@ -1,7 +1,18 @@
 import { defineStore } from 'pinia';
 import wxCode from '../order-detail/modules/wxCode.vue';
 
+export interface UsdtPayData {
+  walletAddress: string;
+  amountUsdt: number;
+  orderNo: string;
+  chain: string;
+  rate?: number;
+}
+
 export const rechargeStore = defineStore('recharge', () => {
+  /** USDT 支付页展示用数据，跳转 usdt-pay 后由页面读取并清空 */
+  const usdtPayData = ref<UsdtPayData | null>(null);
+
   // 用户充值
   const rechargeH = async (data?: any) => {
     const { data: res } = await useApiFetch('/pay/recharge', { method: 'post', body: data });
@@ -35,6 +46,27 @@ export const rechargeStore = defineStore('recharge', () => {
             },
           });
         }
+      } else if (data.payType === 5) {
+        // USDT 充值：返回对象时跳转 USDT 支付页
+        if (res.data && typeof res.data === 'object' && res.data.walletAddress) {
+          usdtPayData.value = {
+            walletAddress: res.data.walletAddress,
+            amountUsdt: res.data.amountUsdt,
+            orderNo: res.data.orderNo,
+            chain: res.data.chain || 'TRC20',
+            rate: res.data.rate,
+          };
+          navigateTo('/console/usdt-pay');
+        } else if (res.data && typeof res.data === 'string') {
+          if (isIOS.value) {
+            const { generateFormPageUrl } = useFormPage();
+            const url = generateFormPageUrl(res.data);
+            window.location.href = url;
+          } else {
+            const { openExternalWindow } = useExternalWindow();
+            openExternalWindow(res.data, `USDT充值`);
+          }
+        }
       } else {
         if (isIOS.value) {
           // ios
@@ -54,5 +86,9 @@ export const rechargeStore = defineStore('recharge', () => {
     }
   };
 
-  return { rechargeH };
+  const clearUsdtPayData = () => {
+    usdtPayData.value = null;
+  };
+
+  return { rechargeH, usdtPayData, clearUsdtPayData };
 });

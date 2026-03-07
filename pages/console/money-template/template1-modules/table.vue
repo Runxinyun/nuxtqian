@@ -142,11 +142,12 @@ const getPayTypeStyle = (type: number) => {
     2: { class: 'bg-blue-50 text-blue-700 border-blue-200', icon: 'simple-icons:alipay', label: '支付宝' },
     3: { class: 'bg-yellow-50 text-yellow-700 border-yellow-200', icon: 'mdi:star', label: '积分' },
     4: { class: 'bg-indigo-50 text-indigo-700 border-indigo-200', icon: 'mdi:wallet', label: '余额' },
-    5: { class: 'bg-gray-50 text-gray-700 border-gray-200', icon: 'mdi:help-circle', label: '其他' },
-    6: { class: 'bg-purple-50 text-purple-700 border-purple-200', icon: 'mdi:plus-circle', label: '管理员加款' },
-    7: { class: 'bg-red-50 text-red-700 border-red-200', icon: 'mdi:minus-circle', label: '管理员扣款' },
+    5: { class: 'bg-emerald-50 text-emerald-700 border-emerald-200', icon: 'simple-icons:tether', label: 'USDT' },
+    6: { class: 'bg-gray-50 text-gray-700 border-gray-200', icon: 'mdi:help-circle', label: '其他' },
+    7: { class: 'bg-purple-50 text-purple-700 border-purple-200', icon: 'mdi:plus-circle', label: '管理员增额' },
+    8: { class: 'bg-red-50 text-red-700 border-red-200', icon: 'mdi:minus-circle', label: '管理员扣减' },
   };
-  return map[type] || map[5];
+  return map[type] || map[6];
 };
 
 const initRechargeRecords = async () => {
@@ -188,11 +189,13 @@ const initRechargeRecords = async () => {
             case 4:
               return '余额';
             case 5:
-              return '其他';
+              return 'USDT';
             case 6:
-              return '管理员增加余额';
+              return '其他';
             case 7:
-              return '管理员扣减余额';
+              return '管理员增额';
+            case 8:
+              return '管理员扣减';
             default:
               return '未知';
           }

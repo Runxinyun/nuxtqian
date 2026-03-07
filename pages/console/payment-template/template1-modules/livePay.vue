@@ -183,6 +183,7 @@ const paymentMethods = computed(() => {
   return [
     { value: 2, label: t('livePay.alipay_payment'), icon: 'simple-icons:alipay', iconColor: 'text-[#1677FF]' },
     { value: 1, label: t('livePay.wechat_payment'), icon: 'mdi:wechat', iconColor: 'text-[#07C160]' },
+    { value: 5, label: t('livePay.usdt_payment'), icon: 'simple-icons:tether', iconColor: 'text-[#26A17B]' },
   ];
 });
 

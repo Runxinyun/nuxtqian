@@ -13,7 +13,7 @@
       </h1>
 
       <p style="color: var(--el-color-info)" class="text-sm">
-        {{ $t('friendLinks.requirements', { sysName: useSysBaseConfig('RUNXIN_SYS_NAME') }) }}
+        {{ $t('friendLinks.requirements', { sysName: siteName }) }}
       </p>
 
       <el-divider />
@@ -21,12 +21,12 @@
       <div class="flex h-[400px] mb-48">
         <div class="flex-1 h-full">
           <el-steps direction="vertical" :active="3">
-            <el-step :title="$t('friendLinks.step1')">
+            <el-step :title="$t('friendLinks.step1', { sysName: siteName })">
               <template #description>
                 <div class="flex gap-x-28 flex-wrap">
                   <div>
                     <p style="color: var(--el-color-info)" class="text-sm my-3 mb-8">
-                      {{ $t('friendLinks.requirements', { sysName: useSysBaseConfig('RUNXIN_SYS_NAME') }) }}
+                      {{ $t('friendLinks.requirements', { sysName: siteName }) }}
                     </p>
                     <h1 class="my-3 text-[14px]" style="color: var(--el-color-info)">
                       {{ $t('friendLinks.textLinkCode') }}
@@ -54,9 +54,9 @@
                         type="primary"
                         :underline="false"
                         target="_blank"
-                        :href="useSysBaseConfig('RUNXIN_INTERNATIONAL_SITE_URL')"
+                        :href="useSysBaseConfig('RUNXIN_INTERNATIONAL_SITE_URL') || homeUrl"
                       >
-                        {{ useSysBaseConfig('RUNXIN_SYS_NAME') }}
+                        {{ siteName }}
                       </el-link>
                     </div>
                   </h1>
@@ -113,7 +113,7 @@
               </template>
             </el-step>
 
-            <el-step :title="`${useSysBaseConfig('RUNXIN_SYS_NAME')}${$t('friendLinks.reviewReply')}`">
+            <el-step :title="`${siteName}${$t('friendLinks.reviewReply')}`">
               <template #description>
                 <p style="color: var(--el-color-info)" class="text-sm my-3 mb-12">
                   {{ $t('friendLinks.reviewNotice') }}
@@ -139,27 +139,23 @@ import { javascript } from '@codemirror/lang-javascript';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { useClipboard } from '@vueuse/core';
 
+// 系统配置：网站名称（用于文字链接预览、复制代码等，不写死）
+const siteName = computed(() => useSysBaseConfig('RUNXIN_SYS_NAME') || '');
+const homeUrl = computed(() => useSysBaseConfig('RUNXIN_SYS_HOME_URL') || '');
+
 const code = computed(() => {
-  return `<a target="_blank" href="${useSysBaseConfig('RUNXIN_SYS_HOME_URL')}">${useSysBaseConfig(
-    'RUNXIN_SYS_NAME'
-  )}</a>`;
+  return `<a target="_blank" href="${homeUrl.value}">${siteName.value}</a>`;
 });
 const logo = computed(() => {
-  return `<a target="_blank" href="${useSysBaseConfig('RUNXIN_SYS_HOME_URL')}"><img src="${useSysBaseConfig(
-    'RUNXIN_SYS_LOGO'
-  )}" alt=""></a>`;
+  return `<a target="_blank" href="${homeUrl.value}"><img src="${useSysBaseConfig('RUNXIN_SYS_LOGO')}" alt=""></a>`;
 });
 const extensions = [javascript(), oneDark];
 
 const source = computed(() => {
-  return `<a target="_blank" href="${useSysBaseConfig('RUNXIN_SYS_HOME_URL')}">${useSysBaseConfig(
-    'RUNXIN_SYS_NAME'
-  )}</a>`;
+  return `<a target="_blank" href="${homeUrl.value}">${siteName.value}</a>`;
 });
 let source2 = computed(() => {
-  return `<a target="_blank" href="${useSysBaseConfig('RUNXIN_SYS_HOME_URL')}"><img src="${useSysBaseConfig(
-    'RUNXIN_SYS_LOGO'
-  )}" alt=""></a>`;
+  return `<a target="_blank" href="${homeUrl.value}"><img src="${useSysBaseConfig('RUNXIN_SYS_LOGO')}" alt=""></a>`;
 });
 const { text, copy, copied, isSupported } = useClipboard({ source });
 const {

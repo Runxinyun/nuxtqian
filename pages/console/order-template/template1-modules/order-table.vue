@@ -105,6 +105,20 @@
             </template>
           </el-table-column>
 
+          <el-table-column prop="payType" label="支付方式" min-width="100">
+            <template #default="{ row }">
+              <span v-if="row.payType == null || row.payType === ''" class="text-gray-400">—</span>
+              <span
+                v-else
+                class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border"
+                :class="getPayTypeStyle(row.payType).class"
+              >
+                <Icon :name="getPayTypeStyle(row.payType).icon" class="w-3.5 h-3.5 mr-1" />
+                {{ getPayTypeStyle(row.payType).label }}
+              </span>
+            </template>
+          </el-table-column>
+
           <el-table-column prop="createTime" :label="$t('order.create_time')" min-width="170">
             <template #default="{ row }">
               <div class="flex flex-col">
@@ -178,6 +192,21 @@ const pageData = reactive({
   total: 0,
 });
 
+// 支付方式：1 微信、2 支付宝、3 积分、4 余额、5 USDT、6 其他、7 管理员增额、8 管理员扣减
+const getPayTypeStyle = (type: number) => {
+  const payTypeMap: any = {
+    1: { class: 'bg-green-50 text-green-700 border-green-200', icon: 'mdi:wechat', label: '微信' },
+    2: { class: 'bg-blue-50 text-blue-700 border-blue-200', icon: 'simple-icons:alipay', label: '支付宝' },
+    3: { class: 'bg-yellow-50 text-yellow-700 border-yellow-200', icon: 'mdi:star', label: '积分' },
+    4: { class: 'bg-indigo-50 text-indigo-700 border-indigo-200', icon: 'mdi:wallet', label: '余额' },
+    5: { class: 'bg-emerald-50 text-emerald-700 border-emerald-200', icon: 'simple-icons:tether', label: 'USDT' },
+    6: { class: 'bg-gray-50 text-gray-700 border-gray-200', icon: 'mdi:help-circle', label: '其他' },
+    7: { class: 'bg-purple-50 text-purple-700 border-purple-200', icon: 'mdi:plus-circle', label: '管理员增额' },
+    8: { class: 'bg-red-50 text-red-700 border-red-200', icon: 'mdi:minus-circle', label: '管理员扣减' },
+  };
+  return payTypeMap[type] || payTypeMap[6];
+};
+
 // 初始化订单分页数据
 const map: any = {
   1: '新购订单',
@@ -207,6 +236,7 @@ const getOrderPage = async () => {
         upgradeItem: item.upgradeItem ? map2[item.upgradeItem] : '暂无数据',
         totalPrice: item.totalPrice || 0,
         payPrice: item.payPrice || 0,
+        payType: item.payType,
         createTime: useDateFormat(item.orderCreateTime, 'YYYY-MM-DD HH:mm:ss').value,
         status: () => {
           if (item.orderStatus === 0) {

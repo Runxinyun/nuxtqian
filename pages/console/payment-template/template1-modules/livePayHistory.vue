@@ -152,6 +152,12 @@ const initRechargeRecords = async () => {
         textColor: '#5A9FDC',
       },
       5: {
+        name: 'livePayHistory.usdt_payment',
+        icon: 'simple-icons:tether',
+        iconColor: '#26A17B',
+        textColor: '#26A17B',
+      },
+      6: {
         name: 'livePayHistory.other_payment',
         icon: 'mdi:dots-horizontal-circle-outline',
         iconColor: '#999999',
@@ -162,7 +168,7 @@ const initRechargeRecords = async () => {
       return {
         id: item.id,
         amount: item.amount.toFixed(2),
-        method: paymentMethods[item.payType || 5],
+        method: paymentMethods[item.payType] || paymentMethods[6],
         createTime: item.createTime ? useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss').value : '------------',
         date: item.rechargeTime ? useDateFormat(item.rechargeTime, 'YYYY-MM-DD HH:mm:ss').value : '------------',
         status: item.status,
