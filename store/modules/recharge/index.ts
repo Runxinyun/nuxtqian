@@ -90,5 +90,16 @@ export const rechargeStore = defineStore('recharge', () => {
     usdtPayData.value = null;
   };
 
-  return { rechargeH, usdtPayData, clearUsdtPayData };
+  /** 设置 USDT 支付数据（订单支付等与在线充值共用 USDT 支付页时调用） */
+  const setUsdtPayData = (payload: UsdtPayData) => {
+    usdtPayData.value = {
+      walletAddress: payload.walletAddress,
+      amountUsdt: payload.amountUsdt,
+      orderNo: payload.orderNo,
+      chain: payload.chain || 'TRC20',
+      rate: payload.rate,
+    };
+  };
+
+  return { rechargeH, usdtPayData, clearUsdtPayData, setUsdtPayData };
 });

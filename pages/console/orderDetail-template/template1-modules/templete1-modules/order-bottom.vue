@@ -65,12 +65,33 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { orderDetailStore } from '@/store/modules/order-detail/index';
 
 const orderDetail = orderDetailStore();
 const { t } = useI18n();
-// 用户余额
+
+const sysBaseConfig = useState('sysBaseConfig', () => []);
+const getConfig = (key) => {
+  const arr = sysBaseConfig.value;
+  if (!arr?.length) return undefined;
+  const item = arr.find((i) => (i?.configKey ?? i?.config_key) === key);
+  const v = item ? (item.configValue ?? item.config_value) : undefined;
+  return v != null ? String(v) : undefined;
+};
+const isEnabled = (key) => getConfig(key) === '1';
+
+const payTypeAlipay = 2;
+const payTypeWechat = 1;
+const payTypeUsdt = 5;
+const payTypeBalance = 4;
+const preferredMethodMap = { ALIPAY: payTypeAlipay, WECHAT: payTypeWechat, USDTPAY: payTypeUsdt };
+
+const preferredPaymentValue = computed(() => {
+  const method = (getConfig('RUNXIN_SYS_PREFERRED_RECHARGE_METHOD') || 'ALIPAY').toUpperCase().trim();
+  return preferredMethodMap[method] ?? payTypeAlipay;
+});
+
 let balance = ref(0);
 onMounted(async () => {
   const { data: res } = await useApiFetch('/balance/detail');
@@ -80,31 +101,57 @@ onMounted(async () => {
 });
 
 const props = defineProps(['detail', 'isShowOrder']);
-const selectedPayment = ref(2); // 选中的支付方式
-// 支付方式数据
+const selectedPayment = ref(payTypeAlipay);
+
 const paymentMethods = computed(() => {
-  return [
-    {
-      value: 2,
-      label: `${t('order_detail.alipay_payment')}`,
+  const list = [];
+  if (isEnabled('ALIPAY_PAY_ENABLED')) {
+    list.push({
+      value: payTypeAlipay,
+      label: t('order_detail.alipay_payment'),
       icon: 'simple-icons:alipay',
       iconColor: 'text-blue-600',
-    },
-    {
-      value: 1,
-      label: `${t('order_detail.wechat_payment')}`,
+    });
+  }
+  if (isEnabled('WECHAT_PAY_ENABLED')) {
+    list.push({
+      value: payTypeWechat,
+      label: t('order_detail.wechat_payment'),
       icon: 'mdi:wechat',
       iconColor: 'text-green-500',
-    },
-    {
-      value: 4,
-      label: `${t('order_detail.balance_payment')}`,
-      icon: 'mdi:wallet-outline',
-      iconColor: 'text-yellow-500',
-      extra: `(${t('order_detail.current_balance')}: ${balance.value}${useSysBaseConfig('PAYMENT_AMOUNT_UNIT') ? ' ' + useSysBaseConfig('PAYMENT_AMOUNT_UNIT') : ''})`,
-    },
-  ];
+    });
+  }
+  if (isEnabled('USDT_SWITCH')) {
+    list.push({
+      value: payTypeUsdt,
+      label: t('order_detail.usdt_payment'),
+      icon: 'simple-icons:tether',
+      iconColor: 'text-[#26A17B]',
+    });
+  }
+  list.push({
+    value: payTypeBalance,
+    label: t('order_detail.balance_payment'),
+    icon: 'mdi:wallet-outline',
+    iconColor: 'text-yellow-500',
+    extra: `(${t('order_detail.current_balance')}: ${balance.value}${getConfig('PAYMENT_AMOUNT_UNIT') ? ' ' + getConfig('PAYMENT_AMOUNT_UNIT') : ''})`,
+  });
+  return list;
 });
+
+watch(
+  [paymentMethods, preferredPaymentValue],
+  ([methods, preferred]) => {
+    if (!methods?.length) return;
+    const values = methods.map((m) => m.value);
+    if (values.includes(preferred)) {
+      selectedPayment.value = preferred;
+    } else if (!values.includes(selectedPayment.value)) {
+      selectedPayment.value = methods[0].value;
+    }
+  },
+  { immediate: true }
+);
 
 const totalAmount = computed(() => {
   if (props.detail) {

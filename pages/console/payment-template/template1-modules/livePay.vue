@@ -4,7 +4,7 @@
       <div class="px-5 py-2.5 bg-orange-50/60 border-b border-orange-100/50">
         <div class="flex items-center gap-3 text-orange-800">
           <Icon name="mdi:information-slab-circle-outline" class="w-4 h-4 text-orange-500 flex-shrink-0" />
-          <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs">
+          <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
             <span v-for="(tip, index) in tips" :key="index" class="flex items-center opacity-80">
               <span class="w-1 h-1 rounded-full bg-orange-400 mr-1.5"></span>
               {{ tip }}
@@ -51,11 +51,11 @@
               </label>
               <transition name="el-fade-in">
                 <span
-                  v-if="rechargeAmount && Number(rechargeAmount) < 1"
-                  class="text-[10px] text-red-500 bg-red-50 px-2 py-0.5 rounded-full flex items-center"
+                  v-if="rechargeAmount && Number(rechargeAmount) < minRechargeAmount"
+                  class="text-sm text-red-500 bg-red-50 px-2 py-1 rounded-full flex items-center"
                 >
-                  <Icon name="mdi:alert-circle" class="w-3 h-3 mr-1" />
-                  {{ $t('livePay.recharge_minimum_notice') }}
+                  <Icon name="mdi:alert-circle" class="w-4 h-4 mr-1" />
+                  {{ $t('livePay.recharge_minimum_notice', { amount: minRechargeAmount }) }}
                 </span>
               </transition>
             </div>
@@ -68,7 +68,7 @@
                 v-model="rechargeAmount"
                 type="number"
                 placeholder="0"
-                :min="1"
+                :min="minRechargeAmount"
                 step="1"
                 class="clean-input !w-full"
               />
@@ -119,7 +119,7 @@
             </div>
             <el-button
               type="primary"
-              :disabled="Number(rechargeAmount) < 1"
+              :disabled="paymentMethods.length === 0 || Number(rechargeAmount) < minRechargeAmount"
               @click="handleRecharge"
               class="!px-8 !h-10 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform"
             >
@@ -142,7 +142,7 @@
         </div>
         <el-button
           type="primary"
-          :disabled="Number(rechargeAmount) < 1"
+          :disabled="paymentMethods.length === 0 || Number(rechargeAmount) < minRechargeAmount"
           @click="handleRecharge"
           class="flex-1 !h-11 !rounded-xl !text-base !font-bold shadow-md"
         >
@@ -154,16 +154,70 @@
 </template>
 
 <script setup>
-// 逻辑代码 100% 保持不变
-import { ref, computed, onMounted } from 'vue';
+// 与金额单位一致：直接使用全局 sysBaseConfig 状态（middleware 已请求），保证响应式
+import { ref, computed, onMounted, watch } from 'vue';
 import { rechargeStore } from '@/store/modules/recharge/index';
-// 假设自动引入了 useI18n, useApiFetch, useEnvironment
 const { t } = useI18n();
 const recharge = rechargeStore();
 
+const sysBaseConfig = useState('sysBaseConfig', () => []);
+const getConfig = (key) => {
+  const arr = sysBaseConfig.value;
+  if (!arr?.length) return undefined;
+  const item = arr.find((i) => (i?.configKey ?? i?.config_key) === key);
+  const v = item ? (item.configValue ?? item.config_value) : undefined;
+  return v != null ? String(v) : undefined;
+};
+const isEnabled = (key) => getConfig(key) === '1';
+
+const payTypeAlipay = 2;
+const payTypeWechat = 1;
+const payTypeUsdt = 5;
+const preferredMethodMap = { ALIPAY: payTypeAlipay, WECHAT: payTypeWechat, USDTPAY: payTypeUsdt };
+
+const paymentMethods = computed(() => {
+  const list = [];
+  if (isEnabled('ALIPAY_PAY_ENABLED')) {
+    list.push({ value: payTypeAlipay, label: t('livePay.alipay_payment'), icon: 'simple-icons:alipay', iconColor: 'text-[#1677FF]' });
+  }
+  if (isEnabled('WECHAT_PAY_ENABLED')) {
+    list.push({ value: payTypeWechat, label: t('livePay.wechat_payment'), icon: 'mdi:wechat', iconColor: 'text-[#07C160]' });
+  }
+  if (isEnabled('USDT_SWITCH')) {
+    list.push({ value: payTypeUsdt, label: t('livePay.usdt_payment'), icon: 'simple-icons:tether', iconColor: 'text-[#26A17B]' });
+  }
+  return list;
+});
+
+const preferredPaymentValue = computed(() => {
+  const method = (getConfig('RUNXIN_SYS_PREFERRED_RECHARGE_METHOD') || 'ALIPAY').toUpperCase().trim();
+  return preferredMethodMap[method] ?? payTypeAlipay;
+});
+
+const selectedPayment = ref(payTypeAlipay);
+watch(
+  [paymentMethods, preferredPaymentValue],
+  ([methods, preferred]) => {
+    if (!methods?.length) return;
+    const values = methods.map((m) => m.value);
+    if (values.includes(preferred)) {
+      selectedPayment.value = preferred;
+    } else if (!values.includes(selectedPayment.value)) {
+      selectedPayment.value = methods[0].value;
+    }
+  },
+  { immediate: true }
+);
+
+const minRechargeAmount = computed(() => {
+  const v = getConfig('RUNXIN_SYS_MIN_RECHARGE_AMOUNT');
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? n : 1;
+});
+
 const tips = computed(() => {
   return [
-    t('livePay.recharge_minimum_notice'),
+    t('livePay.recharge_minimum_notice', { amount: minRechargeAmount.value }),
     t('livePay.payment_process_notice'),
     t('livePay.recharge_issue_notice'),
   ];
@@ -178,14 +232,18 @@ onMounted(async () => {
 });
 
 const rechargeAmount = ref(0);
-const selectedPayment = ref(2);
-const paymentMethods = computed(() => {
-  return [
-    { value: 2, label: t('livePay.alipay_payment'), icon: 'simple-icons:alipay', iconColor: 'text-[#1677FF]' },
-    { value: 1, label: t('livePay.wechat_payment'), icon: 'mdi:wechat', iconColor: 'text-[#07C160]' },
-    { value: 5, label: t('livePay.usdt_payment'), icon: 'simple-icons:tether', iconColor: 'text-[#26A17B]' },
-  ];
-});
+watch(
+  minRechargeAmount,
+  (min) => {
+    if (min > 0) {
+      const current = Number(rechargeAmount.value);
+      if (current < min || rechargeAmount.value === '' || rechargeAmount.value === null) {
+        rechargeAmount.value = min;
+      }
+    }
+  },
+  { immediate: true }
+);
 
 const handleRecharge = () => {
   window.$messagebox({
@@ -196,6 +254,7 @@ const handleRecharge = () => {
     showCancelButton: true,
     beforeClose: async (action, instance, done) => {
       if (action === 'confirm') {
+        if (Number(rechargeAmount.value) < minRechargeAmount.value) return;
         instance.confirmButtonLoading = true;
         instance.confirmButtonText = 'Loading...';
 

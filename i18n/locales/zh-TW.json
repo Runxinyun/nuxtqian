@@ -613,6 +613,7 @@
     "status_abnormal": "狀態異常",
     "alipay_payment": "支付寶支付",
     "wechat_payment": "微信支付",
+    "usdt_payment": "USDT支付",
     "balance_payment": "餘額支付",
     "current_balance": "當前餘額"
   },
@@ -635,7 +636,7 @@
     "enter_recharge_amount": "請輸入充值金額（最小1元，需為整數）",
     "recharge_method": "充值方式",
     "recharge_now": "立即充值",
-    "recharge_minimum_notice": "充值最小金額1.00元，充值金額必須為整數",
+    "recharge_minimum_notice": "充值最小金額{amount}元，充值金額必須為整數",
     "payment_process_notice": "支付過程中瀏覽器會有幾次跳轉，支付完成之前請勿關閉瀏覽器，否則可能造成支付失敗",
     "recharge_issue_notice": "如充值後款項沒有到帳，請聯繫線上客服協助處理，或提交工單",
     "alipay_payment": "支付寶支付",

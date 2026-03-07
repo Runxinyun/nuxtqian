@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import wxCode from './modules/wxCode.vue';
+import { rechargeStore } from '@/store/modules/recharge/index';
 
 export const orderDetailStore = defineStore('orderDetail', () => {
   // 点击支付函数
@@ -157,8 +158,36 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 window.$message.error('用户余额不足,需要跳转到充值页面');
               }
             }
+          } else if (data.type === 5) {
+            // USDT 订单支付：与在线充值一致，返回钱包地址等数据后跳转 USDT 支付页
+            const { data: res } = await useApiFetch('/order/pay', {
+              method: 'post',
+              body: {
+                orderNo: data.orderNo,
+                actionType: '1',
+                renewAuto: productType
+                  ? data.memberIndependentOrderServerConfig.renewAuto
+                  : data.memberServerConfig.renewAuto,
+                payType: data.type,
+                platform,
+              },
+            });
+            if (res.code === 200 && res.data && typeof res.data === 'object' && res.data.walletAddress) {
+              const recharge = rechargeStore();
+              recharge.setUsdtPayData({
+                walletAddress: res.data.walletAddress,
+                amountUsdt: res.data.amountUsdt,
+                orderNo: res.data.orderNo,
+                chain: res.data.chain || 'TRC20',
+                rate: res.data.rate,
+              });
+              done();
+              instance.confirmButtonLoading = false;
+              navigateTo('/console/usdt-pay');
+              return;
+            }
           } else {
-            // 支付宝支付
+            // 余额支付
             const { data: res } = await useApiFetch('/order/pay', {
               method: 'post',
               body: {

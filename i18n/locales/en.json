@@ -613,6 +613,7 @@
     "status_abnormal": "Status Abnormal",
     "alipay_payment": "Alipay Payment",
     "wechat_payment": "WeChat Payment",
+    "usdt_payment": "USDT Payment",
     "balance_payment": "Balance Payment",
     "current_balance": "Current Balance"
   },
@@ -635,7 +636,7 @@
     "enter_recharge_amount": "Please enter the recharge amount (minimum 1 yuan, must be an integer)",
     "recharge_method": "Recharge Method",
     "recharge_now": "Recharge Now",
-    "recharge_minimum_notice": "The minimum recharge amount is 1.00 yuan, and the recharge amount must be an integer",
+    "recharge_minimum_notice": "The minimum recharge amount is {amount} yuan, and the recharge amount must be an integer",
     "payment_process_notice": "During the payment process, the browser may redirect several times. Please do not close the browser before the payment is completed, otherwise it may result in payment failure",
     "recharge_issue_notice": "If the funds do not arrive after recharging, please contact online customer service for assistance or submit a ticket",
     "alipay_payment": "Alipay Payment",
