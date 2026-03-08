@@ -13,12 +13,7 @@
             <div v-for="(item, index) in serverInfo" :key="index" class="flex items-center gap-2">
               <span class="text-sm text-[#64748b] whitespace-nowrap">{{ item.label }}:</span>
               <span class="text-sm text-[#1e293b] font-medium">
-                <span v-if="item.label === '操作系统'">{{
-                  `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
-                    independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
-                  }`
-                }}</span>
-                <span v-else>{{ item.value || '--' }}</span>
+                {{ item.value || '--' }}
               </span>
             </div>
           </div>
@@ -81,11 +76,11 @@
     class="block md:hidden sticky bottom-0 bg-white border-t border-[#e2e8f0] z-[100] px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]"
   >
     <div class="mobile-purchase-info flex flex-col gap-4">
-      <!-- 基础信息折叠展示 -->
+      <!-- 当前配置（可折叠，默认展开）：左侧蓝色竖条 + 标题，与参考图一致 -->
       <div class="flex items-center justify-between" @click="toggleMobileInfo">
-        <div class="flex flex-col text-sm text-[#1e293b] font-medium">
-          <span>{{ serverInfo[0].value }}</span>
-          <span class="text-xs text-[#64748b]">{{ independent.number }} 台 / {{ independent.months >= 12 ? Math.floor(independent.months / 12) + '年' : independent.months + '个月' }}</span>
+        <div class="flex items-center gap-2">
+          <div class="w-1 h-4 bg-[#0066ff] rounded flex-shrink-0" />
+          <span class="text-sm font-medium text-[#1e293b]">当前配置</span>
         </div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -99,18 +94,13 @@
         </svg>
       </div>
 
-      <!-- 展开的当前配置 -->
+      <!-- 展开的当前配置：横向多列排版 -->
       <transition name="fade">
-        <div v-if="mobileInfoExpanded" class="grid grid-cols-1 gap-y-2">
-          <div v-for="(item, index) in serverInfo" :key="index" class="flex justify-between items-center text-sm">
-            <span class="text-[#64748b]">{{ item.label }}</span>
-            <span class="text-[#1e293b] font-medium">
-              <span v-if="item.label === '操作系统'">{{
-                `${independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据'}-${
-                  independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据'
-                }`
-              }}</span>
-              <span v-else>{{ item.value || '--' }}</span>
+        <div v-if="mobileInfoExpanded" class="grid grid-cols-2 gap-x-4 gap-y-3">
+          <div v-for="(item, index) in serverInfo" :key="index" class="flex items-center gap-2 min-w-0 text-sm">
+            <span class="text-[#64748b] whitespace-nowrap shrink-0">{{ item.label }}:</span>
+            <span class="text-[#1e293b] font-medium truncate">
+              {{ item.value || '--' }}
             </span>
           </div>
         </div>
@@ -175,7 +165,7 @@ const serverInfo = ref([
   { label: 'IP数量', value: '0' },
   { label: '购买数量', value: '' },
   { label: '购买时长', value: '' },
-  { label: '操作系统', value: '暂无数据-暂无数据' },
+  { label: '操作系统', value: '暂无数据' },
 ]);
 watch(
   () => independent.userSelectData2,
@@ -203,9 +193,8 @@ watch(
 watch(
   () => [independent.osTypes, independent.osVersions],
   () => {
-    const osTypeName = independent.osTypes.find((item: any) => item.active === true)?.name || '暂无数据';
     const osVersionName = independent.osVersions.find((item: any) => item.active === true)?.name || '暂无数据';
-    serverInfo.value[8].value = `${osTypeName}-${osVersionName}`;
+    serverInfo.value[8].value = osVersionName;
   },
   { immediate: true, deep: true }
 );
@@ -234,7 +223,7 @@ const handlePurchase = () => {
 };
 
 // 移动端折叠控制
-const mobileInfoExpanded = ref(false);
+const mobileInfoExpanded = ref(true);
 const toggleMobileInfo = () => {
   mobileInfoExpanded.value = !mobileInfoExpanded.value;
 };

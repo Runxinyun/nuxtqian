@@ -35,9 +35,9 @@
 
       <el-table-column prop="remark" label="备注" min-width="120px" max-width="150px">
         <template #default="{ row }">
-          <div class="remark-wrapper flex items-center gap-1.5">
-            <!-- 备注内容显示（去掉悬浮提示框，仅展示文本） -->
-            <div class="flex-1 min-w-0">
+          <div class="remark-wrapper flex items-center gap-1">
+            <!-- 备注内容显示（去掉悬浮提示框，仅展示文本），不占满宽度以便按钮紧贴文字 -->
+            <div class="min-w-0 truncate max-w-full">
               <div
                 v-if="row.remark"
                 class="remark-content text-gray-700 text-[12px] truncate"
