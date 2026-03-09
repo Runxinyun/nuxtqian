@@ -56,7 +56,6 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
             title: '欢迎回来',
             message: h('div', { class: 'flex items-center gap-3' }, [
               h('div', { class: 'flex flex-col' }, [
-                h('span', { class: 'text-sm font-semibold' }, `用户名: ${userInfo.name}`),
                 h('span', { class: 'text-xs text-gray-500' }, `account: ${userInfo.account}`),
               ]),
             ]),

@@ -1,20 +1,20 @@
 <template>
   <footer class="bg-white px-4 md:px-16 py-6 text-gray-800 animate-fade-in border-t border-gray-200">
-    <!-- 第二部分: 导航链接 -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 my-12 mx-auto px-4">
-      <div v-for="(nav, index) in navigation" :key="index" class="space-y-4">
-        <h4 class="text-lg font-semibold text-primary-500 border-b border-blue-300/30 pb-2 tracking-wide">
+    <!-- 第二部分: 导航链接 - 手机端横向排列，桌面端纵向 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8 my-8 md:my-12 mx-auto px-4">
+      <div v-for="(nav, index) in navigation" :key="index" class="space-y-3 md:space-y-4">
+        <h4 class="text-base md:text-lg font-semibold text-primary-500 border-b border-blue-300/30 pb-2 tracking-wide shrink-0">
           {{ nav.title === useSysBaseConfig('RUNXIN_SYS_NAME') ? nav.title : $t(nav.title as any) }}
         </h4>
-        <ul class="space-y-3">
+        <ul class="flex flex-row flex-wrap gap-x-3 gap-y-2 md:flex-col md:space-y-3 md:space-x-0 md:gap-0">
           <NuxtLink
             v-for="(link, linkIndex) in nav.links"
             :key="linkIndex"
-            class="flex items-center justify-start md:justify-start gap-3 hover:text-blue-500 hover:scale-105 transition-all duration-300 cursor-pointer group"
+            class="inline-flex items-center gap-2 md:gap-3 py-1.5 md:py-0 px-2 md:px-0 rounded md:rounded-none hover:text-blue-500 hover:scale-105 transition-all duration-300 cursor-pointer group shrink-0"
             :to="localePath(link.url)"
           >
-            <icon :name="link.icon" class="text-primary-500 group-hover:text-blue-300 transition-colors" />
-            <span class="text-sm">{{ $t(link.text) }}</span>
+            <icon :name="link.icon" class="text-primary-500 group-hover:text-blue-300 transition-colors flex-shrink-0" />
+            <span class="text-sm whitespace-nowrap">{{ $t(link.text) }}</span>
           </NuxtLink>
         </ul>
       </div>

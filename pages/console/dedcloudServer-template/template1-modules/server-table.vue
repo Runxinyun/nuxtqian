@@ -14,18 +14,41 @@
           </div>
         </el-button>
       </div>
-      <div class="top-right search-input">
-        <el-input
-          v-model="pageData.searchKey"
-          @input="inputH"
-          :placeholder="$t('server_list.search_hostname_ip')"
-          clearable
-          class="search-input md:w-[300px]"
+      <div class="search-bar flex flex-wrap items-center gap-2">
+        <el-select
+          v-model="pageData.searchType"
+          placeholder="选择类型"
+          class="search-bar-select"
+          size="default"
         >
-          <template #prefix>
-            <Icon name="mdi:magnify" class="search-icon" />
-          </template>
-        </el-input>
+          <el-option label="主机状态" value="status" />
+          <el-option label="服务器IP" value="serverIp" />
+        </el-select>
+        <el-select
+          v-if="pageData.searchType === 'status'"
+          v-model="pageData.status"
+          placeholder="请选择主机状态"
+          clearable
+          class="search-bar-value"
+          size="default"
+        >
+          <el-option label="创建中" value="CREATING" />
+          <el-option label="运行中" value="RUNNING" />
+          <el-option label="已关机" value="STOP" />
+          <el-option label="锁定" value="LOCKED" />
+        </el-select>
+        <el-input
+          v-else
+          v-model="pageData.serverIp"
+          placeholder="请输入服务器IP"
+          clearable
+          class="search-bar-value search-bar-input"
+          size="default"
+          @keyup.enter="handleSearch"
+        />
+        <el-button type="primary" size="default" class="search-bar-btn" @click="handleSearch">
+          查询
+        </el-button>
       </div>
     </div>
 
@@ -91,7 +114,17 @@
       </el-table-column>
 
       <el-table-column min-width="180px" prop="buyTime" :label="$t('server_list.purchase_time')" />
-      <el-table-column min-width="180px" prop="endTime" :label="$t('server_list.expiration_time')" />
+      <el-table-column min-width="180px" prop="endTime">
+        <template #header>
+          <span class="inline-flex items-center gap-0.5 cursor-pointer select-none" @click="toggleExpireSort">
+            {{ $t('server_list.expiration_time') }}
+            <Icon
+              :name="pageData.sortOrder === 'DESCEND' ? 'mdi:chevron-down' : 'mdi:chevron-up'"
+              class="text-base text-gray-500"
+            />
+          </span>
+        </template>
+      </el-table-column>
 
       <!-- 业务状态 -->
       <el-table-column min-width="100px" :fixed="isMobile ? false : 'right'" :label="$t('server_list.business_status')">
@@ -180,7 +213,7 @@
 
 <script lang="ts" setup>
 import { ref, computed, getCurrentInstance } from 'vue';
-import { useDateFormat, useDebounceFn } from '@vueuse/core';
+import { useDateFormat } from '@vueuse/core';
 import { useMediaQuery } from '@vueuse/core';
 
 const isMobile = useMediaQuery('(max-width: 767px)');
@@ -203,7 +236,10 @@ const props = defineProps({
 const pageData = reactive({
   currentPage: 1,
   pageSize: 12,
-  searchKey: '',
+  searchType: 'status' as 'status' | 'serverIp',
+  status: '' as string,
+  serverIp: '',
+  sortOrder: 'DESCEND' as 'ASCEND' | 'DESCEND',
   data: [],
   loading: false,
   total: 0,
@@ -212,13 +248,17 @@ const pageData = reactive({
 // 初始化数据
 const initTableData = async () => {
   pageData.loading = true;
+  const params: Record<string, any> = {
+    current: pageData.currentPage,
+    size: pageData.pageSize,
+    businessStatus: props.activeName,
+    sortField: 'endTime',
+    sortOrder: pageData.sortOrder,
+  };
+  if (pageData.searchType === 'status' && pageData.status) params.status = pageData.status;
+  if (pageData.searchType === 'serverIp' && pageData.serverIp?.trim()) params.serverIp = pageData.serverIp.trim();
   const { data: res } = await useApiFetch('/independent/page', {
-    params: {
-      current: pageData.currentPage,
-      size: pageData.pageSize,
-      ...(pageData.searchKey ? { searchKey: pageData.searchKey } : {}),
-      businessStatus: props.activeName,
-    },
+    params,
   });
   pageData.loading = false;
   if (res.code === 200) {
@@ -500,12 +540,17 @@ const handleManage = (row: any) => {
   myPush(`/console/dedserver-admin?id=${row.id}&lineId=${row.lineId}`);
 };
 
-const debouncedFn = useDebounceFn(() => {
+// 查询（类型 + 对应值）
+const handleSearch = () => {
+  pageData.currentPage = 1;
   initTableData();
-}, 1000);
-// 搜索
-const inputH = () => {
-  debouncedFn();
+};
+
+// 到期时间排序：单箭头点击切换升序/降序
+const toggleExpireSort = () => {
+  pageData.sortOrder = pageData.sortOrder === 'DESCEND' ? 'ASCEND' : 'DESCEND';
+  pageData.currentPage = 1;
+  initTableData();
 };
 
 // 状态规则映射表
@@ -624,18 +669,60 @@ const handleEditRemark = (row: any) => {
   max-width: 100px;
 }
 
-/* 搜索框样式 */
-:deep(.search-input .el-input__wrapper) {
-  @apply h-9 rounded-xl bg-white ring-1 ring-gray-200 shadow-none transition;
+/* 搜索栏：与云服务器列表一致 */
+.search-bar-select {
+  width: 128px;
 }
-:deep(.search-input .el-input__wrapper:hover) {
-  @apply ring-gray-300;
+.search-bar-value {
+  width: 160px;
 }
-:deep(.search-input .el-input__wrapper.is-focus) {
-  @apply ring-2 ring-primary-200;
+.search-bar-value.search-bar-input {
+  width: 200px;
 }
-:deep(.search-input .el-input__inner) {
-  @apply text-sm text-gray-700 placeholder:text-gray-400;
+.search-bar-btn {
+  height: 36px;
+  padding-left: 18px;
+  padding-right: 18px;
+  font-size: 14px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+:deep(.search-bar .el-select),
+:deep(.search-bar .el-input) {
+  --el-input-height: 36px;
+}
+:deep(.search-bar .el-select .el-input__wrapper),
+:deep(.search-bar .el-input .el-input__wrapper) {
+  height: 36px;
+  min-height: 36px;
+  padding-left: 12px;
+  padding-right: 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background-color: #fff;
+  box-shadow: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+:deep(.search-bar .el-select .el-input__wrapper:hover),
+:deep(.search-bar .el-input .el-input__wrapper:hover) {
+  border-color: #d1d5db;
+}
+:deep(.search-bar .el-select .el-input__wrapper.is-focus),
+:deep(.search-bar .el-input .el-input__wrapper.is-focus) {
+  border-color: var(--el-color-primary, #409eff);
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.12);
+}
+:deep(.search-bar .el-input__inner),
+:deep(.search-bar .el-select .el-input__inner) {
+  font-size: 14px;
+  color: #374151;
+}
+:deep(.search-bar .el-input__inner::placeholder),
+:deep(.search-bar .el-select .el-input__inner::placeholder) {
+  color: #9ca3af;
+}
+:deep(.search-bar .el-select .el-input .is-focus .el-input__wrapper) {
+  box-shadow: none;
 }
 
 /* 备注 popover 样式 */
