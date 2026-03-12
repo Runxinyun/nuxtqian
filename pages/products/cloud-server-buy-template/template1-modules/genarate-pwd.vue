@@ -35,7 +35,7 @@
                 <div class="w-2 h-2 rounded-full bg-[#0066ff] shadow-[0_0_0_4px_rgba(0,102,255,0.1)]"></div>
                 <span class="text-sm font-medium text-[#1e293b]">自定义密码</span>
               </div>
-              <button class="text-sm text-[#2563eb] hover:underline" @click="switchToAuto">返回自动生成</button>
+              <button class="text-sm text-[#0066ff] hover:underline" @click="switchToAuto">返回自动生成</button>
             </div>
 
             <div class="mt-2 pl-5 space-y-4">
@@ -79,7 +79,7 @@
               <div class="w-2 h-2 rounded-full bg-[#0066ff] shadow-[0_0_0_4px_rgba(0,102,255,0.1)]"></div>
               <span class="text-sm font-medium text-[#1e293b]">自定义密码</span>
             </div>
-            <button class="text-sm text-[#2563eb] hover:underline" type="button" @click="switchToAuto">返回自动生成</button>
+            <button class="text-sm text-[#0066ff] hover:underline" type="button" @click="switchToAuto">返回自动生成</button>
           </div>
           <div class="mt-2 pl-5 space-y-4">
             <el-form-item prop="password">

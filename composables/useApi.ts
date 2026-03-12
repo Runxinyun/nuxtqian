@@ -5,7 +5,7 @@ import { appStore } from '@/store/modules/app/index';
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
-    return 'http://127.0.0.1:82/member';
+    return 'http://aaa.baidu.com:82/member';
   } else {
     // 生产环境
     if (import.meta.client) {

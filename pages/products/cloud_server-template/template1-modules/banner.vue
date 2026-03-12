@@ -64,19 +64,24 @@
             <span class="text-sm text-white/90">{{ $t('cloudServerIntroFeature3Text') }}</span>
           </div>
         </div>
-        <div class="hero-buttons flex flex-col sm:flex-row gap-4">
+        <div
+          v-if="ecsSwitchOn || packageEcsSwitchOn"
+          class="hero-buttons flex flex-col sm:flex-row gap-4"
+        >
           <NuxtLink
+            v-if="ecsSwitchOn"
             :to="localePath('/products/cloud-server-buy')"
             class="primary-button flex items-center justify-center px-8 py-4 bg-white text-blue-800 font-semibold rounded-xl shadow-md hover:bg-gray-100 hover:shadow-lg transition-all duration-300"
           >
-            {{ $t('cloudServerIntroPrimaryButton') }}
+            {{ $t('cloudServerBuyElastic') }}
           </NuxtLink>
 
           <NuxtLink
-            :to="localePath('/products/cloud-server-buy')"
-            class="outline-button flex items-center justify-center px-8 py-4 bg-transparent text-white border-2 border-white/50 rounded-xl hover:border-white hover:bg-white/10 transition-all duration-300"
+            v-if="packageEcsSwitchOn"
+            :to="localePath('/products/cloud-server-buy-package')"
+            class="primary-button flex items-center justify-center px-8 py-4 bg-white text-blue-800 font-semibold rounded-xl shadow-md hover:bg-gray-100 hover:shadow-lg transition-all duration-300"
           >
-            {{ $t('cloudServerIntroOutlineButton') }}
+            {{ $t('cloudServerBuyPackage') }}
           </NuxtLink>
         </div>
       </div>
@@ -89,9 +94,12 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 
 const localePath = useLocalePath();
+// 系统配置：弹性云服务器 / 套餐云主机 按钮显隐，1 开启 0 关闭
+const ecsSwitchOn = computed(() => String(useSysBaseConfig('ECS_SWITCH') ?? '1') === '1');
+const packageEcsSwitchOn = computed(() => String(useSysBaseConfig('PACKAGE_ECS_SWITCH') ?? '1') === '1');
 // 静态数据，图标等保持不变
 const cloudServerIntro = ref({
   features: [

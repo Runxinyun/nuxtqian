@@ -21,7 +21,7 @@
               v-for="(item, index) in group.options"
               :key="index"
               @click="independent.setActive(index, groupIndex, group.key, item)"
-              class="select-item rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition hover:shadow-md cursor-pointer"
+              :class="['rounded-lg border p-3 shadow-sm transition hover:shadow-md cursor-pointer', item.active ? 'border-[#0066ff]/40 bg-[#eff6ff]' : 'border-gray-200 bg-white']"
             >
               <div class="flex flex-col gap-1.5 text-xs text-[#1e293b]">
                 <!-- 顶部 标题 + 单选（小蓝圈） -->
@@ -30,7 +30,7 @@
                     :model-value="getSelectedConfIndex(group)"
                     :label="index"
                     size="small"
-                    class="mr-2"
+                    class="config-radio mr-2"
                     @update:model-value="(idx) => independent.setActive(idx, groupIndex, group.key, group.options[idx])"
                   >
                     <span>{{ item.name }}</span>
@@ -92,10 +92,10 @@
 
                       <el-table
                         :data="group.options"
-                        class="hidden md:block min-w-[720px]"
+                        class="config-spec-table hidden md:block min-w-[720px]"
                         style="width: 100%"
                         max-height="300"
-                        :row-class-name="({ row }) => (row.active ? 'isactive' : '')"
+                        :row-class-name="({ row }) => (row.active ? 'config-row-selected' : '')"
                       >
                         <!-- 规格名称（用 el-radio 呈现，事件仍调用 setActive，不引入任何新状态） -->
                         <el-table-column label="规格名称" min-width="220">
@@ -103,6 +103,7 @@
                             <el-radio
                               :model-value="!!row.active"
                               :label="true"
+                              class="config-radio"
                               @change="() => independent.setActive($index, groupIndex, group.key, row)"
                             >
                               {{ row.name }}
@@ -165,11 +166,13 @@
         <div class="option-label text-sm text-[#64748b] shrink-0 pt-0.5">{{ group.label }}：</div>
         <div class="row-content min-w-0">
           <div class="slider-container flex items-center gap-4">
-            <div class="flex flex-col gap-6 w-full">
+            <div class="flex flex-col gap-6 w-full slider-track-short">
               <el-slider
                 v-model="group.bandwidth"
                 :min="group.bandwidthMinSize"
                 :max="group.bandwidthMaxSize"
+                :step="1"
+                :marks="getSliderMarks(group.bandwidthMinSize, group.bandwidthMaxSize, 'M')"
                 show-input
               />
               <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
@@ -190,11 +193,13 @@
         <div class="option-label text-sm text-[#64748b] shrink-0 pt-0.5">{{ group.label }}：</div>
         <div class="row-content min-w-0">
           <div class="slider-container flex items-center gap-4">
-            <div class="flex flex-col gap-6 w-full">
+            <div class="flex flex-col gap-6 w-full slider-track-short">
               <el-slider
                 v-model="group.bandwidth"
                 :min="group.bandwidthMinSize"
                 :max="group.bandwidthMaxSize"
+                :step="1"
+                :marks="getSliderMarks(group.bandwidthMinSize, group.bandwidthMaxSize, '个')"
                 show-input
               />
               <p class="bg-[#f8fafc] text-[#1e293b] text-sm">
@@ -244,6 +249,7 @@
             <div
               v-for="(item, index) in group.options"
               :key="index"
+              @click="independent.setActive(index, groupIndex, group.key, item)"
               :class="[
                 item.active ? 'isactive' : '',
                 'select-item flex-1 p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
@@ -306,6 +312,18 @@ const independent = independentStore();
 const getSelectedConfIndex = (group: { options: { active: boolean }[] }) =>
   group.options.findIndex((o) => o.active);
 
+// 仅用于显示的刻度：按 max 的 25%、50%、75%、100%（与云服务器一致）
+function getSliderMarks(min: number, max: number, unit: string): Record<number, string> {
+  const marks: Record<number, string> = {};
+  const v1 = Math.max(min, Math.round(max * 0.25));
+  const v2 = Math.max(min, Math.round(max * 0.5));
+  const v3 = Math.max(min, Math.round(max * 0.75));
+  [v1, v2, v3, max].forEach((v) => {
+    marks[v] = unit === '个' ? `${v}${unit}` : `${v}${unit}`;
+  });
+  return marks;
+}
+
 // 监听 selectGroups 的加载状态
 watch(
   () => independent.selectGroups[0].options,
@@ -339,6 +357,44 @@ initData();
   color: var(--el-color-primary);
 }
 
+/* 规格单选与行高亮：与云服务器选择配置一致 */
+:deep(.config-radio.el-radio) {
+  margin-right: 0;
+  .el-radio__input .el-radio__inner {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #c0c4cc;
+    background: #fff;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .el-radio__input .el-radio__inner::after {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .el-radio__input.is-checked .el-radio__inner {
+    border-color: #0066ff;
+    background: #0066ff;
+  }
+  .el-radio__input.is-checked .el-radio__inner::after {
+    background: #fff;
+  }
+  .el-radio__label {
+    color: #374151;
+  }
+  &.is-checked .el-radio__label {
+    color: #1e293b;
+  }
+}
+:deep(.config-spec-table .config-row-selected) {
+  background-color: #eff6ff !important;
+}
+:deep(.config-spec-table .config-row-selected:hover > td) {
+  background-color: #dbeafe !important;
+}
+
 :deep(.el-button + .el-button) {
   margin-left: 0;
 }
@@ -349,13 +405,19 @@ initData();
 }
 </style>
 <style>
-.el-slider__runway {
-  min-height: 32px !important;
+/* 滑动条：与云服务器 config2 一致（轨道、刻度、把手右对齐、竖杠） */
+.region-select .slider-track-short {
+  max-width: 720px;
 }
-.el-slider__bar {
+.region-select .el-slider__runway {
+  min-height: 32px !important;
+  position: relative;
+  overflow: visible;
+}
+.region-select .el-slider__bar {
   min-height: 32px;
 }
-.el-slider__button {
+.region-select .el-slider__button {
   position: relative;
   height: 39px;
   border-radius: 3px;
@@ -365,31 +427,65 @@ initData();
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: var(--el-color-primary);
+    color: #0066ff;
   }
 }
-.el-slider__runway {
+.region-select .el-slider__runway {
   background-color: transparent;
   border: 1px solid var(--el-border-color);
 }
-.el-slider__button-wrapper {
+.region-select .el-slider__button-wrapper {
   width: max-content;
-}
-.el-slider__button-wrapper {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) translateX(-100%);
 }
-.el-slider__stop {
-  bottom: 0px;
+.region-select .el-slider__stop,
+.region-select .el-slider__marks-stop {
+  width: 2px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  border-radius: 0 !important;
+  transform: translateX(-50%);
+  bottom: 0;
 }
-.el-slider__marks-text {
-  margin-top: 42px;
+.region-select .el-slider__marks {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 32px !important;
+  margin-top: 0 !important;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.region-select .el-slider__marks-text {
+  position: absolute !important;
+  margin-top: 0 !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  color: #374151;
+  white-space: nowrap;
+  z-index: 0;
+}
+.region-select .el-slider__marks-text:first-child {
+  transform: translate(0, -50%);
+}
+.region-select .el-slider__marks-text:last-child {
+  transform: translate(-100%, -50%);
 }
 
-/* 手机端：仅在本区块内生效，隐藏滑块拖动条、只保留输入框并加大 */
+/* 手机端：隐藏滑块、只保留输入框 */
 @media screen and (max-width: 768px) {
+  .region-select .slider-track-short {
+    max-width: none;
+  }
   .region-select .el-slider__runway {
+    display: none !important;
+  }
+  .region-select .el-slider__marks {
     display: none !important;
   }
   .region-select .el-slider__main {

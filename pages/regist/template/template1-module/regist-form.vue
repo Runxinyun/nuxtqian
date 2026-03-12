@@ -9,7 +9,7 @@
     >
       <div class="login-header text-center mb-8">
         <h1
-          class="brand-title text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
+          class="brand-title text-3xl sm:text-4xl font-normal text-black"
         >
           {{ useSysBaseConfig('RUNXIN_SYS_NAME') }}
         </h1>

@@ -36,13 +36,13 @@
         >
           <span class="!btn-text">{{ $t('login') }}</span>
         </el-button>
-        <div class="form-options flex justify-between items-center mb-5 mt-2">
-          <el-checkbox v-model="rememberMe" class="remember-me">
+        <div class="form-options flex flex-wrap justify-between items-center gap-2 mb-5 mt-2">
+          <el-checkbox v-model="rememberMe" class="remember-me shrink-0">
             <span class="text-sm text-gray-500">{{ $t('remember_me') }}</span>
           </el-checkbox>
           <a
             @click.prevent="myPush('/forget-login')"
-            class="forget-pwd text-sm text-blue-600 hover:underline cursor-pointer"
+            class="forget-pwd text-sm text-blue-600 hover:underline cursor-pointer whitespace-nowrap shrink-0"
           >
             {{ $t('forget_password') }}
           </a>

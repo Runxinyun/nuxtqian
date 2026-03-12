@@ -1,7 +1,10 @@
 <template>
   <Header />
-  <div class="body pt-[60px] xl:pt-[67.8px]">
-    <Banner :key="bannerKey" />
+  <div class="body index-body">
+    <!-- 轮播区顶到视口顶部，固定头叠在上方，毛玻璃才能模糊到轮播背景 -->
+    <div class="banner-wrap -mt-[60px] xl:-mt-[67.8px] block">
+      <Banner :key="bannerKey" />
+    </div>
     <!-- 内容 -->
     <MyContent />
     <!-- footer -->
@@ -17,8 +20,18 @@ import MyContent from './template1-module/content.vue';
 const bannerKey = ref(0);
 
 onMounted(() => {
-  setTimeout(() => {
-    bannerKey.value += 1; // 修改 key，强制重新渲染 Banner
-  }, 200); // 2 秒后
+  // 原逻辑：延迟改 key 会触发 Banner 重新挂载，可能导致刷新后底部错位或重复块，已注释
+  // setTimeout(() => { bannerKey.value += 1; }, 200);
 });
 </script>
+
+<style scoped>
+/* 防止负 margin 导致刷新后底部错位或“多出一块” */
+.index-body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.banner-wrap {
+  contain: layout;
+}
+</style>

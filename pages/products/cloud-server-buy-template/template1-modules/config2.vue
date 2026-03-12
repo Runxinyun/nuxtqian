@@ -32,12 +32,13 @@
       <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">系统盘：</div>
       <div class="row-content min-w-0">
         <div class="slider-container flex items-center gap-4">
-          <div class="flex flex-col gap-6 w-full">
+          <div class="flex flex-col gap-6 w-full slider-track-short">
             <el-slider
               v-model="serverBuy.collectConfig.systemDiskSize"
               :min="serverBuy.lineDetail?.systemDiskMinSize"
               :max="serverBuy.lineDetail?.systemDiskMaxSize"
               :step="serverBuy.lineDetail?.systemDiskStep"
+              :marks="systemDiskMarks"
               show-input
               :disabled="serverBuy.lineDetail ? false : true"
             />
@@ -59,13 +60,14 @@
       <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">数据盘：</div>
       <div class="row-content min-w-0">
         <div class="slider-container flex items-center gap-4">
-          <div class="flex flex-col gap-6 w-full">
+          <div class="flex flex-col gap-6 w-full slider-track-short">
             <el-slider
               v-model="serverBuy.collectConfig.dataDiskFreeSize"
               :min="serverBuy.lineDetail?.dataDiskMinSize"
               :max="serverBuy.lineDetail?.dataDiskMaxSize"
-              show-input
               :step="serverBuy.lineDetail?.dataDiskStep"
+              :marks="dataDiskMarks"
+              show-input
               :disabled="serverBuy.lineDetail ? false : true"
             />
             <p class="bg-[#f8fafc] text-[#1e293b] text-sm p-1">
@@ -109,9 +111,9 @@
             v-else
             :class="[
               'option-btn min-h-[39px] px-5 py-2 text-sm border border-[#e2e8f0]/80 bg-gradient-to-b from-white to-[#f8fafc] text-[#64748b] rounded-lg transition-all',
-              'hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#0066ff]/10',
             ]"
             :plain="true"
+            disabled
           >
             暂无数据
           </el-button>
@@ -127,11 +129,13 @@
       <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">公网带宽：</div>
       <div class="row-content min-w-0">
         <div class="slider-container flex items-center gap-4">
-          <div class="flex flex-col gap-6 w-full">
+          <div class="flex flex-col gap-6 w-full slider-track-short">
             <el-slider
               v-model="serverBuy.collectConfig.bandwidth"
               :min="serverBuy.lineDetail?.bandwidthMinSize"
               :max="serverBuy.lineDetail?.bandwidthMaxSize"
+              :step="1"
+              :marks="bandwidthMarks"
               show-input
               :disabled="serverBuy.lineDetail ? false : true"
             />
@@ -160,7 +164,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 import type { TabsPaneContext } from 'element-plus';
 
@@ -168,6 +172,39 @@ const loading = ref(false); // 加载状态
 const serverBuy = serverBuyStore();
 
 const defensesInitialized = ref(false);
+
+// 仅用于显示的刻度标识：按 max 的 25%、50%、75%、100% 计算（例如 max=100 时为 25,50,75,100）
+function getSliderMarks(min: number, max: number, unit: string): Record<number, string> {
+  const marks: Record<number, string> = {};
+  const v1 = Math.max(min, Math.round(max * 0.25));
+  const v2 = Math.max(min, Math.round(max * 0.5));
+  const v3 = Math.max(min, Math.round(max * 0.75));
+  [v1, v2, v3, max].forEach((v) => {
+    if (!marks[v]) marks[v] = `${v}${unit}`;
+  });
+  return marks;
+}
+const systemDiskMarks = computed(() => {
+  const d = serverBuy.lineDetail;
+  if (!d || d.systemDiskMaxSize == null) return {};
+  const min = Number(d.systemDiskMinSize) ?? 0;
+  const max = Number(d.systemDiskMaxSize) ?? 100;
+  return getSliderMarks(min, max, 'G');
+});
+const dataDiskMarks = computed(() => {
+  const d = serverBuy.lineDetail;
+  if (!d || d.dataDiskMaxSize == null) return {};
+  const min = Number(d.dataDiskMinSize) ?? 0;
+  const max = Number(d.dataDiskMaxSize) ?? 100;
+  return getSliderMarks(min, max, 'G');
+});
+const bandwidthMarks = computed(() => {
+  const d = serverBuy.lineDetail;
+  if (!d || d.bandwidthMaxSize == null) return {};
+  const min = Number(d.bandwidthMinSize) ?? 0;
+  const max = Number(d.bandwidthMaxSize) ?? 100;
+  return getSliderMarks(min, max, 'M');
+});
 
 // 设置选中
 const setActive = async (selectedIndex: number) => {
@@ -227,6 +264,11 @@ watch(
 }
 </style>
 <style>
+/* 滑动条轨道适中长度，减轻视觉疲劳 */
+.config-select .slider-track-short {
+  max-width: 720px;
+}
+
 .el-slider__runway {
   min-height: 32px !important;
 }
@@ -265,9 +307,65 @@ watch(
   margin-top: 42px;
 }
 
+/* 把手右边缘对齐刻度：拖到 25 时，把手右侧对准 25，而非左侧 */
+.config-select .el-slider__button-wrapper {
+  transform: translateY(-50%) translateX(-100%);
+}
+
+/* 刻度标识改为竖杠（不用圆点） */
+.config-select .el-slider__stop,
+.config-select .el-slider__marks-stop {
+  width: 2px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  border-radius: 0 !important;
+  transform: translateX(-50%);
+}
+
+/* 刻度标记显示在拖动条轨道内：刻度容器铺满跑道宽，文字垂直居中且可见 */
+.config-select .el-slider__runway {
+  position: relative;
+  overflow: visible;
+}
+.config-select .el-slider__marks {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 32px !important;
+  margin-top: 0 !important;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.config-select .el-slider__marks-text {
+  position: absolute !important;
+  margin-top: 0 !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  color: #374151;
+  white-space: nowrap;
+  z-index: 0;
+}
+/* 第一个刻度左对齐，保证选中 25 时「25」刻度在滑块正上方可见 */
+.config-select .el-slider__marks-text:first-child {
+  transform: translate(0, -50%);
+}
+/* 最后一个刻度右对齐，避免文字超出拖动框 */
+.config-select .el-slider__marks-text:last-child {
+  transform: translate(-100%, -50%);
+}
+
 /* 手机版：仅在本区块内生效，隐藏滑块拖动条、只保留输入框并加大 */
 @media screen and (max-width: 768px) {
+  .config-select .slider-track-short {
+    max-width: none;
+  }
   .config-select .el-slider__runway {
+    display: none !important;
+  }
+  .config-select .el-slider__marks {
     display: none !important;
   }
   .config-select .el-slider__main {

@@ -1,30 +1,21 @@
+<style scoped lang="css">
+/* login page layout */
+</style>
+
 <template>
   <Header />
 
-  <div class="body pt-[60px] xl:pt-[67.8px] px-4 md:px-16">
+  <div class="body pt-[60px] xl:pt-[67.8px] px-0">
     <div
-      class="login-page pb-12 flex !max-h-fit bg-gradient-to-br from-white to-gray-100 relative overflow-hidden pt-8"
+      class="login-page pb-12 flex relative overflow-x-hidden pt-8 bg-cover bg-center bg-no-repeat"
+      style="background-image: url('/login-bg/bg.png'); background-position: center 100%;"
     >
-      <div class="particles absolute inset-0 z-0" :style="{ '--particle-count': 60 }">
-        <ClientOnly>
-          <div
-            v-for="i in 60"
-            :key="i"
-            class="particle w-3 h-3 bg-[radial-gradient(circle,rgba(59,130,246,0.4)_0%,rgba(59,130,246,0.1)_70%)] rounded-full absolute animate-float"
-            :style="{
-              left: `${Math.random() * 100}vw`,
-              top: `${Math.random() * 100}vh`,
-              animationDuration: `${Math.random() * 10 + 5}s`,
-              animationDelay: `${Math.random() * 2}s`,
-            }"
-          ></div>
-        </ClientOnly>
+      <div class="flex w-full px-4 sm:px-6 md:px-10 xl:px-16 max-w-[100vw] overflow-x-hidden items-start">
+        <!-- 左侧品牌区域 -->
+        <LeftBrand />
+        <!-- 登录容器 -->
+        <LoginForm />
       </div>
-      <!-- 左侧品牌区域 -->
-      <LeftBrand />
-
-      <!-- 登录容器 -->
-      <LoginForm />
     </div>
   </div>
 
@@ -32,28 +23,6 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
 import LeftBrand from './template1-module/left-brand.vue';
 import LoginForm from './template1-module/login-form.vue';
 </script>
-
-<style lang="css" scoped>
-/* 漂浮动画 */
-@keyframes float {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-50px); /* 向上漂浮的幅度，可以调整 */
-  }
-  100% {
-    transform: translateY(0); /* 回到原位，形成循环 */
-  }
-}
-
-.animate-float {
-  animation-name: float;
-  animation-timing-function: ease-in-out; /* 平滑的动画曲线 */
-  animation-iteration-count: infinite; /* 无限循环 */
-}
-</style>

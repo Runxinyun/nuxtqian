@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" width="200" height="48">
+  <defs>
+    <!-- ÌoØ6ûU•r -->
+  </defs>
+  <!-- Ï Î R1¹WÄ -->
+  <g fill="#000">
+    <!-- Ö` 3 < -->
+    <rect x="0" y="4" width="8" height="8" />
+    <rect x="0" y="12" width="8" height="8" />
+    <rect x="0" y="20" width="8" height="8" />
+    <!-- v*` 2 < -->
+    <rect x="8" y="4" width="8" height="8" />
+    <rect x="16" y="4" width="8" height="8" />
+    <!-- œ 2 < -->
+    <rect x="16" y="12" width="8" height="8" />
+    <rect x="16" y="20" width="8" height="8" />
+    <!-- R ó
+ÒÅp¹W -->
+    <rect x="20" y="0" width="6" height="6" />
+  </g>
+  <!-- eckonkvm ‡W—Sàl¿™ -->
+  <text
+    x="34"
+    y="32"
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="26"
+    font-weight="700"
+    fill="#000"
+  >eckonkvm</text>
+</svg>

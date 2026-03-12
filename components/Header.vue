@@ -1,16 +1,21 @@
 <template>
-  <div class="h-[60px] xl:h-[67.8px] flex items-center header w-[100vw] px-4 md:px-16">
-    <!-- Logo -->
-    <NuxtLink :to="localePath('/')" class="w-[126px] h-[42px] flex items-center relative z-[9]" aria-label="返回首页">
-      <img
-        class="w-full h-full object-cover"
-        :src="useSysBaseConfig('RUNXIN_SYS_LOGO')"
-        :alt="`${useSysBaseConfig('RUNXIN_SYS_NAME')}LOGO`"
-      />
-    </NuxtLink>
+  <div class="header h-[60px] xl:h-[67.8px] w-[100vw]">
+    <div class="header-inner h-full flex items-center w-full max-w-[1280px] xl:max-w-[1400px] mx-auto px-4 md:px-6 xl:px-8">
+      <!-- 左侧：Logo -->
+      <NuxtLink
+        :to="localePath('/')"
+        class="header-brand flex items-center shrink-0 relative z-[9]"
+        aria-label="返回首页"
+      >
+        <img
+          class="header-brand__logo"
+          :src="useSysBaseConfig('RUNXIN_SYS_LOGO') || '/logo.png'"
+          :alt="`${useSysBaseConfig('RUNXIN_SYS_NAME')}LOGO`"
+        />
+      </NuxtLink>
 
-    <!-- 按钮部分 -->
-    <div class="user flex-1 block xl:hidden">
+      <!-- 移动端：汉堡按钮 -->
+      <div class="user flex-1 block xl:hidden">
       <div class="flex items-center justify-end w-full h-full">
         <label class="hamburger" aria-label="菜单开关">
           <input type="checkbox" v-model="active" aria-label="切换菜单" />
@@ -93,9 +98,10 @@
       </div>
     </div>
 
-    <!-- PC 下的菜单 -->
-    <div class="pc-menu flex-1 hidden xl:block ml-16">
-      <PcMenu />
+      <!-- PC：导航 + 右侧操作（在最大宽度内，避免中间一大块留白） -->
+      <div class="pc-menu flex-1 min-w-0 hidden xl:flex ml-4 xl:ml-6">
+        <PcMenu />
+      </div>
     </div>
   </div>
 </template>
@@ -111,7 +117,7 @@ const token = useCookie('token');
 const login = loginStore();
 const { locale, setLocale } = useI18n();
 const localePath = useLocalePath();
-const switchLocalePath = useSwitchLocalePath(); // 引入生成路径的方法
+const switchLocalePath = useSwitchLocalePath();
 
 // 语言数据
 const languages = [
@@ -137,13 +143,33 @@ const logout = () => {
 </script>
 
 <style lang="scss" scoped>
+/* 毛玻璃效果：提高透出感，加强模糊，让下方轮播/背景更明显 */
 .header {
   --header-height: 60px;
   position: fixed;
   top: 0;
   left: 0;
-  backdrop-filter: blur(3px);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
   z-index: 99;
+}
+
+/* Logo：用固定宽度控制大小，高度自适应 */
+.header-brand__logo {
+  width: 140px !important;
+  height: auto !important;
+  max-height: 52px !important;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (min-width: 1280px) {
+  .header-brand__logo {
+    width: 160px !important;
+    max-height: 58px !important;
+  }
 }
 
 .isactive {

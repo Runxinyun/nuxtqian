@@ -1,0 +1,78 @@
+<template>
+  <Header />
+  <div class="body w-full min-w-0 pt-[60px] xl:pt-[67.8px]">
+    <div class="cloud-server-page w-full min-w-0 bg-[#f5f7fa] !max-h-fit flex flex-col gap-y-14">
+      <BannerPackage />
+
+      <div class="main-content w-full min-w-0 max-w-full mx-auto md:w-[1300px] px-4 sm:px-6 flex flex-col gap-y-14">
+        <Region />
+        <ConfigPackage />
+        <System />
+      </div>
+
+      <ClientOnly>
+        <ServerFooter />
+      </ClientOnly>
+    </div>
+    <Footer />
+  </div>
+</template>
+
+<script setup>
+import BannerPackage from './template1-modules/banner-package.vue';
+import Header from '@/components/Header.vue';
+import Footer from '@/components/Footer.vue';
+import Region from './template1-modules/region.vue';
+import ConfigPackage from './template1-modules/config-package.vue';
+import System from './template1-modules/system.vue';
+import ServerFooter from './template1-modules/server-footer.vue';
+</script>
+
+<style scoped>
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 768px) {
+  .region-select .select-options {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .region-select .option-label {
+    padding-top: 0;
+  }
+  .region-select .option-items {
+    width: 100%;
+  }
+  .region-select .select-item {
+    min-width: 100%;
+  }
+}
+@media (max-width: 1024px) {
+  .purchase-info {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .info-group {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .purchase-options {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .price-action {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+</style>

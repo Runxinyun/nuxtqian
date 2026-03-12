@@ -13,6 +13,7 @@ export type Pages =
   | 'regist'
   | 'cloud_server'
   | 'cloud-server-buy'
+  | 'cloud-server-buy-package'
   | 'forget-login'
   | 'server-admin'
   | 'order'

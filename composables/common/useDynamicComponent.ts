@@ -152,6 +152,16 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
       ...asyncComponentOptions,
     }),
   },
+  'cloud-server-buy-package': {
+    template1: defineAsyncComponent({
+      loader: () => import('@/pages/products/cloud-server-buy-template/template-package.vue'),
+      ...asyncComponentOptions,
+    }),
+    template2: defineAsyncComponent({
+      loader: () => import('@/pages/products/cloud-server-buy-template/template-package.vue'),
+      ...asyncComponentOptions,
+    }),
+  },
   'forget-login': {
     template1: defineAsyncComponent({
       loader: () => import('@/pages/forget-login/template/template1.vue'),

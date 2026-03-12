@@ -1,20 +1,16 @@
 <template>
   <div class="login-form-wrapper" data-aos="fade-up">
-    <div class="regist-tabs flex justify-around mb-6">
-      <button
+    <!-- 与登录页一致的 tab 样式：底部蓝色下划线，无卡片 -->
+    <div class="login-tabs flex border-b border-gray-200 mb-6">
+      <div
         v-for="tab in tabs"
         :key="tab.key"
-        type="button"
-        class="tab-item relative flex flex-col items-center gap-1.5 py-3 px-4 rounded-xl transition-all duration-300 min-w-[120px]"
-        :class="activeTab === tab.key ? 'text-blue-600 bg-blue-50' : 'text-gray-500 hover:bg-gray-100'"
+        class="tab-item px-5 pb-3 border-b-2 -mb-px cursor-pointer transition-colors text-sm"
+        :class="activeTab === tab.key ? 'text-[#2981ff] border-[#2981ff] font-medium' : 'text-gray-600 border-transparent'"
         @click="activeTab = tab.key"
       >
-        <span class="text-base font-medium">{{ tab.label }}</span>
-        <div
-          class="tab-line absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-blue-600 rounded-full transition-all duration-300"
-          :class="activeTab === tab.key ? 'w-8' : 'w-0'"
-        />
-      </button>
+        {{ tab.label }}
+      </div>
     </div>
     <component :is="activeTab === 'phone' ? RegistByPhone : RegistByEmail" />
   </div>

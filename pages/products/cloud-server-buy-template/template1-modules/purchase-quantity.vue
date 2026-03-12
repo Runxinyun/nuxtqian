@@ -6,23 +6,24 @@
       <div class="flex flex-col sm:flex-row sm:items-center gap-3">
         <span class="text-sm text-[#64748b] font-medium shrink-0">购买时长:</span>
         <div class="duration-pills gap-2 min-w-0">
-          <button
+          <div
             v-for="opt in durationOptions"
             :key="opt.value"
-            type="button"
-            :class="[
-              serverBuy.collectConfig.months === opt.value
-                ? 'bg-[#0066ff] text-white border-[#0066ff] shadow shadow-[#0066ff]/20 hover:shadow-lg hover:-translate-y-0.5'
-                : 'bg-white text-[#64748b] border-[#e2e8f0] hover:border-[#0066ff]/50',
-              'relative px-4 py-2.5 rounded-lg border text-sm font-medium transition-all',
-            ]"
+            role="button"
+            tabindex="0"
             @click="serverBuy.collectConfig.months = opt.value"
+            @keydown.enter.space.prevent="serverBuy.collectConfig.months = opt.value"
+            :class="[
+              serverBuy.collectConfig.months === opt.value ? 'isactive' : '',
+              'duration-btn px-4 py-2.5 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all text-sm font-medium',
+              'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
+            ]"
           >
             {{ opt.label }}
-          </button>
+          </div>
         </div>
       </div>
-      <!-- 购买数量：步进器 + 台 -->
+      <!-- 购买数量：步进器（与分段按钮风格统一）+ 台 -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-3">
         <span class="text-sm text-[#64748b] font-medium shrink-0">购买数量:</span>
         <div class="flex items-center gap-2">
@@ -31,7 +32,7 @@
             :min="1"
             :max="serverBuy.lineDetail?.maxOpenNum ?? 99"
             size="default"
-            class="purchase-number-input"
+            class="purchase-number-input segment-style-input"
           />
           <span class="text-sm text-[#64748b]">台</span>
         </div>
@@ -71,18 +72,53 @@ watch(
 );
 </script>
 
-<style scoped>
-/* 桌面端：横向排列、自动换行，与原来一致 */
+<style lang="scss" scoped>
+.isactive {
+  border: 1px solid var(--el-color-primary-light-5);
+  background: #f0f7ff;
+  color: var(--el-color-primary);
+}
+/* 桌面端：横向排列、自动换行 */
 .duration-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-/* 仅手机端：网格均分，最后一行也填满，避免右侧大块空白 */
 @media (max-width: 768px) {
   .duration-pills {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+}
+
+/* 购买数量：步进器与页面风格统一（浅灰边框、小圆角） */
+:deep(.segment-style-input.el-input-number) {
+  .el-input__wrapper {
+    border-radius: 2px;
+    border: 1px solid #e5e7eb;
+    box-shadow: none;
+    background: #fff;
+    &:hover {
+      border-color: #d1d5db;
+    }
+    &.is-focus {
+      border-color: #0066ff;
+      box-shadow: 0 0 0 1px #0066ff;
+    }
+  }
+  .el-input-number__decrease,
+  .el-input-number__increase {
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #374151;
+    border-radius: 2px;
+    &:hover {
+      border-color: #d1d5db;
+      color: #111827;
+    }
+    &:not(.is-disabled):active {
+      background: #f9fafb;
+    }
   }
 }
 </style>

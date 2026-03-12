@@ -61,30 +61,32 @@
       <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-4 mb-4">
         <span class="text-sm text-[#64748b] whitespace-nowrap shrink-0">登录方式</span>
         <div class="flex flex-wrap gap-2 min-w-0">
-          <button
-            type="button"
-            :class="[
-              loginMode === 'set'
-                ? 'border-[#0066ff] text-[#0066ff] bg-[#f0f7ff]'
-                : 'border-[#e2e8f0] text-[#64748b] bg-white hover:border-[#0066ff]/50',
-              'px-5 py-2.5 rounded-lg border text-sm font-medium transition-all',
-            ]"
+          <div
+            role="button"
+            tabindex="0"
             @click="setLoginMode('set')"
+            @keydown.enter.space.prevent="setLoginMode('set')"
+            :class="[
+              loginMode === 'set' ? 'isactive' : '',
+              'login-mode-btn px-5 py-2.5 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all text-sm font-medium',
+              'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
+            ]"
           >
             设置密码
-          </button>
-          <button
-            type="button"
-            :class="[
-              loginMode === 'skip'
-                ? 'border-[#0066ff] text-[#0066ff] bg-[#f0f7ff]'
-                : 'border-[#e2e8f0] text-[#64748b] bg-white hover:border-[#0066ff]/50',
-              'px-5 py-2.5 rounded-lg border text-sm font-medium transition-all',
-            ]"
+          </div>
+          <div
+            role="button"
+            tabindex="0"
             @click="setLoginMode('skip')"
+            @keydown.enter.space.prevent="setLoginMode('skip')"
+            :class="[
+              loginMode === 'skip' ? 'isactive' : '',
+              'login-mode-btn px-5 py-2.5 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all text-sm font-medium',
+              'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
+            ]"
           >
             自动生成
-          </button>
+          </div>
         </div>
       </div>
       <GenaratePwd
@@ -266,7 +268,6 @@ const getOsVersion = async (id: string) => {
   background: #f0f7ff;
   color: var(--el-color-primary);
 }
-
 :deep(.el-button + .el-button) {
   margin-left: 0;
 }

@@ -1,13 +1,13 @@
 <template>
-  <div class="flex items-center w-full h-full gap-x-16">
-    <!-- 左侧菜单 -->
-    <div class="left flex-[5.4] relative">
-      <ul class="grid grid-cols-6 gap-2">
+  <div class="flex items-center w-full h-full">
+    <!-- 导航紧挨 Logo 左侧排列，消除 Logo 与导航间的大块留白 -->
+    <nav class="nav-left flex items-center relative shrink-0">
+      <ul class="flex flex-wrap items-center gap-x-5 xl:gap-x-6">
         <li v-for="(item, index) in menuData" :key="index" class="menu-item relative group">
           <NuxtLink
-            :to="localePath('/')"
-            class="menu-link font-bold text-[16px] text-[#000] hover:text-blue-500"
-            :aria-label="`${useSysBaseConfig('RUNXIN_SYS_NAME')}首页`"
+            :to="localePath(item.path || '/')"
+            class="menu-link text-[15px] xl:text-[16px] text-[#000] hover:text-blue-500 font-bold"
+            :aria-label="`${useSysBaseConfig('RUNXIN_SYS_NAME')} - ${$t(item.name)}`"
           >
             {{ $t(item.name) }}
           </NuxtLink>
@@ -26,39 +26,45 @@
           </div>
         </li>
       </ul>
-    </div>
+    </nav>
 
-    <!-- 右侧按钮 -->
-    <div class="right flex-[2] flex justify-end gap-x-6 items-center">
-      <!-- 语言切换下拉菜单 -->
+    <!-- 弹性占位：把右侧操作区顶到头部最右，避免「免费注册」右侧大块留白 -->
+    <div class="flex-1 min-w-0" aria-hidden="true" />
+
+    <div class="nav-right ml-auto shrink-0 flex items-center gap-x-6 xl:gap-x-8">
+      <!-- 控制台（放在右侧） -->
+      <NuxtLink :to="localePath('/console')" class="nav-right-link" aria-label="控制台">
+        {{ $t('console') }}
+      </NuxtLink>
+
+      <!-- 语言切换 -->
       <ClientOnly>
-        <el-dropdown trigger="click" class="relative" aria-label="语言选择菜单">
-          <!-- 增加 aria-label -->
+        <el-dropdown trigger="hover" class="relative nav-right-item" aria-label="语言选择菜单">
           <span
-            class="el-dropdown-link text-[16px] font-bold text-gray-800 cursor-pointer px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-all duration-300 flex items-center gap-1.5 shadow-sm"
+            class="nav-right-link cursor-pointer"
+            :aria-label="`${$t('header.language')}`"
           >
-            <span class="text-nowrap"> {{ $t('header.language') }}</span>
-            <Icon name="mdi:chevron-down" class="w-4 h-4 text-gray-600" />
+            {{ $t('header.language') }}
           </span>
           <template #dropdown>
-            <el-dropdown-menu class="mt-2 p-1 bg-white shadow-md rounded-lg border border-gray-100">
+            <el-dropdown-menu class="mt-2 p-1.5 bg-white shadow-lg rounded-lg border border-gray-100 min-w-[120px]">
               <el-dropdown-item
                 @click="switchLocale('zh')"
-                class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
+                class="text-sm text-gray-700 hover:!bg-[#eff6ff] hover:!text-[#0158fd] px-3 py-2.5 rounded-md"
                 :aria-label="'切换到简体中文'"
               >
                 简体中文
               </el-dropdown-item>
               <el-dropdown-item
                 @click="switchLocale('zh-TW')"
-                class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
+                class="text-sm text-gray-700 hover:!bg-[#eff6ff] hover:!text-[#0158fd] px-3 py-2.5 rounded-md"
                 :aria-label="'切换到繁體中文'"
               >
                 繁體中文
               </el-dropdown-item>
               <el-dropdown-item
                 @click="switchLocale('en')"
-                class="text-sm text-gray-700 hover:bg-blue-50 px-4 py-2 rounded"
+                class="text-sm text-gray-700 hover:!bg-[#eff6ff] hover:!text-[#0158fd] px-3 py-2.5 rounded-md"
                 :aria-label="'Switch to English'"
               >
                 English
@@ -68,57 +74,32 @@
         </el-dropdown>
       </ClientOnly>
 
-      <!-- 现有按钮 -->
-      <ElButton
-        v-if="token"
-        @click="toConsole"
-        link
-        class="!text-[16px] font-bold !text-[#000] hover:!text-blue-500"
-        aria-label="访问控制台"
-      >
-        {{ $t('console') }}
-      </ElButton>
-
+      <!-- 已登录：用户菜单 -->
       <ClientOnly>
-        <!-- 个人中心下拉菜单 -->
-        <el-dropdown v-if="token" class="relative" trigger="click" aria-label="用户菜单">
-          <!-- 增加 aria-label -->
-          <!-- 触发器：头像和用户名 -->
-          <div class="flex items-center gap-2 cursor-pointer p-2 hover:bg-gray-100 rounded">
-            <el-avatar :size="36" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" alt="用户头像" />
-            <!-- 增加 alt 属性 -->
-            <span class="text-sm font-medium text-gray-700">{{ userInfo?.account }}</span>
-            <Icon name="mdi:chevron-down" class="text-gray-500" />
+        <el-dropdown v-if="token" class="relative nav-right-item" trigger="click" aria-label="用户菜单">
+          <div class="nav-right-link cursor-pointer inline-flex items-center gap-2 py-1">
+            <el-avatar :size="28" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" alt="用户头像" class="!flex-shrink-0" />
+            <span class="text-[15px] font-bold text-[#000]">{{ userInfo?.account }}</span>
+            <Icon name="mdi:chevron-down" class="w-4 h-4 text-[#000]" />
           </div>
-
-          <!-- 下拉菜单 -->
           <template #dropdown>
-            <el-dropdown-menu class="w-64 p-2 bg-white shadow-lg rounded-md">
-              <!-- 用户信息 -->
-              <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50" :aria-label="'用户信息'">
-                <!-- 增加 aria-label -->
+            <el-dropdown-menu class="w-64 p-2 bg-white shadow-lg rounded-lg border border-gray-100">
+              <el-dropdown-item class="flex items-center gap-2 p-2.5 hover:!bg-gray-50 rounded-md" :aria-label="'用户信息'">
                 <el-avatar :size="40" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" alt="用户头像" />
-                <!-- 增加 alt 属性 -->
                 <div class="flex flex-col">
                   <span class="text-sm font-semibold text-gray-800">{{ userInfo?.name }}</span>
                   <span class="text-xs text-gray-500">电话号码：{{ userInfo?.phone || '未绑定' }}</span>
                 </div>
               </el-dropdown-item>
-
-              <!-- 分割线 -->
               <el-divider class="!my-3" />
-
-              <!-- 账户信息 -->
-              <el-dropdown-item class="flex items-center gap-2 p-2 hover:bg-gray-50">
+              <el-dropdown-item class="flex items-center gap-2 p-2.5 hover:!bg-gray-50 rounded-md">
                 <Icon name="mdi:account" class="text-gray-600" />
                 <span class="text-sm text-gray-700">
                   账户信息：{{ userInfo?.realNameVerified === '1' ? '已实名' : '未实名' }}
                 </span>
               </el-dropdown-item>
-
-              <!-- 退出登录 -->
               <el-dropdown-item
-                class="flex items-center gap-2 p-2 hover:bg-gray-50"
+                class="flex items-center gap-2 p-2.5 hover:!bg-red-50 rounded-md"
                 @click="login.logout"
                 aria-label="退出登录"
               >
@@ -130,25 +111,20 @@
         </el-dropdown>
       </ClientOnly>
 
-      <!-- 登录按钮 -->
-      <NuxtLink v-if="!token" :to="localePath('/login')" class="inline-block">
-        <ElButton 
-          class="!text-[15px] !px-5 !py-2 !h-[40px] !font-medium !bg-[#f8f9fa] hover:!bg-[#e9ecef] !text-[#495057] hover:!text-[#0158fd] !border !border-[#dee2e6] hover:!border-[#0158fd] !rounded-lg !transition-all !duration-200" 
-          aria-label="登录"
-        >
+      <!-- 未登录：登录（文字链接）、免费注册（主按钮+图标，参考图布局） -->
+      <template v-if="!token">
+        <NuxtLink :to="localePath('/login')" class="nav-right-link" aria-label="登录">
           {{ $t('login') }}
-        </ElButton>
-      </NuxtLink>
-
-      <!-- 注册按钮 -->
-      <NuxtLink v-if="!token" :to="localePath('/regist')" class="inline-block">
-        <ElButton
-          class="!text-[15px] !px-5 !py-2 !h-[40px] !font-medium !bg-[#0158fd] hover:!bg-[#0146d6] !text-white hover:!text-white !border !border-[#0158fd] hover:!border-[#0146d6] !rounded-lg !transition-all !duration-200"
+        </NuxtLink>
+        <NuxtLink
+          :to="localePath('/regist')"
+          class="nav-right-register inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0158fd] hover:bg-[#0146d6] text-white text-[15px] font-bold transition-colors"
           aria-label="注册"
         >
-          {{ $t('register') }}
-        </ElButton>
-      </NuxtLink>
+          <Icon name="mdi:gift-outline" class="w-5 h-5 shrink-0" />
+          <span>{{ $t('register') }}</span>
+        </NuxtLink>
+      </template>
     </div>
   </div>
 </template>
@@ -215,7 +191,7 @@ const getDom = (item: any) => {
   padding: 8px 0;
 }
 
-// 菜单链接样式
+// 菜单链接样式（左侧导航）
 .menu-link {
   position: relative;
   display: inline-block;
@@ -236,6 +212,47 @@ const getDom = (item: any) => {
 
   &:hover::after {
     transform: scaleX(1);
+  }
+}
+
+// 右侧：语言/登录/注册 — 与左侧导航统一为文字链接风格
+.nav-right-link {
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #409eff;
+    transform: scaleX(0);
+    transform-origin: bottom left;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: #409eff;
+  }
+  &:hover::after {
+    transform: scaleX(1);
+  }
+
+  // 注册作为主操作：蓝色文字，hover 时下划线
+  &--primary {
+    color: #0158fd;
+    &:hover {
+      color: #0146d6;
+    }
+    &::after {
+      background-color: #0158fd;
+    }
   }
 }
 

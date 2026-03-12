@@ -5,45 +5,77 @@
     data-aos-duration="1000"
   >
     <div
-      class="login-box w-full !max-h-fit max-w-md bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl p-6 shadow-lg flex flex-col gap-1.5"
+      class="login-box relative w-full bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl shadow-lg flex p-4 sm:p-6 overflow-visible"
+      :class="wechatQrUrl ? 'max-w-md md:max-w-2xl flex-col md:flex-row' : 'max-w-md flex-col'"
     >
-      <div class="login-header text-center mb-2">
-        <h1
-          class="brand-title text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent"
-        >
-          {{ useSysBaseConfig('RUNXIN_SYS_NAME') }}
-        </h1>
+      <!-- 登录框左侧/下方：微信扫码关注（手机端在表单下方，桌面端在左侧） -->
+      <div
+        v-if="wechatQrUrl"
+        class="wechat-qr-column flex flex-shrink-0 w-full md:w-56 flex-col items-center justify-center bg-white py-5 md:py-8 px-4 md:px-6 border-t md:border-t-0 md:border-r border-gray-100 order-2 md:order-1"
+      >
+        <div class="text-sm md:text-base font-medium text-gray-800 mb-2 md:mb-3">
+          {{ $t('wechat_scan_follow_title') }}
+        </div>
+        <img
+          :src="wechatQrUrl"
+          class="w-32 h-32 md:w-40 md:h-40 object-contain rounded-lg border border-gray-100 shrink-0"
+          alt="微信二维码"
+        />
+        <p class="text-xs text-gray-500 text-center mt-2 md:mt-3">
+          {{ $t('wechat_scan_follow_desc') }}
+        </p>
       </div>
 
-      <div class="login-content">
-        <div class="login-tabs flex justify-around mb-6">
-          <div
-            v-for="tab in availableTabs"
-            :key="tab.key"
-            class="tab-item relative flex flex-col items-center gap-1.5 p-3 cursor-pointer transition-all duration-300"
-            :class="{ 'text-blue-600': activeTab === tab.key }"
-            @click="activeTab = tab.key"
-          >
-            <img class="w-7" :src="tab.icon" alt="" />
-
-            <span class="text-xs md:text-sm">{{ getTabLabel(tab.key) }}</span>
-            <div
-              class="tab-line absolute bottom-0 left-1/2 transform -translate-x-1/2 h-1 bg-blue-600 rounded-lg"
-              :class="activeTab === tab.key ? 'w-5' : 'w-0'"
-            ></div>
-          </div>
+      <!-- 登录框右侧/上方：表单区域（手机端在上方先看到登录，桌面端在右侧；手机端防压缩，桌面端填满不留白） -->
+      <div
+        class="login-form-column flex flex-col gap-1.5 p-4 sm:p-6 min-w-0 flex-shrink-0 md:flex-1 order-1 md:order-2"
+        :class="{ 'pt-9': wechatThirdEnabled }"
+      >
+        <!-- 微信扫码开启时，右上角：文字固定小 + 仅二维码块大 -->
+        <div
+          v-if="wechatThirdEnabled"
+          class="absolute top-0 right-0 flex items-center rounded-bl-lg overflow-hidden shadow-sm cursor-pointer hover:opacity-95 transition-opacity"
+          @click="activeTab = 'wechat'"
+        >
+          <span class="bg-[#2981ff] text-white text-[11px] font-normal px-2.5 py-1.5 h-7 flex items-center shrink-0 box-border">
+            {{ $t('tab_wechat_scan_login') }}
+          </span>
+          <span class="inline-flex items-center justify-center flex-shrink-0">
+            <Icon name="mdi:qrcode" class="w-12 h-12 text-gray-700" />
+          </span>
         </div>
 
-        <component :is="getTabComponent()" />
-      </div>
+        <div class="login-header text-left mb-4">
+          <h1 class="brand-title text-xl font-bold text-gray-600">
+            Hi,欢迎您回来!
+          </h1>
+        </div>
 
-      <div class="login-footer mt-3 text-center">
-        <p class="text-sm text-gray-500">
-          {{ $t('no_account') }}
-          <span @click="myPush('/regist')" class="cursor-pointer register-link text-blue-600 hover:underline">{{
-            $t('register_now')
-          }}</span>
-        </p>
+        <div class="login-content flex flex-col min-h-0">
+          <!-- dn23 样式：仅账号、手机两个 tab，无图标，底部蓝色下划线 -->
+          <div v-if="mainTabs.length > 0" class="login-tabs flex border-b border-gray-200 mb-6 overflow-x-auto shrink-0">
+            <div
+              v-for="tab in mainTabs"
+              :key="tab.key"
+              class="tab-item px-3 sm:px-5 pb-3 border-b-2 -mb-px cursor-pointer transition-colors text-xs sm:text-sm shrink-0"
+              :class="activeTab === tab.key ? 'text-[#2981ff] border-[#2981ff] font-medium' : 'text-gray-600 border-transparent'"
+              @click="activeTab = tab.key"
+            >
+              {{ getMainTabLabel(tab.key) }}
+            </div>
+          </div>
+
+          <component :is="getTabComponent()" />
+        </div>
+
+        <div class="login-footer mt-3 text-center">
+          <p class="text-sm text-gray-500">
+            {{ $t('no_account') }}
+            <span @click="myPush('/regist')" class="cursor-pointer register-link text-blue-600 hover:underline whitespace-nowrap">{{
+              $t('register_now')
+            }}</span>
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -78,24 +110,26 @@ const phoneCodeLoginEnabled = computed(() => {
   return enabled;
 });
 
-// 根据配置生成可用的标签页
+// 微信快捷登录开关：RUNXIN_WECHAT_THIRD_ENABLED，1 开启 0 关闭
+const wechatThirdEnabled = computed(() => {
+  const config = useSysBaseConfig('RUNXIN_WECHAT_THIRD_ENABLED');
+  return config === '1' || config === 1 || String(config) === '1';
+});
+
+// 登录框左侧客服微信二维码（RUNXIN_WECHAT_QR_CODE_URL），有则显示左侧扫码栏
+const wechatQrUrl = computed(() => useSysBaseConfig('RUNXIN_WECHAT_QR_CODE_URL'));
+
+// 根据配置生成可用的标签页（含 wechat，用于 getTabComponent）
 const availableTabs = computed(() => {
   const tabs = [];
-  
-  if (accountEmailLoginEnabled.value) {
-    tabs.push({ key: 'account', icon: account });
-  }
-  
-  if (phoneCodeLoginEnabled.value) {
-    tabs.push({ key: 'phone', icon: code });
-  }
-  
-  // 微信登录始终显示（如果需要也可以加配置）
-  tabs.push({ key: 'wechat', icon: wx });
-  
-  console.log('可用登录标签页:', tabs.map(t => t.key));
+  if (accountEmailLoginEnabled.value) tabs.push({ key: 'account', icon: account });
+  if (phoneCodeLoginEnabled.value) tabs.push({ key: 'phone', icon: code });
+  if (wechatThirdEnabled.value) tabs.push({ key: 'wechat', icon: wx });
   return tabs;
 });
+
+// 仅账号、手机两个主 tab（dn23 样式展示用，微信从右上角进入）
+const mainTabs = computed(() => availableTabs.value.filter((tab) => tab.key !== 'wechat'));
 
 // 设置默认激活的标签页
 const activeTab = ref<string>('account');
@@ -118,8 +152,11 @@ const getTabComponent = () => {
   }
 };
 
-const getTabLabel = (tab: any) => {
-  return t(`tab_${tab}`);
+const getTabLabel = (tab: any) => t(`tab_${tab}`);
+
+// dn23 样式：账号密码登录 / 手机验证码登录
+const getMainTabLabel = (key: string) => {
+  return key === 'account' ? t('tab_account_password') : t('tab_phone_login');
 };
 </script>
 
@@ -174,4 +211,5 @@ const getTabLabel = (tab: any) => {
 :deep(.el-input__inner) {
   @apply mx-2;
 }
+
 </style>

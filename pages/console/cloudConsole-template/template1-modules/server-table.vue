@@ -1,8 +1,8 @@
 <template>
   <div class="server-table-container rounded-2xl">
-    <!-- 顶部操作区域 -->
-    <div class="table-top flex items-center gap-3 pt-0.5 pb-4">
-      <div class="top-left">
+    <!-- 顶部操作区域：手机端垂直堆叠，桌面端横向排列 -->
+    <div class="table-top flex flex-col gap-3 pt-0.5 pb-4 md:flex-row md:items-center">
+      <div class="top-left w-full md:w-auto">
         <el-button
           size="small"
           class="!h-9 !px-4 !rounded-lg !bg-primary-50 hover:!bg-primary-100 !border !border-primary-200 hover:!border-primary-300 !text-primary-600 hover:!text-primary-700 !font-medium !shadow-none hover:!shadow-sm !transition-all !duration-200"
@@ -10,16 +10,17 @@
         >
           <div class="!flex !items-center !gap-1.5">
             <Icon name="mdi:plus" class="!text-base" />
-            <span class="hidden md:!block">{{ $t('server_list.create_server') }}</span>
+            <span>{{ $t('server_list.create_server') }}</span>
           </div>
         </el-button>
       </div>
-      <div class="search-bar flex flex-wrap items-center gap-2">
+      <!-- 查询栏：手机端垂直堆叠、表单项限制最大宽度不拉满屏，桌面端横向排列 -->
+      <div class="search-bar flex w-full flex-col gap-2 md:w-auto md:flex-row md:flex-wrap md:items-center">
         <!-- 类型下拉：选主机状态 或 服务器IP -->
         <el-select
           v-model="pageData.searchType"
           placeholder="选择类型"
-          class="search-bar-select"
+          class="search-bar-select w-full max-w-[240px] md:!max-w-none md:!w-[128px]"
           size="default"
         >
           <el-option label="主机状态" value="status" />
@@ -31,7 +32,7 @@
           v-model="pageData.status"
           placeholder="请选择主机状态"
           clearable
-          class="search-bar-value"
+          class="search-bar-value w-full max-w-[240px] md:!max-w-none md:!w-[160px]"
           size="default"
         >
           <el-option label="创建中" value="CREATING" />
@@ -44,11 +45,11 @@
           v-model="pageData.serverIp"
           placeholder="请输入服务器IP"
           clearable
-          class="search-bar-value search-bar-input"
+          class="search-bar-value search-bar-input w-full max-w-[240px] md:!max-w-none md:!w-[200px]"
           size="default"
           @keyup.enter="handleSearch"
         />
-        <el-button type="primary" size="default" class="search-bar-btn" @click="handleSearch">
+        <el-button type="primary" size="default" class="search-bar-btn self-start" @click="handleSearch">
           查询
         </el-button>
       </div>
@@ -233,16 +234,16 @@
         </template>
       </el-table-column>
     </el-table>
-    <div class="flex justify-end px-6 py-4 border-t border-gray-100 bg-gray-50/50">
+    <div class="flex flex-wrap justify-end gap-2 px-3 py-4 border-t border-gray-100 bg-gray-50/50 md:px-6 md:gap-0">
       <el-pagination
         v-model:current-page="pageData.currentPage"
         v-model:page-size="pageData.pageSize"
-        :pager-count="5"
+        :pager-count="isMobile ? 3 : 5"
         :page-sizes="[12, 24, 36, 48]"
-        layout="total, sizes, prev, pager, next, jumper"
+        :layout="isMobile ? 'total, prev, pager, next' : 'total, sizes, prev, pager, next, jumper'"
         :total="pageData.total"
         background
-        class="custom-pagination"
+        class="custom-pagination pagination-mobile"
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
       />
@@ -669,20 +670,31 @@ const handleEditRemark = (row: any) => {
 </script>
 
 <style scoped>
+/* 手机端表格容器允许横向滚动，避免挤压布局 */
+.server-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* 备注内容样式 */
 .remark-content {
   max-width: 100px;
 }
 
-/* 搜索栏：类型下拉 + 值输入/下拉 + 查询按钮，统一高度与风格 */
+/* 搜索栏：类型下拉 + 值输入/下拉 + 查询按钮，统一高度与风格；手机端由 Tailwind w-full 控制全宽 */
 .search-bar-select {
-  width: 128px;
+  min-width: 0;
 }
-.search-bar-value {
-  width: 160px;
-}
-.search-bar-value.search-bar-input {
-  width: 200px;
+@media (min-width: 768px) {
+  .search-bar-select {
+    width: 128px;
+  }
+  .search-bar-value {
+    width: 160px;
+  }
+  .search-bar-value.search-bar-input {
+    width: 200px;
+  }
 }
 .search-bar-btn {
   height: 36px;
@@ -745,6 +757,18 @@ const handleEditRemark = (row: any) => {
   background-color: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
+}
+
+/* 手机端分页：共 X 条与页码按钮同一行，可换行避免溢出 */
+@media (max-width: 767px) {
+  :deep(.pagination-mobile.el-pagination) {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  :deep(.pagination-mobile .el-pager) {
+    margin: 0;
+  }
 }
 </style>
 

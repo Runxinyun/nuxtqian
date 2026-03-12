@@ -14,11 +14,11 @@
           <span class="text-primary-light"> {{ currentSpec }}</span>
         </div>
       </template>
-      <el-table max-height="300" class="hidden md:block" :data="tableData" style="width: 100%">
-        <!-- 规格名称，可选中 -->
+      <el-table max-height="300" class="hidden md:block config-spec-table" :data="tableData" style="width: 100%" :row-class-name="getRowClassName">
+        <!-- 规格名称，可选中（阿里云风格：空心圆/实心蓝圆+白点） -->
         <el-table-column label="规格名称">
           <template #default="{ row }">
-            <el-radio v-model="selectedSpec" :value="row.id" :label="row.name">{{ row.name }}</el-radio>
+            <el-radio v-model="selectedSpec" :value="row.id" :label="row.name" class="config-radio">{{ row.name }}</el-radio>
           </template>
         </el-table-column>
         <!-- vCPU -->
@@ -51,12 +51,12 @@
         <div
           v-for="(row, index) in tableData"
           :key="index"
-          class="rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition hover:shadow-md"
+          :class="['rounded-lg border p-3 shadow-sm transition hover:shadow-md', row.id === selectedSpec ? 'border-[#0066ff]/40 bg-[#eff6ff]' : 'border-gray-200 bg-white']"
         >
           <!-- 顶部 标题 + 单选 -->
           <div class="flex items-center justify-between mb-2">
             <div class="text-sm font-semibold text-gray-900 h-full">
-              <el-radio v-model="selectedSpec" :label="row.id" size="small" class="mr-2 h-full">
+              <el-radio v-model="selectedSpec" :label="row.id" size="small" class="config-radio mr-2 h-full">
                 <span class="font-bold text-sm"> {{ row.name }}</span>
               </el-radio>
             </div>
@@ -97,6 +97,8 @@ const serverBuy = serverBuyStore();
 let input = ref('');
 
 const selectedSpec = ref(''); // 当前选中的规格
+
+const getRowClassName = ({ row }: { row: { id: string } }) => (row.id === selectedSpec.value ? 'config-row-selected' : '');
 
 const tableData: any = computed(() => {
   if (serverBuy.lineDetail) {
@@ -166,6 +168,47 @@ watch(
   background: #f0f7ff;
   color: var(--el-color-primary);
 }
+
+/* 选择配置单选框：阿里云风格（未选空心灰圈，选中蓝实心圆+中心白点）+ 选中行淡蓝高亮 */
+:deep(.config-radio.el-radio) {
+  margin-right: 0;
+  .el-radio__input {
+    .el-radio__inner {
+      width: 16px;
+      height: 16px;
+      border: 1px solid #c0c4cc;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .el-radio__inner::after {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    &.is-checked .el-radio__inner {
+      border-color: #0066ff;
+      background: #0066ff;
+    }
+    &.is-checked .el-radio__inner::after {
+      background: #fff;
+    }
+  }
+  .el-radio__label {
+    color: #374151;
+  }
+  &.is-checked .el-radio__label {
+    color: #1e293b;
+  }
+}
+:deep(.config-spec-table .config-row-selected) {
+  background-color: #eff6ff !important;
+}
+:deep(.config-spec-table .config-row-selected:hover > td) {
+  background-color: #dbeafe !important;
+}
+
 :deep(.el-button + .el-button) {
   margin-left: 0;
 }

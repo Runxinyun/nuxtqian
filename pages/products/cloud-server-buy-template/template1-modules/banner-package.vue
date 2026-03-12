@@ -1,0 +1,50 @@
+<template>
+  <section class="hero-section bg-[#f5f7fa] border-b border-gray-200 py-8 md:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="flex-1">
+          <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+            {{ $t('cloudServerPackageTitle') }}
+          </h1>
+          <p class="text-sm md:text-base text-gray-600">
+            {{ $t('cloudServerPackageDescription') }}
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 md:gap-4">
+          <div class="flex items-center gap-2">
+            <div class="flex items-center justify-center w-8 h-8 bg-blue-50 rounded-full">
+              <Icon name="mdi:server-network" class="w-4 h-4 text-blue-600" />
+            </div>
+            <span class="text-sm text-gray-700">选择配置</span>
+          </div>
+          <Icon name="mdi:arrow-right" class="w-4 h-4 text-gray-400 hidden md:block" />
+          <div class="flex items-center gap-2">
+            <div class="flex items-center justify-center w-8 h-8 bg-blue-50 rounded-full">
+              <Icon name="mdi:calculator" class="w-4 h-4 text-blue-600" />
+            </div>
+            <span class="text-sm text-gray-700">确认价格</span>
+          </div>
+          <Icon name="mdi:arrow-right" class="w-4 h-4 text-gray-400 hidden md:block" />
+          <div class="flex items-center gap-2">
+            <div class="flex items-center justify-center w-8 h-8 bg-blue-50 rounded-full">
+              <Icon name="mdi:cart" class="w-4 h-4 text-blue-600" />
+            </div>
+            <span class="text-sm text-gray-700">立即购买</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script lang="ts" setup>
+</script>
+
+<style lang="scss" scoped>
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 24px 0;
+  }
+}
+</style>

@@ -19,20 +19,12 @@
             @click="setActive(index, regions, 'region')"
             :class="[
               region.active ? 'isactive' : '',
-              'select-item flex-1 p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
+              'select-item flex-1 p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all text-center text-sm font-medium whitespace-nowrap',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
             ]"
           >
-            <div class="item-content flex items-center gap-3">
-              <div class="item-main flex items-center gap-3 flex-1">
-                <div class="item-info w-full flex flex-col gap-1 justify-center items-center">
-                  <span class="item-name w-full text-center text-sm font-medium text-[#1e293b]">{{ region.name }}</span>
-                  <span v-if="region.tag" class="item-tag px-2 py-1 text-xs text-white bg-[#0066ff] rounded">{{
-                    region.tag
-                  }}</span>
-                </div>
-              </div>
-            </div>
+            <span>{{ region.name }}</span>
+            <span v-if="region.tag" class="ml-1 px-1.5 py-0.5 text-xs rounded bg-white/20">{{ region.tag }}</span>
           </div>
         </div>
       </div>
@@ -49,18 +41,11 @@
             @click="setActive(index, zones, 'zone')"
             :class="[
               zone.active ? 'isactive' : '',
-              'select-item flex-1  p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
+              'select-item flex-1 p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all text-center text-sm font-medium whitespace-nowrap',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
             ]"
           >
-            <div class="item-content">
-              <div class="item-main">
-                <div class="item-info flex flex-col gap-1 justify-center items-center w-full">
-                  <span class="item-name text-sm font-medium text-[#1e293b]">{{ zone.name }}</span>
-                  <!-- <span class="item-desc text-xs text-[#64748b]">{{ zone.desc }}</span> -->
-                </div>
-              </div>
-            </div>
+            <span>{{ zone.name }}</span>
           </div>
         </div>
       </div>
@@ -77,18 +62,12 @@
             @click="setActive(index, lines, 'line')"
             :class="[
               line.active ? 'isactive' : '',
-              'select-item flex-1  p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all',
+              'select-item flex-1 p-4 rounded-lg border border-[#e2e8f0]/80 bg-gradient-to-br from-white to-[#f8fafc] shadow-sm cursor-pointer transition-all text-center text-sm font-medium whitespace-nowrap',
               'hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066ff]/10',
             ]"
           >
-            <div class="item-content">
-              <div class="item-main">
-                <div class="item-info flex flex-col gap-1 justify-center items-center w-full">
-                  <span class="item-name text-sm font-medium text-[#1e293b]">{{ line.name }}</span>
-                  <span class="item-desc text-xs text-[#64748b]">{{ line.desc }}</span>
-                </div>
-              </div>
-            </div>
+            <span>{{ line.name }}</span>
+            <span v-if="line.desc" class="block text-xs opacity-80 mt-0.5">{{ line.desc }}</span>
           </div>
         </div>
       </div>
@@ -370,12 +349,12 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
+/* 选中时只改边框和背景，不改变字体颜色 */
 .isactive {
-  background: #f0f7ff !important;
-  border: 1px solid #bfdbfe !important;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15) !important;
+  border: 1px solid var(--el-color-primary-light-5);
+  background: #f0f7ff;
+  color: #1e293b;
 }
-
 :deep(.el-button + .el-button) {
   margin-left: 0;
 }
