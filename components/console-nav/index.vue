@@ -95,5 +95,6 @@ const defaultOpeneds = computed(() => {
 :deep(.el-menu-item),
 :deep(.el-sub-menu__title) {
   border-radius: 0.5rem; /* 轻微圆角 */
+  font-size: 13px !important;
 }
 </style>

@@ -1,8 +1,8 @@
 <template>
   <section
-    class="purchase-bar hidden md:block sticky bottom-0 bg-white border-t border-[#e2e8f0] z-[9999999] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]"
+    class="purchase-bar hidden md:block bg-white rounded-xl shadow-lg border border-[#e2e8f0]"
   >
-    <div class="purchase-info max-w-7xl mx-auto px-6">
+    <div class="purchase-info px-6">
       <transition name="fade-slide">
         <div v-if="configExpanded" class="config-content py-4 border-b border-[#e2e8f0]">
           <div class="flex items-center gap-2 mb-3">
@@ -73,7 +73,7 @@
   </section>
 
   <div
-    class="block md:hidden sticky bottom-0 bg-white border-t border-[#e2e8f0] z-[100] px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]"
+    class="block md:hidden bg-white rounded-xl shadow-lg border border-[#e2e8f0] px-4 py-3"
   >
     <div class="mobile-purchase-info flex flex-col gap-4">
       <!-- 当前配置（可折叠，默认展开）：左侧蓝色竖条 + 标题，与参考图一致 -->

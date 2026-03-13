@@ -307,9 +307,9 @@ watch(
   margin-top: 42px;
 }
 
-/* 把手右边缘对齐刻度：拖到 25 时，把手右侧对准 25，而非左侧 */
+/* 把手居中对齐刻度位置 */
 .config-select .el-slider__button-wrapper {
-  transform: translateY(-50%) translateX(-100%);
+  transform: translateY(-50%) translateX(-50%);
 }
 
 /* 刻度标识改为竖杠（不用圆点） */

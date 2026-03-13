@@ -1,5 +1,5 @@
 <template>
-  <section class="purchase-quantity-section p-6 bg-white rounded-xl shadow-sm mt-6">
+  <section class="purchase-quantity-section p-6 bg-white rounded-xl shadow-sm">
     <h3 class="text-lg font-bold text-[#1e293b] mb-5">购买量</h3>
     <div class="space-y-5">
       <!-- 购买时长：桌面横向换行，手机网格消除空白 -->

@@ -22,14 +22,33 @@
       <!-- 右侧：官方首页、工单列表（仅桌面端）、语言、用户 -->
       <div class="console-nav-right">
         <span class="console-nav-pc-only">
-          <NuxtLink :to="localePath('/')" class="console-nav-link">{{ $t('home') }}</NuxtLink>
-          <span class="console-nav-divider">|</span>
-          <NuxtLink :to="localePath('/console/service')" class="console-nav-link">{{ $t('console_index.ticketList') }}</NuxtLink>
-          <span class="console-nav-divider">|</span>
+          <!-- 返回首页 -->
+          <NuxtLink :to="localePath('/')" class="console-nav-link">
+            <Icon name="mdi:monitor" class="console-nav-link-icon" />
+            {{ $t('home') }}
+          </NuxtLink>
+          <!-- 站内信（不跳转） -->
+          <span class="console-nav-link">
+            <el-badge :value="unreadCount || ''" :hidden="!unreadCount" class="console-nav-badge">
+              <Icon name="mdi:bell-outline" class="console-nav-link-icon" />
+            </el-badge>
+            {{ $t('console_index.notification') }}
+          </span>
+          <!-- 费用 -->
+          <NuxtLink :to="localePath('/console/money')" class="console-nav-link">
+            <Icon name="mdi:credit-card-outline" class="console-nav-link-icon" />
+            {{ $t('console_index.finance') }}
+          </NuxtLink>
+          <!-- 工单 -->
+          <NuxtLink :to="localePath('/console/service')" class="console-nav-link">
+            <Icon name="mdi:clipboard-text-outline" class="console-nav-link-icon" />
+            {{ $t('console_index.ticketList') }}
+          </NuxtLink>
         </span>
         <!-- 语言切换 -->
         <el-dropdown trigger="hover" class="console-nav-right-item" popper-class="lang-dropdown-popper">
           <span class="console-nav-link" :aria-label="$t('header.language')">
+            <Icon name="mdi:translate" class="console-nav-link-icon" />
             {{ $t('header.language') }}
           </span>
           <template #dropdown>
@@ -109,6 +128,8 @@ import ConsoleNav from '@/components/console-nav/index.vue';
 import { loginStore } from '@/store/modules/login/index';
 import { homeStore } from '@/store/modules/home';
 const home = homeStore();
+// 站内信未读数（可后续接入真实数据）
+const unreadCount = computed(() => (home as any).unreadCount || 0);
 
 const { myPush } = useLocaleRouter();
 const localePath = useLocalePath();
@@ -210,7 +231,7 @@ watch(
 .console-nav-pc-only {
   display: none;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
   @media (min-width: 768px) {
     display: inline-flex;
   }
@@ -270,32 +291,30 @@ watch(
 .console-nav-link {
   display: inline-flex;
   align-items: center;
-  font-size: 15px;
-  font-weight: bold;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
   color: #000;
   cursor: pointer;
-  transition: color 0.2s ease;
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: #409eff;
-    transform: scaleX(0);
-    transform-origin: bottom left;
-    transition: transform 0.2s ease;
-  }
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
 
   &:hover {
-    color: #409eff;
+    background: rgba(0, 0, 0, 0.06);
+    color: #1677ff;
   }
-  &:hover::after {
-    transform: scaleX(1);
-  }
+}
+
+.console-nav-link-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.console-nav-badge {
+  display: inline-flex;
+  align-items: center;
 }
 
 /* 用户触发区：头像 + 账号 + 下拉箭头，与首页 user-trigger 一致 */
@@ -329,7 +348,7 @@ watch(
 
 .console-user-trigger__account {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   color: #1f2937;
 }
 

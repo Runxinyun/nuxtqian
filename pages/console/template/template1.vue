@@ -24,6 +24,5 @@ const { t } = useI18n();
 .scrollbar {
   height: calc(100vh - 60px);
   padding: 0px !important;
-  padding-bottom: 116px !important;
 }
 </style>

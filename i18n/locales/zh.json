@@ -1,6 +1,7 @@
 {
   "header": {
-    "language": "语言"
+    "language": "语言",
+    "slogan": "专业云服务器服务商"
   },
   "hello": "你好",
   "home": "官方首页",
@@ -486,7 +487,9 @@
     "supportService": "支持与服务",
     "transferPlus": "PUSH管理",
     "ticketManagement": "工单管理",
-    "ticketList": "工单列表"
+    "ticketList": "工单列表",
+    "notification": "站内信",
+    "finance": "费用"
   },
   "server_list": {
     "create_server": "新建云服务器",

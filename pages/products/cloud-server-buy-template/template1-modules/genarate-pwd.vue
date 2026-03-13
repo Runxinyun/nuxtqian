@@ -69,10 +69,10 @@
   </section>
 
   <!-- 嵌入操作系统一块时：只渲染密码设置内容（可选）+ 购买量 -->
-  <div v-else class="login-content-embed mt-4">
+  <div v-else-if="showPasswordForm" class="login-content-embed mt-4">
     <el-form ref="formRef" :model="form" :rules="rules" label-width="0" class="login-container">
       <!-- 点击「设置密码」时直接显示密码输入框，不再显示自动生成提示卡片 -->
-      <div v-if="showPasswordForm" class="login-content flex-1 space-y-4">
+      <div class="login-content flex-1 space-y-4">
         <div class="password-card p-6 bg-gradient-to-br from-[#f8fafc] to-white border border-[#0066ff]/20 rounded-xl shadow-md transition-all">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-3">

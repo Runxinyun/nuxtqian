@@ -1,18 +1,28 @@
 <template>
   <div class="header h-[60px] xl:h-[67.8px] w-[100vw]">
     <div class="header-inner h-full flex items-center w-full pl-4 md:pl-6 xl:pl-8 pr-4 md:pr-5 xl:pr-6">
-      <!-- 左侧：Logo -->
-      <NuxtLink
-        :to="localePath('/')"
-        class="header-brand flex items-center shrink-0 relative z-[9] h-[42px] w-[126px] overflow-hidden"
-        aria-label="返回首页"
-      >
+      <!-- 左侧：Logo + 品牌标语 -->
+      <div class="header-brand-wrap flex items-center shrink-0 gap-3">
+        <NuxtLink
+          :to="localePath('/')"
+          class="header-brand flex items-center shrink-0 relative z-[9] h-[42px] w-[126px] overflow-hidden"
+          aria-label="返回首页"
+        >
+          <img
+            class="header-brand__logo w-full h-full object-cover object-left"
+            :src="useSysBaseConfig('RUNXIN_SYS_LOGO') || '/logo.png'"
+            :alt="`${useSysBaseConfig('RUNXIN_SYS_NAME')}LOGO`"
+          />
+        </NuxtLink>
+        <!-- 品牌标语图片：仅桌面端显示 -->
         <img
-          class="header-brand__logo w-full h-full object-cover object-left"
-          :src="useSysBaseConfig('RUNXIN_SYS_LOGO') || '/logo.png'"
-          :alt="`${useSysBaseConfig('RUNXIN_SYS_NAME')}LOGO`"
+          class="hidden xl:block header-slogan-img"
+          src="/slogan.svg"
+          alt="智能云安全管理服务商"
+          width="174"
+          height="32"
         />
-      </NuxtLink>
+      </div>
 
       <!-- 移动端：汉堡按钮 -->
       <div class="user flex-1 block xl:hidden">
@@ -143,16 +153,22 @@ const logout = () => {
 </script>
 
 <style lang="scss" scoped>
-/* 毛玻璃效果：提高透出感，加强模糊，让下方轮播/背景更明显 */
+/* 顶部导航栏：纯白底 + 细底边线，与整体白色页面协调 */
 .header {
   --header-height: 60px;
   position: fixed;
   top: 0;
   left: 0;
-  background: rgba(255, 255, 255, 0.97);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  backdrop-filter: blur(20px) saturate(1.2);
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   z-index: 99;
+}
+
+/* 品牌标语图片 */
+.header-slogan-img {
+  flex-shrink: 0;
+  display: block;
 }
 
 /* Logo：横版比例 126×42 / 140×46，与参考图一致，容器内铺满 */

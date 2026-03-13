@@ -438,7 +438,7 @@ initData();
   width: max-content;
   position: absolute;
   top: 50%;
-  transform: translateY(-50%) translateX(-100%);
+  transform: translateY(-50%) translateX(-50%);
 }
 .region-select .el-slider__stop,
 .region-select .el-slider__marks-stop {

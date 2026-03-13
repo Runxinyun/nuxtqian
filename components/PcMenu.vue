@@ -7,7 +7,7 @@
           <!-- 有子菜单：不跳转，仅展开下拉 -->
           <span
             v-if="item.children && item.children.length > 0"
-            class="menu-link text-[15px] xl:text-[16px] text-[#000] hover:text-blue-500 font-bold cursor-pointer"
+            class="menu-link text-[13px] xl:text-[14px] text-[#000] hover:text-blue-500 cursor-pointer"
             :aria-label="`${useSysBaseConfig('RUNXIN_SYS_NAME')} - ${$t(item.name)}`"
           >
             {{ $t(item.name) }}
@@ -16,7 +16,7 @@
           <NuxtLink
             v-else
             :to="localePath(item.path || '/')"
-            class="menu-link text-[15px] xl:text-[16px] text-[#000] hover:text-blue-500 font-bold"
+            class="menu-link text-[13px] xl:text-[14px] text-[#000] hover:text-blue-500"
             :aria-label="`${useSysBaseConfig('RUNXIN_SYS_NAME')} - ${$t(item.name)}`"
           >
             {{ $t(item.name) }}
@@ -51,9 +51,14 @@
       <ClientOnly>
         <el-dropdown trigger="hover" class="relative nav-right-item" popper-class="lang-dropdown-popper" aria-label="语言选择菜单">
           <span
-            class="nav-right-link cursor-pointer"
+            class="nav-right-link cursor-pointer flex items-center gap-1"
             :aria-label="`${$t('header.language')}`"
           >
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
             {{ $t('header.language') }}
           </span>
           <template #dropdown>
@@ -93,7 +98,7 @@
                 <span class="text-sm font-semibold text-primary-600">{{ (userInfo?.account || 'U').slice(0, 1).toUpperCase() }}</span>
               </template>
             </el-avatar>
-            <span class="text-[14px] font-semibold text-gray-800">{{ userInfo?.account }}</span>
+            <span class="text-[13px] font-normal text-gray-800">{{ userInfo?.account }}</span>
             <Icon name="mdi:chevron-down" class="w-4 h-4 text-gray-500 transition-transform" />
           </div>
           <template #dropdown>
@@ -266,8 +271,8 @@ const getDom = (item: any) => {
 
 // 右侧：语言/登录/注册 — 与左侧导航统一为文字链接风格
 .nav-right-link {
-  font-size: 16px;
-  font-weight: bold;
+  font-size: 13px;
+  font-weight: 500;
   color: #000;
   text-decoration: none;
   position: relative;
@@ -329,11 +334,17 @@ const getDom = (item: any) => {
 // 下拉盒子样式
 .dropdown-box {
   width: 100vw; // 宽度占满视口
-  top: calc(100% + 4px); // 在一级菜单下方留 4px 间隙
+  top: 60px; // 对应 header 高度
   transform: scaleY(0); // 默认缩放到 0（隐藏）
   opacity: 0; // 默认透明
   transform-origin: top; // 从顶部开始缩放
   transition: transform 0.5s ease-in-out, opacity 0.3s ease-in-out; // 添加过渡效果
+}
+
+@media (min-width: 1280px) {
+  .dropdown-box {
+    top: 67.8px;
+  }
 }
 
 // 鼠标悬停时显示下拉盒子
@@ -475,6 +486,24 @@ const getDom = (item: any) => {
 </style>
 
 <style lang="scss">
+/* 去掉 el-dropdown 触发元素的默认 outline/border */
+.nav-right-item.el-dropdown {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  &:focus,
+  &:focus-visible {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .el-tooltip__trigger:focus-visible {
+    outline: none !important;
+  }
+}
+
 /* 语言下拉：企业风，无硬边框、轻阴影，与用户下拉一致（非 scoped，popper 在 body） */
 .lang-dropdown-popper {
   .lang-dropdown-menu.el-dropdown-menu {

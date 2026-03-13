@@ -1,5 +1,5 @@
 <template>
-  <section class="purchase-quantity-section p-6 bg-white rounded-xl shadow-sm mt-6" v-if="serverBuy.lineDetail">
+  <section class="purchase-quantity-section p-6 bg-white rounded-xl shadow-sm" v-if="serverBuy.lineDetail">
     <h3 class="text-lg font-bold text-[#1e293b] mb-5">购买量</h3>
     <div class="space-y-5">
       <!-- 购买时长：网格均分，避免最后一行右侧大块空白 -->

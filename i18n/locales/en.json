@@ -1,6 +1,7 @@
 {
   "header": {
-    "language": "Language"
+    "language": "Language",
+    "slogan": "Professional Cloud Server Provider"
   },
   "hello": "Hello",
   "home": "Official Home",
@@ -486,7 +487,9 @@
     "supportService": "Support & Service",
     "transferPlus": "PUSH Management",
     "ticketManagement": "Ticket Management",
-    "ticketList": "Ticket List"
+    "ticketList": "Ticket List",
+    "notification": "Messages",
+    "finance": "Billing"
   },
   "server_list": {
     "create_server": "Create Cloud Server",

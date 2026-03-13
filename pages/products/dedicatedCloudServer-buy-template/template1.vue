@@ -1,20 +1,24 @@
 <template>
   <Header />
   <div class="body w-full min-w-0 pt-[60px] xl:pt-[67.8px]">
-    <div class="cloud-server-page w-full min-w-0 bg-[#f5f7fa] !max-h-fit flex flex-col gap-y-14">
+    <div class="cloud-server-page w-full min-w-0 bg-[#f5f7fa] !max-h-fit flex flex-col gap-y-4">
       <!-- 横幅图片 -->
       <MyBanner />
 
       <!-- 主要内容区域：移动端占满宽，防止右侧空白 -->
-      <div class="main-content w-full min-w-0 max-w-full mx-auto md:w-[1300px] px-4 sm:px-6 flex flex-col gap-y-14">
+      <div class="main-content w-full min-w-0 max-w-full mx-auto md:w-[1300px] px-4 sm:px-6 flex flex-col gap-y-4 py-4 pb-10">
         <MyRegion />
         <MySystem />
       </div>
 
-      <!-- 购买信息栏 -->
-      <ClientOnly>
-        <MyFooter />
-      </ClientOnly>
+      <!-- 购买信息栏：sticky 固定底部，与 main-content 等宽 -->
+      <div class="sticky bottom-0 z-50 w-full flex justify-center pointer-events-none">
+        <div class="w-full md:w-[1300px] px-4 sm:px-6 pb-4 pointer-events-auto">
+          <ClientOnly>
+            <MyFooter />
+          </ClientOnly>
+        </div>
+      </div>
     </div>
     <Footer />
   </div>
