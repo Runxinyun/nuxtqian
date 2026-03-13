@@ -1,60 +1,86 @@
 <template>
   <!-- 当前配置卡片：与上方配置区域等宽，嵌入页面流 -->
-  <section class="config-summary-card bg-white rounded-xl shadow-lg border border-[#e2e8f0] p-6">
-    <!-- 标题 -->
-    <div class="flex items-center gap-2 mb-4">
-      <div class="w-1 h-4 bg-[#0066ff] rounded"></div>
-      <span class="text-sm font-medium text-[#1e293b]">当前配置</span>
-    </div>
-
-    <!-- 配置信息：4列网格 -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-3 pb-4 border-b border-[#f1f5f9]">
-      <div v-for="(item, index) in serverInfo" :key="index" class="flex items-center gap-1.5 min-w-0">
-        <span class="text-sm text-[#94a3b8] whitespace-nowrap shrink-0">{{ item.label }}:</span>
-        <span class="text-sm text-[#1e293b] font-medium truncate">{{ item.value }}</span>
-      </div>
-    </div>
-
-    <!-- 底部：费用 + 购买按钮 -->
-    <div class="flex items-center justify-between pt-4">
-      <!-- 费用 -->
-      <div class="flex items-baseline gap-2">
-        <span class="text-sm text-[#64748b]">费用总计：</span>
-        <div class="rsc flex items-center" v-show="serverBuy.isLoading">
-          <span class="text-sm text-[#ff8400]">计算中</span>
-          <div class="loader !max-w-[16px]"></div>
+  <section class="config-summary-card bg-white rounded-xl shadow-lg border border-[#e2e8f0]">
+    <div class="px-6">
+      <!-- 配置信息：可折叠 -->
+      <transition name="fade-slide">
+        <div v-if="configExpanded" class="config-content py-4 border-b border-[#f1f5f9]">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-1 h-4 bg-[#0066ff] rounded"></div>
+            <span class="text-sm font-medium text-[#1e293b]">当前配置</span>
+          </div>
+          <!-- 配置信息：4列网格 -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-3">
+            <div v-for="(item, index) in serverInfo" :key="index" class="flex items-center gap-1.5 min-w-0">
+              <span class="text-sm text-[#94a3b8] whitespace-nowrap shrink-0">{{ item.label }}:</span>
+              <span class="text-sm text-[#1e293b] font-medium truncate">{{ item.value }}</span>
+            </div>
+          </div>
         </div>
-        <span v-show="!serverBuy.isLoading" class="text-2xl font-bold text-[#ef4444] font-mono">
-          {{ serverBuy.priceData?.payPrice || 0.0 }}
-        </span>
-        <span v-show="!serverBuy.isLoading" v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#64748b]">
-          {{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}
-        </span>
-        <span v-show="!serverBuy.isLoading" class="text-xs text-[#94a3b8]">
-          原价：<span class="line-through font-mono">{{ serverBuy.priceData?.totalPrice || 0.0 }}</span>
-          <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
-        </span>
-      </div>
+      </transition>
 
-      <!-- 购买按钮 -->
-      <el-button
-        type="primary"
-        size="large"
-        class="purchase-btn px-10 rounded-lg font-medium hover:-translate-y-0.5 hover:shadow-lg transition-all shadow shadow-[#0066ff]/20"
-        @click="handlePurchase"
-      >
-        立即购买
-      </el-button>
+      <!-- 底部：费用 + 当前配置按钮 + 购买按钮 -->
+      <div class="flex items-center gap-6 py-3">
+        <!-- 左侧：价格信息 -->
+        <div class="flex items-baseline gap-2">
+          <span class="text-sm text-[#64748b]">费用总计：</span>
+          <div class="rsc flex items-center" v-show="serverBuy.isLoading">
+            <span class="text-sm text-[#ff8400]">计算中</span>
+            <div class="loader !max-w-[16px]"></div>
+          </div>
+          <span v-show="!serverBuy.isLoading" class="text-2xl font-bold text-[#ef4444] font-mono">
+            {{ serverBuy.priceData?.payPrice || 0.0 }}
+          </span>
+          <span v-show="!serverBuy.isLoading" v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#64748b]">
+            {{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}
+          </span>
+          <span v-show="!serverBuy.isLoading" class="text-xs text-[#94a3b8]">
+            原价：<span class="line-through font-mono">{{ serverBuy.priceData?.totalPrice || 0.0 }}</span>
+            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+          </span>
+        </div>
+
+        <div class="flex-1" />
+
+        <!-- 右侧：当前配置按钮 + 购买按钮 -->
+        <div class="flex items-center gap-3">
+          <!-- 当前配置收起/展开按钮 -->
+          <button
+            class="config-toggle flex items-center gap-2 px-4 py-3 rounded-lg border border-[#e2e8f0] hover:bg-gray-50 transition-colors"
+            @click="configExpanded = !configExpanded"
+          >
+            <Icon
+              :name="configExpanded ? 'mdi:chevron-up' : 'mdi:chevron-down'"
+              class="w-4 h-4 text-[#64748b] transition-transform"
+            />
+            <span class="text-sm text-[#64748b] whitespace-nowrap">当前配置</span>
+          </button>
+
+          <!-- 购买按钮 -->
+          <el-button
+            type="primary"
+            size="large"
+            class="purchase-btn px-10 py-3 rounded-lg text-base font-medium hover:-translate-y-0.5 hover:shadow-lg transition-all shadow shadow-[#0066ff]/20"
+            @click="handlePurchase"
+          >
+            立即购买
+          </el-button>
+        </div>
+      </div>
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
+import { ref } from 'vue';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 
 const token = useCookie('token');
 const serverBuy = serverBuyStore();
 const { myPush } = useLocaleRouter();
+
+// 配置折叠状态（默认展开）
+const configExpanded = ref(true);
 
 const serverInfo = computed(() => {
   const months = serverBuy.collectConfig.months;
@@ -103,6 +129,22 @@ initData();
 </script>
 
 <style lang="scss" scoped>
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all 0.3s ease;
+}
+.fade-slide-enter-from,
+.fade-slide-leave-to {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+.fade-slide-enter-to,
+.fade-slide-leave-from {
+  opacity: 1;
+  max-height: 300px;
+}
+
 .rsc {
   font-family: 'han';
   color: #ff8400;
