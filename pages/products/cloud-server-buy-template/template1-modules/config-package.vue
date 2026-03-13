@@ -1,6 +1,6 @@
 <template>
   <section
-    class="config-package p-6 bg-white rounded-xl"
+    class="config-package p-6 bg-white rounded-xl shadow-sm"
     v-loading="!serverBuy.lineDetail"
     element-loading-text="请先选择地域与线路"
     element-loading-background="rgba(255, 255, 255, 0.9)"
