@@ -1,14 +1,14 @@
 <template>
   <div class="header h-[60px] xl:h-[67.8px] w-[100vw]">
-    <div class="header-inner h-full flex items-center w-full max-w-[1280px] xl:max-w-[1400px] mx-auto px-4 md:px-6 xl:px-8">
+    <div class="header-inner h-full flex items-center w-full pl-4 md:pl-6 xl:pl-8 pr-4 md:pr-5 xl:pr-6">
       <!-- 左侧：Logo -->
       <NuxtLink
         :to="localePath('/')"
-        class="header-brand flex items-center shrink-0 relative z-[9]"
+        class="header-brand flex items-center shrink-0 relative z-[9] h-[42px] w-[126px] overflow-hidden"
         aria-label="返回首页"
       >
         <img
-          class="header-brand__logo"
+          class="header-brand__logo w-full h-full object-cover object-left"
           :src="useSysBaseConfig('RUNXIN_SYS_LOGO') || '/logo.png'"
           :alt="`${useSysBaseConfig('RUNXIN_SYS_NAME')}LOGO`"
         />
@@ -16,19 +16,19 @@
 
       <!-- 移动端：汉堡按钮 -->
       <div class="user flex-1 block xl:hidden">
-      <div class="flex items-center justify-end w-full h-full">
-        <label class="hamburger" aria-label="菜单开关">
-          <input type="checkbox" v-model="active" aria-label="切换菜单" />
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path
-              class="line line-top-bottom"
-              d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"
-            ></path>
-            <path class="line" d="M7 16 27 16"></path>
-          </svg>
-        </label>
+        <div class="flex items-center justify-end w-full h-full">
+          <label class="hamburger" aria-label="菜单开关">
+            <input type="checkbox" v-model="active" aria-label="切换菜单" />
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                class="line line-top-bottom"
+                d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"
+              ></path>
+              <path class="line" d="M7 16 27 16"></path>
+            </svg>
+          </label>
+        </div>
       </div>
-    </div>
 
     <!-- Drawer -->
     <div class="drawer !bg-white" :class="active ? 'isactive' : ''">
@@ -98,7 +98,7 @@
       </div>
     </div>
 
-      <!-- PC：导航 + 右侧操作（在最大宽度内，避免中间一大块留白） -->
+      <!-- PC：导航 + 右侧操作（flex-1 + ml-auto 使整块靠右） -->
       <div class="pc-menu flex-1 min-w-0 hidden xl:flex ml-4 xl:ml-6">
         <PcMenu />
       </div>
@@ -149,27 +149,15 @@ const logout = () => {
   position: fixed;
   top: 0;
   left: 0;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.97);
   -webkit-backdrop-filter: blur(20px) saturate(1.2);
   backdrop-filter: blur(20px) saturate(1.2);
   z-index: 99;
 }
 
-/* Logo：用固定宽度控制大小，高度自适应 */
+/* Logo：横版比例 126×42 / 140×46，与参考图一致，容器内铺满 */
 .header-brand__logo {
-  width: 140px !important;
-  height: auto !important;
-  max-height: 52px !important;
   display: block;
-  object-fit: contain;
-  object-position: left center;
-}
-
-@media (min-width: 1280px) {
-  .header-brand__logo {
-    width: 160px !important;
-    max-height: 58px !important;
-  }
 }
 
 .isactive {

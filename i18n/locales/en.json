@@ -430,6 +430,7 @@
     "logout": "Log Out",
     "accountOverview": "Account Overview",
     "accountBalance": "Account Balance",
+    "accountCenter": "Account Center",
     "noData": "No Data",
     "recharge": "Recharge",
     "invoiceRequest": "Invoice Request",
@@ -483,7 +484,7 @@
     "basicInfo": "Basic Information",
     "realNameAuth": "Real Name Authentication",
     "supportService": "Support & Service",
-    "transferPlus": "Plus Transfer",
+    "transferPlus": "PUSH Management",
     "ticketManagement": "Ticket Management",
     "ticketList": "Ticket List"
   },
@@ -756,6 +757,7 @@
   },
   "safe": {
     "security_settings": "Security Settings",
+    "manage_account_security": "Manage account security settings",
     "user_info": "User Information",
     "user_avatar": "User Avatar",
     "member_id": "Member ID",

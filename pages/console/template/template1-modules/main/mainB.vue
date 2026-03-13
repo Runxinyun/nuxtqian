@@ -1,6 +1,6 @@
 <template>
-  <div class="mainM grid grid-cols-1 2xl:grid-cols-[850.66px_1fr] gap-5">
-    <div class="mainM-l">
+  <div class="mainM grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="mainM-l md:col-span-2">
       <div class="m1T flex items-center gap-2">
         <Icon name="mdi:apps" class="text-xl text-purple-500" />
         <span>{{ $t('console_index.activatedProducts') }}</span>

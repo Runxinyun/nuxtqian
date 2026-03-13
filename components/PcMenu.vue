@@ -4,7 +4,17 @@
     <nav class="nav-left flex items-center relative shrink-0">
       <ul class="flex flex-wrap items-center gap-x-5 xl:gap-x-6">
         <li v-for="(item, index) in menuData" :key="index" class="menu-item relative group">
+          <!-- 有子菜单：不跳转，仅展开下拉 -->
+          <span
+            v-if="item.children && item.children.length > 0"
+            class="menu-link text-[15px] xl:text-[16px] text-[#000] hover:text-blue-500 font-bold cursor-pointer"
+            :aria-label="`${useSysBaseConfig('RUNXIN_SYS_NAME')} - ${$t(item.name)}`"
+          >
+            {{ $t(item.name) }}
+          </span>
+          <!-- 无子菜单：可点击跳转 -->
           <NuxtLink
+            v-else
             :to="localePath(item.path || '/')"
             class="menu-link text-[15px] xl:text-[16px] text-[#000] hover:text-blue-500 font-bold"
             :aria-label="`${useSysBaseConfig('RUNXIN_SYS_NAME')} - ${$t(item.name)}`"
@@ -37,9 +47,9 @@
         {{ $t('console') }}
       </NuxtLink>
 
-      <!-- 语言切换 -->
+      <!-- 语言切换（企业风，与全局一致） -->
       <ClientOnly>
-        <el-dropdown trigger="hover" class="relative nav-right-item" aria-label="语言选择菜单">
+        <el-dropdown trigger="hover" class="relative nav-right-item" popper-class="lang-dropdown-popper" aria-label="语言选择菜单">
           <span
             class="nav-right-link cursor-pointer"
             :aria-label="`${$t('header.language')}`"
@@ -47,24 +57,24 @@
             {{ $t('header.language') }}
           </span>
           <template #dropdown>
-            <el-dropdown-menu class="mt-2 p-1.5 bg-white shadow-lg rounded-lg border border-gray-100 min-w-[120px]">
+            <el-dropdown-menu class="lang-dropdown-menu">
               <el-dropdown-item
                 @click="switchLocale('zh')"
-                class="text-sm text-gray-700 hover:!bg-[#eff6ff] hover:!text-[#0158fd] px-3 py-2.5 rounded-md"
+                class="lang-dropdown-item"
                 :aria-label="'切换到简体中文'"
               >
                 简体中文
               </el-dropdown-item>
               <el-dropdown-item
                 @click="switchLocale('zh-TW')"
-                class="text-sm text-gray-700 hover:!bg-[#eff6ff] hover:!text-[#0158fd] px-3 py-2.5 rounded-md"
+                class="lang-dropdown-item"
                 :aria-label="'切换到繁體中文'"
               >
                 繁體中文
               </el-dropdown-item>
               <el-dropdown-item
                 @click="switchLocale('en')"
-                class="text-sm text-gray-700 hover:!bg-[#eff6ff] hover:!text-[#0158fd] px-3 py-2.5 rounded-md"
+                class="lang-dropdown-item"
                 :aria-label="'Switch to English'"
               >
                 English
@@ -74,55 +84,63 @@
         </el-dropdown>
       </ClientOnly>
 
-      <!-- 已登录：用户菜单 -->
+      <!-- 已登录：用户菜单（企业风，与全局样式统一） -->
       <ClientOnly>
-        <el-dropdown v-if="token" class="relative nav-right-item" trigger="click" aria-label="用户菜单">
-          <div class="nav-right-link cursor-pointer inline-flex items-center gap-2 py-1">
-            <el-avatar :size="28" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" alt="用户头像" class="!flex-shrink-0" />
-            <span class="text-[15px] font-bold text-[#000]">{{ userInfo?.account }}</span>
-            <Icon name="mdi:chevron-down" class="w-4 h-4 text-[#000]" />
+        <el-dropdown v-if="token" class="relative nav-right-item" trigger="hover" placement="bottom-end" popper-class="user-menu-popper" aria-label="用户菜单">
+          <div class="user-trigger cursor-pointer inline-flex items-center gap-2.5 py-1 pr-1 pl-0.5 transition-colors">
+            <el-avatar :size="28" class="!flex-shrink-0 user-trigger__avatar">
+              <template #default>
+                <span class="text-sm font-semibold text-primary-600">{{ (userInfo?.account || 'U').slice(0, 1).toUpperCase() }}</span>
+              </template>
+            </el-avatar>
+            <span class="text-[14px] font-semibold text-gray-800">{{ userInfo?.account }}</span>
+            <Icon name="mdi:chevron-down" class="w-4 h-4 text-gray-500 transition-transform" />
           </div>
           <template #dropdown>
-            <el-dropdown-menu class="w-64 p-2 bg-white shadow-lg rounded-lg border border-gray-100">
-              <el-dropdown-item class="flex items-center gap-2 p-2.5 hover:!bg-gray-50 rounded-md" :aria-label="'用户信息'">
-                <el-avatar :size="40" src="https://api.dicebear.com/9.x/pixel-art/svg?seed=John" alt="用户头像" />
-                <div class="flex flex-col">
-                  <span class="text-sm font-semibold text-gray-800">{{ userInfo?.name }}</span>
-                  <span class="text-xs text-gray-500">电话号码：{{ userInfo?.phone || '未绑定' }}</span>
-                </div>
-              </el-dropdown-item>
-              <el-divider class="!my-3" />
-              <el-dropdown-item class="flex items-center gap-2 p-2.5 hover:!bg-gray-50 rounded-md">
-                <Icon name="mdi:account" class="text-gray-600" />
-                <span class="text-sm text-gray-700">
-                  账户信息：{{ userInfo?.realNameVerified === '1' ? '已实名' : '未实名' }}
-                </span>
-              </el-dropdown-item>
-              <el-dropdown-item
-                class="flex items-center gap-2 p-2.5 hover:!bg-red-50 rounded-md"
-                @click="login.logout"
-                aria-label="退出登录"
-              >
-                <Icon name="mdi:logout" class="text-red-500" />
-                <span class="text-sm text-red-500">{{ $t('logout') }}</span>
-              </el-dropdown-item>
-            </el-dropdown-menu>
+            <div class="user-dropdown">
+              <!-- 账户余额 -->
+              <div class="user-dropdown__balance">
+                <div class="user-dropdown__balance-label">{{ $t('console_index.accountBalance') }}</div>
+                <div class="user-dropdown__balance-value">{{ balanceText }}<span v-if="currencyUnit" class="user-dropdown__balance-unit">{{ currencyUnit }}</span></div>
+                <NuxtLink :to="localePath('/console/payment')" class="user-dropdown__balance-btn">
+                  {{ $t('livePay.recharge_now') }}
+                </NuxtLink>
+              </div>
+              <div class="user-dropdown__divider" />
+              <!-- 导航链接 -->
+              <nav class="user-dropdown__nav">
+                <NuxtLink :to="localePath('/console')" class="user-dropdown__nav-item">
+                  <span>{{ $t('console_index.accountCenter') }}</span>
+                  <span v-if="userInfo?.realNameVerified !== '1'" class="user-dropdown__tag user-dropdown__tag--warn">
+                    {{ $t('console_index.unrealNamed') }}
+                  </span>
+                </NuxtLink>
+                <NuxtLink :to="localePath('/console/money')" class="user-dropdown__nav-item">
+                  {{ $t('console_index.transactionDetails') }}
+                </NuxtLink>
+                <NuxtLink :to="localePath('/console/order')" class="user-dropdown__nav-item">
+                  {{ $t('console_index.orderManagement') }}
+                </NuxtLink>
+                <button type="button" class="user-dropdown__nav-item user-dropdown__nav-item--logout" @click="login.logout" aria-label="退出登录">
+                  {{ $t('logout') }}
+                </button>
+              </nav>
+            </div>
           </template>
         </el-dropdown>
       </ClientOnly>
 
-      <!-- 未登录：登录（文字链接）、免费注册（主按钮+图标，参考图布局） -->
+      <!-- 未登录：登录（文字链接）、免费注册（蓝底白字圆角+阴影按钮） -->
       <template v-if="!token">
         <NuxtLink :to="localePath('/login')" class="nav-right-link" aria-label="登录">
           {{ $t('login') }}
         </NuxtLink>
         <NuxtLink
           :to="localePath('/regist')"
-          class="nav-right-register inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0158fd] hover:bg-[#0146d6] text-white text-[15px] font-bold transition-colors"
+          class="nav-right-register"
           aria-label="注册"
         >
-          <Icon name="mdi:gift-outline" class="w-5 h-5 shrink-0" />
-          <span>{{ $t('register') }}</span>
+          {{ $t('register') }}
         </NuxtLink>
       </template>
     </div>
@@ -144,6 +162,37 @@ const localePath = useLocalePath();
 const { myPush } = useLocaleRouter();
 const userInfo: any = useState('userInfo'); // 直接获取 Ref
 const token = useCookie('token');
+
+// 从 /member/balance/detail 接口拉取的余额（与控制台、充值页一致）
+const balanceFromApi = ref<number | string | null>(null);
+
+async function fetchBalance() {
+  if (!token.value) return;
+  try {
+    const { data: res } = await useApiFetch('/balance/detail');
+    if (res?.code === 200 && res?.data != null) {
+      const b = res.data.balance;
+      balanceFromApi.value = b != null && b !== '' ? Number(b) : null;
+    }
+  } catch (_) {
+    balanceFromApi.value = null;
+  }
+}
+
+onMounted(() => {
+  fetchBalance();
+});
+
+// 账户余额展示：优先用接口 /member/balance/detail 的 balance，否则 userInfo.balance，再否则 0.00
+const balanceText = computed(() => {
+  if (balanceFromApi.value != null) return Number(balanceFromApi.value).toFixed(2);
+  const b = userInfo?.value?.balance ?? userInfo?.balance;
+  if (b != null && b !== '') return Number(b).toFixed(2);
+  return '0.00';
+});
+
+// 金额单位（与收支明细、订单列表一致，从配置键获取）
+const currencyUnit = computed(() => useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '');
 
 const route = useRoute();
 const { setLocale, locale } = useI18n();
@@ -256,6 +305,27 @@ const getDom = (item: any) => {
   }
 }
 
+/* 免费注册：蓝底白字、圆角、阴影按钮（参考图） */
+.nav-right-register {
+  display: inline-block;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  background: #0158fd;
+  border: none;
+  border-radius: 0;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(1, 88, 253, 0.35);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.nav-right-register:hover {
+  background: #0146d6;
+  box-shadow: 0 6px 18px rgba(1, 88, 253, 0.4);
+  color: #fff;
+}
+
 // 下拉盒子样式
 .dropdown-box {
   width: 100vw; // 宽度占满视口
@@ -270,5 +340,164 @@ const getDom = (item: any) => {
 .group:hover .dropdown-box {
   transform: scaleY(1); // 缩放到原始大小
   opacity: 1; // 完全显示
+}
+
+/* 已登录：触发区（无边框、无背景、无阴影，与导航一致） */
+.user-trigger {
+  border: none !important;
+  outline: none;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.user-trigger:hover {
+  background: transparent !important;
+}
+
+.user-trigger__avatar {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: var(--el-color-primary);
+}
+
+/* 已登录：下拉面板（企业风：无硬边框，轻阴影） */
+.user-dropdown {
+  min-width: 220px;
+  padding: 0;
+  background: #fff;
+  border-radius: 6px;
+  border: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.user-dropdown__balance {
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.user-dropdown__balance-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+
+.user-dropdown__balance-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.user-dropdown__balance-unit {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.user-dropdown__balance-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--el-color-primary, #409eff);
+  border: none;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.user-dropdown__balance-btn:hover {
+  opacity: 0.95;
+  filter: brightness(1.05);
+  color: #fff;
+}
+
+.user-dropdown__divider {
+  height: 1px;
+  background: #f1f5f9;
+  margin: 0;
+}
+
+.user-dropdown__nav {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+
+.user-dropdown__nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-sizing: border-box;
+}
+
+.user-dropdown__nav-item:hover {
+  background: #f3f4f6;
+}
+
+.user-dropdown__nav-item--logout {
+  color: #dc2626;
+}
+
+.user-dropdown__nav-item--logout:hover {
+  background: #fef2f2;
+}
+
+.user-dropdown__tag {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.user-dropdown__tag--warn {
+  color: #fff;
+  background: #f97316;
+}
+</style>
+
+<style lang="scss">
+/* 语言下拉：企业风，无硬边框、轻阴影，与用户下拉一致（非 scoped，popper 在 body） */
+.lang-dropdown-popper {
+  .lang-dropdown-menu.el-dropdown-menu {
+    min-width: 112px;
+    padding: 4px 0;
+    margin-top: 4px;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.04);
+    background: #fff;
+  }
+
+  .lang-dropdown-menu .el-dropdown-menu__item.lang-dropdown-item {
+    font-size: 13px;
+    color: #374151;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .lang-dropdown-menu .el-dropdown-menu__item.lang-dropdown-item:hover {
+    background: #f3f4f6;
+    color: var(--el-color-primary, #409eff);
+  }
 }
 </style>

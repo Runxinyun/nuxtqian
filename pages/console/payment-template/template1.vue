@@ -17,9 +17,6 @@
               class="w-5 h-5 text-gray-600 hover:text-primary-600 transition-colors duration-300"
             />
           </button>
-          <div class="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
-            <Icon name="mdi:credit-card" class="w-6 h-6 text-green-500" />
-          </div>
           <div>
             <h2 class="text-lg font-bold text-gray-800">{{ $t('livePayHistory.recharge_center') }}</h2>
             <p class="text-xs text-gray-500 mt-0.5">账户充值和充值记录管理</p>

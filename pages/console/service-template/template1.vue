@@ -18,10 +18,6 @@
               class="w-5 h-5 text-gray-600 hover:text-amber-600 transition-colors duration-300"
             />
           </button>
-          <!-- 图标 -->
-          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-amber-50">
-            <Icon name="mdi:ticket-confirmation" class="w-6 h-6 text-amber-500" />
-          </div>
           <!-- 标题和描述 -->
           <div>
             <h2 class="text-lg font-bold text-gray-800">工单列表</h2>

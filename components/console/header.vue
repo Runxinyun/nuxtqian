@@ -19,87 +19,64 @@
         :name="drawer ? 'mdi:close' : 'material-symbols:lists-rounded'"
         class="mobile-menu-icon"
       />
-      <div class="action-buttons">
-        <!-- 语言切换下拉框 -->
-        <el-dropdown trigger="click">
-          <span class="action-button">
-            <Icon name="tabler:language" class="action-icon" />
+      <!-- 右侧：官方首页、工单列表（仅桌面端）、语言、用户 -->
+      <div class="console-nav-right">
+        <span class="console-nav-pc-only">
+          <NuxtLink :to="localePath('/')" class="console-nav-link">{{ $t('home') }}</NuxtLink>
+          <span class="console-nav-divider">|</span>
+          <NuxtLink :to="localePath('/console/service')" class="console-nav-link">{{ $t('console_index.ticketList') }}</NuxtLink>
+          <span class="console-nav-divider">|</span>
+        </span>
+        <!-- 语言切换 -->
+        <el-dropdown trigger="hover" class="console-nav-right-item" popper-class="lang-dropdown-popper">
+          <span class="console-nav-link" :aria-label="$t('header.language')">
+            {{ $t('header.language') }}
           </span>
           <template #dropdown>
-            <el-dropdown-menu class="language-menu">
-              <el-dropdown-item @click="switchLocale('zh')" class="language-item">
-                <div class="flex items-center gap-2">
-                  <Icon name="twemoji:flag-china" class="text-lg" />
-                  <span>中文</span>
-                </div>
-              </el-dropdown-item>
-              <el-divider class="!my-2" />
-
-              <el-dropdown-item @click="switchLocale('zh-TW')" class="language-item">
-                <div class="flex items-center gap-2">
-                  <Icon name="twemoji:flag-united-kingdom" class="text-lg" />
-                  <span>繁體中文</span>
-                </div>
-              </el-dropdown-item>
-              <el-divider class="!my-2" />
-
-              <el-dropdown-item @click="switchLocale('en')" class="language-item">
-                <div class="flex items-center gap-2">
-                  <Icon name="twemoji:flag-taiwan" class="text-lg" />
-                  <span>English</span>
-                </div>
-              </el-dropdown-item>
+            <el-dropdown-menu class="lang-dropdown-menu">
+              <el-dropdown-item @click="switchLocale('zh')" class="lang-dropdown-item">简体中文</el-dropdown-item>
+              <el-dropdown-item @click="switchLocale('zh-TW')" class="lang-dropdown-item">繁體中文</el-dropdown-item>
+              <el-dropdown-item @click="switchLocale('en')" class="lang-dropdown-item">English</el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
 
-        <!-- 个人中心下拉框 -->
-        <el-dropdown trigger="click" @command="handleUserCommand">
-          <span class="action-button">
-            <Icon name="material-symbols:account-circle-full" class="action-icon" />
-          </span>
+        <!-- 个人中心：头像 + 账号 + 下拉，悬停展开 -->
+        <el-dropdown trigger="hover" @command="handleUserCommand" class="console-nav-right-item" placement="bottom-end" popper-class="user-dropdown-popper">
+          <div class="console-user-trigger">
+            <el-avatar :size="28" class="console-user-trigger__avatar">
+              <template #default>
+                <span class="console-user-trigger__letter">{{ (home.userInfo?.account || 'U').slice(0, 1).toUpperCase() }}</span>
+              </template>
+            </el-avatar>
+            <span class="console-user-trigger__account">{{ home.userInfo?.account || '' }}</span>
+            <Icon name="mdi:chevron-down" class="console-user-trigger__chevron" />
+          </div>
           <template #dropdown>
-            <el-dropdown-menu>
-              <!-- 用户信息 -->
-              <el-dropdown-item class="user-info cursor-default hover:!bg-transparent" aria-disabled="true">
-                <div class="flex flex-col text-gray-800 py-2" @click.stop>
-                  <div class="flex items-center gap-2">
-                    <Icon name="mdi:account" class="text-lg text-blue-500" />
-                    <span class="text-sm">{{ $t('console_index.username') }}: {{ home.userInfo?.account }}</span>
-                  </div>
-
-                  <el-divider class="!my-2" />
-                  <div class="flex items-center gap-2 mt-1">
-                    <Icon name="mdi:phone" class="text-lg text-green-500" />
-                    <span class="text-sm">
-                      {{ $t('console_index.phoneNumber') }}: {{ home.userInfo?.phone || $t('console_index.unbound') }}
-                    </span>
-                  </div>
-                  <el-divider class="!my-2" />
-
-                  <div class="flex items-center gap-2 mt-1">
-                    <Icon
-                      :name="home.userInfo?.realNameVerified === '1' ? 'mdi:check-circle' : 'mdi:alert-circle'"
-                      :class="['text-lg', home.userInfo?.realNameVerified === '1' ? 'text-green-500' : 'text-red-500']"
-                    />
-                    <span class="text-sm">
-                      {{ $t('console_index.realNameAuth') }}:
-                      {{
-                        home.userInfo?.realNameVerified === '1'
-                          ? $t('console_index.realNamed')
-                          : $t('console_index.unrealNamed')
-                      }}
-                    </span>
-                  </div>
-                </div>
+            <el-dropdown-menu class="user-dropdown-menu">
+              <el-dropdown-item command="baseInfo" :class="{ 'is-active': isUserMenuActive('baseInfo') }">
+                <span class="user-menu-item">
+                  <Icon name="mdi:card-account-details-outline" class="user-menu-icon" />
+                  <span>{{ $t('console_index.basicInfo') }}</span>
+                </span>
               </el-dropdown-item>
-
-              <!-- 分割线与退出登录 -->
-              <el-dropdown-item divided @click="login.logout" class="logout-item">
-                <div class="flex items-center gap-2 text-gray-700 hover:text-red-500">
-                  <Icon name="mdi:logout" class="text-lg" />
+              <el-dropdown-item command="safesetting" :class="{ 'is-active': isUserMenuActive('safesetting') }">
+                <span class="user-menu-item">
+                  <Icon name="mdi:lock-outline" class="user-menu-icon" />
+                  <span>{{ $t('reset_password') }}</span>
+                </span>
+              </el-dropdown-item>
+              <el-dropdown-item command="verified" :class="{ 'is-active': isUserMenuActive('verified') }">
+                <span class="user-menu-item">
+                  <Icon name="mdi:shield-check-outline" class="user-menu-icon" />
+                  <span>{{ $t('console_index.realNameAuth') }}</span>
+                </span>
+              </el-dropdown-item>
+              <el-dropdown-item divided command="logout" class="user-menu-logout">
+                <span class="user-menu-item">
+                  <Icon name="mdi:logout" class="user-menu-icon" />
                   <span>{{ $t('console_index.logout') }}</span>
-                </div>
+                </span>
               </el-dropdown-item>
             </el-dropdown-menu>
           </template>
@@ -107,9 +84,9 @@
       </div>
     </div>
   </div>
-  <el-drawer style="width: 100%" direction="ltr" v-model="drawer" :show-close="false" title="I am the title">
+  <el-drawer style="width: 100%" direction="ltr" v-model="drawer" :show-close="false" title="">
     <template #header="{ close, titleId, titleClass }">
-      <div class="flex items-center">
+      <div class="drawer-header-inner flex items-center">
         <el-image
           class="w-[140px] h-[48px]"
           fit="contain"
@@ -146,11 +123,27 @@ function switchLocale(newLocale: any) {
   setLocale(newLocale);
 }
 
-// 处理个人中心命令
+// 当前页面对应下拉项高亮（兼容带语言前缀的 path）
+const isUserMenuActive = (command: string) => {
+  const path = route.path;
+  if (command === 'baseInfo') return path.includes('/console/baseInfo');
+  if (command === 'safesetting') return path.includes('/console/safesetting');
+  if (command === 'verified') return path.includes('/console/verified');
+  return false;
+};
+
+// 处理个人中心命令：跳转或退出
 const handleUserCommand = (command: string) => {
   if (command === 'logout') {
-    console.log('退出登录');
-    // 这里可以添加退出登录逻辑，例如清空 token 并跳转到登录页
+    login.logout();
+    return;
+  }
+  if (command === 'baseInfo') {
+    myPush('/console/baseInfo');
+  } else if (command === 'safesetting') {
+    myPush('/console/safesetting');
+  } else if (command === 'verified') {
+    myPush('/console/verified');
   }
 };
 // 监听路由变化，更新 activePath
@@ -189,31 +182,45 @@ watch(
   }
 }
 
-/* Logo区域 */
+/* Logo区域：无背景，直接显示 LOGO */
 .logo-wrapper {
   display: none;
-  padding: 6px 12px;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border-radius: 8px;
-  border: 1px solid #bae6fd;
-  transition: all 0.3s ease;
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  transition: opacity 0.2s ease;
   
   @media (min-width: 768px) {
     display: block;
   }
   
   &:hover {
-    transform: translateY(-1px);
-    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-    border-color: #7dd3fc;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+    opacity: 0.85;
   }
   
   .logo-image {
     width: 106px;
     height: 36px;
     cursor: pointer;
+    display: block;
   }
+}
+
+/* 官方首页、工单列表：仅桌面端显示，手机端隐藏；与语言/用户保持统一间距 */
+.console-nav-pc-only {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  @media (min-width: 768px) {
+    display: inline-flex;
+  }
+}
+
+/* 右侧链接之间的分隔符 */
+.console-nav-divider {
+  color: #d1d5db;
+  font-size: 12px;
+  user-select: none;
 }
 
 /* 右侧区域 */
@@ -247,46 +254,94 @@ watch(
   }
 }
 
-/* 操作按钮组 */
-.action-buttons {
+/* 右侧区域：与首页一致，文字链接 + 用户信息 */
+.console-nav-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 20px;
 }
 
-/* 单个操作按钮 */
-.action-button {
-  display: flex;
+.console-nav-right-item {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #f3f4f6;
-  border: 1px solid #e5e7eb;
+}
+
+/* 语言：文字链接 + 下划线 hover，与首页 nav-right-link 一致 */
+.console-nav-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: bold;
+  color: #000;
   cursor: pointer;
-  transition: all 0.3s ease;
-  
+  transition: color 0.2s ease;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #409eff;
+    transform: scaleX(0);
+    transform-origin: bottom left;
+    transition: transform 0.2s ease;
+  }
+
   &:hover {
-    background: #e5e7eb;
-    border-color: #d1d5db;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: #409eff;
   }
-  
-  &:active {
-    transform: translateY(0);
+  &:hover::after {
+    transform: scaleX(1);
   }
-  
-  .action-icon {
-    font-size: 22px;
-    color: #4b5563;
-    transition: color 0.3s;
-  }
-  
-  &:hover .action-icon {
-    color: #3b82f6;
-  }
+}
+
+/* 用户触发区：头像 + 账号 + 下拉箭头，与首页 user-trigger 一致 */
+.console-user-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 4px 0;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: transparent;
+  transition: color 0.2s;
+}
+
+.console-user-trigger:hover {
+  color: #409eff;
+}
+
+.console-user-trigger__avatar {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: var(--el-color-primary);
+}
+
+.console-user-trigger__letter {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-color-primary);
+}
+
+.console-user-trigger__account {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.console-user-trigger__chevron {
+  width: 18px;
+  height: 18px;
+  color: #6b7280;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.console-user-trigger:hover .console-user-trigger__chevron {
+  color: #409eff;
 }
 </style>
 
@@ -295,8 +350,16 @@ watch(
   width: 72vw !important;
 }
 
+/* 抽屉头部：去掉左侧留白，避免手机端 LOGO 旁多出空白 */
 .el-drawer__header {
-  margin-bottom: 0px !important;
+  margin: 0 !important;
+  padding: 12px 16px !important;
+}
+
+.el-drawer__header .drawer-header-inner {
+  margin: 0;
+  padding: 0;
+  width: 100%;
 }
 
 .el-drawer__body {
@@ -311,7 +374,55 @@ watch(
   min-width: 200px;
 }
 
-/* 用户信息区域 */
+/* 控制台语言下拉（与首页一致） */
+.lang-dropdown-menu {
+  min-width: 120px !important;
+}
+.lang-dropdown-menu .lang-dropdown-item {
+  font-size: 14px;
+}
+
+/* 个人中心下拉：白底、简洁四项 */
+.user-dropdown-menu {
+  padding: 6px 0 !important;
+  min-width: 160px !important;
+}
+
+.user-dropdown-menu .el-dropdown-menu__item {
+  padding: 10px 16px !important;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.user-dropdown-menu .user-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #606266;
+}
+
+.user-dropdown-menu .user-menu-icon {
+  font-size: 18px;
+  color: #909399;
+  flex-shrink: 0;
+}
+
+.user-dropdown-menu .el-dropdown-menu__item.is-active .user-menu-item,
+.user-dropdown-menu .el-dropdown-menu__item.is-active .user-menu-icon {
+  color: #409eff;
+}
+
+.user-dropdown-menu .el-dropdown-menu__item:hover .user-menu-item,
+.user-dropdown-menu .el-dropdown-menu__item:hover .user-menu-icon {
+  color: #409eff;
+}
+
+.user-dropdown-menu .user-menu-logout:hover .user-menu-item,
+.user-dropdown-menu .user-menu-logout:hover .user-menu-icon {
+  color: #f56c6c;
+}
+
+/* 用户信息区域（保留兼容） */
 .user-info {
   padding: 0 12px;
   cursor: default;
@@ -323,18 +434,6 @@ watch(
   opacity: 1;
 }
 
-/* 退出登录项的hover效果 */
-.logout-item {
-  padding: 8px 12px;
-  transition: all 0.3s;
-}
-
-.logout-item:hover {
-  background-color: #f5f5f5;
-  color: #f5222d;
-}
-
-/* 图标和文字的对齐 */
 .text-sm {
   font-size: 14px;
 }

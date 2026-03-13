@@ -14,9 +14,6 @@
               class="w-5 h-5 text-gray-600 hover:text-primary-600 transition-colors duration-300"
             />
           </button>
-          <div class="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center">
-            <Icon name="mdi:transfer" class="w-6 h-6 text-primary-500" />
-          </div>
           <div>
             <h2 class="text-lg font-bold text-gray-800">过户记录</h2>
             <p class="text-xs text-gray-500 mt-0.5">管理云服务器转让记录</p>

@@ -87,95 +87,44 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 
-// 多渠道不间断服务支撑数据
+// 本地图片目录：public/services-support/（已下载到本地并引用）
+const supportImg = (name: string) => `/services-support/${name}`;
+
 const sustainData = ref([
-  {
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/group-1-1.png',
-    title: '自助文档',
-    text: '全面贴心的使用文档 触手可及的云产品使用指导服务',
-    btnText: '立即查看',
-  },
-  {
-    img: '	https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/group-1-2.png',
-    title: '技术工单',
-    text: '7×24小时服务提供使用指导、故障排查等技术支持',
-    btnText: '立即提交',
-  },
-  {
-    img: '	https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/group-1-3.png',
-    title: '热线电话',
-    text: '为您提供专业的1V1精准、高效的售后服务支持。',
-    btnText: '',
-  },
-  {
-    img: '	https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/group-1-4.png',
-    title: '在线客服',
-    text: '工作日 09：00-18：00资深顾问为您定制最佳解决方案',
-    btnText: '立即咨询',
-  },
+  { img: supportImg('group-1-1.png'), title: '自助文档', text: '全面贴心的使用文档 触手可及的云产品使用指导服务', btnText: '立即查看' },
+  { img: supportImg('group-1-2.png'), title: '技术工单', text: '7×24小时服务提供使用指导、故障排查等技术支持', btnText: '立即提交' },
+  { img: supportImg('group-1-3.png'), title: '热线电话', text: '为您提供专业的1V1精准、高效的售后服务支持。', btnText: '' },
+  { img: supportImg('group-1-4.png'), title: '在线客服', text: '工作日 09：00-18：00资深顾问为您定制最佳解决方案', btnText: '立即咨询' },
 ]);
 
-const steps = computed(() => {
-  return [
-    {
-      title: '填写备案信息',
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/ApplyFiling.png',
-    },
-    {
-      title: `${useSysBaseConfig('RUNXIN_SYS_NAME')}审核`,
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/FilingReview.png',
-    },
-    {
-      title: '省管局审核',
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/FilingReview.png',
-    },
-    {
-      title: '备案成功',
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/FilingSuccessfully.png',
-    },
-  ];
-});
-const steps2 = computed(() => {
-  return [
-    {
-      title: '提交工单',
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/ApplyFiling.png',
-    },
-    {
-      title: '人工审核确认',
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/FilingReview.png',
-    },
-    {
-      title: '生成退订订单',
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/FilingReview.png',
-    },
-    {
-      title: '收到退款',
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/FilingSuccessfully.png',
-    },
-  ];
-});
+const steps = computed(() => [
+  { title: '填写备案信息', img: supportImg('ApplyFiling.png') },
+  { title: `${useSysBaseConfig('RUNXIN_SYS_NAME')}审核`, img: supportImg('FilingReview.png') },
+  { title: '省管局审核', img: supportImg('FilingReview.png') },
+  { title: '备案成功', img: supportImg('FilingSuccessfully.png') },
+]);
 
-const steps3 = computed(() => {
-  return [
-    {
-      title: '意见建议',
-      text: `您在使用${useSysBaseConfig(
-        'RUNXIN_SYS_NAME'
-      )}的产品和服务时，如果对我们的售前售后服务、产品功能操作、系统稳定性等有任何建议或不满，请随时反馈给我们，我们将努力为您带来更好的使用体验。`,
-      btnText: '我要建议',
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/ApplyFiling.png',
-    },
-    {
-      title: '服务投诉',
-      text: `${useSysBaseConfig(
-        'RUNXIN_SYS_NAME'
-      )}欢迎您对我们的产品与服务进行监督，如果您发现世外云计算员工存在任何不合理、不正当行为，请告知我们，我们将及时核实并处理，确保公开透明、公平公正。`,
-      btnText: '我要投诉',
-      img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/guarantee/ServiceComplaints.png',
-    },
-  ];
-});
+const steps2 = computed(() => [
+  { title: '提交工单', img: supportImg('ApplyFiling.png') },
+  { title: '人工审核确认', img: supportImg('FilingReview.png') },
+  { title: '生成退订订单', img: supportImg('FilingReview.png') },
+  { title: '收到退款', img: supportImg('FilingSuccessfully.png') },
+]);
+
+const steps3 = computed(() => [
+  {
+    title: '意见建议',
+    text: `您在使用${useSysBaseConfig('RUNXIN_SYS_NAME')}的产品和服务时，如果对我们的售前售后服务、产品功能操作、系统稳定性等有任何建议或不满，请随时反馈给我们，我们将努力为您带来更好的使用体验。`,
+    btnText: '我要建议',
+    img: supportImg('ApplyFiling.png'),
+  },
+  {
+    title: '服务投诉',
+    text: `${useSysBaseConfig('RUNXIN_SYS_NAME')}欢迎您对我们的产品与服务进行监督，如果您发现世外云计算员工存在任何不合理、不正当行为，请告知我们，我们将及时核实并处理，确保公开透明、公平公正。`,
+    btnText: '我要投诉',
+    img: supportImg('ServiceComplaints.png'),
+  },
+]);
 </script>
 
 <style lang="scss" scoped></style>

@@ -1,349 +1,112 @@
 <template>
-  <div class="min-h-screen bg-gray-50 p-3 md:p-6">
-    <!-- 用户信息卡片 -->
-    <div class="bg-white rounded-xl border border-gray-200 p-5 md:p-6 mb-4 shadow-sm">
-      <div class="flex items-center gap-3 mb-4">
-        <Icon name="mdi:account-circle" class="w-6 h-6 text-primary-500" />
-        <h2 class="text-lg font-semibold text-gray-800">{{ $t('safe.user_info') }}</h2>
-      </div>
-      
-      <div class="flex flex-col md:flex-row items-start gap-5">
-        <!-- 头像 -->
-        <div class="flex-shrink-0">
-          <el-avatar :size="72" class="ring-4 ring-primary-50">
-            {{ home.userInfo?.name }}
-          </el-avatar>
-        </div>
-        
-        <!-- 信息字段 -->
-        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 text-xs text-gray-500">
-              <Icon name="mdi:card-account-details" class="w-4 h-4" />
-              <span>{{ $t('safe.member_id') }}</span>
-            </div>
-            <p class="text-sm font-semibold text-gray-800 font-mono">{{ home.userInfo?.id }}</p>
-          </div>
-          
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 text-xs text-gray-500">
-              <Icon name="mdi:calendar-clock" class="w-4 h-4" />
-              <span>{{ $t('safe.last_login_time') }}</span>
-            </div>
-            <p class="text-sm font-medium text-gray-800">
-              {{ useDateFormat(home.userInfo?.lastLoginTime, 'YYYY-MM-DD HH:mm:ss') }}
-            </p>
-          </div>
-          
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 text-xs text-gray-500">
-              <Icon name="mdi:shield-check" class="w-4 h-4" />
-              <span>{{ $t('safe.security_level_high') }}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-                <div class="h-full w-full bg-gradient-to-r from-green-500 to-green-600 rounded-full"></div>
-              </div>
-              <span class="text-xs font-medium text-green-600">高</span>
-            </div>
-          </div>
-        </div>
+  <div class="safe-page">
+    <!-- 用户信息区：头像 + 会员ID / 注册日期 / 安全级别（与参考图一致） -->
+    <div class="safe-user-bar">
+      <el-avatar :size="56" class="safe-user-avatar">{{ home.userInfo?.name }}</el-avatar>
+      <div class="safe-user-meta">
+        <span class="safe-user-line">{{ $t('safe.member_id') }}: {{ home.userInfo?.id }}</span>
+        <span class="safe-user-line">{{ $t('safe.reg_date') || '注册日期' }}: {{ useDateFormat(home.userInfo?.createTime || home.userInfo?.lastLoginTime, 'YYYY-MM-DD HH:mm:ss') }}</span>
+        <span class="safe-user-line">
+          {{ $t('safe.security_level_short') || '安全级别' }}:
+          <span class="safe-user-level-bar"><span class="safe-user-level-fill"></span></span>
+          <span class="safe-user-level-text">高</span>
+        </span>
       </div>
     </div>
 
-    <!-- 安全设置模块 -->
-    <div class="space-y-4">
-      <!-- 基本设置 -->
-      <div class="bg-white rounded-xl border border-gray-200 p-5 md:p-6 shadow-sm">
-        <div class="flex items-center gap-3 mb-4">
-          <Icon name="mdi:cog" class="w-6 h-6 text-primary-500" />
-          <h3 class="text-lg font-semibold text-gray-800">{{ $t('safe.basic_settings') }}</h3>
+    <!-- 基本设置：蓝色标题 + 虚线分隔 + 右侧蓝色链接 -->
+    <section class="safe-section">
+      <h3 class="safe-section-title">{{ $t('safe.basic_settings') }}</h3>
+      <div class="safe-rows">
+        <div class="safe-row">
+          <Icon name="mdi:email-outline" class="safe-row-icon" />
+          <div class="safe-row-content">
+            <span class="safe-row-name">{{ $t('safe.email_binding') }}</span>
+            <span class="safe-row-desc">{{ $t('safe.email_desc') || '您的邮箱' }}: {{ home.userInfo?.email || '—' }} {{ $t('safe.email_binding_tip') }}</span>
+          </div>
+          <a class="safe-row-link" href="#" @click.prevent="openBindEmailDialog">{{ $t('safe.modify_1') }}</a>
         </div>
-        
-        <div class="space-y-3">
-          <!-- 微信通知绑定 -->
-          <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 border border-gray-100 hover:border-primary-200 transition-colors">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
-                <Icon name="simple-icons:wechat" class="w-5 h-5 text-green-500" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 mb-0.5">
-                  <p class="text-sm font-medium text-gray-800">{{ $t('safe.wechat_notification_binding') }}</p>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-50 text-red-600 border border-red-200">
-                    {{ $t('safe.not_bound_1') }}
-                  </span>
-                </div>
-                <p class="text-xs text-gray-500 truncate">{{ $t('safe.wechat_binding_tip') }}</p>
-              </div>
-            </div>
-            <el-button
-              type="primary"
-              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
-            >
-              {{ $t('safe.bind_now_1') }}
-            </el-button>
+        <div class="safe-row">
+          <Icon name="mdi:shield-check" class="safe-row-icon" />
+          <div class="safe-row-content">
+            <span class="safe-row-name">{{ $t('safe.remote_login_alert') || '异地登录提醒' }} <span class="safe-row-status">{{ $t('safe.enabled') }}</span></span>
+            <span class="safe-row-desc">{{ $t('safe.remote_login_alert_tip') || '开启后检测到异地登录会给你发送邮件和短信提醒' }}</span>
           </div>
-
-          <!-- 邮箱绑定 -->
-          <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 border border-gray-100 hover:border-primary-200 transition-colors">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
-                <Icon name="mdi:email" class="w-5 h-5 text-blue-500" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 mb-0.5">
-                  <p class="text-sm font-medium text-gray-800">{{ $t('safe.email_binding') }}</p>
-                  <span
-                    class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border"
-                    :class="
-                      home.userInfo?.email
-                        ? 'bg-green-50 text-green-600 border-green-200'
-                        : 'bg-red-50 text-red-600 border-red-200'
-                    "
-                  >
-                    {{ home.userInfo?.email ? $t('safe.bound_2') : $t('safe.not_bound_2') }}
-                  </span>
-                </div>
-                <p class="text-xs truncate" :class="home.userInfo?.email ? 'text-green-600' : 'text-gray-500'">
-                  {{ home.userInfo?.email || $t('safe.email_binding_tip') }}
-                </p>
-              </div>
-            </div>
-            <el-button
-              v-if="!home.userInfo?.email"
-              type="primary"
-              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
-              @click="openBindEmailDialog"
-            >
-              {{ $t('safe.bind_now_2') }}
-            </el-button>
-          </div>
-
-          <!-- 安全锁 -->
-          <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 border border-gray-100 hover:border-primary-200 transition-colors">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center">
-                <Icon name="mdi:lock" class="w-5 h-5 text-purple-500" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 mb-0.5">
-                  <p class="text-sm font-medium text-gray-800">{{ $t('safe.security_lock') }}</p>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-50 text-green-600 border border-green-200">
-                    {{ $t('safe.enabled') }}
-                  </span>
-                </div>
-                <p class="text-xs text-gray-500 truncate">{{ $t('safe.security_lock_tip') }}</p>
-              </div>
-            </div>
-            <el-button
-              type="info"
-              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-gray-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
-            >
-              {{ $t('safe.disable') }}
-            </el-button>
-          </div>
+          <a class="safe-row-link" href="#">{{ $t('safe.disable') }}</a>
         </div>
       </div>
+    </section>
 
-      <!-- 登录方式 -->
-      <div class="bg-white rounded-xl border border-gray-200 p-5 md:p-6 shadow-sm">
-        <div class="flex items-center gap-3 mb-4">
-          <Icon name="mdi:login" class="w-6 h-6 text-primary-500" />
-          <h3 class="text-lg font-semibold text-gray-800">{{ $t('safe.login_methods') }}</h3>
+    <!-- 登录方式 -->
+    <section class="safe-section">
+      <h3 class="safe-section-title">{{ $t('safe.login_methods') }}</h3>
+      <div class="safe-rows">
+        <div class="safe-row">
+          <Icon name="mdi:cellphone" class="safe-row-icon" />
+          <div class="safe-row-content">
+            <span class="safe-row-name">{{ $t('safe.phone_binding') }}</span>
+            <span class="safe-row-desc">{{ $t('safe.phone_desc') || '您的手机' }}: {{ home.userInfo?.phone || $t('safe.phone_not_bound_tip') }}</span>
+          </div>
+          <a class="safe-row-link" href="#" @click.prevent="openBindPhoneDialog">{{ $t('safe.modify_1') }}</a>
         </div>
-        
-        <div class="space-y-3">
-          <!-- 手机绑定 -->
-          <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 border border-gray-100 hover:border-primary-200 transition-colors">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
-                <Icon name="mdi:cellphone" class="w-5 h-5 text-blue-500" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <p class="text-sm font-medium text-gray-800 mb-0.5">{{ $t('safe.phone_binding') }}</p>
-                <p class="text-xs truncate" :class="home.userInfo?.phone ? 'text-green-600' : 'text-gray-500'">
-                  {{ home.userInfo?.phone || $t('safe.phone_not_bound_tip') }}
-                </p>
-              </div>
-            </div>
-            <el-button
-              v-if="!home.userInfo?.phone"
-              type="primary"
-              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
-              @click="openBindPhoneDialog"
-            >
-              {{ $t('safe.bind_now_3') }}
-            </el-button>
+        <div class="safe-row">
+          <Icon name="mdi:lock-outline" class="safe-row-icon" />
+          <div class="safe-row-content">
+            <span class="safe-row-name">{{ $t('safe.login_password') }}</span>
+            <span class="safe-row-desc">{{ $t('safe.password_security_tip') }}</span>
           </div>
-
-          <!-- 登录密码 -->
-          <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 border border-gray-100 hover:border-primary-200 transition-colors">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center">
-                <Icon name="mdi:key" class="w-5 h-5 text-purple-500" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <p class="text-sm font-medium text-gray-800 mb-0.5">{{ $t('safe.login_password') }}</p>
-                <p class="text-xs text-gray-500 truncate">{{ $t('safe.password_security_tip') }}</p>
-              </div>
-            </div>
-            <el-button
-              type="primary"
-              @click="changePassword"
-              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
-            >
-              {{ $t('safe.modify_2') }}
-            </el-button>
+          <a class="safe-row-link" href="#" @click.prevent="changePassword">{{ $t('safe.modify_password') || '修改密码' }}</a>
+        </div>
+        <div class="safe-row">
+          <Icon name="simple-icons:wechat" class="safe-row-icon" />
+          <div class="safe-row-content">
+            <span class="safe-row-name">{{ $t('safe.wechat_login_binding') }}</span>
+            <span class="safe-row-desc">{{ $t('safe.wechat_login_tip') }}</span>
           </div>
-
-          <!-- 微信登录 -->
-          <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 border border-gray-100 hover:border-primary-200 transition-colors">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
-                <Icon name="simple-icons:wechat" class="w-5 h-5 text-green-500" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <p class="text-sm font-medium text-gray-800 mb-0.5">{{ $t('safe.wechat_login_binding') }}</p>
-                <p class="text-xs text-gray-500 truncate">{{ $t('safe.wechat_login_tip') }}</p>
-              </div>
-            </div>
-            <el-button
-              type="primary"
-              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
-            >
-              {{ $t('safe.bind_now_4') }}
-            </el-button>
-          </div>
+          <a class="safe-row-link" href="#">{{ $t('safe.bind_now_4') }}</a>
         </div>
       </div>
+    </section>
 
-      <!-- 实名认证 -->
-      <div class="bg-white rounded-xl border border-gray-200 p-5 md:p-6 shadow-sm">
-        <div class="flex items-center gap-3 mb-4">
-          <Icon name="mdi:shield-account" class="w-6 h-6 text-primary-500" />
-          <h3 class="text-lg font-semibold text-gray-800">{{ $t('safe.real_name_authentication') }}</h3>
+    <!-- 实名认证 -->
+    <section class="safe-section">
+      <h3 class="safe-section-title">{{ $t('safe.real_name_authentication') }}</h3>
+      <div class="safe-rows">
+        <div class="safe-row">
+          <Icon name="mdi:account-outline" class="safe-row-icon" />
+          <div class="safe-row-content">
+            <span class="safe-row-name">{{ $t('safe.personal_real_name') }}</span>
+            <span class="safe-row-desc">{{ setting.isRealName === '1' ? $t('safe.verified_1') : ($t('safe.personal_not_verified') || '您尚未进行实名认证') }}</span>
+          </div>
+          <a class="safe-row-link" href="#" @click.prevent="myPush('/console/verified')">{{ setting.isRealName === '1' ? $t('safe.view_1') : ($t('safe.go_authenticate') || '前往认证') }}</a>
         </div>
-        
-        <div class="space-y-3">
-          <!-- 个人实名 -->
-          <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 border border-gray-100 hover:border-primary-200 transition-colors">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
-                <Icon name="mdi:account" class="w-5 h-5 text-blue-500" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <p class="text-sm font-medium text-gray-800 mb-0.5">{{ $t('safe.personal_real_name') }}</p>
-                <div class="flex items-center gap-2 text-xs">
-                  <span class="text-gray-500">{{ $t('safe.real_name_status_1') }}:</span>
-                  <span
-                    class="inline-flex items-center px-2 py-0.5 rounded font-medium"
-                    :class="
-                      setting.isRealName === '1'
-                        ? 'bg-green-50 text-green-600 border border-green-200'
-                        : 'bg-red-50 text-red-600 border border-red-200'
-                    "
-                  >
-                    {{
-                      setting.isRealName === '0'
-                        ? $t('safe.not_verified_1')
-                        : setting.isRealName === '1'
-                        ? $t('safe.verified_1')
-                        : $t('safe.not_verified_2')
-                    }}
-                  </span>
-                </div>
-              </div>
-            </div>
-            <el-button
-              type="primary"
-              @click="myPush('/console/verified')"
-              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
-            >
-              {{
-                setting.isRealName === '0'
-                  ? $t('safe.authenticate_now_1')
-                  : setting.isRealName === '1'
-                  ? $t('safe.view_1')
-                  : $t('safe.authenticate_now_2')
-              }}
-            </el-button>
+        <div class="safe-row">
+          <Icon name="mdi:office-building-outline" class="safe-row-icon" />
+          <div class="safe-row-content">
+            <span class="safe-row-name">{{ $t('safe.enterprise_real_name') }}</span>
+            <span class="safe-row-desc">{{ setting.isRealName === '2' ? $t('safe.verified_2') : ($t('safe.enterprise_not_verified') || '您尚未进行企业实名认证') }}</span>
           </div>
-
-          <!-- 企业实名 -->
-          <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 border border-gray-100 hover:border-primary-200 transition-colors">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center">
-                <Icon name="mdi:office-building" class="w-5 h-5 text-purple-500" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <p class="text-sm font-medium text-gray-800 mb-0.5">{{ $t('safe.enterprise_real_name') }}</p>
-                <div class="flex items-center gap-2 text-xs">
-                  <span class="text-gray-500">{{ $t('safe.real_name_status_2') }}:</span>
-                  <span
-                    class="inline-flex items-center px-2 py-0.5 rounded font-medium"
-                    :class="
-                      setting.isRealName === '2'
-                        ? 'bg-green-50 text-green-600 border border-green-200'
-                        : 'bg-red-50 text-red-600 border border-red-200'
-                    "
-                  >
-                    {{
-                      setting.isRealName === '0'
-                        ? $t('safe.not_verified_3')
-                        : setting.isRealName === '1'
-                        ? $t('safe.not_verified_4')
-                        : $t('safe.verified_2')
-                    }}
-                  </span>
-                </div>
-              </div>
-            </div>
-            <el-button
-              type="primary"
-              @click="myPush('/console/verified')"
-              class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-primary-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
-            >
-              {{
-                setting.isRealName === '0'
-                  ? $t('safe.authenticate_now_3')
-                  : setting.isRealName === '1'
-                  ? $t('safe.authenticate_now_4')
-                  : $t('safe.view_2')
-              }}
-            </el-button>
-          </div>
+          <a class="safe-row-link" href="#" @click.prevent="myPush('/console/verified')">{{ setting.isRealName === '2' ? $t('safe.view_2') : ($t('safe.go_authenticate') || '前往认证') }}</a>
         </div>
       </div>
+    </section>
 
-      <!-- 服务注销 -->
-      <div class="bg-white rounded-xl border border-red-200 p-5 md:p-6 shadow-sm">
-        <div class="flex items-center gap-3 mb-4">
-          <Icon name="mdi:alert-circle" class="w-6 h-6 text-red-500" />
-          <h3 class="text-lg font-semibold text-gray-800">{{ $t('safe.service_cancellation') }}</h3>
-        </div>
-        
-        <div class="flex items-center justify-between p-4 rounded-lg bg-red-50 border border-red-100">
-          <div class="flex items-center gap-3 flex-1 min-w-0">
-            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
-              <Icon name="mdi:account-remove" class="w-5 h-5 text-red-600" />
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="text-sm font-medium text-gray-800 mb-0.5">{{ $t('safe.account_cancellation') }}</p>
-              <p class="text-xs text-gray-600 truncate">{{ $t('safe.account_cancellation_tip') }}</p>
-            </div>
+    <!-- 服务注销 -->
+    <section class="safe-section">
+      <h3 class="safe-section-title safe-section-title--danger">{{ $t('safe.service_cancellation') }}</h3>
+      <div class="safe-rows">
+        <div class="safe-row">
+          <Icon name="mdi:account-remove-outline" class="safe-row-icon safe-row-icon--danger" />
+          <div class="safe-row-content">
+            <span class="safe-row-name">{{ $t('safe.account_cancellation') }}</span>
+            <span class="safe-row-desc">{{ $t('safe.account_cancellation_tip') }}</span>
           </div>
-          <el-button
-            type="danger"
-            class="!px-4 !h-8 !text-sm !font-bold !rounded-lg shadow-lg shadow-red-500/20 hover:!translate-y-[-1px] transition-transform flex-shrink-0"
-          >
-            {{ $t('safe.cancel_now') }}
-          </el-button>
+          <a class="safe-row-link safe-row-link--danger" href="#">{{ $t('safe.cancel_now') }}</a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 绑定邮箱弹窗（用 el-dialog 避免与验证码 MessageBox 嵌套） -->
+    <!-- 绑定邮箱弹窗 -->
     <el-dialog
       v-model="bindEmailVisible"
       :title="home.userInfo?.email ? '修改绑定邮箱' : '绑定邮箱'"
@@ -398,20 +161,16 @@ const bindEmailFormRef = ref<InstanceType<typeof BindEmailDialog> | null>(null);
 const bindPhoneFormRef = ref<InstanceType<typeof BindPhoneDialog> | null>(null);
 
 const openBindEmailDialog = async () => {
-  // 先刷新用户信息，确保获取最新数据
   await home.getUserInfo();
   bindEmailVisible.value = true;
-  // 确保在弹窗打开时重置表单
   nextTick(() => {
     bindEmailFormRef.value?.resetForm();
   });
 };
 
 const openBindPhoneDialog = async () => {
-  // 先刷新用户信息，确保获取最新数据
   await home.getUserInfo();
   bindPhoneVisible.value = true;
-  // 确保在弹窗打开时重置表单
   nextTick(() => {
     bindPhoneFormRef.value?.resetForm();
   });
@@ -543,4 +302,147 @@ const changePassword = () => {
 };
 </script>
 
-<style scoped></style>
+<style lang="scss" scoped>
+.safe-page {
+  background: #fff;
+  min-height: 100%;
+}
+
+/* 用户信息条：浅色底、头像+会员ID/注册日期/安全级别 */
+.safe-user-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+  background: #f9fafb;
+  border-bottom: 1px solid #eee;
+}
+
+.safe-user-avatar {
+  flex-shrink: 0;
+  background: #3b82f6;
+  color: #fff;
+}
+
+.safe-user-meta {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.safe-user-line {
+  font-size: 13px;
+  color: #374151;
+}
+
+.safe-user-level-bar {
+  display: inline-block;
+  width: 120px;
+  height: 6px;
+  margin: 0 8px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.safe-user-level-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to right, #10b981, #059669);
+  border-radius: 3px;
+}
+
+.safe-user-level-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #059669;
+}
+
+/* 区块：蓝色标题 + 虚线分隔行 */
+.safe-section {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.safe-section-title {
+  margin: 0;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.safe-section-title--danger {
+  color: #dc2626;
+}
+
+.safe-rows {
+  padding: 0 24px;
+}
+
+.safe-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dotted #e5e7eb;
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.safe-row-icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.safe-row-icon--danger {
+  color: #dc2626;
+}
+
+.safe-row-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.safe-row-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.safe-row-desc {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.safe-row-status {
+  font-size: 12px;
+  color: #059669;
+  margin-left: 4px;
+}
+
+.safe-row-link {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #2563eb;
+  text-decoration: none;
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.safe-row-link--danger {
+  color: #dc2626;
+}
+</style>

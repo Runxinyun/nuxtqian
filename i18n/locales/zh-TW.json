@@ -430,6 +430,7 @@
     "logout": "退出登錄",
     "accountOverview": "賬戶概覽",
     "accountBalance": "賬戶餘額",
+    "accountCenter": "賬戶中心",
     "noData": "暫無數據",
     "recharge": "充值",
     "invoiceRequest": "發票申請",
@@ -483,7 +484,7 @@
     "basicInfo": "基本資料",
     "realNameAuth": "實名認證",
     "supportService": "支持與服務",
-    "transferPlus": "plus 過戶",
+    "transferPlus": "PUSH管理",
     "ticketManagement": "工單管理",
     "ticketList": "工單列表"
   },
@@ -756,6 +757,7 @@
   },
   "safe": {
     "security_settings": "安全設置",
+    "manage_account_security": "管理帳戶安全設置",
     "user_info": "使用者資訊",
     "user_avatar": "使用者頭像",
     "member_id": "會員ID",

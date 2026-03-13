@@ -1,204 +1,131 @@
 <template>
-  <div class="bg-gray-100 px-4 md:px-16 py-6 flex flex-col gap-y-8">
-    <!-- part1 -->
-
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="content-below bg-gray-50 px-4 md:px-16 py-8 md:py-12 flex flex-col gap-y-12">
+    <!-- part1: 企业风四宫格，灰白+主色点缀 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
       <div
-        class="item bg-white p-2 md:p-4 rounded-lg flex items-center gap-2 hover:bg-gray-200 hover:scale-105 hover:shadow-md transition duration-300 cursor-pointer"
+        class="item bg-white border border-gray-200 p-4 md:p-5 rounded-lg flex items-center gap-3 hover:border-primary-200 hover:shadow-sm transition-all duration-200 cursor-pointer"
         v-for="item in part1Data"
         :key="item.icon"
       >
-        <icon :name="item.icon" class="text-5xl text-blue-500 hover:text-blue-600 transition-colors" />
-        <span class="text-[14px] md:text-[16px] text-gray-800">{{ $t(item.title) }}</span>
+        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center">
+          <icon :name="item.icon" class="text-xl text-primary-600" />
+        </div>
+        <span class="text-[13px] md:text-[14px] text-gray-700 leading-snug">{{ $t(item.title) }}</span>
       </div>
     </div>
-    <!-- part2: 云服务器介绍 -->
+    <!-- part2: 云服务器介绍，白底灰边+主色强调 -->
     <div ref="box">
-      <h1 class="text-center text-[20px] md:text-2xl font-bold text-gray-800 flex flex-col gap-3">
-        <div>
-          <span class="text-blue-600">{{ useSysBaseConfig('RUNXIN_SYS_NAME') }}</span>
+      <h2 class="section-title text-center text-[18px] md:text-xl font-semibold text-gray-800 flex flex-col gap-2">
+        <span>
+          <span class="text-primary-600">{{ useSysBaseConfig('RUNXIN_SYS_NAME') }}</span>
           {{ $t('part2_title') }}
-        </div>
-        <span class="text-[14px]">{{ $t('part2_subtitle') }}</span>
-      </h1>
+        </span>
+        <span class="text-[13px] font-normal text-gray-500">{{ $t('part2_subtitle') }}</span>
+      </h2>
 
-      <!-- 云服务器卡片介绍 -->
-      <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
         <div
           v-for="(card, index) in serverCardsData"
           :key="index"
-          class="bg-gradient-to-br p-6 rounded-lg border shadow-xl text-white animate-fade-in relative overflow-hidden hover:scale-105 hover:shadow-2xl transition duration-300 cursor-pointer"
-          :class="[
-            { 'from-blue-500 to-indigo-600 border-blue-300 ring-2 ring-blue-400/50 hover:ring-blue-300': index === 0 },
-            {
-              'from-purple-500 to-indigo-600 border-purple-300 ring-2 ring-purple-400/50 hover:ring-purple-300':
-                index === 1,
-            },
-            { 'from-teal-500 to-cyan-600 border-teal-300 ring-2 ring-teal-400/50 hover:ring-teal-300': index === 2 },
-          ]"
+          class="part2-card bg-white border border-gray-200 rounded-lg p-5 md:p-6 text-left hover:border-primary-200 hover:shadow-sm transition-all duration-200 cursor-pointer animate-fade-in"
         >
-          <!-- 点状装饰 -->
-          <icon
-            name="mdi:circle"
-            class="absolute top-2 left-2 text-opacity-75"
-            :class="[
-              { 'text-blue-300': index === 0 },
-              { 'text-purple-300': index === 1 },
-              { 'text-teal-300': index === 2 },
-            ]"
-          />
-          <h3 class="text-xl font-semibold mb-2 relative z-10">{{ $t(card.title) }}</h3>
-          <div class="space-y-2">
-            <p
+          <div class="w-8 h-0.5 bg-primary-600 rounded mb-4" aria-hidden="true"></div>
+          <h3 class="text-base md:text-lg font-semibold text-gray-900 mb-3">{{ $t(card.title) }}</h3>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li
               v-for="(desc, descIndex) in card.descriptions"
               :key="descIndex"
-              class="text-sm mb-1 flex items-center gap-2"
+              class="flex items-start gap-2"
             >
-              <span
-                class="w-2 h-2 rounded-full"
-                :class="[
-                  { 'bg-blue-200': index === 0 },
-                  { 'bg-purple-200': index === 1 },
-                  { 'bg-teal-200': index === 2 },
-                ]"
-              ></span>
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-400 flex-shrink-0"></span>
               {{ $t(desc) }}
-            </p>
-            <p class="text-xs font-medium flex items-center gap-2 hover:text-opacity-80 transition">
-              <span
-                class="w-2 h-2 rounded-full"
-                :class="[
-                  { 'bg-blue-100': index === 0 },
-                  { 'bg-purple-100': index === 1 },
-                  { 'bg-teal-100': index === 2 },
-                ]"
-              ></span>
-              {{ $t('highlight') }}: {{ $t(card.highlight) }}
-            </p>
-          </div>
-          <div
-            class="absolute -bottom-2 -right-2 w-20 h-20 bg-opacity-20 rounded-full blur-xl animate-pulse-slow"
-            :class="[{ 'bg-blue-400': index === 0 }, { 'bg-purple-400': index === 1 }, { 'bg-teal-400': index === 2 }]"
-          ></div>
+            </li>
+            <li class="flex items-start gap-2 pt-1">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary-500 flex-shrink-0"></span>
+              <span class="text-gray-700 font-medium">{{ $t('highlight') }}: {{ $t(card.highlight) }}</span>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
 
-    <!-- part3: 云市场应用 -->
-    <div class="bg-gray-100 px-4 md:px-16 py-6">
-      <h1 class="text-center text-[20px] md:text-2xl font-bold text-gray-800 flex flex-col gap-3">
-        <div>
-          <span class="text-blue-600">{{ $t('part3_title_highlight') }}</span>
+    <!-- part3: 云市场应用，统一主色与灰白 -->
+    <div>
+      <h2 class="section-title text-center text-[18px] md:text-xl font-semibold text-gray-800 flex flex-col gap-2">
+        <span>
+          <span class="text-primary-600">{{ $t('part3_title_highlight') }}</span>
           {{ $t('part3_title') }}
-        </div>
-        <span class="text-[14px]">{{ $t('part3_subtitle') }}</span>
-      </h1>
-      <div class="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        </span>
+        <span class="text-[13px] font-normal text-gray-500">{{ $t('part3_subtitle') }}</span>
+      </h2>
+      <div class="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         <div
           v-for="(item, index) in cloudMarketData"
           :key="index"
-          class="bg-white p-6 rounded-lg border shadow-md text-gray-800 animate-fade-in relative overflow-hidden hover:scale-105 hover:shadow-xl transition duration-300 cursor-pointer ring-2 ring-gray-200 hover:ring-gray-300"
+          class="part3-card bg-white border border-gray-200 p-5 md:p-6 rounded-lg hover:border-primary-200 hover:shadow-sm transition-all duration-200 cursor-pointer animate-fade-in"
         >
-          <!-- 图标 -->
-          <icon
-            :name="item.icon"
-            class="text-4xl"
-            :class="[
-              { 'text-blue-500': index % 3 === 0 },
-              { 'text-purple-500': index % 3 === 1 },
-              { 'text-teal-500': index % 3 === 2 },
-            ]"
-          />
-          <!-- 标题 -->
-          <h3 class="text-lg text-blue-500 font-semibold mb-2">{{ $t(item.title) }}</h3>
-          <!-- 介绍 -->
-          <p class="text-sm mb-4 flex flex-col gap-1 md:min-h-[120px]">
+          <div class="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center mb-3">
+            <icon :name="item.icon" class="text-xl text-primary-600" />
+          </div>
+          <h3 class="text-base font-semibold text-gray-900 mb-2">{{ $t(item.title) }}</h3>
+          <p class="text-sm text-gray-600 mb-4 flex flex-col gap-1 md:min-h-[100px]">
             <span
               v-for="(line, lineIndex) in item.description.split('\n')"
               :key="lineIndex"
-              class="flex items-center gap-2"
+              class="leading-relaxed"
             >
-              <span
-                class="w-2 h-2 rounded-full"
-                :class="[
-                  { 'bg-blue-200': index % 3 === 0 },
-                  { 'bg-purple-200': index % 3 === 1 },
-                  { 'bg-teal-200': index % 3 === 2 },
-                ]"
-              ></span>
               {{ $t(line.trim()) || line.trim() }}
             </span>
           </p>
-          <!-- 按钮 -->
           <button
-            class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition duration-300"
+            class="bg-primary-600 text-white text-sm px-4 py-2 rounded-md hover:bg-primary-700 transition-colors duration-200"
           >
             {{ $t('online_consultation') }}
           </button>
-          <!-- 动态装饰 -->
-          <div
-            class="absolute -bottom-2 -right-2 w-16 h-16 bg-gray-100/50 rounded-full blur-md animate-pulse-slow"
-          ></div>
         </div>
       </div>
     </div>
 
     <!-- part4: 解决方案 -->
-    <div class="bg-gray-100 px-4 md:px-16 py-6">
-      <h1 class="text-center text-[20px] md:text-2xl font-bold text-gray-800 flex flex-col gap-3">
-        <div>
-          {{ $t('part4_title') }}<span class="text-blue-600">{{ $t('part4_title_highlight') }}</span>
-        </div>
-        <span class="text-[14px]">{{ $t('homePage.business_solutions') }}</span>
-      </h1>
-      <div class="mt-7">
+    <div>
+      <h2 class="section-title text-center text-[18px] md:text-xl font-semibold text-gray-800 flex flex-col gap-2">
+        <span>{{ $t('part4_title') }}<span class="text-primary-600">{{ $t('part4_title_highlight') }}</span></span>
+        <span class="text-[13px] font-normal text-gray-500">{{ $t('homePage.business_solutions') }}</span>
+      </h2>
+      <div class="mt-6 md:mt-8">
         <MySwiper class="!hidden md:!block" />
 
-        <el-carousel class="!block md:!hidden" :interval="5000" height="380px" motion-blur>
-          <el-carousel-item style="width: 100vw" v-for="(item, index) in part4Data" :key="index">
-            <div class="flex flex-col items-center justify-center gap-4 relative z-[999]">
-              <h1 class="absolute top-[110px] md:top-[280px] left-[20px] z-[99] text-white font-bold text-[17px]">
-                {{ $t(item.t) }}
-              </h1>
-              <img class="!w-[100vw] relative z-[-1]" :src="item.img" />
-              <p class="!text-left w-[100vw] relative z[999] bg-gray-100 leading-8 tracking-wide !text-wrap">
-                {{ $t(item.text) || item.text }}
-              </p>
+        <el-carousel class="!block md:!hidden part4-mobile" :interval="5000" height="380px" motion-blur>
+          <el-carousel-item style="width: 100%" v-for="(item, index) in part4Data" :key="index">
+            <div class="part4-mobile__slide">
+              <img class="part4-mobile__img" :src="item.img" :alt="$t(item.t)" />
+              <div class="part4-mobile__overlay">
+                <h2 class="part4-mobile__title">{{ $t(item.t) }}</h2>
+              </div>
+              <p class="part4-mobile__desc">{{ $t(item.text) || item.text }}</p>
             </div>
           </el-carousel-item>
         </el-carousel>
       </div>
     </div>
 
-    <!-- part5: 基础设施建设 -->
-    <div class="bg-gray-100 px-4 md:px-16 py-6">
-      <h1 class="text-center text-[20px] md:text-2xl font-bold text-gray-800 flex flex-col gap-3">
-        <div>
-          <span class="text-blue-600">{{ $t('part5_title_highlight') }}</span
-          >{{ $t('part5_title') }}
-        </div>
-        <span class="text-[14px]">{{ $t('part5_subtitle') }}</span>
-      </h1>
-      <div class="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- part5: 基础设施建设 - 认证/资质展示 -->
+    <div class="part5-infra">
+      <h2 class="section-title text-center text-[18px] md:text-xl font-semibold text-gray-800 flex flex-col gap-2">
+        <span><span class="text-primary-600">{{ $t('part5_title_highlight') }}</span>{{ $t('part5_title') }}</span>
+        <span class="text-[13px] font-normal text-gray-500">{{ $t('part5_subtitle') }}</span>
+      </h2>
+      <div class="infra-grid mt-6 md:mt-8">
         <div
           v-for="(item, index) in infraData"
           :key="index"
-          class="bg-white p-6 rounded-lg border shadow-md text-gray-800 animate-fade-in relative overflow-hidden hover:scale-105 hover:shadow-xl transition duration-500 cursor-pointer ring-2 ring-gray-300 hover:ring-gray-400"
+          class="infra-card bg-white border border-gray-200 rounded-lg pl-4 pr-5 py-4 flex items-center gap-4 hover:border-primary-200 hover:shadow-sm transition-all duration-200"
         >
-          <!-- 图标 -->
-          <icon
-            :name="item.icon"
-            class="text-4xl mb-2"
-            :class="[
-              { 'text-gray-500': index % 3 === 0 },
-              { 'text-gray-600': index % 3 === 1 },
-              { 'text-gray-700': index % 3 === 2 },
-            ]"
-          />
-          <!-- 标题 -->
-          <h3 class="text-lg font-semibold mb-2">{{ $t(item.title) }}</h3>
-          <!-- 动态装饰 -->
-          <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-gray-200/30 rounded-full blur-sm"></div>
+          <div class="infra-card__accent bg-primary-600 rounded-r" aria-hidden="true"></div>
+          <div class="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center flex-shrink-0">
+            <icon :name="item.icon" class="text-lg text-primary-600" />
+          </div>
+          <h3 class="infra-card__title text-sm font-semibold text-gray-900 leading-snug m-0">{{ $t(item.title) }}</h3>
         </div>
       </div>
     </div>
@@ -296,33 +223,13 @@ const cloudMarketData = [
     description: 'part3_item6_desc1\npart3_item6_desc2',
   },
 ];
-// part4: 解决方案
+// part4: 解决方案（图片已存至 public/solutions/，引用本地）
 const part4Data = [
-  {
-    t: 'part4_item1_title',
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/index/jinrong.jpg',
-    text: 'part4_item1_text',
-  },
-  {
-    t: 'part4_item2_title',
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/index/ds.jpg',
-    text: 'part4_item2_text',
-  },
-  {
-    t: 'part4_item3_title',
-    img: 'https://tse3-mm.cn.bing.net/th/id/OIP-C.u61P7qFOxbHGt18Alpl7rwHaEP?w=288&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7',
-    text: 'part4_item3_text',
-  },
-  {
-    t: 'part4_item4_title',
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/index/game.jpg',
-    text: 'part4_item4_text',
-  },
-  {
-    t: 'part4_item5_title',
-    img: 'https://www.shiwaiyun.net/web/shiwais1/assets/img/index/web.jpg',
-    text: 'part4_item5_text',
-  },
+  { t: 'part4_item1_title', img: '/solutions/jinrong.jpg', text: 'part4_item1_text' },
+  { t: 'part4_item2_title', img: '/solutions/ds.jpg', text: 'part4_item2_text' },
+  { t: 'part4_item3_title', img: '/solutions/yd.jpg', text: 'part4_item3_text' },
+  { t: 'part4_item4_title', img: '/solutions/game.jpg', text: 'part4_item4_text' },
+  { t: 'part4_item5_title', img: '/solutions/web.jpg', text: 'part4_item5_text' },
 ];
 // part5:基础设施建设数据
 const infraData = [
@@ -388,5 +295,86 @@ const infraData = [
   100% {
     transform: scale(1);
   }
+}
+
+/* part5 基础设施建设：认证卡片 */
+.part5-infra {
+  padding-bottom: 0.5rem;
+}
+
+.infra-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 0.75rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.infra-card {
+  position: relative;
+}
+
+.infra-card__accent {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 56%;
+  min-height: 20px;
+}
+
+.infra-card__title {
+  flex: 1;
+  min-width: 0;
+}
+
+/* part4 移动端轮播 */
+.part4-mobile__slide {
+  position: relative;
+  width: 100%;
+  background: #f3f4f6;
+}
+
+.part4-mobile__img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.part4-mobile__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.part4-mobile__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.part4-mobile__desc {
+  margin: 0;
+  padding: 12px 16px;
+  width: 100%;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #374151;
+  background: #f9fafb;
+  box-sizing: border-box;
 }
 </style>

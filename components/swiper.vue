@@ -1,85 +1,53 @@
 <template>
-  <!-- part4: 解决方案 -->
-  <div class="relative bg-gray-100 overflow-hidden">
-    <!-- 轮播图内容 -->
-    <div class="relative mt-7 w-full">
-      <!-- 图片和内容容器 -->
-      <div class="relative h-[400px] md:h-[600px] perspective-1000 overflow-hidden rounded-lg">
-        <!-- 背景图片 -->
+  <!-- part4: 行业解决方案（本地图片 public/solutions/，企业风样式） -->
+  <div class="part4-swiper relative overflow-hidden">
+    <div class="relative w-full">
+      <div class="part4-swiper__box relative h-[380px] md:h-[480px] overflow-hidden rounded-lg">
         <transition name="carousel">
           <img
             :key="activeIndex"
             :src="part4Data[activeIndex].img"
-            class="absolute inset-0 w-full h-full object-fill rounded-lg transition-all duration-1000 ease-in-out"
-            :class="{ 'translate-x-0 rotate-0 scale-100 opacity-100': true }"
+            class="absolute inset-0 w-full h-full object-cover rounded-lg transition-all duration-700 ease-out"
             :alt="$t(part4Data[activeIndex].t)"
           />
         </transition>
 
-        <!-- 遮罩层 -->
-        <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg z-10"></div>
+        <div class="part4-swiper__mask absolute inset-0 rounded-lg z-10" aria-hidden="true"></div>
 
-        <!-- 固定内容 -->
-        <div class="absolute inset-0 flex flex-col justify-between p-6 md:p-8 text-white z-20">
-          <!-- 按钮组 -->
-          <div class="flex flex-wrap justify-center gap-3 md:gap-4">
+        <div class="part4-swiper__content absolute inset-0 flex flex-col justify-between p-5 md:p-8 text-white z-20">
+          <!-- Tab 切换 -->
+          <div class="flex flex-wrap justify-center gap-2 md:gap-3">
             <button
               v-for="(item, index) in part4Data"
               :key="index"
+              type="button"
               @mouseenter="setActive(index)"
-              class="relative px-4 py-2 text-white font-semibold text-xs md:text-sm rounded-lg bg-gradient-to-r transition-all duration-300"
-              :class="{
-                'from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md hover:scale-105 hover:shadow-lg': true,
-                'ring-2 ring-yellow-400 scale-105': activeIndex === index,
-                'from-blue-500 to-indigo-500': activeIndex !== index,
-              }"
+              class="part4-tab"
+              :class="{ 'part4-tab--active': activeIndex === index }"
             >
-              <span class="relative z-10 flex items-center">
-                <icon name="mdi:star-four-points" class="w-4 h-4 mr-1 md:mr-2 text-yellow-400" />
-                {{ $t(item.t) }}
-              </span>
-              <div
-                class="absolute inset-0 bg-gradient-to-br from-transparent to-blue-900 opacity-0 hover:opacity-50 transition-opacity duration-300 rounded-lg"
-              ></div>
+              {{ $t(item.t) }}
             </button>
           </div>
 
-          <!-- 描述区域 -->
-          <div class="flex flex-col items-center gap-4 md:gap-6">
-            <!-- 标题 -->
-            <div class="relative">
-              <h2
-                class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent"
-              >
-                {{ $t(part4Data[activeIndex].t) }}
-              </h2>
-              <!-- 炫酷横线 -->
-              <div
-                class="h-1 w-32 md:w-48 mx-auto mt-2 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-full"
-              ></div>
-            </div>
-
-            <!-- 描述信息带图标 -->
-            <div class="text-center text-sm md:text-base font-medium max-w-2xl">
-              <p class="flex items-center justify-center gap-2">
-                <icon name="mdi:cloud" class="w-5 h-5 text-blue-300" />
-                {{ $t(part4Data[activeIndex].text) }}
-              </p>
-            </div>
+          <!-- 标题与描述 -->
+          <div class="flex flex-col items-center gap-3 md:gap-4 text-center">
+            <h2 class="part4-swiper__title">
+              {{ $t(part4Data[activeIndex].t) }}
+            </h2>
+            <div class="part4-swiper__line" aria-hidden="true"></div>
+            <p class="part4-swiper__desc">
+              {{ $t(part4Data[activeIndex].text) }}
+            </p>
           </div>
 
-          <!-- 底部按钮 -->
-          <div class="flex justify-center gap-3 md:gap-4">
-            <button
-              class="px-4 py-2 text-white font-semibold text-xs md:text-sm rounded-lg bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center"
-            >
-              <icon name="mdi:chat-outline" class="w-4 h-4 mr-1 md:mr-2 text-white" />
+          <!-- 底部操作 -->
+          <div class="flex justify-center gap-3 md:gap-4 flex-wrap">
+            <button type="button" class="part4-btn part4-btn--primary">
+              <icon name="mdi:chat-outline" class="w-4 h-4 mr-1.5 flex-shrink-0" />
               {{ $t('homePage.online_consultation') }}
             </button>
-            <button
-              class="px-4 py-2 text-white font-semibold text-xs md:text-sm rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center"
-            >
-              <icon name="mdi:information-outline" class="w-4 h-4 mr-1 md:mr-2 text-white" />
+            <button type="button" class="part4-btn part4-btn--outline">
+              <icon name="mdi:information-outline" class="w-4 h-4 mr-1.5 flex-shrink-0" />
               {{ $t(part4Data[activeIndex].t) }}{{ $t('homePage.details') }}
             </button>
           </div>
@@ -91,39 +59,14 @@
 
 <script setup>
 import { ref } from 'vue';
-import jinrong from '@/assets/img/jinrong.jpg';
-import ds from '@/assets/img/ds.jpg';
-import yd from '@/assets/img/yd.jpg';
-import game from '@/assets/img/game.jpg';
-import web from '@/assets/img/web.jpg';
 
-// 数据
+// 本地图片（存于 public/solutions/）
 const part4Data = [
-  {
-    t: 'part4_item1_title',
-    img: jinrong,
-    text: 'part4_item1_text',
-  },
-  {
-    t: 'part4_item2_title',
-    img: ds,
-    text: 'part4_item2_text',
-  },
-  {
-    t: 'part4_item3_title',
-    img: yd,
-    text: 'part4_item3_text',
-  },
-  {
-    t: 'part4_item4_title',
-    img: game,
-    text: 'part4_item4_text',
-  },
-  {
-    t: 'part4_item5_title',
-    img: web,
-    text: 'part4_item5_text',
-  },
+  { t: 'part4_item1_title', img: '/solutions/jinrong.jpg', text: 'part4_item1_text' },
+  { t: 'part4_item2_title', img: '/solutions/ds.jpg', text: 'part4_item2_text' },
+  { t: 'part4_item3_title', img: '/solutions/yd.jpg', text: 'part4_item3_text' },
+  { t: 'part4_item4_title', img: '/solutions/game.jpg', text: 'part4_item4_text' },
+  { t: 'part4_item5_title', img: '/solutions/web.jpg', text: 'part4_item5_text' },
 ];
 
 // 状态管理
@@ -136,26 +79,105 @@ const setActive = (index) => {
 </script>
 
 <style scoped>
-/* 3D 透视 */
-.perspective-1000 {
-  perspective: 1000px;
+.part4-swiper__box {
+  background: #1f2937;
 }
 
-/* 轮播过渡动画 */
+.part4-swiper__mask {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55));
+}
+
+.part4-swiper__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.part4-swiper__line {
+  width: 2.5rem;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+}
+
+.part4-swiper__desc {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Tab：灰底 / 选中主色，无黄框 */
+.part4-tab {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.part4-tab:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.part4-tab--active {
+  color: #fff;
+  background: var(--el-color-primary, #409eff);
+  border-color: var(--el-color-primary, #409eff);
+}
+
+/* 底部按钮：主色实心 + 白边描边 */
+.part4-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.part4-btn:hover {
+  opacity: 0.95;
+  filter: brightness(1.05);
+}
+
+.part4-btn--primary {
+  color: #fff;
+  background: var(--el-color-primary, #409eff);
+  border: 1px solid transparent;
+}
+
+.part4-btn--outline {
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.part4-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 轮播过渡 */
 .carousel-enter-active,
 .carousel-leave-active {
-  transition: all 1s ease-in-out;
+  transition: opacity 0.7s ease-out;
 }
 
 .carousel-enter-from,
 .carousel-leave-to {
-  transform: translateX(100%) rotate(6deg) scale(0.9);
   opacity: 0;
 }
 
 .carousel-enter-to,
 .carousel-leave-from {
-  transform: translateX(0) rotate(0deg) scale(1);
   opacity: 1;
 }
 </style>

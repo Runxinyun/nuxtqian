@@ -15,29 +15,35 @@
           </div>
         </el-button>
 
-        <div class="w-full md:w-96 flex gap-2">
-          <el-select
-            v-model="workorderData.statusOut"
-            @change="getWorkorderPageH"
-            placeholder="工单状态"
-            class="!w-32 custom-select"
-            clearable
-          >
-            <el-option label="未解决" :value="1" />
-            <el-option label="已解决" :value="0" />
-          </el-select>
-          
+        <div class="flex items-center gap-2">
+          <!-- 状态筛选组 -->
+          <div class="flex items-center border border-gray-200 rounded-lg overflow-visible bg-white">
+            <span class="px-3 text-sm text-gray-500 bg-gray-50 border-r border-gray-200 h-9 flex items-center whitespace-nowrap rounded-l-lg">工单状态</span>
+            <el-select
+              v-model="workorderData.statusOut"
+              placeholder="请选择工单状态"
+              class="!w-40 custom-select-inline"
+              clearable
+              :teleported="true"
+            >
+              <el-option label="未解决" :value="1" />
+              <el-option label="已解决" :value="0" />
+            </el-select>
+          </div>
+
+          <!-- 关键词输入框 -->
           <el-input
             v-model="workorderData.keyWord"
-            @input="handleSearch"
-            placeholder="搜索工单ID或标题关键词..."
+            placeholder="请输入工单ID或标题关键词"
             clearable
-            class="custom-input flex-1"
+            class="custom-input !w-52 !h-9"
           >
             <template #prefix>
               <Icon name="mdi:magnify" class="text-gray-400 text-lg" />
             </template>
           </el-input>
+
+          <el-button type="primary" @click="getWorkorderPageH" class="!px-5 !h-9">查询</el-button>
         </div>
       </div>
 
@@ -351,11 +357,26 @@ const openDialog = () => {
 <style lang="scss" scoped>
 /* 深度定制 Element Plus 样式 - 与订单列表保持一致 */
 
+/* 内联选择框（无边框，融入外层容器） */
+::deep(.custom-select-inline .el-input__wrapper) {
+  box-shadow: none !important;
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0 12px;
+  background-color: #fff;
+  height: 36px;
+}
+::deep(.custom-select-inline .el-input__wrapper:hover),
+::deep(.custom-select-inline .el-input__wrapper.is-focus) {
+  box-shadow: none !important;
+  background-color: #f9fafb;
+}
+
 /* 输入框定制 */
 :deep(.custom-input .el-input__wrapper) {
   box-shadow: 0 0 0 1px #e5e7eb;
   border-radius: 0.5rem;
-  padding: 8px 12px;
+  padding: 0 12px;
+  height: 36px;
   background-color: #f9fafb;
   transition: all 0.2s;
 }

@@ -18,10 +18,6 @@
               class="w-5 h-5 text-gray-600 hover:text-cyan-600 transition-colors duration-300"
             />
           </button>
-          <!-- 图标 -->
-          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-50">
-            <Icon name="mdi:account-circle" class="w-6 h-6 text-cyan-500" />
-          </div>
           <!-- 标题和描述 -->
           <div>
             <h2 class="text-lg font-bold text-gray-800">{{ $t('userinfo.capital_info') }}</h2>

@@ -13,9 +13,6 @@
               name="material-symbols:arrow-back"
               class="w-5 h-5 text-gray-600 hover:text-primary-600 transition-colors duration-300" />
           </button>
-          <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
-            <Icon name="mdi:file-document-multiple" class="w-6 h-6 text-blue-500" />
-          </div>
           <div>
             <h2 class="text-lg font-bold text-gray-800">{{ $t('order.order_management') }}</h2>
             <p class="text-xs text-gray-500 mt-0.5">管理您的订单和购买记录</p>
