@@ -8,9 +8,14 @@
       class="login-box w-full max-w-md bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl p-6 shadow-lg"
     >
       <div class="login-header text-center mb-8">
-        <h1
-          class="brand-title text-3xl sm:text-4xl font-normal text-black"
-        >
+        <img
+          v-if="useSysBaseConfig('RUNXIN_SYS_LOGO')"
+          :src="useSysBaseConfig('RUNXIN_SYS_LOGO')"
+          alt="logo"
+          class="mx-auto"
+          style="width:240px;height:80px;object-fit:contain;"
+        />
+        <h1 v-else class="brand-title text-3xl sm:text-4xl font-normal text-black">
           {{ useSysBaseConfig('RUNXIN_SYS_NAME') }}
         </h1>
       </div>

@@ -58,7 +58,7 @@
       <p class="section-title">财务概览</p>
       <div class="grid grid-cols-3 gap-3 mb-4">
         <div>
-          <p class="text-xs text-gray-400 mb-0.5">账户余额(元)</p>
+          <p class="text-xs text-gray-400 mb-0.5">账户余额({{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '元' }})</p>
           <p class="text-xl font-bold text-blue-500">
             <count-to :startVal="0" :endVal="balance" :decimals="2" :duration="3000" />
           </p>
@@ -72,7 +72,7 @@
           <p class="text-xl font-bold text-blue-500">{{ points }}</p>
         </div>
       </div>
-      <el-button type="primary" size="default" @click="myPush('/console/payment')" class="!text-sm !mb-3 w-full">
+      <el-button type="primary" size="default" @click="myPush('/console/payment')" class="!text-sm !mb-3 !w-auto self-start">
         在线充值
       </el-button>
       <div class="flex items-center gap-4 text-xs text-blue-500">
@@ -89,16 +89,16 @@
       <div class="grid grid-cols-2 gap-4 mb-4">
         <div class="bg-blue-50 rounded-lg p-3 text-center">
           <p class="text-xs text-gray-400 mb-1">本月充值</p>
-          <p class="text-xl font-bold text-blue-500">{{ monthRecharge }}<span class="text-sm font-normal ml-0.5">元</span></p>
+          <p class="text-xl font-bold text-blue-500">{{ monthRecharge }}<span class="text-sm font-normal ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '元' }}</span></p>
         </div>
         <div class="bg-amber-50 rounded-lg p-3 text-center">
           <p class="text-xs text-gray-400 mb-1">本月消费</p>
-          <p class="text-xl font-bold text-amber-500">{{ monthConsume }}<span class="text-sm font-normal ml-0.5">元</span></p>
+          <p class="text-xl font-bold text-amber-500">{{ monthConsume }}<span class="text-sm font-normal ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '元' }}</span></p>
         </div>
       </div>
       <div class="flex items-center justify-between text-xs text-gray-500">
-        <span>今日消费：<span class="text-gray-700 font-medium">{{ todayConsume }} 元</span></span>
-        <span>总消费：<span class="text-gray-700 font-medium">{{ totalConsume }} 元</span></span>
+        <span>今日消费：<span class="text-gray-700 font-medium">{{ todayConsume }} {{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '元' }}</span></span>
+        <span>总消费：<span class="text-gray-700 font-medium">{{ totalConsume }} {{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '元' }}</span></span>
         <span class="text-orange-500 cursor-pointer hover:underline">查看消费明细</span>
       </div>
     </div>

@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "increase-memory-limit && nuxt build",
-    "dev": "nuxt dev --open",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=6144 nuxt build",
+    "dev": "cross-env NODE_OPTIONS=--max-old-space-size=4096 nuxt dev --open",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
