@@ -807,7 +807,7 @@ const handleDelete = async (row: any) => {
 };
 
 onMounted(() => {
-  fetchRegions();
+  // 仅拉取模板列表；省市区 fetchRegions 在打开创建/编辑弹窗时按需请求（openAdd/openEdit 内已判断 regionsList.length）
   fetchList();
 });
 </script>
