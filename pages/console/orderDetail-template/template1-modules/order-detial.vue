@@ -9,17 +9,44 @@
       <OrderTop :detail="detail" :orderTypeMap="orderTypeMap" :payStatusValue="payStatusValue" />
     </div>
 
-    <!-- 配置详情卡片 -->
+    <!-- 配置详情卡片（云/裸金属）或域名信息卡片（域名订单） -->
     <div class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 mb-4 md:mb-6 shadow-sm">
       <div class="flex items-center gap-3 mb-5">
-        <Icon name="mdi:server" class="w-6 h-6 text-primary-500" />
+        <Icon :name="detail?.productType === 3 ? 'mdi:domain' : 'mdi:server'" class="w-6 h-6 text-primary-500" />
         <h2 class="text-lg font-semibold text-gray-800">
-          {{ detail?.productType === 2 ? '裸金属服务器配置' : $t('order_detail.cloud_server_config') }}
+          {{ detail?.productType === 3 ? '域名信息' : detail?.productType === 2 ? '裸金属服务器配置' : $t('order_detail.cloud_server_config') }}
         </h2>
       </div>
 
-      <!-- 配置表格 -->
-      <div v-if="orderArr.length > 0" v-for="(item, index) in orderArr" :key="index" class="mb-4">
+      <!-- 域名订单：domainOrderArr 表格（与云/裸金属一样由 watchEffect 填充） -->
+      <div v-if="detail?.productType === 3 && domainOrderArr.length > 0" class="mb-4">
+        <el-table size="small" :data="domainOrderArr" class="order-detail-table">
+          <el-table-column prop="domainName" label="域名全称" min-width="160" />
+          <el-table-column prop="tld" label="后缀" min-width="80" />
+          <el-table-column prop="templateId" label="模板ID" min-width="100" />
+          <el-table-column prop="years" label="注册年限" min-width="90" align="center">
+            <template #default="{ row }">{{ row.years }}年</template>
+          </el-table-column>
+          <el-table-column prop="unitPrice" label="单价" min-width="100" align="right">
+            <template #default="{ row }">
+              <span class="font-mono">{{ formatPrice(row.unitPrice) }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="totalPrice" label="小计" min-width="100" align="right">
+            <template #default="{ row }">
+              <span class="font-mono font-medium">{{ formatPrice(row.totalPrice) }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="createTime" label="创建时间" min-width="160">
+            <template #default="{ row }">{{ row.createTime ? useDateFormat(row.createTime, 'YYYY-MM-DD HH:mm').value : '—' }}</template>
+          </el-table-column>
+        </el-table>
+      </div>
+
+      <!-- 云服务器/裸金属：配置表格 -->
+      <div v-else-if="orderArr.length > 0" v-for="(item, index) in orderArr" :key="index" class="mb-4">
         <el-table size="small" :data="[item]" class="order-detail-table" :show-header="true">
           <el-table-column prop="productName" :label="$t('order_detail.product_name')" min-width="100">
             <template #default="{ row }">
@@ -119,7 +146,12 @@
         <div v-if="index !== orderArr.length - 1" class="my-4 border-t border-gray-100"></div>
       </div>
 
-      <!-- 空状态 -->
+      <!-- 域名订单无明细 -->
+      <div v-else-if="detail?.productType === 3" class="text-center py-12 text-gray-500">
+        <Icon name="mdi:domain-off" class="w-16 h-16 mx-auto mb-3 text-gray-300" />
+        <p>暂无域名明细</p>
+      </div>
+      <!-- 空状态（云/裸金属无数据） -->
       <div v-else class="text-center py-12 text-gray-500">
         <Icon name="mdi:inbox-outline" class="w-16 h-16 mx-auto mb-3 text-gray-300" />
         <p>暂无订单数据</p>
@@ -159,8 +191,9 @@ const loading = ref(false);
 // 详情数据
 const detail = ref(null);
 
-// 模拟订单数据（用于渲染表格的行数据）
+// 模拟订单数据（用于渲染表格的行数据）：云服务器/裸金属用 orderArr，域名用 domainOrderArr
 const orderArr = ref([]);
+const domainOrderArr = ref([]);
 
 // 初始化云服务器详情
 const getServerDetail = async () => {
@@ -248,6 +281,11 @@ const upgradeItemMap = {
   4: '升级磁盘',
 };
 
+const formatPrice = (v) => {
+  if (v == null || Number.isNaN(Number(v))) return '0.00';
+  return Number(v).toFixed(2);
+};
+
 // 计算当前的表格数据
 const tableData = computed(() => {
   if (detail.value) {
@@ -259,14 +297,16 @@ const tableData = computed(() => {
   }
 });
 
-// 计算当前价格
+// 计算当前价格（域名订单用 detail.payPrice）
 const payPrice = computed(() => {
   if (detail.value) {
+    if (detail.value?.productType === 3) {
+      return detail.value?.payPrice != null ? Number(detail.value.payPrice).toFixed(2) : '0.00';
+    }
     if (detail.value?.productType === 2) {
       return detail.value?.memberIndependentOrderServerConfig?.payPrice;
-    } else {
-      return detail.value?.memberServerConfig?.payPrice;
     }
+    return detail.value?.memberServerConfig?.payPrice;
   }
 });
 const buildSpecFC = (td, isBareMetal) => {
@@ -336,10 +376,16 @@ const buildSpecFC = (td, isBareMetal) => {
     );
   };
 };
-// 渲染几个表格
+// 渲染几个表格：云/裸金属填 orderArr，域名填 domainOrderArr（与另外两种同一套路）
 watchEffect(async () => {
   if (detail.value) {
-    if (detail.value?.productType === 2) {
+    if (detail.value?.productType === 3) {
+      orderArr.value = [];
+      const list = detail.value?.domainOrderItems;
+      domainOrderArr.value = Array.isArray(list) ? list : [];
+    } else {
+      domainOrderArr.value = [];
+      if (detail.value?.productType === 2) {
       orderArr.value = [
         {
           productName: '裸金属服务器',
@@ -356,23 +402,24 @@ watchEffect(async () => {
           upgradeItem: upgradeItemMap[tableData.value?.upgradeItem] || null,
         },
       ];
-    } else {
-      orderArr.value = [
-        {
-          productName: '云服务器',
-          type: orderTypeMap[detail.value?.orderType],
-          spec: buildSpecFC(tableData.value, false),
-          systemVersionName: tableData.value?.systemVersionName || '暂无数据',
-          duration: (tableData.value?.duration || 0) + unitMap[tableData.value?.unit],
-          number: tableData.value?.number || 0,
-          quantity: tableData.value?.number || 0,
-          price: tableData.value?.payPrice,
-          renewPrice: tableData.value?.renewPrice || '暂无数据',
-          hostName: Object.values(tableData.value?.serverMap || {}) || [],
-          serverIds: Object.keys(tableData.value?.serverMap || {}) || [],
-          upgradeItem: upgradeItemMap[tableData.value?.upgradeItem] || null,
-        },
-      ];
+      } else {
+        orderArr.value = [
+          {
+            productName: '云服务器',
+            type: orderTypeMap[detail.value?.orderType],
+            spec: buildSpecFC(tableData.value, false),
+            systemVersionName: tableData.value?.systemVersionName || '暂无数据',
+            duration: (tableData.value?.duration || 0) + unitMap[tableData.value?.unit],
+            number: tableData.value?.number || 0,
+            quantity: tableData.value?.number || 0,
+            price: tableData.value?.payPrice,
+            renewPrice: tableData.value?.renewPrice || '暂无数据',
+            hostName: Object.values(tableData.value?.serverMap || {}) || [],
+            serverIds: Object.keys(tableData.value?.serverMap || {}) || [],
+            upgradeItem: upgradeItemMap[tableData.value?.upgradeItem] || null,
+          },
+        ];
+      }
     }
   }
 });

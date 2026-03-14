@@ -20,6 +20,11 @@ export const menuData = [
         path: '/products/dedicatedCloudServer',
         description: 'bare_metal_server_description', // 翻译键
       },
+      {
+        name: 'domain_register',
+        path: '/domain',
+        description: 'domain_register_description', // 翻译键
+      },
     ],
   },
   {

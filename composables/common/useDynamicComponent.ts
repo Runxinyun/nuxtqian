@@ -452,6 +452,16 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
       ...asyncComponentOptions,
     }),
   },
+  domainProduct: {
+    template1: defineAsyncComponent({
+      loader: () => import('@/pages/console/domain-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+    template2: defineAsyncComponent({
+      loader: () => import('@/pages/console/domain-template/template2.vue'),
+      ...asyncComponentOptions,
+    }),
+  },
   'dedserver-admin': {
     template1: defineAsyncComponent({
       loader: () => import('@/pages/console/dedserver-admin-template/template1.vue'),

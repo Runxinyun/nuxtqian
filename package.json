@@ -36,6 +36,7 @@
     "sm-crypto": "^0.3.13",
     "swiper": "^11.2.6",
     "ua-parser-js": "^2.0.3",
+    "v-fit-columns": "^0.2.0",
     "vue": "latest",
     "vue-codemirror": "^6.1.1",
     "vue-router": "latest",

@@ -16,12 +16,15 @@
 
           <!-- 文字 -->
           <div
-            class="justify-center items-center min-w-[280px] flex flex-col gap-y-3 xl:gap-y-6 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 xl:left-[100px] xl:translate-x-0 xl:pl-8"
+            class="flex flex-col gap-y-3 xl:gap-y-5 absolute top-[58%] -translate-y-1/2
+                   left-1/2 -translate-x-1/2 items-center text-center
+                   xl:left-[10%] xl:translate-x-0 xl:items-start xl:text-left
+                   min-w-[280px] max-w-[90vw] xl:max-w-[45%]"
           >
             <!-- SEO: 仅第 1 张轮播用 H1，其他用 H2（视觉不变） -->
             <component
               :is="index === 0 ? 'h1' : 'h2'"
-              class="xl:text-5xl text-4xl font-bold text-center leading-14 transition-all duration-500"
+              class="text-3xl xl:text-5xl font-normal leading-tight transition-all duration-500"
             >
               {{ $t(item.h1) }}
             </component>
@@ -29,15 +32,15 @@
             <!-- SEO: 主标题下的描述，首屏用 H2，其它用 P -->
             <component
               :is="index === 0 ? 'h2' : 'p'"
-              class="xl:text-xl text-center text-[#000] transition-all duration-500 delay-100"
+              class="text-sm xl:text-lg text-[#333] transition-all duration-500 delay-100"
             >
               {{ $t(item.h2) }}
             </component>
             <NuxtLink
               :to="localePath('/products/cloud-server-buy')"
-              class="min-w-[140px] xl:min-w-[180px] xl:min-h-[40px] transition-all duration-500 delay-100 inline-block px-3 bg-primary-500 hover:bg-primary-800 text-white text-center leading-10 rounded-xl"
+              class="mt-1 xl:mt-2 min-w-[140px] xl:min-w-[180px] h-10 xl:h-11 transition-all duration-500 delay-100 inline-flex items-center justify-center px-6 bg-primary-500 hover:bg-primary-800 text-white rounded-xl text-sm xl:text-base"
             >
-              <span class="xl:text-xl">{{ $t(item.h3) }}</span>
+              {{ $t(item.h3) }}
             </NuxtLink>
           </div>
         </div>

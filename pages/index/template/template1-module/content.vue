@@ -49,6 +49,66 @@
       </div>
     </div>
 
+    <!-- part-domain: 域名注册 -->
+    <div>
+      <h2 class="section-title text-center text-[18px] md:text-xl font-semibold text-gray-800 flex flex-col gap-2">
+        <span>品牌建设，<span class="text-primary-600">从注册域名开始</span></span>
+        <span class="text-[13px] font-normal text-gray-500">超过 10,000,000 + 域名在此注册</span>
+      </h2>
+
+      <!-- 搜索框 -->
+      <div class="mt-6 md:mt-8 flex justify-center">
+        <div class="w-full max-w-2xl flex rounded-lg overflow-hidden border border-gray-300 shadow-sm focus-within:border-primary-500 focus-within:shadow-md transition-all">
+          <input
+            v-model="domainKeyword"
+            type="text"
+            placeholder="请输入您的域名"
+            class="flex-1 px-4 py-3 text-sm text-gray-700 outline-none bg-white"
+            @keyup.enter="searchDomain"
+          />
+          <button
+            class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium whitespace-nowrap transition-colors"
+            @click="searchDomain"
+          >
+            查询域名
+          </button>
+        </div>
+      </div>
+
+      <!-- 推荐域名卡片 -->
+      <div class="mt-6 md:mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div
+          v-for="(item, index) in recommendDomains"
+          :key="index"
+          class="bg-white border border-gray-200 rounded-lg p-5 flex flex-col items-center gap-3 hover:border-primary-300 hover:shadow-md transition-all duration-200 cursor-pointer"
+        >
+          <div class="text-2xl font-bold" :style="{ color: item.color }">
+            <span class="text-gray-400 text-xl mr-0.5">.</span>{{ item.suffix }}
+          </div>
+          <p class="text-xs text-gray-500 text-center leading-relaxed">{{ item.desc }}</p>
+          <div class="text-orange-500 font-bold text-base">
+            ¥{{ item.price }}<span class="text-xs font-normal text-gray-400">/首年</span>
+          </div>
+          <button
+            class="w-full py-1.5 bg-primary-600 hover:bg-primary-700 text-white text-sm rounded transition-colors"
+            @click="searchDomain"
+          >
+            立即注册
+          </button>
+        </div>
+      </div>
+
+      <!-- 查看更多 -->
+      <div class="mt-4 text-center">
+        <NuxtLink
+          :to="localePath('/domain')"
+          class="text-sm text-primary-600 hover:text-primary-800 hover:underline transition-colors"
+        >
+          查看更多域名后缀与价格 →
+        </NuxtLink>
+      </div>
+    </div>
+
     <!-- part3: 云市场应用，统一主色与灰白 -->
     <div>
       <h2 class="section-title text-center text-[18px] md:text-xl font-semibold text-gray-800 flex flex-col gap-2">
@@ -136,6 +196,20 @@
 import { ref, onMounted } from 'vue';
 import MySwiper from '@/components/swiper.vue';
 const { isMobile } = useDevice();
+const localePath = useLocalePath();
+const { myPush } = useLocaleRouter();
+
+// ---- 域名注册 ----
+const domainKeyword = ref('');
+const recommendDomains = [
+  { suffix: 'com', desc: 'com 优质域名，注册量全球当先！', price: '68.00', color: '#1a6fd4' },
+  { suffix: 'cn', desc: 'cn 寓意中国，具有中国特色的域名！', price: '28.00', color: '#e53935' },
+  { suffix: 'cc', desc: 'cc Commercial Company 的缩写', price: '30.00', color: '#1a6fd4' },
+  { suffix: 'net', desc: 'net 广泛应用于互联网服务提供商', price: '68.00', color: '#1a6fd4' },
+];
+const searchDomain = () => {
+  myPush(`/domain${domainKeyword.value ? '?keyword=' + domainKeyword.value : ''}`);
+};
 
 // import { gsap } from 'gsap';
 

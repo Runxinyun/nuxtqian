@@ -24,7 +24,10 @@
             <span class="safe-row-name">{{ $t('safe.email_binding') }}</span>
             <span class="safe-row-desc">{{ $t('safe.email_desc') || '您的邮箱' }}: {{ home.userInfo?.email || '—' }} {{ $t('safe.email_binding_tip') }}</span>
           </div>
-          <a class="safe-row-link" href="#" @click.prevent="openBindEmailDialog">{{ $t('safe.modify_1') }}</a>
+          <template v-if="home.userInfo?.email">
+            <span class="safe-row-link-disabled">联系客服修改</span>
+          </template>
+          <a v-else class="safe-row-link" href="#" @click.prevent="openBindEmailDialog">{{ $t('safe.bind_now_1') }}</a>
         </div>
         <div class="safe-row">
           <Icon name="mdi:shield-check" class="safe-row-icon" />
@@ -47,7 +50,10 @@
             <span class="safe-row-name">{{ $t('safe.phone_binding') }}</span>
             <span class="safe-row-desc">{{ $t('safe.phone_desc') || '您的手机' }}: {{ home.userInfo?.phone || $t('safe.phone_not_bound_tip') }}</span>
           </div>
-          <a class="safe-row-link" href="#" @click.prevent="openBindPhoneDialog">{{ $t('safe.modify_1') }}</a>
+          <template v-if="home.userInfo?.phone">
+            <span class="safe-row-link-disabled">联系客服修改</span>
+          </template>
+          <a v-else class="safe-row-link" href="#" @click.prevent="openBindPhoneDialog">{{ $t('safe.bind_now_3') }}</a>
         </div>
         <div class="safe-row">
           <Icon name="mdi:lock-outline" class="safe-row-icon" />
@@ -444,5 +450,12 @@ const changePassword = () => {
 
 .safe-row-link--danger {
   color: #dc2626;
+}
+
+.safe-row-link-disabled {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #9ca3af;
+  cursor: default;
 }
 </style>

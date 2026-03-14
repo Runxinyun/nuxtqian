@@ -43,7 +43,8 @@ export type Pages =
   | 'agent'
   | 'support'
   | 'dedcloudServer'
-  | 'dedserver-admin';
+  | 'dedserver-admin'
+  | 'domainProduct';
 
 // 定义支持的模板名称
 export type TemplateName = 'template1' | 'template2'; // 可以根据需要扩展

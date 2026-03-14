@@ -1,8 +1,8 @@
 <template>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <!-- 左：待办事项 -->
-    <div class="card-box p-5 md:col-span-2">
-      <div class="section-title mb-4">
+    <div class="card-box p-4 md:col-span-2">
+      <div class="section-title mb-3">
         <Icon name="mdi:clipboard-list" class="text-red-500" />
         <span>{{ $t('console_index.todoList') }}</span>
       </div>
@@ -10,7 +10,7 @@
         <div
           v-for="(item, index) in todoList"
           :key="index"
-          class="flex items-center justify-between px-4 py-3 rounded border border-gray-100 bg-gray-50 hover:bg-blue-50 hover:border-blue-200 cursor-pointer transition-all"
+          class="flex items-center justify-between px-3 py-2 rounded border border-gray-100 bg-gray-50 hover:bg-blue-50 hover:border-blue-200 cursor-pointer transition-all"
         >
           <div class="flex items-center gap-2 text-sm text-gray-600">
             <Icon :name="item.icon" class="w-4 h-4 text-gray-400" />
@@ -22,7 +22,7 @@
           </div>
         </div>
         <!-- 未读通知 -->
-        <div class="flex items-center justify-between px-4 py-3 rounded border border-gray-100 bg-gray-50 hover:bg-blue-50 hover:border-blue-200 cursor-pointer transition-all">
+        <div class="flex items-center justify-between px-3 py-2 rounded border border-gray-100 bg-gray-50 hover:bg-blue-50 hover:border-blue-200 cursor-pointer transition-all">
           <div class="flex items-center gap-2 text-sm text-gray-600">
             <Icon name="mdi:bell-outline" class="w-4 h-4 text-gray-400" />
             <span>未读通知</span>
@@ -36,8 +36,8 @@
     </div>
 
     <!-- 右：专属客服 -->
-    <div class="card-box p-5 flex flex-col">
-      <div class="section-title mb-4">
+    <div class="card-box p-4 flex flex-col">
+      <div class="section-title mb-3">
         <Icon name="mdi:headset" class="text-blue-500" />
         <span>专属客服</span>
       </div>

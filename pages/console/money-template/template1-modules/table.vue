@@ -39,7 +39,7 @@
           }"
           style="width: 100%"
         >
-          <el-table-column prop="id" :label="$t('ID')" width="80" fixed="left">
+          <el-table-column prop="id" :label="$t('ID')" min-width="80">
             <template #default="{ row }">
               <span class="text-gray-500 font-mono text-xs">#{{ row.id }}</span>
             </template>

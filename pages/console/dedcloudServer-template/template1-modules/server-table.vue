@@ -97,7 +97,7 @@
       <el-table-column min-width="110px" prop="ip" label="IP" />
       <el-table-column min-width="110px" prop="port" label="远程端口" />
       <el-table-column min-width="110px" prop="lineName" label="线路名称" />
-      <el-table-column prop="system" :label="$t('server_list.system')">
+      <el-table-column min-width="70px" prop="system" :label="$t('server_list.system')">
         <template #default="{ row }">
           <el-tooltip :content="row.system.name" placement="right">
             <el-button circle>
@@ -128,7 +128,7 @@
       </el-table-column>
 
       <!-- 业务状态 -->
-      <el-table-column min-width="100px" :fixed="isMobile ? false : 'right'" :label="$t('server_list.business_status')">
+      <el-table-column min-width="100px" :label="$t('server_list.business_status')">
         <template #default="{ row }">
           <span
             class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-semibold leading-4"
@@ -145,7 +145,7 @@
       </el-table-column>
 
       <!-- 运行状态 -->
-      <el-table-column min-width="100px" :fixed="isMobile ? false : 'right'" :label="$t('server_list.running_status')">
+      <el-table-column min-width="100px" :label="$t('server_list.running_status')">
         <template #default="{ row }">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5">
             <Icon :name="row.serverStatus().icon" class="text-[16px] text-gray-500" />
@@ -157,7 +157,7 @@
       </el-table-column>
 
       <!-- 操作列 -->
-      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" min-width="150" width="150" :fixed="isMobile ? false : 'right'">
+      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" width="150">
         <template #default="{ row }">
           <div class="flex items-center justify-end gap-2">
             <!-- 管理按钮：使用全局样式类 -->

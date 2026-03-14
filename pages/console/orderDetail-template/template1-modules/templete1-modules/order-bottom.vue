@@ -155,11 +155,13 @@ watch(
 
 const totalAmount = computed(() => {
   if (props.detail) {
+    if (props.detail?.productType === 3) {
+      return props.detail?.payPrice;
+    }
     if (props.detail?.productType === 2) {
       return props.detail?.memberIndependentOrderServerConfig.payPrice;
-    } else {
-      return props.detail?.memberServerConfig.payPrice;
     }
+    return props.detail?.memberServerConfig.payPrice;
   }
 });
 </script>

@@ -1,6 +1,6 @@
 <template>
-  <!-- 当前配置卡片：与上方配置区域等宽，嵌入页面流 -->
-  <section class="config-summary-card bg-white rounded-xl shadow-lg border border-[#e2e8f0]">
+  <!-- 桌面端：当前配置卡片 -->
+  <section class="config-summary-card hidden md:block bg-white rounded-xl shadow-lg border border-[#e2e8f0]">
     <div class="px-6">
       <!-- 配置信息：可折叠 -->
       <transition name="fade-slide">
@@ -9,8 +9,7 @@
             <div class="w-1 h-4 bg-[#0066ff] rounded"></div>
             <span class="text-sm font-medium text-[#1e293b]">当前配置</span>
           </div>
-          <!-- 配置信息：4列网格 -->
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-3">
+          <div class="grid grid-cols-4 gap-x-8 gap-y-3">
             <div v-for="(item, index) in serverInfo" :key="index" class="flex items-center gap-1.5 min-w-0">
               <span class="text-sm text-[#94a3b8] whitespace-nowrap shrink-0">{{ item.label }}:</span>
               <span class="text-sm text-[#1e293b] font-medium truncate">{{ item.value }}</span>
@@ -21,7 +20,6 @@
 
       <!-- 底部：费用 + 当前配置按钮 + 购买按钮 -->
       <div class="flex items-center gap-6 py-3">
-        <!-- 左侧：价格信息 -->
         <div class="flex items-baseline gap-2">
           <span class="text-sm text-[#64748b]">费用总计：</span>
           <div class="rsc flex items-center" v-show="serverBuy.isLoading">
@@ -42,9 +40,7 @@
 
         <div class="flex-1" />
 
-        <!-- 右侧：当前配置按钮 + 购买按钮 -->
         <div class="flex items-center gap-3">
-          <!-- 当前配置收起/展开按钮 -->
           <button
             class="config-toggle flex items-center gap-2 px-4 py-3 rounded-lg border border-[#e2e8f0] hover:bg-gray-50 transition-colors"
             @click="configExpanded = !configExpanded"
@@ -55,8 +51,6 @@
             />
             <span class="text-sm text-[#64748b] whitespace-nowrap">当前配置</span>
           </button>
-
-          <!-- 购买按钮 -->
           <el-button
             type="primary"
             size="large"
@@ -69,6 +63,63 @@
       </div>
     </div>
   </section>
+
+  <!-- 手机端 -->
+  <div class="block md:hidden bg-white rounded-xl shadow-lg border border-[#e2e8f0] px-4 py-3">
+    <div class="flex flex-col gap-4">
+      <!-- 当前配置折叠标题 -->
+      <div class="flex items-center justify-between cursor-pointer" @click="mobileExpanded = !mobileExpanded">
+        <div class="flex items-center gap-2">
+          <div class="w-1 h-4 bg-[#0066ff] rounded flex-shrink-0" />
+          <span class="text-sm font-medium text-[#1e293b]">当前配置</span>
+        </div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-5 h-5 text-[#64748b] transition-transform"
+          :class="{ 'rotate-180': mobileExpanded }"
+          fill="none" viewBox="0 0 24 24" stroke="currentColor"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </div>
+
+      <!-- 展开的配置列表 -->
+      <transition name="fade">
+        <div v-if="mobileExpanded" class="grid grid-cols-2 gap-x-4 gap-y-3">
+          <div v-for="(item, index) in serverInfo" :key="index" class="flex items-center gap-2 min-w-0 text-sm">
+            <span class="text-[#64748b] whitespace-nowrap shrink-0">{{ item.label }}:</span>
+            <span class="text-[#1e293b] font-medium truncate">{{ item.value }}</span>
+          </div>
+        </div>
+      </transition>
+
+      <!-- 价格与按钮 -->
+      <div class="flex items-center justify-between">
+        <div class="flex flex-col gap-1">
+          <div class="rsc flex items-center" v-show="serverBuy.isLoading">
+            <span class="text-sm text-[#ff8400]">计算中</span>
+            <div class="loader !max-w-[16px]"></div>
+          </div>
+          <div v-show="!serverBuy.isLoading" class="flex items-baseline gap-1 font-mono">
+            <span class="text-sm text-[#64748b] whitespace-nowrap">总计:</span>
+            <span class="text-lg font-bold text-[#ef4444] whitespace-nowrap">{{ serverBuy.priceData?.payPrice || 0.0 }}</span>
+            <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-sm text-[#94a3b8] whitespace-nowrap">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+          </div>
+          <span v-show="!serverBuy.isLoading" class="text-xs text-[#94a3b8] line-through font-mono whitespace-nowrap">
+            原价：{{ serverBuy.priceData?.totalPrice || 0.0 }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+          </span>
+        </div>
+        <el-button
+          type="primary"
+          size="small"
+          class="px-6 py-2 rounded-lg text-sm font-medium hover:-translate-y-0.5 transition-all shadow shadow-[#0066ff]/20"
+          @click="handlePurchase"
+        >
+          立即购买
+        </el-button>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -81,6 +132,7 @@ const { myPush } = useLocaleRouter();
 
 // 配置折叠状态（默认展开）
 const configExpanded = ref(true);
+const mobileExpanded = ref(true);
 
 const serverInfo = computed(() => {
   const months = serverBuy.collectConfig.months;
@@ -129,6 +181,16 @@ initData();
 </script>
 
 <style lang="scss" scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: all 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
 .fade-slide-enter-active,
 .fade-slide-leave-active {
   transition: all 0.3s ease;

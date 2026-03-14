@@ -58,9 +58,10 @@
             <template #default="{ row }">
               <div class="flex items-center gap-3">
                 <div
-                  class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 shrink-0"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0"
+                  :class="row.productType === 3 ? 'bg-green-50 text-green-600 border-green-100' : 'bg-blue-50 text-blue-600 border-blue-100'"
                 >
-                  <Icon name="mdi:server-network" class="text-lg" />
+                  <Icon :name="row.productType === 3 ? 'mdi:domain' : 'mdi:server-network'" class="text-lg" />
                 </div>
                 <span class="font-bold text-gray-800 text-sm">{{ row.productName }}</span>
               </div>
@@ -128,7 +129,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="status" :label="$t('order.status')" fixed="right" width="100">
+          <el-table-column prop="status" :label="$t('order.status')" min-width="100">
             <template #default="{ row }">
               <el-button
                 :type="row.status().v === 2 ? 'success' : row.status().v === 0 ? 'warning' : 'info'"
@@ -143,7 +144,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column :label="$t('order.operation')" width="100" fixed="right">
+          <el-table-column :label="$t('order.operation')" min-width="100">
             <template #default="{ row }">
               <el-button type="primary" link size="small" @click.stop="handleView(row)">
                 <div class="flex items-center gap-1 hover:underline">
@@ -231,7 +232,8 @@ const getOrderPage = async () => {
     pageData.data = res.data.records.map((item: any) => {
       return {
         orderNo: item.orderNo || '暂无数据',
-        productName: item.productType === 1 ? '云服务器' : '裸金属服务器',
+        productType: item.productType,
+        productName: item.productType === 1 ? '云服务器' : item.productType === 2 ? '裸金属服务器' : item.productType === 3 ? '域名' : (item.productName ?? '其他'),
         orderType: map[item.orderType],
         upgradeItem: item.upgradeItem ? map2[item.upgradeItem] : '暂无数据',
         totalPrice: item.totalPrice || 0,

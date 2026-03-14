@@ -21,6 +21,23 @@ export const NAV_DATA = [
         path: '/console/dedcloudServer',
         list1: [],
       },
+      {
+        icon: 'mdi:domain', // 域名产品（一级）
+        t0: 'domainProduct',
+        path: 'domain',
+        list1: [
+          {
+            icon: 'mdi:format-list-bulleted',
+            t1: 'domainList',
+            path1: '/console/domain',
+          },
+          {
+            icon: 'mdi:file-document-outline',
+            t1: 'domainTemplateInfo',
+            path1: '/console/domain-template-page',
+          },
+        ],
+      },
     ],
   },
   {
