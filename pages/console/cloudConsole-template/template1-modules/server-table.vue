@@ -56,12 +56,12 @@
     </div>
 
     <!-- 表格主体 -->
-    <el-table size="small" v-loading="pageData.loading" :data="pageData.data">
-      <el-table-column min-width="150px" prop="hostname" :label="$t('server_list.hostname')" />
+    <el-table ref="tableRef" size="small" v-loading="pageData.loading" :data="pageData.data" style="width: 100%">
+      <el-table-column min-width="150px" prop="hostname" :label="$t('server_list.hostname')" align="center" />
 
-      <el-table-column prop="remark" label="备注" min-width="120px" max-width="150px">
+      <el-table-column prop="remark" label="备注" min-width="120px" max-width="150px" align="center">
         <template #default="{ row }">
-          <div class="remark-wrapper flex items-center gap-1">
+          <div class="remark-wrapper flex items-center justify-center gap-1">
             <!-- 备注内容显示（去掉悬浮提示框，仅展示文本），不占满宽度以便按钮紧贴文字 -->
             <div class="min-w-0 truncate max-w-full">
               <div
@@ -87,26 +87,28 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="110px" prop="ip" label="IP">
+      <el-table-column min-width="110px" prop="ip" label="IP" align="center">
         <template #default="{ row }">
           <span class="text-primary-500">{{ row.ip || '------' }}</span>
         </template>
       </el-table-column>
-      <el-table-column min-width="90px" prop="port" label="远程端口" />
+      <el-table-column min-width="90px" prop="port" label="远程端口" align="center" />
 
-      <el-table-column min-width="110px" prop="lineName" :label="$t('server_list.cloud_line_name')" />
-      <el-table-column min-width="70px" prop="system" :label="$t('server_list.system')">
+      <el-table-column min-width="110px" prop="lineName" :label="$t('server_list.cloud_line_name')" align="center" />
+      <el-table-column min-width="70px" prop="system" :label="$t('server_list.system')" align="center">
         <template #default="{ row }">
-          <el-tooltip :content="row.system.name" placement="right">
-            <el-button circle>
-              <Icon :name="row.system.icon" style="font-size: 23px" />
-            </el-button>
-          </el-tooltip>
+          <div class="flex justify-center">
+            <el-tooltip :content="row.system.name" placement="right">
+              <el-button circle>
+                <Icon :name="row.system.icon" style="font-size: 23px" />
+              </el-button>
+            </el-tooltip>
+          </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="210px" prop="config" :label="$t('server_list.configuration')">
+      <el-table-column min-width="210px" prop="config" :label="$t('server_list.configuration')" align="center">
         <template #default="{ row }">
-          <div class="flex flex-col gap-1.5">
+          <div class="flex flex-col gap-1.5 items-center">
             <!-- 规格 -->
             <span
               class="inline-flex w-fit items-center rounded-full border border-primary-200 bg-primary-50 px-2.5 py-0.5 text-[11px] leading-4"
@@ -139,8 +141,8 @@
         </template>
       </el-table-column>
 
-      <el-table-column min-width="180px" prop="buyTime" :label="$t('server_list.purchase_time')" />
-      <el-table-column min-width="180px" prop="endTime">
+      <el-table-column min-width="180px" prop="buyTime" :label="$t('server_list.purchase_time')" align="center" />
+      <el-table-column min-width="180px" prop="endTime" align="center">
         <template #header>
           <span class="inline-flex items-center gap-0.5 cursor-pointer select-none" @click="toggleExpireSort">
             {{ $t('server_list.expiration_time') }}
@@ -156,6 +158,7 @@
       <el-table-column
         min-width="90px"
         :label="$t('server_list.business_status')"
+        align="center"
       >
         <template #default="{ row }">
           <span
@@ -176,6 +179,7 @@
       <el-table-column
         min-width="110px"
         :label="$t('server_list.running_status')"
+        align="center"
       >
         <template #default="{ row }">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-2 py-0.5">
@@ -192,6 +196,7 @@
         v-if="props.activeName !== -2"
         :label="$t('server_list.operation')"
         width="150"
+        align="center"
       >
         <template #default="{ row }">
           <div class="flex items-center justify-end gap-2">
@@ -505,7 +510,10 @@ const initTableData = async () => {
       };
     });
   }
+  await nextTick();
+  tableRef.value?.doLayout?.();
 };
+const tableRef = ref<{ doLayout: () => void } | null>(null);
 watch(
   () => props.activeName,
   () => {

@@ -20,18 +20,20 @@
       <div class="p-3 md:p-4">
         <div class="rounded-xl border border-gray-100 overflow-hidden">
           <el-table
+            ref="tableRef"
             v-loading="pageData.loading"
             :data="pageData.data"
             class="custom-table w-full"
+            style="width: 100%"
             :header-cell-style="{ background: '#f9fafb', color: '#4b5563', fontWeight: '600' }"
           >
-            <el-table-column prop="id" :label="$t('livePayHistory.recharge_record_id')" min-width="180">
+            <el-table-column prop="id" :label="$t('livePayHistory.recharge_record_id')" min-width="180" align="center">
               <template #default="{ row }">
                 <span class="font-mono text-gray-600 text-sm">{{ row.id }}</span>
               </template>
             </el-table-column>
 
-            <el-table-column prop="amount" :label="$t('livePayHistory.recharge_amount')" min-width="140">
+            <el-table-column prop="amount" :label="$t('livePayHistory.recharge_amount')" min-width="140" align="center">
               <template #default="{ row }">
                 <span class="inline-flex items-center font-bold text-gray-800 bg-gray-50 px-2.5 py-1 rounded-md">
                   <Icon name="mdi:cash" class="w-4 h-4 mr-1.5 text-success-500" />
@@ -40,9 +42,9 @@
               </template>
             </el-table-column>
 
-            <el-table-column prop="method" :label="$t('livePayHistory.recharge_method')" min-width="140">
+            <el-table-column prop="method" :label="$t('livePayHistory.recharge_method')" min-width="140" align="center">
               <template #default="{ row }">
-                <div class="flex items-center gap-2">
+                <div class="flex items-center justify-center gap-2">
                   <div
                     class="w-8 h-8 rounded-full flex items-center justify-center bg-gray-50 border border-gray-100 shadow-sm"
                   >
@@ -53,7 +55,7 @@
               </template>
             </el-table-column>
 
-            <el-table-column :label="$t('livePayHistory.create_time')" min-width="200">
+            <el-table-column :label="$t('livePayHistory.create_time')" min-width="200" align="center">
               <template #default="{ row }">
                 <div class="flex flex-col">
                   <span class="text-sm text-gray-800">{{ row.createTime }}</span>
@@ -64,7 +66,7 @@
               </template>
             </el-table-column>
 
-            <el-table-column prop="status" :label="$t('livePayHistory.recharge_status')" min-width="120" fixed="right">
+            <el-table-column prop="status" :label="$t('livePayHistory.recharge_status')" min-width="120" align="center" fixed="right">
               <template #default="{ row }">
                 <span
                   class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border"
@@ -175,7 +177,10 @@ const initRechargeRecords = async () => {
       };
     });
   }
+  await nextTick();
+  tableRef.value?.doLayout?.();
 };
+const tableRef = ref<{ doLayout: () => void } | null>(null);
 initRechargeRecords();
 
 // 搜索操作

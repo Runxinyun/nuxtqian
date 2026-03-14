@@ -24,10 +24,12 @@
       <!-- 表格区域 -->
       <div class="flex-1 min-h-0 p-0 relative">
         <el-table
+          ref="tableRef"
           :data="workorderData.tableData"
           v-loading="workorderData.loading"
           class="custom-table w-full"
           height="100%"
+          style="width: 100%"
           :header-cell-style="{
             background: '#f9fafb',
             color: '#6b7280',
@@ -37,15 +39,15 @@
             letterSpacing: '0.05em',
           }"
         >
-          <el-table-column prop="id" label="ID" min-width="100">
+          <el-table-column prop="id" label="ID" min-width="100" align="center">
             <template #default="{ row }">
               <span class="font-mono text-sm text-gray-700">{{ row.id }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column prop="hostName" label="云服务器主机名" min-width="180">
+          <el-table-column prop="hostName" label="云服务器主机名" min-width="180" align="center">
             <template #default="{ row }">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center justify-center gap-2">
                 <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 shrink-0">
                   <Icon name="mdi:server" class="text-base" />
                 </div>
@@ -54,19 +56,19 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="memberNo" label="发送方" min-width="140">
+          <el-table-column prop="memberNo" label="发送方" min-width="140" align="center">
             <template #default="{ row }">
               <span class="text-sm text-gray-700 font-mono">{{ row.memberNo }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column prop="targetMemberNo" label="接收方" min-width="140">
+          <el-table-column prop="targetMemberNo" label="接收方" min-width="140" align="center">
             <template #default="{ row }">
               <span class="text-sm text-gray-700 font-mono">{{ row.targetMemberNo }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column prop="payAmount" label="金额" min-width="120">
+          <el-table-column prop="payAmount" label="金额" min-width="120" align="center">
             <template #default="{ row }">
               <div class="font-mono text-sm">
                 <span class="text-gray-900 font-bold">{{ row.payAmount }}</span>
@@ -75,7 +77,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="operateTime" label="发送时间" min-width="170">
+          <el-table-column prop="operateTime" label="发送时间" min-width="170" align="center">
             <template #default="{ row }">
               <div class="flex flex-col">
                 <span class="text-xs text-gray-700 font-mono">{{ row.operateTime.split(' ')[0] }}</span>
@@ -84,7 +86,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="createTime" label="操作时间" min-width="170">
+          <el-table-column prop="createTime" label="操作时间" min-width="170" align="center">
             <template #default="{ row }">
               <div class="flex flex-col">
                 <span class="text-xs text-gray-700 font-mono">{{ row.createTime.split(' ')[0] }}</span>
@@ -93,7 +95,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="状态" width="100">
+          <el-table-column label="状态" width="100" align="center">
             <template #default="{ row }">
               <span
                 class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium"
@@ -108,7 +110,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="操作" width="180" fixed="right">
+          <el-table-column label="操作" width="180" align="center" fixed="right">
             <template #default="{ row }">
               <div v-if="row.status === '转让中'" class="flex items-center justify-end gap-2">
                 <el-button
@@ -201,8 +203,11 @@ const initPageData = async () => {
     }
   } finally {
     workorderData.loading = false;
+    await nextTick();
+    tableRef.value?.doLayout?.();
   }
 };
+const tableRef = ref<{ doLayout: () => void } | null>(null);
 initPageData();
 const handleSizeChange = (val: number) => {
   workorderData.size = val;

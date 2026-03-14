@@ -26,6 +26,7 @@
 
       <div class="p-0">
         <el-table
+          ref="tableRef"
           v-loading="pageData.loading"
           :data="pageData.data"
           class="custom-table w-full"
@@ -39,15 +40,15 @@
           }"
           style="width: 100%"
         >
-          <el-table-column prop="id" :label="$t('ID')" min-width="80">
+          <el-table-column prop="id" :label="$t('ID')" min-width="80" align="center">
             <template #default="{ row }">
               <span class="text-gray-500 font-mono text-xs">#{{ row.id }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column :label="$t('订单信息')" min-width="220">
+          <el-table-column :label="$t('订单信息')" min-width="220" align="center">
             <template #default="{ row }">
-              <div class="flex flex-col gap-1">
+              <div class="flex flex-col gap-1 items-center">
                 <div class="flex items-center gap-1 text-xs text-gray-700">
                   <span class="text-gray-400">订:</span>
                   <span class="font-mono">{{ row.orderNo }}</span>
@@ -60,7 +61,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="payAmount" :label="$t('交易金额')" min-width="120">
+          <el-table-column prop="payAmount" :label="$t('交易金额')" min-width="120" align="center">
             <template #default="{ row }">
               <span class="text-gray-900 font-bold font-mono">
                 {{ row.payAmount }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs font-normal text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
@@ -68,7 +69,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="payType" :label="$t('支付方式')" min-width="120">
+          <el-table-column prop="payType" :label="$t('支付方式')" min-width="120" align="center">
             <template #default="{ row }">
               <span
                 class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border"
@@ -81,7 +82,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="businessType" :label="$t('业务类型')" min-width="120">
+          <el-table-column prop="businessType" :label="$t('业务类型')" min-width="120" align="center">
             <template #default="{ row }">
               <span class="text-sm text-gray-700 bg-gray-100 px-2 py-1 rounded text-xs">
                 {{ row.businessType }}
@@ -89,7 +90,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column :label="$t('时间')" min-width="180">
+          <el-table-column :label="$t('时间')" min-width="180" align="center">
             <template #default="{ row }">
               <div class="flex flex-col">
                 <span class="text-xs text-gray-900">{{ row.createTime }}</span>
@@ -98,7 +99,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="remark" :label="$t('备注')" min-width="150" show-overflow-tooltip>
+          <el-table-column prop="remark" :label="$t('备注')" min-width="150" align="center" show-overflow-tooltip>
             <template #default="{ row }">
               <span class="text-xs text-gray-500">{{ row.remark || '-' }}</span>
             </template>
@@ -205,7 +206,10 @@ const initRechargeRecords = async () => {
       };
     });
   }
+  await nextTick();
+  tableRef.value?.doLayout?.();
 };
+const tableRef = ref<{ doLayout: () => void } | null>(null);
 initRechargeRecords();
 
 const debouncedFn = useDebounceFn(() => {

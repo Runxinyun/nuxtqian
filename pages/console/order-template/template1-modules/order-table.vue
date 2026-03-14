@@ -33,10 +33,12 @@
 
       <div class="flex-1 min-h-0 p-0 relative">
         <el-table
+          ref="tableRef"
           :data="pageData.data"
           v-loading="pageData.loading"
           class="custom-table w-full"
           height="100%"
+          style="width: 100%"
           :header-cell-style="{
             background: '#f9fafb',
             color: '#6b7280',
@@ -46,7 +48,7 @@
             letterSpacing: '0.05em',
           }"
         >
-          <el-table-column prop="orderNo" :label="$t('order.order_number')" min-width="220">
+          <el-table-column prop="orderNo" :label="$t('order.order_number')" min-width="220" align="center">
             <template #default="{ row }">
               <span class="font-mono text-gray-700 font-medium select-all hover:text-primary-600 transition-colors">
                 {{ row.orderNo }}
@@ -54,9 +56,9 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="productName" label="产品类型" min-width="160">
+          <el-table-column prop="productName" label="产品类型" min-width="160" align="center">
             <template #default="{ row }">
-              <div class="flex items-center gap-3">
+              <div class="flex items-center justify-center gap-3">
                 <div
                   class="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0"
                   :class="row.productType === 3 ? 'bg-green-50 text-green-600 border-green-100' : 'bg-blue-50 text-blue-600 border-blue-100'"
@@ -68,7 +70,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="orderType" label="类型" min-width="120">
+          <el-table-column prop="orderType" label="类型" min-width="120" align="center">
             <template #default="{ row }">
               <span
                 class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200"
@@ -78,13 +80,13 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="upgradeItem" label="升级项目" min-width="140">
+          <el-table-column prop="upgradeItem" label="升级项目" min-width="140" align="center">
             <template #default="{ row }">
               <span class="text-sm text-gray-600 truncate">{{ row.upgradeItem }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column prop="totalPrice" label="总价" min-width="120">
+          <el-table-column prop="totalPrice" label="总价" min-width="120" align="center">
             <template #default="{ row }">
               <div v-if="row.totalPrice > row.payPrice" class="font-mono text-xs">
                 <span class="text-gray-400 line-through">{{ row.totalPrice.toFixed(2) }}</span>
@@ -97,7 +99,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="payPrice" label="实付金额" min-width="120">
+          <el-table-column prop="payPrice" label="实付金额" min-width="120" align="center">
             <template #default="{ row }">
               <div class="font-mono text-sm">
                 <span class="text-gray-900 font-bold">{{ row.payPrice.toFixed(2) }}</span>
@@ -106,7 +108,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="payType" label="支付方式" min-width="100">
+          <el-table-column prop="payType" label="支付方式" min-width="100" align="center">
             <template #default="{ row }">
               <span v-if="row.payType == null || row.payType === ''" class="text-gray-400">—</span>
               <span
@@ -120,7 +122,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="createTime" :label="$t('order.create_time')" min-width="170">
+          <el-table-column prop="createTime" :label="$t('order.create_time')" min-width="170" align="center">
             <template #default="{ row }">
               <div class="flex flex-col">
                 <span class="text-xs text-gray-700 font-mono">{{ row.createTime.split(' ')[0] }}</span>
@@ -129,7 +131,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="status" :label="$t('order.status')" min-width="100">
+          <el-table-column prop="status" :label="$t('order.status')" min-width="100" align="center">
             <template #default="{ row }">
               <el-button
                 :type="row.status().v === 2 ? 'success' : row.status().v === 0 ? 'warning' : 'info'"
@@ -144,7 +146,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column :label="$t('order.operation')" min-width="100">
+          <el-table-column :label="$t('order.operation')" min-width="100" align="center">
             <template #default="{ row }">
               <el-button type="primary" link size="small" @click.stop="handleView(row)">
                 <div class="flex items-center gap-1 hover:underline">
@@ -271,7 +273,10 @@ const getOrderPage = async () => {
       };
     });
   }
+  await nextTick();
+  tableRef.value?.doLayout?.();
 };
+const tableRef = ref<{ doLayout: () => void } | null>(null);
 getOrderPage();
 
 const getPaymentIcon = (method: string) => {

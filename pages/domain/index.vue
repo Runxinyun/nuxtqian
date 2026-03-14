@@ -167,7 +167,16 @@
             <Icon name="mdi:magnify" class="text-primary-600" />
             域名查询结果
           </h3>
-          <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+          <div class="bg-white border border-gray-200 rounded-lg overflow-hidden min-h-[120px]">
+            <!-- 查询中加载状态 -->
+            <div
+              v-if="searchLoading"
+              class="flex flex-col items-center justify-center py-12 px-4 text-gray-500"
+            >
+              <Icon name="mdi:loading" class="text-4xl text-primary-500 mb-3 animate-spin" />
+              <p class="text-sm">正在查询域名，请稍候...</p>
+            </div>
+            <template v-else>
             <div
               v-for="(item, index) in searchResults"
               :key="index"
@@ -201,6 +210,14 @@
                 <span v-else class="text-xs text-gray-400">暂不可购</span>
               </div>
             </div>
+            <!-- 查询完成但无结果时的提示 -->
+            <div
+              v-if="searchResults.length === 0"
+              class="py-12 text-center text-gray-400 text-sm"
+            >
+              暂无查询结果，请更换域名或后缀后重试
+            </div>
+            </template>
           </div>
         </div>
 

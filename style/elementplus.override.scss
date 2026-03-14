@@ -88,6 +88,25 @@
   background: transparent;
 }
 
+/* 分页表格：表头与单元格对齐统一（消除自动布局像素偏差） */
+.el-table th.el-table__cell,
+.el-table td.el-table__cell {
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 12px 0 !important;
+  line-height: 1.5 !important;
+}
+.el-table th.el-table__cell {
+  font-weight: 600;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+.el-table th.el-table__cell .cell,
+.el-table td.el-table__cell .cell {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
 .el-table tbody td .cell {
   line-height: 20px;
 }

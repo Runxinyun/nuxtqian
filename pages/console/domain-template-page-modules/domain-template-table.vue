@@ -28,8 +28,8 @@
     </div>
 
     <!-- 表格主体 -->
-    <el-table size="small" v-loading="pageData.loading" :data="pageData.data">
-      <el-table-column prop="name" label="模板名称" min-width="150" show-overflow-tooltip />
+    <el-table ref="tableRef" size="small" v-loading="pageData.loading" :data="pageData.data" style="width: 100%">
+      <el-table-column prop="name" label="模板名称" min-width="150" align="center" show-overflow-tooltip />
       <el-table-column prop="status" label="状态" min-width="80" align="center">
         <template #default="{ row }">
           <span
@@ -50,15 +50,15 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column prop="auditReason" label="审核失败原因" min-width="150" show-overflow-tooltip />
-      <el-table-column prop="createTime" label="创建时间" min-width="160">
+      <el-table-column prop="auditReason" label="审核失败原因" min-width="150" align="center" show-overflow-tooltip />
+      <el-table-column prop="createTime" label="创建时间" min-width="160" align="center">
         <template #default="{ row }">
           {{ formatTime(row.createTime) }}
         </template>
       </el-table-column>
-      <el-table-column label="操作" min-width="160">
+      <el-table-column label="操作" min-width="160" align="center">
         <template #default="{ row }">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center justify-center gap-2">
             <el-button class="table-action-btn" @click="openDetail(row.id)">详情</el-button>
             <el-dropdown trigger="click" style="z-index: 999999" @command="(cmd) => handleTemplateMoreCommand(cmd, row)">
               <el-button class="table-action-btn">
@@ -486,8 +486,12 @@ const fetchList = async () => {
     pageData.total = 0;
   } finally {
     pageData.loading = false;
+    await nextTick();
+    tableRef.value?.doLayout?.();
   }
 };
+
+const tableRef = ref<{ doLayout: () => void } | null>(null);
 
 const handleSearch = () => {
   pageData.currentPage = 1;

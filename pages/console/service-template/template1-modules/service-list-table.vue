@@ -53,10 +53,12 @@
       <!-- 表格区域 -->
       <div class="flex-1 min-h-0 p-0 relative">
         <el-table
+          ref="tableRef"
           :data="workorderData.tableData"
           v-loading="workorderData.loading"
           class="custom-table w-full"
           height="100%"
+          style="width: 100%"
           :header-cell-style="{
             background: '#f9fafb',
             color: '#6b7280',
@@ -66,7 +68,7 @@
             letterSpacing: '0.05em',
           }"
         >
-          <el-table-column prop="id" label="编号" min-width="180">
+          <el-table-column prop="id" label="编号" min-width="180" align="center">
             <template #default="{ row }">
               <span class="font-mono text-gray-700 font-medium text-sm">
                 {{ row.id }}
@@ -74,16 +76,16 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="title" label="标题" min-width="200">
+          <el-table-column prop="title" label="标题" min-width="200" align="center">
             <template #default="{ row }">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center justify-center gap-2">
                 <Icon name="mdi:text-box-outline" class="text-[16px] text-primary-500 flex-shrink-0" />
                 <span class="text-sm text-gray-800 font-medium truncate">{{ row.title }}</span>
               </div>
             </template>
           </el-table-column>
 
-          <el-table-column prop="typeName" label="咨询类型" min-width="140">
+          <el-table-column prop="typeName" label="咨询类型" min-width="140" align="center">
             <template #default="{ row }">
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-purple-50 text-purple-600 border border-purple-100">
                 <Icon name="mdi:help-circle" class="text-sm mr-1" />
@@ -92,9 +94,9 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="productName" label="产品类型" min-width="140">
+          <el-table-column prop="productName" label="产品类型" min-width="140" align="center">
             <template #default="{ row }">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center justify-center gap-2">
                 <div class="w-6 h-6 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center border border-orange-100 shrink-0">
                   <Icon name="mdi:server" class="text-sm" />
                 </div>
@@ -103,7 +105,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="productIp" label="产品IP" min-width="140">
+          <el-table-column prop="productIp" label="产品IP" min-width="140" align="center">
             <template #default="{ row }">
               <span class="font-mono text-xs text-gray-600">{{ row.productIp }}</span>
             </template>
@@ -118,7 +120,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="orderAnswerTime" label="最后回复" min-width="140">
+          <el-table-column prop="orderAnswerTime" label="最后回复" min-width="140" align="center">
             <template #default="{ row }">
               <div class="flex flex-col" v-if="row.orderAnswerTime !== '------'">
                 <span class="text-xs text-gray-700 font-mono">{{ row.orderAnswerTime.split(' ')[0] }}</span>
@@ -128,7 +130,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="回复状态" min-width="100">
+          <el-table-column label="回复状态" min-width="100" align="center">
             <template #default="{ row }">
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap" :class="[
                 row.statusReply === 1 ? 'bg-green-50 text-green-600' : 'bg-gray-50 text-gray-500'
@@ -142,7 +144,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="工单状态" min-width="100">
+          <el-table-column label="工单状态" min-width="100" align="center">
             <template #default="{ row }">
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap" :class="[
                 row.statusOut !== 0 ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'
@@ -242,8 +244,10 @@ const getWorkorderPageH = async () => {
       };
     });
   }
+  await nextTick();
+  tableRef.value?.doLayout?.();
 };
-
+const tableRef = ref<{ doLayout: () => void } | null>(null);
 
 getWorkorderPageH();
 
