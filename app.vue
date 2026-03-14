@@ -47,6 +47,18 @@ const siteName = useSysBaseConfig('RUNXIN_SYS_NAME'); // 站点/产品名
 const siteDescription = useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'); // 简短介绍
 const siteLogo = useSysBaseConfig('RUNXIN_WEBSITE_ICON_URL'); // 建议是一张 512x512 或类似的 PNG
 const qqNumber = useSysBaseConfig('RUNXIN_QQ_NUMBER'); // QQ 号码(逗号分隔)
+// 首页 favicon：从「打开页面时请求的系统基本信息接口」的配置键获取，响应式更新
+const faviconLink = computed(() => {
+  const url = useSysBaseConfig('RUNXIN_WEBSITE_ICON_URL') ?? useSysBaseConfig('RUNXIN_FAVICON_URL');
+  if (url) {
+    return [{ rel: 'icon', type: 'image/png', href: url }];
+  }
+  return [
+    { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+    { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
+  ];
+});
 useHead({
   // ① 页面标题模板 —— 影响搜索结果“蓝色标题”怎么显示
   //    跟按钮没关系，只是把所有页面标题都统一成「具体页面 - 站点名」这种形式。
@@ -77,14 +89,7 @@ useHead({
     { property: 'og:image', content: siteLogo },
   ],
 
-  link: [
-    // 必须要有 .ico（Bing、Google 老爬虫都认这个）
-    { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-
-    // 现代浏览器用的多尺寸 PNG（可选但强烈推荐）
-    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-    { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
-  ],
+  link: faviconLink,
   script: [
     // ② Organization —— 组织信息(用于 SEO 优化)
     {
