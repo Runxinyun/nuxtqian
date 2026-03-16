@@ -56,20 +56,19 @@ export const useResource = (fetchH: () => Promise<{ error?: boolean; data?: any 
         return
       }
 
-      // 格式化当前时间
+      // 先请求数据，成功后再同时推进时间与数据，保证时间节与数据一一对应，避免“少一个时间节”
       nowTime.value = useDateFormat(currentNow, 'HH:mm:ss').value
-      timeArr.value = [...timeArr.value, nowTime.value] // 添加到时间数组
       loading.value = true
 
       try {
-        // 调用请求函数
         const { data: res } = await fetchH()
         if (!res.error && res.data) {
-          cpuArr.value = [...cpuArr.value, res.data.CpuStats] // 添加到 CPU 数据数组
-          memArr.value = [...memArr.value, res.data.MemoryStats] //添加到 内存 数据数组
+          timeArr.value = [...timeArr.value, nowTime.value]
+          cpuArr.value = [...cpuArr.value, res.data.CpuStats]
+          memArr.value = [...memArr.value, res.data.MemoryStats]
           upNet.value = res.data.NetworkStats.BytesSentPersec
-          BytesSentPersecArr.value = [...BytesSentPersecArr.value, res.data.NetworkStats.BytesSentPersec] //添加到上行带宽数据数组
-          BytesReceivedPersecArr.value = [...BytesReceivedPersecArr.value, res.data.NetworkStats.BytesReceivedPersec] //添加到下行带宽数据数组
+          BytesSentPersecArr.value = [...BytesSentPersecArr.value, res.data.NetworkStats.BytesSentPersec]
+          BytesReceivedPersecArr.value = [...BytesReceivedPersecArr.value, res.data.NetworkStats.BytesReceivedPersec]
           upLine.value = res.data.Traffic.TrafficIn
           downLine.value = res.data.Traffic.TrafficOut
         }

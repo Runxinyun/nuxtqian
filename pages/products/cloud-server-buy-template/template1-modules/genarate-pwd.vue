@@ -45,10 +45,10 @@
                   type="password"
                   show-password
                   v-model="form.password"
-                  placeholder="请输入12位密码"
+                  placeholder="6位以上，须含大小写字母和数字"
                   class="w-full"
                 />
-                <small class="text-xs text-gray-500 mt-1 block"> 密码必须为 12 位字母和数字组合（不含符号） </small>
+                <small class="text-xs text-gray-500 mt-1 block"> 至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:&lt;&gt;?,.\/ ；须含小写、大写、数字 </small>
               </el-form-item>
 
               <el-form-item prop="confirmPassword">
@@ -88,10 +88,10 @@
                 type="password"
                 show-password
                 v-model="form.password"
-                placeholder="请输入12位密码"
+                placeholder="6位以上，须含大小写字母和数字"
                 class="w-full"
               />
-              <small class="text-xs text-gray-500 mt-1 block"> 密码必须为 12 位字母和数字组合（不含符号） </small>
+              <small class="text-xs text-gray-500 mt-1 block"> 至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:&lt;&gt;?,.\/ ；须含小写、大写、数字 </small>
             </el-form-item>
             <el-form-item prop="confirmPassword">
               <label class="block text-sm text-[#475569] mb-1">确认密码</label>
@@ -136,23 +136,31 @@ const form = reactive({
   confirmPassword: '',
 });
 
-// 表单校验规则
+// 系统密码规则：至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:<>?,.\/ ；须含小写、大写、数字
+const SYS_PWD_ALLOWED = /^[A-Za-z0-9~!@#$&*()_\-+=|{}[\];:<>?,./\\]+$/
 const rules = {
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
     {
       validator: (_: any, value: string, callback: any) => {
-        if (value.length < 12) {
-          callback(new Error('密码长度不能少于12位'));
-        } else if (
-          !/[A-Z]/.test(value) || // 没有大写字母
-          !/[a-z]/.test(value) || // 没有小写字母
-          !/[0-9]/.test(value) // 没有数字
-        ) {
-          callback(new Error('密码必须包含大小写字母和数字'));
-        } else {
-          callback();
+        if (!value) return callback();
+        if (value.length < 6) {
+          callback(new Error('密码至少6位'));
+          return;
         }
+        if (/^[\\/]/.test(value)) {
+          callback(new Error('密码不能以 \\ 或 / 开头'));
+          return;
+        }
+        if (!SYS_PWD_ALLOWED.test(value)) {
+          callback(new Error('仅允许大写、小写、数字及 ~!@#$&*()_-+=|{}[];:<>?,.\\/'));
+          return;
+        }
+        if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/[0-9]/.test(value)) {
+          callback(new Error('必须包含小写字母、大写字母和数字'));
+          return;
+        }
+        callback();
       },
       trigger: 'blur',
     },

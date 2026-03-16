@@ -59,7 +59,7 @@
 
       <el-table-column prop="remark" label="备注" min-width="120px" max-width="150px" align="center">
         <template #default="{ row }">
-          <div class="remark-wrapper flex items-center justify-center gap-1">
+          <div class="remark-row remark-wrapper flex w-full items-center justify-center gap-1">
             <!-- 备注内容显示，不占满宽度以便按钮紧贴文字 -->
             <div class="min-w-0 truncate max-w-full">
               <el-popover
@@ -676,6 +676,12 @@ const handleEditRemark = (row: any) => {
 .server-table-container {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+/* 备注行：撑满单元格并水平居中，避免图标挤压导致偏左 */
+.remark-row {
+  width: 100%;
+  justify-content: center;
 }
 
 /* 备注内容样式 */

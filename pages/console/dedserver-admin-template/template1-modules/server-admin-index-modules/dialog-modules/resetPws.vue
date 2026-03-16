@@ -29,14 +29,17 @@
       status-icon
     >
       <el-form-item label="新登录密码" prop="inputValue0">
-        <div class="flex gap-x-6 w-full">
-          <el-input v-model="ruleForm.inputValue0" placeholder="请输入新登录密码" type="password" show-password />
-          <el-button @click="generatePwd" type="primary">
-            <template #icon>
-              <Icon name="mdi-key-plus" class="text-24px" />
-            </template>
-            生成随机密码
-          </el-button>
+        <div class="flex flex-col gap-2 w-full">
+          <div class="flex gap-x-6 w-full">
+            <el-input v-model="ruleForm.inputValue0" placeholder="6位以上，须含大小写字母和数字" type="password" show-password />
+            <el-button @click="generatePwd" type="primary">
+              <template #icon>
+                <Icon name="mdi-key-plus" class="text-24px" />
+              </template>
+              生成随机密码
+            </el-button>
+          </div>
+          <small class="text-xs text-gray-500">至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:&lt;&gt;?,.\/ ；须含小写、大写、数字</small>
         </div>
       </el-form-item>
       <el-form-item label="确认登录密码" prop="inputValue1">
@@ -65,27 +68,30 @@ const ruleForm = reactive({
   inputValue1: null,
 });
 
+// 系统密码规则：至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:<>?,.\/ ；须含小写、大写、数字
+const SYS_PWD_ALLOWED = /^[A-Za-z0-9~!@#$&*()_\-+=|{}[\];:<>?,./\\]+$/;
 const validator1 = (rule: any, value: any, callback: any) => {
-  if (value) {
-    // 更新长度校验为 12-30 位
-    const lengthValid = value.length >= 12 && value.length <= 30;
-
-    // 检查是否包含大小写字母和数字
-    const hasLowercase = /[a-z]/.test(value);
-    const hasUppercase = /[A-Z]/.test(value);
-    const hasDigit = /\d/.test(value);
-
-    // 校验规则：长度有效，包含大小写字母和数字
-    const isValid = lengthValid && hasLowercase && hasUppercase && hasDigit;
-
-    if (!isValid) {
-      callback(new Error('密码必须为12-30位，且包含大小写字母和数字'));
-    } else {
-      callback();
-    }
-  } else {
-    callback(new Error('请输入重装后的系统密码'));
+  if (!value) {
+    callback(new Error('请输入新登录密码'));
+    return;
   }
+  if (value.length < 6) {
+    callback(new Error('密码至少6位'));
+    return;
+  }
+  if (/^[\\/]/.test(value)) {
+    callback(new Error('密码不能以 \\ 或 / 开头'));
+    return;
+  }
+  if (!SYS_PWD_ALLOWED.test(value)) {
+    callback(new Error('仅允许大写、小写、数字及 ~!@#$&*()_-+=|{}[];:<>?,.\\/'));
+    return;
+  }
+  if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/[0-9]/.test(value)) {
+    callback(new Error('必须包含小写字母、大写字母和数字'));
+    return;
+  }
+  callback();
 };
 const validator2 = (rule: any, value: any, callback: any) => {
   if (value) {
@@ -96,7 +102,7 @@ const validator2 = (rule: any, value: any, callback: any) => {
       callback();
     }
   } else {
-    callback(new Error('请输入重装后的系统密码'));
+    callback(new Error('请确认登录密码'));
   }
 };
 
