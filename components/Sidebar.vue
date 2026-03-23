@@ -50,6 +50,10 @@ const getIcon = (name: string) => {
     home: 'uil:home',
     products: 'uil:cube',
     cloud_server: 'uil:server',
+    // 独立服务器/裸金属：与控制台侧栏 mdi:server-network 语义一致
+    dedicatedCloudServer: 'mdi:server-network',
+    // 域名注册：用 DNS 图标表示域名体系，避免 mdi:domain（建筑）歧义
+    domain_register: 'mdi:dns',
     solutions: 'uil:lightbulb-alt',
     web_solutions: 'uil:web-grid',
     finance_solutions: 'uil:university',

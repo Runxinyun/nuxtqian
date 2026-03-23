@@ -156,7 +156,9 @@
       <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">下行带宽</div>
       <div class="row-content min-w-0">
         <div class="io-option">
-          <span class="io-text px-3 py-1.5 text-sm text-[#0066ff] bg-[#f0f7ff] rounded font-medium">上下对等</span>
+          <span class="io-text px-3 py-1.5 text-sm text-[#0066ff] bg-[#f0f7ff] rounded font-medium">
+            {{ downlinkBandwidthText }}
+          </span>
         </div>
       </div>
     </div>
@@ -204,6 +206,11 @@ const bandwidthMarks = computed(() => {
   const min = Number(d.bandwidthMinSize) ?? 0;
   const max = Number(d.bandwidthMaxSize) ?? 100;
   return getSliderMarks(min, max, 'M');
+});
+const downlinkBandwidthText = computed(() => {
+  const value = Number(serverBuy.lineDetail?.bandwidthInValue);
+  if (!Number.isFinite(value)) return '--';
+  return `${value}Mbps`;
 });
 
 // 设置选中

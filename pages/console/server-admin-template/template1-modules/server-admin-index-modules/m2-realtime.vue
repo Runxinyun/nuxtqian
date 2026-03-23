@@ -5,9 +5,9 @@
     element-loading-text="加载资源监控数据中..."
     element-loading-background="rgba(255, 255, 255, 0.9)"
   >
-    <el-card class="flex-col" shadow="never">
-      <div class="containerBox flex-center">
-        <img class="h-100 w-full object-cover" :src="img" alt="" />
+    <el-card class="flex-col snapshot-card" shadow="never" body-class="!p-0">
+      <div class="containerBox">
+        <img class="snapshot-img" :src="img" alt="" />
       </div>
       <template #header>
         <div class="card-header">
@@ -72,5 +72,21 @@ const { timeArr, cpuArr, memArr, BytesSentPersecArr, BytesReceivedPersecArr } = 
 <style lang="scss" scoped>
 .cardbox {
   gap: 30px;
+}
+
+.containerBox {
+  height: 100%;
+  overflow: hidden;
+}
+
+.snapshot-card :deep(.el-card__body) {
+  height: 300px;
+}
+
+.snapshot-img {
+  width: 100%;
+  height: 100%;
+  /* 强制铺满整个区域（允许拉伸变形） */
+  object-fit: fill;
 }
 </style>

@@ -48,6 +48,11 @@ export const useResource = (fetchH: () => Promise<{ error?: boolean; data?: any 
   // 轮询计数器
   let pollCount = 0
 
+  const toSafeNumber = (value: unknown, fallback = 0) => {
+    const num = Number(value)
+    return Number.isFinite(num) ? num : fallback
+  }
+
   onMounted(() => {
     const interval = useIntervalFn(async () => {
       // 检查是否已达到最大轮询次数
@@ -63,14 +68,24 @@ export const useResource = (fetchH: () => Promise<{ error?: boolean; data?: any 
       try {
         const { data: res } = await fetchH()
         if (!res.error && res.data) {
+          const monitorData = res.data
+          const cpuStats = monitorData.cpuStats ?? monitorData.CpuStats
+          const memoryStats = monitorData.memoryStats ?? monitorData.MemoryStats
+          const networkStats = monitorData.networkStats ?? monitorData.NetworkStats ?? {}
+          const bytesSentPersec = networkStats.bytesSentPersec ?? networkStats.BytesSentPersec
+          const bytesReceivedPersec = networkStats.bytesReceivedPersec ?? networkStats.BytesReceivedPersec
+          const traffic = monitorData.traffic ?? monitorData.Traffic ?? {}
+          const trafficIn = traffic.trafficIn ?? traffic.TrafficIn
+          const trafficOut = traffic.trafficOut ?? traffic.TrafficOut
+
           timeArr.value = [...timeArr.value, nowTime.value]
-          cpuArr.value = [...cpuArr.value, res.data.CpuStats]
-          memArr.value = [...memArr.value, res.data.MemoryStats]
-          upNet.value = res.data.NetworkStats.BytesSentPersec
-          BytesSentPersecArr.value = [...BytesSentPersecArr.value, res.data.NetworkStats.BytesSentPersec]
-          BytesReceivedPersecArr.value = [...BytesReceivedPersecArr.value, res.data.NetworkStats.BytesReceivedPersec]
-          upLine.value = res.data.Traffic.TrafficIn
-          downLine.value = res.data.Traffic.TrafficOut
+          cpuArr.value = [...cpuArr.value, toSafeNumber(cpuStats)]
+          memArr.value = [...memArr.value, toSafeNumber(memoryStats)]
+          upNet.value = toSafeNumber(bytesSentPersec)
+          BytesSentPersecArr.value = [...BytesSentPersecArr.value, toSafeNumber(bytesSentPersec)]
+          BytesReceivedPersecArr.value = [...BytesReceivedPersecArr.value, toSafeNumber(bytesReceivedPersec)]
+          upLine.value = toSafeNumber(trafficIn)
+          downLine.value = toSafeNumber(trafficOut)
         }
       } catch (error) {
         console.error('Data fetch error:', error)

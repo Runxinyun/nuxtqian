@@ -5,7 +5,7 @@
       <!-- 购买时长：桌面横向换行，手机网格消除空白 -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-3">
         <span class="text-sm text-[#64748b] font-medium shrink-0">购买时长:</span>
-        <div class="duration-pills gap-2 min-w-0">
+        <div class="duration-pills gap-2 min-w-0 flex-1 w-full">
           <button
             v-for="opt in durationOptions"
             :key="opt.value"
@@ -64,6 +64,7 @@ const durationOptions = computed(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  width: 100%;
 }
 /* 仅手机端：网格均分，最后一行也填满，避免右侧大块空白 */
 @media (max-width: 768px) {

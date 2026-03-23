@@ -25,12 +25,35 @@ const activeTab = ref('realtime');
 const loading = ref(true);
 let img = ref('');
 
+const resolveSnapshotSrc = (payload: any) => {
+  if (typeof payload === 'string') {
+    const directValue = payload.trim();
+    if (!directValue) return '';
+    if (/^data:image\//i.test(directValue)) return directValue;
+    if (/^https?:\/\//i.test(directValue) || directValue.startsWith('/')) return directValue;
+    return `data:image/png;base64,${directValue}`;
+  }
+
+  const raw =
+    payload?.pic ??
+    payload?.snapshot ??
+    payload?.image ??
+    payload?.url ??
+    payload?.src ??
+    '';
+  if (!raw || typeof raw !== 'string') return '';
+  const value = raw.trim();
+  if (!value) return '';
+  if (/^data:image\//i.test(value)) return value;
+  if (/^https?:\/\//i.test(value) || value.startsWith('/')) return value;
+  return `data:image/png;base64,${value}`;
+};
+
 onMounted(async () => {
   try {
     const { data: res } = await resource.getSnapshotH(route.query.id);
     if (res.code === 200) {
-      console.log(res);
-      img.value = `data:image/png;base64,${res.data.pic}`;
+      img.value = resolveSnapshotSrc(res.data);
     }
   } finally {
     loading.value = false;

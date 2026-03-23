@@ -5,7 +5,7 @@
       <!-- 购买时长：网格均分，避免最后一行右侧大块空白 -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-3">
         <span class="text-sm text-[#64748b] font-medium shrink-0">购买时长:</span>
-        <div class="duration-pills gap-2 min-w-0">
+        <div class="duration-pills gap-2 min-w-0 flex-1 w-full">
           <div
             v-for="opt in durationOptions"
             :key="opt.value"
@@ -83,6 +83,7 @@ watch(
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  width: 100%;
 }
 @media (max-width: 768px) {
   .duration-pills {
