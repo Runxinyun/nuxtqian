@@ -1,5 +1,35 @@
 <template>
-  <div class="my-8 flex justify-center">
+  <div v-if="hasSubmittedEnterpriseAuth" class="my-8 flex justify-center">
+    <div class="w-[80%]">
+      <el-alert
+        title="企业实名认证资料已提交"
+        type="warning"
+        :closable="false"
+        show-icon
+        description="当前状态为待审核或已通过，请勿重复提交。可返回实名认证页面查看最新状态。"
+      />
+      <div class="mt-4">
+        <el-descriptions :column="2" border>
+          <el-descriptions-item label="认证状态">
+            {{ enterpriseStatusText }}
+          </el-descriptions-item>
+          <el-descriptions-item label="用户类型">
+            {{ userInfo?.userType || '-' }}
+          </el-descriptions-item>
+          <el-descriptions-item label="企业名称">
+            {{ enterpriseAuthInfo?.companyName || userInfo?.companyName || '-' }}
+          </el-descriptions-item>
+          <el-descriptions-item label="统一社会信用代码">
+            {{ enterpriseAuthInfo?.businessLicenseNumber || userInfo?.businessLicenseNumber || '-' }}
+          </el-descriptions-item>
+        </el-descriptions>
+      </div>
+      <div class="mt-4">
+        <el-button type="primary" @click="router.push('/console/verified')">返回实名认证页</el-button>
+      </div>
+    </div>
+  </div>
+  <div v-else class="my-8 flex justify-center">
     <el-form
       style="width: 80%"
       ref="ruleFormRef"
@@ -65,7 +95,7 @@
         </el-upload>
       </el-form-item>
 
-      <el-form-item>
+      <el-form-item label=" ">
         <el-button type="primary" @click="submitForm(ruleFormRef)"> 立即认证 </el-button>
         <el-button @click="resetForm(ruleFormRef)">重置输入</el-button>
       </el-form-item>
@@ -94,6 +124,82 @@ interface RuleForm {
 }
 const login = loginStore();
 const router = useRouter();
+const userInfo: any = useState('userInfo', () => null);
+const enterpriseAuthInfo = ref<Record<string, any> | null>(null);
+const enterpriseLoading = ref(false);
+
+onMounted(async () => {
+  await login.getUserInfo();
+  await fetchEnterpriseAuthInfo();
+});
+
+const rejectedStatusSet = new Set(['-1', '3', 'REJECT', 'REJECTED', 'FAIL', 'FAILED', 'REFUSED', 'DENIED']);
+const passStatusSet = new Set(['1', '2', 'PASS', 'PASSED', 'SUCCESS', 'APPROVED', 'AUDITED', 'VERIFY_SUCCESS', 'AUTH_SUCCESS']);
+const pendingStatusSet = new Set(['0', 'PENDING', 'WAIT', 'WAITING', 'AUDITING', 'REVIEWING', 'UNDER_REVIEW']);
+
+const enterpriseBackendStatusRaw = computed(() =>
+  String(enterpriseAuthInfo.value?.status ?? enterpriseAuthInfo.value?.auditStatus ?? enterpriseAuthInfo.value?.realNameStatus ?? '').toUpperCase()
+);
+
+const isEnterpriseRejected = computed(() => rejectedStatusSet.has(enterpriseBackendStatusRaw.value));
+
+const hasSubmittedEnterpriseByUserInfo = computed(() => {
+  const type = String(userInfo.value?.userType || '').toUpperCase();
+  const realNameVerified = String(userInfo.value?.realNameVerified ?? '');
+  // PERSONAL 表示仅个人实名，仍允许提交企业认证；其他类型且非未实名，视为已提交企业认证流程
+  return type !== '' && type !== 'PERSONAL' && realNameVerified !== '0';
+});
+const hasSubmittedEnterpriseAuth = computed(() => {
+  // 已驳回时允许重新提交
+  if (isEnterpriseRejected.value) return false;
+  return hasSubmittedEnterpriseByUserInfo.value || !!enterpriseAuthInfo.value;
+});
+
+const enterpriseStatusText = computed(() => {
+  const backendStatusRaw = enterpriseBackendStatusRaw.value;
+  if (backendStatusRaw) {
+    if (passStatusSet.has(backendStatusRaw)) return '已通过';
+    if (rejectedStatusSet.has(backendStatusRaw)) return '已驳回';
+    if (pendingStatusSet.has(backendStatusRaw)) return '待审核';
+  }
+  const realNameVerified = String(userInfo.value?.realNameVerified ?? '');
+  if (realNameVerified === '1') return '已通过';
+  if (realNameVerified === '0') return '未认证';
+  return '待审核';
+});
+
+const fetchEnterpriseAuthInfo = async () => {
+  if (enterpriseLoading.value) return;
+  enterpriseLoading.value = true;
+  try {
+    const candidates = [
+      '/real/company/detail',
+      '/real/company/info',
+      '/real/company/get',
+      '/real/company/current',
+      '/real/company/my',
+      '/real/company/getMy',
+      '/real/company/getMine',
+      '/real/company/getByCurrentUser',
+      '/real/company/queryByCurrentUser',
+    ];
+
+    for (const url of candidates) {
+      try {
+        const { data: res } = await useApiFetch(url);
+        const data = res?.data;
+        if (res?.code === 200 && data && (Array.isArray(data) ? data.length > 0 : true)) {
+          enterpriseAuthInfo.value = Array.isArray(data) ? data[0] : data;
+          break;
+        }
+      } catch (_e) {
+        // 尝试下一个候选接口，避免因单个接口不存在导致页面异常
+      }
+    }
+  } finally {
+    enterpriseLoading.value = false;
+  }
+};
 const ruleFormRef = ref<FormInstance>();
 const ruleForm = reactive<RuleForm>({
   value00: '公司负责人',
@@ -308,7 +414,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
 
               let formData1 = new FormData();
               formData1.append('file', ruleForm.fileList1[0].raw);
-              const { data: res1 } = await await useApiFetch('/tools/file/uploadDynamicReturnUrl', {
+              const { data: res1 } = await useApiFetch('/tools/file/uploadDynamicReturnUrl', {
                 method: 'post',
                 body: formData1,
               });
@@ -356,6 +462,8 @@ const submitForm = async (formEl: FormInstance | undefined) => {
                         pause();
                         window.$message.success('认证成功');
                         login.getUserInfo();
+                        done();
+                        router.back();
                       } else {
                         instance.message.component.exposed.isAuth.value = false;
                       }

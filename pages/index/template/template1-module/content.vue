@@ -23,28 +23,23 @@
         <span class="text-[13px] font-normal text-gray-500">{{ $t('part2_subtitle') }}</span>
       </h2>
 
-      <div class="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+      <div v-if="homepageProductCards.length > 0" class="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
         <div
-          v-for="(card, index) in serverCardsData"
+          v-for="(card, index) in homepageProductCards"
           :key="index"
           class="part2-card bg-white border border-gray-200 rounded-lg p-5 md:p-6 text-left hover:border-primary-200 hover:shadow-sm transition-all duration-200 cursor-pointer animate-fade-in"
         >
           <div class="w-8 h-0.5 bg-primary-600 rounded mb-4" aria-hidden="true"></div>
-          <h3 class="text-base md:text-lg font-semibold text-gray-900 mb-3">{{ $t(card.title) }}</h3>
-          <ul class="space-y-2 text-sm text-gray-600">
-            <li
-              v-for="(desc, descIndex) in card.descriptions"
-              :key="descIndex"
-              class="flex items-start gap-2"
+          <div class="mb-3 flex items-center gap-2">
+            <h3 class="text-base md:text-lg font-semibold text-gray-900">{{ card.title }}</h3>
+            <span
+              v-if="card.recommend"
+              class="inline-flex items-center rounded bg-red-100 px-2 py-0.5 text-xs font-medium text-red-600"
             >
-              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-400 flex-shrink-0"></span>
-              {{ $t(desc) }}
-            </li>
-            <li class="flex items-start gap-2 pt-1">
-              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary-500 flex-shrink-0"></span>
-              <span class="text-gray-700 font-medium">{{ $t('highlight') }}: {{ $t(card.highlight) }}</span>
-            </li>
-          </ul>
+              热销推荐
+            </span>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed">{{ card.description }}</p>
         </div>
       </div>
     </div>
@@ -193,7 +188,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted } from 'vue';
+import { computed, ref } from 'vue';
 import MySwiper from '@/components/swiper.vue';
 const { isMobile } = useDevice();
 const localePath = useLocalePath();
@@ -245,24 +240,52 @@ const part1Data = [
   },
 ];
 
-// part2:服务器卡片数据
-const serverCardsData = [
-  {
-    title: 'part2_card1_title',
-    descriptions: ['part2_card1_desc1', 'part2_card1_desc2', 'part2_card1_desc3'],
-    highlight: 'part2_card1_highlight',
-  },
-  {
-    title: 'part2_card2_title',
-    descriptions: ['part2_card2_desc1', 'part2_card2_desc2', 'part2_card2_desc3'],
-    highlight: 'part2_card2_highlight',
-  },
-  {
-    title: 'part2_card3_title',
-    descriptions: ['part2_card3_desc1', 'part2_card3_desc2', 'part2_card3_desc3'],
-    highlight: 'part2_card3_highlight',
-  },
-];
+const getConfigText = (configKey: string, defaultValue: string) => {
+  const configValue = useSysBaseConfig(configKey);
+  if (configValue === undefined || configValue === null) return defaultValue;
+  const value = String(configValue).trim();
+  return value === '' ? defaultValue : value;
+};
+
+const isConfigEnabled = (configKey: string) => String(useSysBaseConfig(configKey) ?? '').trim() === '1';
+
+// part2: 产品卡片由系统配置驱动（开关/名称/描述/推荐）
+const homepageProductCards = computed(() => {
+  const productConfigs = [
+    {
+      switchKey: 'CLOUD_SERVER_PRODUCT_SWITCH',
+      nameKey: 'CLOUD_SERVER_PRODUCT_NAME',
+      descKey: 'CLOUD_SERVER_PRODUCT_DESC',
+      recommendKey: 'CLOUD_SERVER_PRODUCT_RECOMMEND',
+      defaultName: '云服务器',
+      defaultDesc: '高性能云服务器，稳定承载各类业务。',
+    },
+    {
+      switchKey: 'INDEPENDENT_SERVER_PRODUCT_SWITCH',
+      nameKey: 'INDEPENDENT_SERVER_PRODUCT_NAME',
+      descKey: 'INDEPENDENT_SERVER_PRODUCT_DESC',
+      recommendKey: 'INDEPENDENT_SERVER_PRODUCT_RECOMMEND',
+      defaultName: '独立服务器',
+      defaultDesc: '独享硬件资源，适配高性能及高并发场景。',
+    },
+    {
+      switchKey: 'DOMAIN_PRODUCT_SWITCH',
+      nameKey: 'DOMAIN_PRODUCT_NAME',
+      descKey: 'DOMAIN_PRODUCT_DESC',
+      recommendKey: 'DOMAIN_PRODUCT_RECOMMEND',
+      defaultName: '域名',
+      defaultDesc: '域名注册与管理服务，助力品牌建设与官网上线。',
+    },
+  ];
+
+  return productConfigs
+    .filter((item) => isConfigEnabled(item.switchKey))
+    .map((item) => ({
+      title: getConfigText(item.nameKey, item.defaultName),
+      description: getConfigText(item.descKey, item.defaultDesc),
+      recommend: isConfigEnabled(item.recommendKey),
+    }));
+});
 
 // part3:云市场应用数据
 const cloudMarketData = [

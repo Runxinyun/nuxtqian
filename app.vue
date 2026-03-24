@@ -31,32 +31,36 @@ const route = useRoute();
 // 站点基础信息（建议根据自己修改）
 // 【核心修复】完美的域名获取逻辑
 // =======================================================
-const siteUrl = computed(() => {
-  // 1. 如果是在服务端 (SSR)
+// 在 setup 阶段一次性计算，避免在 useHead 动态解析时再次调用 Nuxt composable
+const siteUrl = (() => {
   if (import.meta.server) {
-    // 尝试获取 host，如果获取不到（比如本地开发），给个默认值防止 undefined
     const headers = useRequestHeaders(['host']);
     return headers?.host ? `https://${headers.host}` : 'https://runxinyun.com';
-  } else {
-    // 2. 如果是在客户端 (Browser)
-    // 直接用浏览器自带的 API，绝对不会错
-    return window.location.origin;
   }
+  return window.location.origin;
+})();
+const sysBaseConfig = useState<any[]>('sysBaseConfig');
+const getSysBaseConfigValue = (key: string): string | undefined =>
+  sysBaseConfig.value?.find((item) => item.configKey === key)?.configValue;
+
+const siteName = computed(() => getSysBaseConfigValue('RUNXIN_SYS_NAME')); // 站点/产品名
+const siteDescription = computed(() => getSysBaseConfigValue('RUNXIN_SYS_DEFAULT_DESCRRIPTION')); // 简短介绍
+const siteLogo = computed(() => getSysBaseConfigValue('RUNXIN_WEBSITE_ICON_URL')); // 建议是一张 512x512 或类似的 PNG
+const qqNumber = computed(() => getSysBaseConfigValue('RUNXIN_QQ_NUMBER')); // QQ 号码(逗号分隔)
+const siteKeywords = computed(() => getSysBaseConfigValue('RUNXIN_SYS_KEYWORDS'));
+// favicon 改为响应式：系统配置异步到达后自动覆盖默认图标
+const faviconLink = computed(() => {
+  const faviconUrl =
+    getSysBaseConfigValue('RUNXIN_WEBSITE_ICON_URL') ?? getSysBaseConfigValue('RUNXIN_FAVICON_URL');
+  return faviconUrl
+    ? [{ rel: 'icon', type: 'image/png', href: faviconUrl }]
+    : [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
+      ];
 });
-const siteName = useSysBaseConfig('RUNXIN_SYS_NAME'); // 站点/产品名
-const siteDescription = useSysBaseConfig('RUNXIN_SYS_DEFAULT_DESCRRIPTION'); // 简短介绍
-const siteLogo = useSysBaseConfig('RUNXIN_WEBSITE_ICON_URL'); // 建议是一张 512x512 或类似的 PNG
-const qqNumber = useSysBaseConfig('RUNXIN_QQ_NUMBER'); // QQ 号码(逗号分隔)
-// 首页 favicon：从「打开页面时请求的系统基本信息接口」的配置键获取（仅用一次，避免 SSR 下 useHead 接收 ref 导致 500）
-const faviconUrl = useSysBaseConfig('RUNXIN_WEBSITE_ICON_URL') ?? useSysBaseConfig('RUNXIN_FAVICON_URL');
-const faviconLink = faviconUrl
-  ? [{ rel: 'icon', type: 'image/png', href: faviconUrl }]
-  : [
-      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-      { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-      { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
-    ];
-useHead({
+useHead(() => ({
   // ① 页面标题模板 —— 影响搜索结果“蓝色标题”怎么显示
   //    跟按钮没关系，只是把所有页面标题都统一成「具体页面 - 站点名」这种形式。
 
@@ -64,7 +68,7 @@ useHead({
     // ② 全局描述 —— 搜索结果标题下面那一小段灰色文字
     {
       name: 'description',
-      content: siteDescription,
+      content: siteDescription.value,
     },
     {
       name: 'msvalidate.01',
@@ -73,20 +77,20 @@ useHead({
     // ③ 关键词 —— 很多搜索引擎已经基本忽略，但放着无妨
     {
       name: 'keywords',
-      content: useSysBaseConfig('RUNXIN_SYS_KEYWORDS'),
+      content: siteKeywords.value,
     },
 
     // ④ Open Graph —— 用于微信/QQ/钉钉/朋友圈等分享时的标题、描述、缩略图
     //    这些不会变成搜索结果里的按钮，只影响“别人复制链接发给你时，看到的那张卡片”。
     { property: 'og:type', content: 'website' },
-    { property: 'og:site_name', content: siteName },
-    { property: 'og:title', content: siteName },
-    { property: 'og:description', content: siteDescription },
-    { property: 'og:url', content: siteUrl.value },
-    { property: 'og:image', content: siteLogo },
+    { property: 'og:site_name', content: siteName.value },
+    { property: 'og:title', content: siteName.value },
+    { property: 'og:description', content: siteDescription.value },
+    { property: 'og:url', content: siteUrl },
+    { property: 'og:image', content: siteLogo.value },
   ],
 
-  link: faviconLink,
+  link: faviconLink.value,
   script: [
     // ② Organization —— 组织信息(用于 SEO 优化)
     {
@@ -94,12 +98,12 @@ useHead({
       children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: siteName,
-        url: siteUrl.value,
-        logo: siteLogo, // 公司 Logo
+        name: siteName.value,
+        url: siteUrl,
+        logo: siteLogo.value, // 公司 Logo
         // 动态构建社交链接: 如果有配置 QQ 号码,则生成 QQ 群链接
-        sameAs: qqNumber
-          ? qqNumber.split(',').map((qq: string) => `https://qm.qq.com/cgi-bin/qm/qr?k=${qq.trim()}`)
+        sameAs: qqNumber.value
+          ? qqNumber.value.split(',').map((qq: string) => `https://qm.qq.com/cgi-bin/qm/qr?k=${qq.trim()}`)
           : [],
       }),
     },
@@ -110,17 +114,17 @@ useHead({
       children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: siteName + ' 云服务器管理面板',
+        name: `${siteName.value || ''} 云服务器管理面板`,
         operatingSystem: 'Web',
         applicationCategory: 'BusinessApplication',
-        description: siteDescription,
+        description: siteDescription.value,
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'CNY',
         },
         featureList: ['基于 Nuxt.js 构建', 'GPU 云服务器支持', '一键部署', '多语言界面'],
-        screenshot: [siteLogo], // 用你的 logo 作为截图
+        screenshot: [siteLogo.value], // 用你的 logo 作为截图
       }),
     },
 
@@ -131,21 +135,21 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '首页', item: siteUrl.value },
-          { '@type': 'ListItem', position: 2, name: '云服务器', item: `${siteUrl.value}/products/cloud-server` },
+          { '@type': 'ListItem', position: 1, name: '首页', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: '云服务器', item: `${siteUrl}/products/cloud-server` },
           {
             '@type': 'ListItem',
             position: 3,
             name: '裸金属服务器',
-            item: `${siteUrl.value}/products/dedicatedCloudServer`,
+            item: `${siteUrl}/products/dedicatedCloudServer`,
           },
-          { '@type': 'ListItem', position: 4, name: '公司简介', item: `${siteUrl.value}/about/intro` },
-          { '@type': 'ListItem', position: 5, name: '联系我们', item: `${siteUrl.value}/about/contact` },
+          { '@type': 'ListItem', position: 4, name: '公司简介', item: `${siteUrl}/about/intro` },
+          { '@type': 'ListItem', position: 5, name: '联系我们', item: `${siteUrl}/about/contact` },
         ],
       }),
     },
   ],
-});
+}));
 
 // ======= 你原来已有的逻辑保持不变 =======
 const nuxtApp = useNuxtApp();

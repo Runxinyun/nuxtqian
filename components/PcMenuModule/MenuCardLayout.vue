@@ -20,10 +20,10 @@
       >
         <!-- 热销推荐标签 -->
         <div
-          v-if="showHotTag && index === 0"
+          v-if="showHotTag && child.recommend"
           class="absolute -top-1.5 -right-1.5 bg-error-500 text-white text-[9px] font-medium px-1.5 py-0.5 rounded shadow-sm z-10"
         >
-          {{ $t('hot_recommendation') }}
+          热销推荐
         </div>
 
         <!-- 标题 -->

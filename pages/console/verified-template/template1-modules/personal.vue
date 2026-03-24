@@ -29,7 +29,7 @@
         <el-input v-model="ruleForm.value3" placeholder="请输入手机号码" />
       </el-form-item>
 
-      <el-form-item>
+      <el-form-item label=" ">
         <el-button type="primary" @click="submitForm(ruleFormRef)"> 立即认证 </el-button>
         <el-button @click="resetForm(ruleFormRef)">重置输入</el-button>
       </el-form-item>

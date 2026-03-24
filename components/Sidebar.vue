@@ -1,6 +1,6 @@
 <template>
   <el-menu :default-active="$route.path" class="el-menu-vertical-demo" @select="handleSelect">
-    <template v-for="(menu, index) in menuData" :key="index">
+    <template v-for="(menu, index) in mobileMenuData" :key="index">
       <!-- 一级菜单（无子菜单） -->
       <el-menu-item v-if="!menu.children || menu.children.length === 0" :index="menu.path">
         <el-icon>
@@ -21,9 +21,9 @@
         <!-- 二级子菜单 -->
         <el-menu-item v-for="(child, childIndex) in menu.children" :key="childIndex" :index="child.path">
           <el-icon>
-            <Icon :name="getIcon(child.name)" />
+            <Icon :name="getIcon(child.iconKey || child.name)" />
           </el-icon>
-          <span>{{ $t(child.name) }}</span>
+          <span>{{ child.label || $t(child.name) }}</span>
         </el-menu-item>
       </el-sub-menu>
     </template>
@@ -41,8 +41,65 @@
 </template>
 
 <script lang="ts" setup>
+import { computed } from 'vue';
 import { menuData } from '@/constant/header';
 const { myPush } = useLocaleRouter();
+
+const getConfigText = (configKey: string, defaultValue: string) => {
+  const configValue = useSysBaseConfig(configKey);
+  if (configValue === undefined || configValue === null) return defaultValue;
+  const value = String(configValue).trim();
+  return value === '' ? defaultValue : value;
+};
+const isConfigEnabled = (configKey: string) => String(useSysBaseConfig(configKey) ?? '').trim() === '1';
+
+const mobileMenuData = computed(() => {
+  return menuData.map((menu) => {
+    if (menu.name !== 'products' || !Array.isArray(menu.children)) return menu;
+
+    const basePathMap: Record<string, string> = {
+      cloud_server: '/products/cloud-server',
+      dedicatedCloudServer: '/products/dedicatedCloudServer',
+      domain_register: '/domain',
+    };
+    menu.children.forEach((child: any) => {
+      if (child?.name && child?.path) basePathMap[child.name] = child.path;
+    });
+
+    const dynamicChildren = [
+      {
+        enabled: isConfigEnabled('CLOUD_SERVER_PRODUCT_SWITCH'),
+        name: 'cloud_server',
+        label: getConfigText('CLOUD_SERVER_PRODUCT_NAME', '云服务器'),
+        path: basePathMap.cloud_server,
+      },
+      {
+        enabled: isConfigEnabled('INDEPENDENT_SERVER_PRODUCT_SWITCH'),
+        name: 'dedicatedCloudServer',
+        label: getConfigText('INDEPENDENT_SERVER_PRODUCT_NAME', '裸金属服务器'),
+        path: basePathMap.dedicatedCloudServer,
+      },
+      {
+        enabled: isConfigEnabled('DOMAIN_PRODUCT_SWITCH'),
+        name: 'domain_register',
+        label: getConfigText('DOMAIN_PRODUCT_NAME', '域名注册'),
+        path: basePathMap.domain_register,
+      },
+    ]
+      .filter((item) => item.enabled)
+      .map((item) => ({
+        name: item.name,
+        iconKey: item.name,
+        label: item.label,
+        path: item.path,
+      }));
+
+    return {
+      ...menu,
+      children: dynamicChildren,
+    };
+  });
+});
 
 // 定义图标映射函数
 const getIcon = (name: string) => {
