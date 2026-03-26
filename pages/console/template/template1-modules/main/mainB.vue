@@ -51,19 +51,25 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 const { t } = useI18n();
 import { useDateFormat, useNow } from '@vueuse/core';
 const { myPush } = useLocaleRouter();
 
 // leftData
-let cardData = ref([
+const isConfigEnabled = (configKey?: string) => {
+  if (!configKey) return true;
+  return String(useSysBaseConfig(configKey) ?? '').trim() === '1';
+};
+
+const rawCardData = [
   {
     list: [
       {
         icon1: 'mdi:cloud-upload',
         title: t('console_index.cloudServer'),
         text: t('console_index.cloudServerDesc'),
+        switchKey: 'CLOUD_SERVER_PRODUCT_SWITCH',
         icon2: 'mdi:chevron-down',
         close: false,
         h: () => {
@@ -74,6 +80,7 @@ let cardData = ref([
         icon1: 'mdi:server-security',
         title: t('console_index.dedicatedServer'),
         text: t('console_index.dedicatedServerDesc'),
+        switchKey: 'INDEPENDENT_SERVER_PRODUCT_SWITCH',
         icon2: 'mdi:chevron-right',
         close: false,
         h: () => {
@@ -81,12 +88,15 @@ let cardData = ref([
         },
       },
       {
-        icon1: 'mdi:cloud-braces',
-        title: t('console_index.virtualHost'),
-        text: t('console_index.virtualHostDesc'),
+        icon1: 'mdi:domain',
+        title: t('console_index.domainRegistration'),
+        text: t('console_index.domainRegistrationDesc'),
+        switchKey: 'DOMAIN_PRODUCT_SWITCH',
         icon2: 'mdi:chevron-right',
-        close: true,
-        h: () => {},
+        close: false,
+        h: () => {
+          myPush('/console/domain');
+        },
       },
     ],
   },
@@ -101,17 +111,17 @@ let cardData = ref([
         h: () => {},
       },
       {
-        icon1: 'mdi:certificate',
-        title: t('console_index.sslCertificate'),
-        text: t('console_index.sslCertificateDesc'),
+        icon1: 'mdi:cloud-braces',
+        title: t('console_index.virtualHost'),
+        text: t('console_index.virtualHostDesc'),
         icon2: 'mdi:chevron-right',
         close: true,
         h: () => {},
       },
       {
-        icon1: 'mdi:domain',
-        title: t('console_index.domainRegistration'),
-        text: t('console_index.domainRegistrationDesc'),
+        icon1: 'mdi:certificate',
+        title: t('console_index.sslCertificate'),
+        text: t('console_index.sslCertificateDesc'),
         icon2: 'mdi:chevron-right',
         close: true,
         h: () => {},
@@ -146,7 +156,16 @@ let cardData = ref([
       },
     ],
   },
-]);
+];
+
+const cardData = computed(() =>
+  rawCardData
+    .map((group) => ({
+      ...group,
+      list: group.list.filter((item: any) => isConfigEnabled(item.switchKey)),
+    }))
+    .filter((group) => group.list.length > 0),
+);
 
 // rightData
 let newsData: any = ref([]);
@@ -245,7 +264,8 @@ const toNewsDetail = (item: any) => {
         .li {
           display: flex;
           align-items: center;
-          justify-content: space-between;
+          justify-content: flex-start;
+          gap: 10px;
           width: 100%;
           min-height: 72px;
           padding: 0px 12px;
@@ -278,7 +298,9 @@ const toNewsDetail = (item: any) => {
             justify-content: center;
             flex-direction: column;
             gap: 4px 0;
-            width: 160px;
+            width: auto;
+            flex: 1;
+            min-width: 0;
             height: 50px;
 
             .l2title {

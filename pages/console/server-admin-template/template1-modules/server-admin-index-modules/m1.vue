@@ -281,7 +281,7 @@ const actions: any = ref([
   { label: '同步', icon: 'mdi:sync', type: 'default', color: '#1e40af' },
   { label: '续费', icon: 'mdi:currency-usd', type: 'default', color: '#1e40af' },
   { label: '升级', icon: 'mdi:arrow-up-bold', type: 'default', color: '#1e40af' },
-  { label: 'Plus过户', icon: 'mdi-transfer', type: 'default', color: '#1e40af' },
+  { label: 'PUSH过户', icon: 'mdi-transfer', type: 'default', color: '#1e40af' },
 ]);
 
 // 状态规则映射表
@@ -307,7 +307,7 @@ const stateRules: any = {
     已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
 
     锁定: ['同步'],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
+    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
   },
 
   过期: {

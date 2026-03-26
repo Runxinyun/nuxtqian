@@ -291,7 +291,7 @@ const initTableData = async () => {
     current: pageData.currentPage,
     size: pageData.pageSize,
     businessStatus: props.activeName,
-    sortField: 'endTime',   // 到期时间排序字段
+    sortField: 'buyTime',   // 默认按购买时间排序（越近越靠前）
     sortOrder: pageData.sortOrder,
   };
   // 按当前选择的搜索类型只传对应参数
@@ -541,7 +541,7 @@ const dropdownData = ref([
   { label: '断开电源', value: '断开电源', icon: 'mdi:power-plug-off' },
   { label: '同步', value: '同步', icon: 'mdi:sync' },
   { label: '续费', value: '续费', icon: 'mdi:wallet-plus-outline' },
-  { label: 'Plus过户', value: 'Plus过户', icon: 'mdi-transfer' },
+  { label: 'PUSH过户', value: 'PUSH过户', icon: 'mdi-transfer' },
 ]);
 
 const handleManage = (row: any) => {
@@ -586,7 +586,7 @@ const stateRules: any = {
     已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
 
     锁定: ['同步'],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
+    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
   },
 
   过期: {

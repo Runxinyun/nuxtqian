@@ -257,7 +257,7 @@ const initTableData = async () => {
     current: pageData.currentPage,
     size: pageData.pageSize,
     businessStatus: props.activeName,
-    sortField: 'endTime',
+    sortField: 'buyTime',
     sortOrder: pageData.sortOrder,
   };
   if (pageData.searchType === 'status' && pageData.status) params.status = pageData.status;

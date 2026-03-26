@@ -6,8 +6,8 @@
         <div class="w-full h-full relative">
           <!-- SEO: alt + 首屏优先加载 -->
           <img
-            src="@/assets/img/bannerx.jpeg"
-            :alt="`${$t(item.h1)} - ${$t(item.h2)}`"
+            :src="item.img"
+            :alt="`${item.h1} - ${item.h2}`"
             class="w-full h-full object-cover"
             decoding="async"
             :loading="index === 0 ? 'eager' : 'lazy'"
@@ -26,7 +26,7 @@
               :is="index === 0 ? 'h1' : 'h2'"
               class="text-3xl xl:text-5xl font-normal leading-tight transition-all duration-500"
             >
-              {{ $t(item.h1) }}
+              {{ item.h1 }}
             </component>
 
             <!-- SEO: 主标题下的描述，首屏用 H2，其它用 P -->
@@ -34,14 +34,24 @@
               :is="index === 0 ? 'h2' : 'p'"
               class="text-sm xl:text-lg text-[#333] transition-all duration-500 delay-100"
             >
-              {{ $t(item.h2) }}
+              {{ item.h2 }}
             </component>
             <NuxtLink
-              :to="localePath('/products/cloud-server-buy')"
-              class="mt-1 xl:mt-2 min-w-[140px] xl:min-w-[180px] h-10 xl:h-11 transition-all duration-500 delay-100 inline-flex items-center justify-center px-6 bg-primary-500 hover:bg-primary-800 text-white rounded-xl text-sm xl:text-base"
+              v-if="item.buttonVisible && !isExternalLink(item.jumpLink)"
+              :to="localePath(normalizeInternalLink(item.jumpLink))"
+              class="banner-cta mt-2 xl:mt-3 min-w-[132px] xl:min-w-[152px] h-9 inline-flex items-center justify-center px-5 text-white text-[13px] font-medium"
             >
-              {{ $t(item.h3) }}
+              {{ item.h3 }}
             </NuxtLink>
+            <a
+              v-else-if="item.buttonVisible && isExternalLink(item.jumpLink)"
+              :href="item.jumpLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="banner-cta mt-2 xl:mt-3 min-w-[132px] xl:min-w-[152px] h-9 inline-flex items-center justify-center px-5 text-white text-[13px] font-medium"
+            >
+              {{ item.h3 }}
+            </a>
           </div>
         </div>
       </el-carousel-item>
@@ -50,56 +60,44 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, nextTick } from 'vue';
-const { isMobile } = useDevice();
+import { onMounted, ref } from 'vue';
 const localePath = useLocalePath();
 
-// 动态计算轮播图数据，使用翻译键
-const imgs = computed(() => {
-  if (isMobile) {
-    return [
-      {
-        img: 'https://www.shiwaiyun.net/upload/4e7a7a7e7803df9276ec9bc2135549601726825207.jpeg',
-        h1: 'carousel_1_h1',
-        h2: 'carousel_1_h2',
-        h3: 'carousel_1_h3',
-      },
-      {
-        img: 'https://www.shiwaiyun.net/upload/4e7a7a7e7803df9276ec9bc2135549601726825207.jpeg',
-        h1: 'carousel_2_h1',
-        h2: 'carousel_2_h2',
-        h3: 'carousel_2_h3',
-      },
-      {
-        img: 'https://www.shiwaiyun.net/upload/4e7a7a7e7803df9276ec9bc2135549601726825207.jpeg',
-        h1: 'carousel_1_h1',
-        h2: 'carousel_1_h2',
-        h3: 'carousel_1_h3',
-      },
-    ];
-  } else {
-    return [
-      {
-        img: 'https://www.shiwaiyun.net/upload/a6acd57dda8ad2f395d5599f9fa3c18f1726824909.jpeg',
-        h1: 'carousel_1_h1',
-        h2: 'carousel_1_h2',
-        h3: 'carousel_1_h3',
-      },
-      {
-        img: 'https://www.shiwaiyun.net/upload/a6acd57dda8ad2f395d5599f9fa3c18f1726824909.jpeg',
-        h1: 'carousel_2_h1',
-        h2: 'carousel_2_h2',
-        h3: 'carousel_2_h3',
-      },
-      {
-        img: 'https://www.shiwaiyun.net/upload/a6acd57dda8ad2f395d5599f9fa3c18f1726824909.jpeg',
-        h1: 'carousel_1_h1',
-        h2: 'carousel_1_h2',
-        h3: 'carousel_1_h3',
-      },
-    ];
+interface SlideItem {
+  img: string;
+  h1: string;
+  h2: string;
+  h3: string;
+  jumpLink: string;
+  buttonVisible: boolean;
+}
+
+const imgs = ref<SlideItem[]>([]);
+
+const isExternalLink = (url: string) => /^https?:\/\//i.test(url || '');
+const normalizeInternalLink = (url: string) => {
+  if (!url) return '/products/cloud-server-buy';
+  return url.startsWith('/') ? url : `/${url}`;
+};
+
+const fetchSlides = async () => {
+  try {
+    const { data: res } = await useApiFetch('/tools/config/slideshow/list');
+    const records = Array.isArray(res?.data) ? res.data : [];
+    imgs.value = records
+      .filter((item: any) => !!item?.image)
+      .map((item: any) => ({
+        img: String(item.image),
+        h1: String(item.title || ''),
+        h2: String(item.description || ''),
+        h3: String(item.buttonName || '立即购买'),
+        jumpLink: String(item.jumpLink || '/products/cloud-server-buy'),
+        buttonVisible: String(item.buttonVisible ?? '1') === '1',
+      }));
+  } catch (_e) {
+    imgs.value = [];
   }
-});
+};
 
 // 追踪当前轮播项索引
 const activeIndex = ref(0);
@@ -108,6 +106,10 @@ const activeIndex = ref(0);
 const onCarouselChange = (index: number) => {
   activeIndex.value = index;
 };
+
+onMounted(() => {
+  fetchSlides();
+});
 </script>
 
 <style lang="scss" scoped>
@@ -132,6 +134,17 @@ const onCarouselChange = (index: number) => {
 }
 :deep(.el-carousel__container) {
   width: 100% !important;
+}
+
+.banner-cta {
+  border-radius: 10px;
+  background: #0b5cff;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+}
+
+.banner-cta:hover {
+  background: #0048e5;
 }
 </style>
 <style>

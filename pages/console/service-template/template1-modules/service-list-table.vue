@@ -26,8 +26,8 @@
               clearable
               :teleported="true"
             >
-              <el-option label="未解决" :value="1" />
-              <el-option label="已解决" :value="0" />
+              <el-option label="未解决" :value="0" />
+              <el-option label="已解决" :value="1" />
             </el-select>
           </div>
 
@@ -97,15 +97,18 @@
           <el-table-column prop="productName" label="产品类型" min-width="140" align="center">
             <template #default="{ row }">
               <div class="flex items-center justify-center gap-2">
-                <div class="w-6 h-6 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center border border-orange-100 shrink-0">
-                  <Icon name="mdi:server" class="text-sm" />
+                <div
+                  class="w-6 h-6 rounded-lg flex items-center justify-center border shrink-0"
+                  :class="getProductIconMeta(row.productName).wrapClass"
+                >
+                  <Icon :name="getProductIconMeta(row.productName).icon" class="text-sm" />
                 </div>
                 <span class="text-sm text-gray-700">{{ row.productName }}</span>
               </div>
             </template>
           </el-table-column>
 
-          <el-table-column prop="productIp" label="产品IP" min-width="140" align="center">
+          <el-table-column prop="productIp" label="关联产品" min-width="140" align="center">
             <template #default="{ row }">
               <span class="font-mono text-xs text-gray-600">{{ row.productIp }}</span>
             </template>
@@ -200,12 +203,32 @@ import Workorder from './module/Workorder.vue';
 import { homeStore } from '@/store/modules/home';
 
 const home = homeStore();
+
+const getProductIconMeta = (productName: string) => {
+  if (productName === '独立服务器') {
+    return {
+      icon: 'mdi:server-security',
+      wrapClass: 'bg-indigo-50 text-indigo-600 border-indigo-100',
+    };
+  }
+  if (productName === '域名产品' || productName === '域名') {
+    return {
+      icon: 'mdi:domain',
+      wrapClass: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+    };
+  }
+  return {
+    icon: 'mdi:cloud-upload',
+    wrapClass: 'bg-orange-50 text-orange-600 border-orange-100',
+  };
+};
+
 const workorderData = reactive({
   current: 1, // 当前页码，分页查询时的当前页码
   size: 12, // 每页条数，分页查询时每页显示的条数 (与订单列表保持一致)
   keyWord: '', // 关键字 (工单id 或 标题)，用于搜索的关键字
   tableData: [],
-  statusOut: null as any, // 工单状态 0:未解决 1:已解决（需确认是否描述有误）
+  statusOut: null as any, // 工单状态 0:未解决 1:已解决
   total: 0,
   loading: false,
 });
@@ -219,7 +242,7 @@ const getWorkorderPageH = async () => {
       current: workorderData.current, // 当前页码，分页查询时的当前页码
       size: workorderData.size, // 每页条数，分页查询时每页显示的条数
       keyWord: workorderData.keyWord, // 关键字 (工单id 或 标题)，用于搜索的关键字
-      statusOut: workorderData.statusOut, // 工单状态 0:未解决 1:已解决（需确认是否描述有误）
+      statusOut: workorderData.statusOut, // 工单状态 0:未解决 1:已解决
       clientId: home.userInfo?.id,
     },
   });
@@ -235,7 +258,7 @@ const getWorkorderPageH = async () => {
         clientId: item.clientId || '暂无数据', // 会员ID
         clientNickName: item.clientNickName || '暂无数据', // 会员账号
         statusReply: item.statusReply || '暂无数据', // 回复状态 (0: 未回复, 1: 已回复)
-        statusOut: item.statusOut, // 工单状态 (0: 已解决, 1: 未解决)
+        statusOut: item.statusOut, // 工单状态 (0: 未解决, 1: 已解决)
         orderCreateTime: item.orderCreateTime ? useDateFormat(item.orderCreateTime, 'YYYY-MM-DD HH:mm:ss') : '------', // 工单创建时间
         orderEndTime: item.orderEndTime ? useDateFormat(item.orderEndTime, 'YYYY-MM-DD HH:mm:ss') : '------', // 工单结束时间，可能为空
         orderAnswerTime: item.orderAnswerTime ? useDateFormat(item.orderAnswerTime, 'YYYY-MM-DD HH:mm:ss') : '------', // 工单回复时间，可能为空
