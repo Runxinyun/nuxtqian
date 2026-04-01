@@ -69,6 +69,15 @@
             </template>
           </el-table-column>
 
+          <el-table-column prop="memberBalanceAfter" :label="$t('payment.account_balance')" min-width="120" align="center">
+            <template #default="{ row }">
+              <span v-if="row.memberBalanceAfter != null && row.memberBalanceAfter !== ''" class="text-gray-900 font-mono">
+                {{ row.memberBalanceAfter }}<span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs font-normal text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+              </span>
+              <span v-else class="text-gray-400 text-sm">-</span>
+            </template>
+          </el-table-column>
+
           <el-table-column prop="payType" :label="$t('支付方式')" min-width="120" align="center">
             <template #default="{ row }">
               <span
@@ -176,6 +185,10 @@ const initRechargeRecords = async () => {
         orderNo: item.orderNo,
         tradeNo: item.tradeNo,
         payAmount: formatNumber(item.payAmount),
+        memberBalanceAfter:
+          item.memberBalanceAfter != null && item.memberBalanceAfter !== ''
+            ? formatNumber(item.memberBalanceAfter)
+            : null,
         createTime: useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss').value,
         payTime: useDateFormat(item.payTime, 'YYYY-MM-DD HH:mm:ss').value,
         payTypeRaw: item.payType, // 新增：保留原始类型ID用于样式判断

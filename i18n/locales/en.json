@@ -750,7 +750,8 @@
     "expense": "Expense",
     "transaction_date": "Transaction Date",
     "source_usage": "Source/Usage",
-    "income_expense_details": "Income and Expense Details"
+    "income_expense_details": "Income and Expense Details",
+    "account_balance": "Account Balance"
   },
   "userinfo": {
     "capital_info": "Capital Information",

@@ -102,7 +102,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, onMounted, watch } from 'vue';
+import { ref, computed, watch } from 'vue';
 import GenaratePwd from './genarate-pwd.vue';
 import PurchaseQuantity from './purchase-quantity.vue';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
@@ -146,14 +146,14 @@ const iconMap: any = {
   freebsd: 'logos:freebsd',
 };
 
-const handleOsTypeChange = async (value: string) => {
+const handleOsTypeChange = (value: string) => {
   selectedOsVersion.value = '';
   serverBuy.osVersions = [];
   serverBuy.osTypes = serverBuy.osTypes.map((item: any) => ({
     ...item,
     active: item.id === value,
   }));
-  await getOsVersion(value);
+  applyVersionsForClass(value);
 };
 
 const handleOsVersionChange = (value: string) => {
@@ -168,6 +168,53 @@ const getSelectedOsIcon = computed(() => {
   return activeType?.icon || '';
 });
 
+/** 当前可用区下接口返回的完整版本列表，用于本地按分类筛选，避免再调分类接口产生重复项 */
+const zoneOsRecords = ref<any[]>([]);
+
+function classIdOf(record: any): string | null {
+  const cid = record?.osClassId ?? record?.classId;
+  if (cid == null || cid === '') return null;
+  return String(cid);
+}
+
+function buildOsTypesFromRecords(records: any[]) {
+  const byClass = new Map<string, { id: string; name: string }>();
+  for (const item of records) {
+    const sid = classIdOf(item);
+    if (!sid || byClass.has(sid)) continue;
+    const name = item.osClassName ?? item.className ?? '';
+    byClass.set(sid, { id: sid, name: String(name || sid) });
+  }
+  return Array.from(byClass.values())
+    .map((t) => {
+      const key = (t.name || '').toLowerCase();
+      return {
+        name: t.name,
+        icon: iconMap[key] || iconMap[t.name] || '',
+        active: false,
+        id: t.id,
+      };
+    })
+    .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'zh-CN'));
+}
+
+function applyVersionsForClass(osClassId: string) {
+  const list = zoneOsRecords.value
+    .filter((item: any) => classIdOf(item) === String(osClassId))
+    .map((item: any, index: number) => ({
+      name: item.osName,
+      active: index === 0,
+      id: item.id,
+    }));
+  serverBuy.osVersions = list;
+  if (list.length > 0) {
+    selectedOsVersion.value = list[0].id;
+  } else {
+    selectedOsVersion.value = '';
+    window.$message.warning('当前操作系统没有可用的操作系统版本');
+  }
+}
+
 let initRequestId = 0;
 
 const init = async () => {
@@ -177,42 +224,29 @@ const init = async () => {
   try {
     serverBuy.osVersions = [];
     serverBuy.osTypes = [];
-    const { data: res } = await useApiFetch('/os/class/page', {
-      params: { current: 1, size: 999999 },
+    zoneOsRecords.value = [];
+    const aid = serverBuy.collectConfig.availableId;
+    if (!aid) {
+      return;
+    }
+    const { data: res } = await useApiFetch('/os/version/page', {
+      params: {
+        current: 1,
+        size: 999999,
+        availableId: aid,
+      },
     });
     if (currentId !== initRequestId) return;
-    if (res.code === 200) {
-      if (!res.data?.records?.length) {
-        serverBuy.osTypes = [];
-      } else {
-        const seen = new Set<string>();
-        const list = res.data.records
-          .filter((item: any) => {
-            const key = (item.osClassName || '').toLowerCase();
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
-          })
-          .map((item: any) => {
-            const key = (item.osClassName || '').toLowerCase();
-            return {
-              name: item.osClassName,
-              icon: iconMap[key] || iconMap[item.osClassName],
-              active: false,
-              id: item.id,
-            };
-          });
-        serverBuy.osTypes = list;
-      }
+    if (res.code === 200 && res.data?.records?.length) {
+      zoneOsRecords.value = res.data.records;
+      serverBuy.osTypes = buildOsTypesFromRecords(res.data.records);
+    } else {
+      serverBuy.osTypes = [];
     }
   } finally {
     if (currentId === initRequestId) loading.value = false;
   }
 };
-
-onMounted(() => {
-  init();
-});
 
 // 切换地域/可用区/线路时，清空操作系统选择并刷新列表（store 会清空，组件内 selectedOsType/selectedOsVersion 需同步清空；lineDetail 变化时也触发，含重新获取同一线路）
 watch(
@@ -231,35 +265,8 @@ watch(
       init();
     }
   },
-  { deep: true }
+  { deep: true, immediate: true }
 );
-
-const getOsVersion = async (id: string) => {
-  const { data: res } = await useApiFetch('/os/version/page', {
-    params: {
-      osClassId: id,
-      current: 1,
-      size: 999999,
-      availableId: serverBuy.collectConfig.availableId,
-    },
-  });
-  if (res.code === 200) {
-    if (!res.data?.records?.length) {
-      serverBuy.osVersions = [];
-      window.$message.warning('当前操作系统没有可用的操作系统版本');
-    } else {
-      const list = res.data.records.map((item: any, index: number) => ({
-        name: item.osName,
-        active: index === 0,
-        id: item.id,
-      }));
-      serverBuy.osVersions = list;
-      if (list.length > 0) {
-        selectedOsVersion.value = list[0].id;
-      }
-    }
-  }
-};
 </script>
 
 <style lang="scss" scoped>

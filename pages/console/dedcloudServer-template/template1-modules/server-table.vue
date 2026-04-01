@@ -541,7 +541,7 @@ const dropdownData = ref([
   { label: '同步', value: '同步', icon: 'mdi:sync' },
   { label: '续费', value: '续费', icon: 'mdi:wallet-plus-outline' },
   { label: '升级', value: '升级', icon: 'mdi:arrow-up-bold-circle-outline' },
-  { label: 'Plus过户', value: 'Plus过户', icon: 'mdi-transfer' },
+  { label: 'PUSH过户', value: 'PUSH过户', icon: 'mdi-transfer' },
 ]);
 
 const handleManage = (row: any) => {
@@ -583,7 +583,7 @@ const stateRules: any = {
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     锁定: ['同步'],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
+    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
   },
 
   过期: {

@@ -8,8 +8,17 @@
   >
     <!-- 头部：状态 + 按钮 -->
     <div class="px-5 py-4 border-b border-gray-100">
-      <!-- 状态指示器 - 统一列表页样式 -->
-      <div class="flex items-center gap-2 mb-4">
+      <!-- 状态指示器：业务状态 + 运行状态（与列表 businessStatus 一致） -->
+      <div class="flex items-center gap-2 mb-4 flex-wrap">
+        <span
+          v-if="server.serverDetail"
+          class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5"
+        >
+          <span class="text-[11px] text-gray-500">{{ $t('server_list.business_status') }}</span>
+          <span class="text-[12px] font-semibold leading-4" :style="{ color: businessStatusDisplay.colorHex }">
+            {{ businessStatusDisplay.label }}
+          </span>
+        </span>
         <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5">
           <Icon :name="serverStatusData?.icon" class="text-[16px] text-gray-500" />
           <span class="text-[12px] font-semibold leading-4" :style="{ color: serverStatusData?.colorHex }">
@@ -269,6 +278,15 @@ const serverStatusData = computed(() => {
     }
   );
 });
+
+const businessStatusDisplay = computed(() => {
+  const bs = server.serverDetail?.businessStatus;
+  if (bs === 1) return { label: '正常', colorHex: '#16a34a' };
+  if (bs === -1) return { label: '过期', colorHex: '#d97706' };
+  if (bs === -2) return { label: '删除', colorHex: '#dc2626' };
+  return { label: '未知状态', colorHex: '#6b7280' };
+});
+
 // 操作按钮
 const actions: any = ref([
   { label: '开机', icon: 'mdi:power', type: 'default', color: '#1e40af' },
@@ -281,7 +299,7 @@ const actions: any = ref([
   { label: '同步', icon: 'mdi:sync', type: 'default', color: '#1e40af' },
   { label: '续费', icon: 'mdi:currency-usd', type: 'default', color: '#1e40af' },
   { label: '升级', icon: 'mdi:arrow-up-bold', type: 'default', color: '#1e40af' },
-  { label: 'Plus过户', icon: 'mdi-transfer', type: 'default', color: '#1e40af' },
+  { label: 'PUSH过户', icon: 'mdi-transfer', type: 'default', color: '#1e40af' },
 ]);
 
 // 状态规则映射表
@@ -307,7 +325,7 @@ const stateRules: any = {
     已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
 
     锁定: ['同步'],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'Plus过户'],
+    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
   },
 
   过期: {

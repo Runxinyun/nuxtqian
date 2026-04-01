@@ -99,7 +99,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, onMounted, watch } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { independentStore } from '@/store/modules/independent/index';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
 import GenaratePwd from '@/pages/products/cloud-server-buy-template/template1-modules/genarate-pwd.vue';
@@ -145,25 +145,17 @@ const iconMap: any = {
   freebsd: 'logos:freebsd', // FreeBSD
 };
 
-// 处理操作系统类型变化
-const handleOsTypeChange = async (value: string) => {
-  console.log('选择操作系统类型:', value);
-  selectedOsVersion.value = ''; // 清空版本选择
-  independent.setOsVersions([]); // 清空版本列表
-
-  // 更新 osTypes 的 active 状态
+// 处理操作系统类型变化：版本列表由当前线路下已拉取的 zoneOsRecords 本地筛选（与云服务器购买页一致）
+const handleOsTypeChange = (value: string) => {
+  selectedOsVersion.value = '';
+  independent.setOsVersions([]);
   independent.setOsTypes(
     independent.osTypes.map((item: any) => ({
       ...item,
-      active: item.id === value
-    }))
+      active: item.id === value,
+    })),
   );
-  
-  // 获取线路ID
-  const firstActiveId = independent.selectGroups[1].options.find((item) => item.active === true)?.id;
-  if (firstActiveId) {
-    await getOsVersion(value, firstActiveId);
-  }
+  applyVersionsForClass(value);
 };
 
 // 处理操作系统版本变化
@@ -185,10 +177,65 @@ const getSelectedOsIcon = computed(() => {
   return activeType?.icon || '';
 });
 
-// 请求序号，用于忽略过时响应（刷新时可能触发多次 init，只应用最后一次结果）
+/** 当前线路下接口返回的完整版本列表，用于按 osClassId 聚合分类并本地筛选版本 */
+const zoneOsRecords = ref<any[]>([]);
+
+function classIdOf(record: any): string | null {
+  const cid = record?.osClassId ?? record?.classId;
+  if (cid == null || cid === '') return null;
+  return String(cid);
+}
+
+function buildOsTypesFromRecords(records: any[]) {
+  const byClass = new Map<string, { id: string; name: string }>();
+  for (const item of records) {
+    const sid = classIdOf(item);
+    if (!sid || byClass.has(sid)) continue;
+    const name = item.osClassName ?? item.className ?? '';
+    byClass.set(sid, { id: sid, name: String(name || sid) });
+  }
+  return Array.from(byClass.values())
+    .map((t) => {
+      const key = (t.name || '').toLowerCase();
+      return {
+        name: t.name,
+        icon: iconMap[key] || iconMap[t.name] || '',
+        active: false,
+        id: t.id,
+      };
+    })
+    .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'zh-CN'));
+}
+
+function applyVersionsForClass(osClassId: string) {
+  const list = zoneOsRecords.value
+    .filter((item: any) => classIdOf(item) === String(osClassId))
+    .map((item: any, index: number) => ({
+      name: item.osName,
+      active: index === 0,
+      id: item.id,
+    }));
+  independent.setOsVersions(list);
+  if (list.length > 0) {
+    selectedOsVersion.value = list[0].id;
+  } else {
+    selectedOsVersion.value = '';
+    window.$message.warning('当前操作系统没有可用的操作系统版本');
+  }
+}
+
+/** osList/{lineId} 返回多为 data 数组；兼容 records 分页结构 */
+function normalizeIndependentOsListResponse(res: any): any[] {
+  const d = res?.data;
+  if (Array.isArray(d)) return d;
+  const raw = d?.records ?? d?.list;
+  return Array.isArray(raw) ? raw : [];
+}
+
+// 请求序号，用于忽略过时响应
 let initRequestId = 0;
 
-// 初始化操作系统：仅在 onMounted 执行，避免刷新时与 SSR/水合状态合并导致重复
+/** 按当前选中线路拉取镜像版本（GET /independent/os/version/osList/{lineId}），再聚合分类 */
 const init = async () => {
   initRequestId += 1;
   const currentId = initRequestId;
@@ -196,37 +243,26 @@ const init = async () => {
   try {
     independent.setOsVersions([]);
     independent.setOsTypes([]);
-    const { data: res } = await useApiFetch(`/independent/os/class/osTypeList`, {
-      params: { current: 1, size: 999 },
-    });
-    // 只应用本次请求的结果，避免过时响应覆盖
+    zoneOsRecords.value = [];
+    const lineId = independent.selectGroups[1]?.options?.find((item: any) => item.active)?.id;
+    if (!lineId) {
+      return;
+    }
+    const { data: res } = await useApiFetch(`/independent/os/version/osList/${encodeURIComponent(String(lineId))}`);
     if (currentId !== initRequestId) return;
-    if (res.code === 200) {
-      if (res.data.length === 0) {
-        independent.setOsTypes([]);
-      } else {
-        const list = res.data.map((item: any) => {
-          const key = (item.osClassName || '').toLowerCase();
-          return {
-            name: item.osClassName,
-            icon: iconMap[key] || iconMap[item.osClassName],
-            active: false,
-            id: item.id,
-          };
-        });
-        independent.setOsTypes(list);
-      }
+    const records = normalizeIndependentOsListResponse(res);
+    if (res.code === 200 && records.length) {
+      zoneOsRecords.value = records;
+      independent.setOsTypes(buildOsTypesFromRecords(records));
+    } else {
+      independent.setOsTypes([]);
     }
   } finally {
     if (currentId === initRequestId) loading.value = false;
   }
 };
 
-onMounted(() => {
-  init();
-});
-
-// 切换地域/线路时，清空操作系统选择并刷新列表（与云服务器逻辑一致，监听 selectGroups 深层变化）
+// 切换地域/线路等时，清空操作系统并重新按线路拉取版本列表
 watch(
   () => independent.selectGroups,
   () => {
@@ -236,30 +272,8 @@ watch(
     independent.setOsTypes([]);
     init();
   },
-  { deep: true }
+  { deep: true, immediate: true },
 );
-
-// 根据操作系统类型获取操作系统版本
-const getOsVersion = async (id: string, lineId: string) => {
-  const { data: res } = await useApiFetch(`/independent/os/version/osList/${id}/${lineId}`);
-  if (res.code === 200) {
-    console.log(res, '初始化操作系统版本', res.data);
-    if (res.data.length === 0) {
-      independent.setOsVersions([]);
-      window.$message.warning('当前操作系统没有可用的操作系统版本');
-    } else {
-      const list = res.data.map((item: any, index: number) => ({
-        name: item.osName,
-        active: index === 0,
-        id: item.id,
-      }));
-      independent.setOsVersions(list);
-      if (list.length > 0) {
-        selectedOsVersion.value = list[0].id;
-      }
-    }
-  }
-};
 </script>
 
 <style lang="scss" scoped>

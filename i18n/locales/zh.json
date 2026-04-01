@@ -750,7 +750,8 @@
     "expense": "支出",
     "transaction_date": "交易日期",
     "source_usage": "来源/用途",
-    "income_expense_details": "收支明细"
+    "income_expense_details": "收支明细",
+    "account_balance": "账户余额"
   },
   "userinfo": {
     "capital_info": "资本资料",

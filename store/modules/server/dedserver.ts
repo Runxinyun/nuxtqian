@@ -309,7 +309,7 @@ export const serverStore = defineStore('dedserver', () => {
   const plusTransferH = async (id: string, appContext: any) => {
     window.$messagebox(
       {
-        title: '您确定要执行 Plus过户 操作吗？',
+        title: '您确定要执行 PUSH过户 操作吗？',
         message: h(TransferDialog),
         confirmButtonText: '确认',
         cancelButtonText: '取消',
@@ -357,6 +357,10 @@ export const serverStore = defineStore('dedserver', () => {
 
   // 根据按钮进行不同独立服务器操作
   const btnClick = async (str: any, id: any, appContext: any) => {
+    // 与列表/详情按钮 value 对齐：NFKC 消除全角 PUSH；兼容旧版 Plus 命名
+    let op = String(str ?? '').trim().normalize('NFKC');
+    if (op === 'Plus过户') op = 'PUSH过户';
+
     // 弹出框信息
     let t = '';
     // 弹出框处理函数
@@ -369,10 +373,10 @@ export const serverStore = defineStore('dedserver', () => {
       '您确定要执行 升级 操作吗？',
       '您确定要执行 重设密码 操作吗？',
       '您确定要执行 续费 操作吗？',
-      '您确定要执行 Plus过户 操作吗？',
+      '您确定要执行 PUSH过户 操作吗？',
     ]);
 
-    switch (str) {
+    switch (op) {
       case '开机':
         t = '您确定要执行 开机 操作吗？';
         positiveHandle = async () => {
@@ -435,10 +439,9 @@ export const serverStore = defineStore('dedserver', () => {
         await upgradeServerH(id, appContext);
         break;
 
-      case 'Plus过户':
-        t = '您确定要执行 Plus过户 操作吗？';
+      case 'PUSH过户':
+        t = '您确定要执行 PUSH过户 操作吗？';
         await plusTransferH(id, appContext);
-
         break;
 
       default:

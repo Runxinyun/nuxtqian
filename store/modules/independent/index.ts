@@ -93,14 +93,13 @@ export const independentStore = defineStore('independent', () => {
     osVersions.value = data;
   };
 
-  // 下单
-  const requiredFields = ['regionId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
-  // 计算
-
-  const requiredFields1 = ['regionId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
+  // 下单（计价与下单均需线路 ID）
+  const requiredFields = ['regionId', 'lineId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
+  const requiredFields1 = ['regionId', 'lineId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
 
   // 设置激活项
   const setActive = (selectedIndex: number, groupIndex: number, key: string, item: any) => {
+    if (key === 'auto') return;
     console.log(key, 'keykeykey');
     const group = selectGroups.value[groupIndex];
 
@@ -289,56 +288,65 @@ export const independentStore = defineStore('independent', () => {
       selectGroups.value[4].bandwidth = res.data.ipMinSize;
       selectGroups.value[4].bandwidthMinSize = res.data.ipMinSize;
       selectGroups.value[4].bandwidthMaxSize = res.data.ipMaxSize;
-      // 设置防御峰值
+      // 设置防御峰值（res.data 为对象，不能用 res.data.length；无匹配档位时用赠送防御兜底）
       selectGroups.value[5].flag = true;
-      selectGroups.value[5].defense = res.data.defenseFreeSize;
-      if (res.data.length !== 0) {
-        selectGroups.value[5].options = res.data.defenseMaxSize.split(',').map((item: any, index: number) => {
-          // if (index === 0) {
-          //   return { name: `${item}G`, active: false, v: item };
-          // } else {
-          //   return { name: `${item}G`, active: false, v: item };
-          // }
-          // 找到和selectGroups.value[5].defense相等的设置active
-          if (Number(item) === selectGroups.value[5].defense) {
-            return { name: `${item}G`, active: true, v: item };
-          } else {
-            return { name: `${item}G`, active: false, v: item };
-          }
+      const defenseFreeSize = res.data.defenseFreeSize;
+      selectGroups.value[5].defense = defenseFreeSize;
+      const rawMax = res.data.defenseMaxSize;
+      let defenseParts =
+        rawMax != null && String(rawMax).trim() !== ''
+          ? String(rawMax)
+              .split(',')
+              .map((s: string) => s.trim())
+              .filter(Boolean)
+          : [];
+      const freeNum = Number(defenseFreeSize);
+      // 可选档位里若没有「赠送峰值」对应值，补到最前，默认选中赠送（与旧逻辑一致）
+      if (defenseParts.length > 0 && !Number.isNaN(freeNum) && !defenseParts.some((p) => Number(p) === freeNum)) {
+        defenseParts = [String(defenseFreeSize), ...defenseParts];
+      }
+      if (defenseParts.length > 0) {
+        selectGroups.value[5].options = defenseParts.map((item: string) => {
+          const num = Number(item);
+          return {
+            name: `${item}G`,
+            active: Number(num) === freeNum,
+            v: num,
+          };
         });
+        if (!selectGroups.value[5].options.some((o: any) => o.active)) {
+          const idx = selectGroups.value[5].options.findIndex((o: any) => o.v === freeNum);
+          if (idx >= 0) selectGroups.value[5].options[idx].active = true;
+          else selectGroups.value[5].options[0].active = true;
+        }
       } else {
-        selectGroups.value[6].options = [];
-        selectGroups.value[6].bandwidth = 0;
-        selectGroups.value[6].bandwidthMinSize = 1;
-        selectGroups.value[6].bandwidthMaxSize = 100;
-
-        selectGroups.value[4].bandwidth = 0;
-        selectGroups.value[4].bandwidthMinSize = 1;
-        selectGroups.value[4].bandwidthMaxSize = 100;
+        const v = !Number.isNaN(freeNum) ? freeNum : 0;
+        selectGroups.value[5].options = [{ name: `${v}G`, active: true, v }];
       }
     }
   };
 
   //  收集数据
   const userSelectData = computed(() => {
+    // 赠送峰值存在 selectGroups[5].defense（机型详情 defenseFreeSize）；计价默认传赠送，用户改选档位后传选中 v
+    const giftedDefense = selectGroups.value[5].defense;
+    const defenseActive = selectGroups.value[5].options.find((item) => item.active === true);
+    let defenseVal: number | undefined;
+    if (defenseActive?.v !== undefined && defenseActive?.v !== null && defenseActive?.v !== '') {
+      defenseVal = Number(defenseActive.v);
+    } else if (giftedDefense !== undefined && giftedDefense !== null && giftedDefense !== '') {
+      defenseVal = Number(giftedDefense);
+    }
     return {
-      // 地域id
       regionId: selectGroups.value[0].options.find((item) => item.active === true)?.id,
-      // 机型id
+      lineId: selectGroups.value[1].options.find((item) => item.active === true)?.id,
       machineId: selectGroups.value[3].options.find((item) => item.active === true)?.id,
-      // 公网带宽
-      bandwidth: selectGroups.value[6].bandwidth,
-      // 防御峰值
-      defense: selectGroups.value[5].options.find((item) => item.active === true)?.v,
-      // 用户所选ip数量
-      ipQuantity: selectGroups.value[4].bandwidth,
-      // 用户所选月数
+      bandwidth: selectGroups.value[6].bandwidth ?? 0,
+      defense: defenseVal,
+      ipQuantity: selectGroups.value[4].bandwidth ?? 0,
       months: months.value,
-      // 是否自动续费
       renewAuto: 1,
-      // 用户购买数量
       number: number.value,
-      // 操作类型
       actionType: 1,
     };
   });
@@ -352,8 +360,12 @@ export const independentStore = defineStore('independent', () => {
       machine: selectGroups.value[3].options.find((item) => item.active === true)?.name || '暂无数据',
       // 公网带宽
       bandwidth: selectGroups.value[6].bandwidth + 'Mbps',
-      // 防御峰值
-      defense: selectGroups.value[5].options.find((item) => item.active === true)?.name || '暂无数据',
+      // 防御峰值：有选中显示档位名；否则显示赠送峰值
+      defense:
+        selectGroups.value[5].options.find((item) => item.active === true)?.name ||
+        (selectGroups.value[5].defense != null && selectGroups.value[5].defense !== ''
+          ? `${selectGroups.value[5].defense}G`
+          : '暂无数据'),
       // 用户所选ip数量
       ipQuantity: selectGroups.value[4].bandwidth || '暂无数据',
       months: months.value,
@@ -376,11 +388,17 @@ export const independentStore = defineStore('independent', () => {
 
   function isFieldsTruthy(data: Record<string, any>, requiredFields: string[], isShowMessage = false): boolean {
     return requiredFields.every((field) => {
-      // else if (field === 'systemId') {
-      //   window.$message.warning('请选择操作系统版本');
-      //   goSection('os-select');
-      // }
-      return Boolean(data[field]);
+      const v = data[field];
+      if (field === 'months' || field === 'number') {
+        return typeof v === 'number' && !Number.isNaN(v) && v > 0;
+      }
+      if (field === 'bandwidth' || field === 'defense' || field === 'ipQuantity') {
+        const n = Number(v);
+        return v !== null && v !== undefined && v !== '' && !Number.isNaN(n) && n >= 0;
+      }
+      if (v === null || v === undefined) return false;
+      if (typeof v === 'string') return v.trim().length > 0;
+      return Boolean(v);
     });
   }
 
@@ -390,6 +408,8 @@ export const independentStore = defineStore('independent', () => {
 
     const body = {
       billingMode: 1,
+      regionId: userSelectData.value.regionId,
+      lineId: userSelectData.value.lineId,
       machineId: userSelectData.value.machineId,
       bandwidth: userSelectData.value.bandwidth,
       defense: userSelectData.value.defense,
@@ -397,8 +417,6 @@ export const independentStore = defineStore('independent', () => {
       unit: 'm',
       duration: userSelectData.value.months,
       number: userSelectData.value.number,
-      regionId: selectGroups.value[0].options.find((item) => item.active === true)?.id,
-      lineId: selectGroups.value[1].options.find((item) => item.active === true)?.id,
     };
     const { data: res } = await useApiFetch('/independent/server/calculate', {
       body,
@@ -420,6 +438,9 @@ export const independentStore = defineStore('independent', () => {
       if (isValid) {
         console.log('watchEffect triggered with config:'); // 调试：确认 watchEffect 触发
         await debouncedCalculate();
+      } else {
+        isLoading.value = false;
+        priceDada.value = null;
       }
     },
     { deep: true, immediate: true }

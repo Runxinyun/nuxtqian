@@ -16,7 +16,7 @@
           </button>
           <div>
             <h2 class="text-lg font-bold text-gray-800">过户记录</h2>
-            <p class="text-xs text-gray-500 mt-0.5">管理云服务器转让记录</p>
+            <p class="text-xs text-gray-500 mt-0.5">管理云服务器与独立服务器转让记录</p>
           </div>
         </div>
       </div>
@@ -45,7 +45,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="hostName" label="云服务器主机名" min-width="180" align="center">
+          <el-table-column prop="hostName" label="主机名" min-width="180" align="center">
             <template #default="{ row }">
               <div class="flex items-center justify-center gap-2">
                 <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 shrink-0">
@@ -155,12 +155,53 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, defineAsyncComponent, reactive, h } from 'vue';
-import { useDateFormat, useNow } from '@vueuse/core';
-import { homeStore } from '@/store/modules/home';
+import { ref, reactive } from 'vue';
+import { useDateFormat } from '@vueuse/core';
 
-const home = homeStore();
 const router = useRouter();
+
+/**
+ * 判断过户记录是否为独立服务器（与云服务器共用 /console/transferPlus 列表时，审核走 /independent/updateStatus）。
+ * 请与后端 `/cloud/server/transfer/page` 单条 record 字段对齐，可改此处判断。
+ */
+function recordIsIndependentTransfer(item: any): boolean {
+  if (!item || typeof item !== 'object') return false;
+  if (item.independent === true || item.isIndependent === true) return true;
+  if (item.independent === 1 || item.isIndependent === 1) return true;
+  if (item.independentServer === true || item.independentServer === 1) return true;
+  const tag =
+    item.serverType ?? item.resourceType ?? item.machineType ?? item.productType ?? item.transferType ?? item.bizType;
+  if (tag === undefined || tag === null || tag === '') return false;
+  if (typeof tag === 'number' && !Number.isNaN(tag)) {
+    // 常见约定：2 表示独立服务器（若你们用 1 表示独立，把这里改成 1）
+    return tag === 2;
+  }
+  const s = String(tag).toLowerCase();
+  return (
+    s === 'independent' ||
+    s === 'dedicated' ||
+    s === 'ded' ||
+    s.includes('独立')
+  );
+}
+
+async function postTransferAudit(row: any, status: 1 | 2) {
+  if (row.isIndependentTransfer) {
+    return useApiFetch('/independent/updateStatus', {
+      method: 'post',
+      body: { id: row.id, status },
+    });
+  }
+  const { encryptMessage } = useSM2Encrypt();
+  return useApiFetch('/cloud/server/updateStatus', {
+    method: 'post',
+    body: {
+      id: row.id,
+      status,
+      memberPassword: encryptMessage('123456'),
+    },
+  });
+}
 
 const workorderData = reactive({
   current: 1, // 当前页码，分页查询时的当前页码
@@ -193,11 +234,9 @@ const initPageData = async () => {
           payAmount: item.payAmount ? item.payAmount.toFixed(2) : '0.00',
           operateTime: useDateFormat(item.operateTime, 'YYYY-MM-DD HH:mm:ss').value,
           createTime: useDateFormat(item.createTime, 'YYYY-MM-DD HH:mm:ss').value,
-          // 转让云服务器操作状态, 默认为0转让中, 1是成功, 2是失败
           status: item.status === 0 ? '转让中' : item.status === 1 ? '成功' : '失败',
-          // <!-- // 默认为0转让中, 1是成功, 2是失败 -->
-
           textColor: item.status === 0 ? 'text-warning-500' : item.status === 1 ? 'text-success-500' : 'text-error-500',
+          isIndependentTransfer: recordIsIndependentTransfer(item),
         };
       });
     }
@@ -218,10 +257,8 @@ const handleCurrentChange = (val: number) => {
   initPageData();
 };
 
-// 查看操作
+// 查看操作：独立服务器走 /independent/updateStatus，仅 id+status；云服务器走原接口
 const detailClick = (row: any, index: number) => {
-  const { encryptMessage } = useSM2Encrypt();
-
   if (index === 1) {
     // 通过
     window.$messagebox({
@@ -235,14 +272,7 @@ const detailClick = (row: any, index: number) => {
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
 
-          const { data: res } = await useApiFetch('/cloud/server/updateStatus', {
-            method: 'post',
-            body: {
-              id: row.id,
-              status: 1,
-              memberPassword: encryptMessage('123456'),
-            },
-          });
+          const { data: res } = await postTransferAudit(row, 1);
           if (res.code === 200) {
             window.$message.success('操作成功');
             initPageData();
@@ -269,14 +299,7 @@ const detailClick = (row: any, index: number) => {
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
 
-          const { data: res } = await useApiFetch('/cloud/server/updateStatus', {
-            method: 'post',
-            body: {
-              id: row.id,
-              status: 2,
-              memberPassword: encryptMessage('123456'),
-            },
-          });
+          const { data: res } = await postTransferAudit(row, 2);
           if (res.code === 200) {
             window.$message.success('操作成功');
             initPageData();

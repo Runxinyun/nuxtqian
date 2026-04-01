@@ -32,17 +32,17 @@
         <div class="box1 flex">
           <el-select @change="changeH" v-model="ruleForm.optionObj.optionV1" placeholder="请选择选择系统">
             <el-option
+              v-for="item in ruleForm.optionObj.option1"
+              :key="item.value"
               :label="item.label"
-              v-for="(item, index) in ruleForm.optionObj.option1"
-              :key="index"
               :value="item.value"
             />
           </el-select>
           <el-select v-model="ruleForm.optionObj.optionV2" placeholder="请选择选择系统版本">
             <el-option
+              v-for="item in ruleForm.optionObj.option2"
+              :key="item.value"
               :label="item.label"
-              v-for="(item, index) in ruleForm.optionObj.option2"
-              :key="index"
               :value="item.value"
             />
           </el-select>
@@ -92,35 +92,72 @@ const ruleForm: any = reactive({
     option2: [],
   },
 });
-onMounted(async () => {
-  // 初始化操作系统数据
-  const { data: res } = await useApiFetch('/os/class/page', { params: { current: 1, size: 999999 } });
-  if (res.code === 200) {
-    ruleForm.optionObj.option1 = res.data.records.map((item: any) => {
-      return {
-        label: item.osClassName,
-        value: item.id,
-      };
-    });
-  }
-});
-// 根据所选择的操作系统查询对应下的操作系统版本
-const changeH = async (value: any) => {
-  ruleForm.optionObj.optionV2 = null;
-  const { data: res } = await useApiFetch('/os/version/page', {
-    params: { current: 1, size: 999999, osClassId: value, availableId: route.query.availableId },
-  });
 
-  if (res.code === 200) {
-    console.log(res, '根据所选择的操作系统查询对应下的操作系统版本');
-    ruleForm.optionObj.option2 = res.data.records.map((item: any) => {
-      return {
-        label: item.osName,
-        value: item.id,
-      };
-    });
+/** 当前可用区下接口返回的完整版本列表，与云服务器购买页一致：按可用区拉版本再聚合分类，避免分类接口重复项 */
+const zoneOsRecords = ref<any[]>([]);
+
+function classIdOf(record: any): string | null {
+  const cid = record?.osClassId ?? record?.classId;
+  if (cid == null || cid === '') return null;
+  return String(cid);
+}
+
+function buildClassOptionsFromRecords(records: any[]) {
+  const byClass = new Map<string, { id: string; name: string }>();
+  for (const item of records) {
+    const sid = classIdOf(item);
+    if (!sid || byClass.has(sid)) continue;
+    const name = item.osClassName ?? item.className ?? '';
+    byClass.set(sid, { id: sid, name: String(name || sid) });
   }
-  ruleForm.optionObj.optionV1;
+  return Array.from(byClass.values())
+    .map((t) => ({ label: t.name, value: t.id }))
+    .sort((a, b) => (a.label || '').localeCompare(b.label || '', 'zh-CN'));
+}
+
+function applyVersionsForClass(osClassId: string) {
+  ruleForm.optionObj.option2 = zoneOsRecords.value
+    .filter((item: any) => classIdOf(item) === String(osClassId))
+    .map((item: any) => ({
+      label: item.osName,
+      value: item.id,
+    }));
+  if (ruleForm.optionObj.option2.length === 0) {
+    window.$message.warning('当前操作系统没有可用的操作系统版本');
+  }
+}
+
+const loadOsByAvailableZone = async () => {
+  ruleForm.optionObj.option1 = [];
+  ruleForm.optionObj.option2 = [];
+  ruleForm.optionObj.optionV1 = null;
+  ruleForm.optionObj.optionV2 = null;
+  zoneOsRecords.value = [];
+  const aid = route.query.availableId as string | undefined;
+  if (!aid) {
+    return;
+  }
+  const { data: res } = await useApiFetch('/os/version/page', {
+    params: {
+      current: 1,
+      size: 999999,
+      availableId: aid,
+    },
+  });
+  if (res.code === 200 && res.data?.records?.length) {
+    zoneOsRecords.value = res.data.records;
+    ruleForm.optionObj.option1 = buildClassOptionsFromRecords(res.data.records);
+  }
+};
+
+onMounted(() => {
+  loadOsByAvailableZone();
+});
+
+// 根据所选分类在本地筛选版本（与购买页一致，不再请求 /os/class）
+const changeH = (value: any) => {
+  ruleForm.optionObj.optionV2 = null;
+  applyVersionsForClass(String(value));
 };
 
 // 系统密码规则：至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:<>?,.\/ ；须含小写、大写、数字
