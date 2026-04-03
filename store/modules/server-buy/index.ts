@@ -63,14 +63,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     return errors;
   }
 
-  /** 镜像在组件里用 osTypes/osVersions 的 active 维护，与 collectConfig.systemVersionId 不同步，计价前必须已选镜像 */
-  const hasSelectedOperatingSystem = () => {
-    const typeOk = osTypes.value.some((t: any) => t.active && t.id != null && t.id !== '');
-    const verOk = osVersions.value.some((v: any) => v.active && v.id != null && v.id !== '');
-    return typeOk && verOk;
-  };
-
-  /** 登录密码不应参与计价门槛（自动生成密码会导致未选系统时仍通过旧校验） */
+  /** 云服务器新购计价接口不含操作系统；仅校验与 calculatePriceParam 一致的必填项，登录密码不参与 */
   const canCalculateCloudPrice = () => {
     if (!lineDetail.value) return false;
     const c = collectConfig;
@@ -80,7 +73,6 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     if (c.number == null || c.number <= 0) return false;
     if (c.months == null || c.months <= 0) return false;
     if (c.systemDiskSize == null || c.systemDiskSize <= 0) return false;
-    if (!hasSelectedOperatingSystem()) return false;
     return true;
   };
 
@@ -133,14 +125,14 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
 
   const schedulePriceCalculate = () => {
     isLoading.value = true;
-    console.log('📢 配置/镜像/线路变化，触发计价');
+    console.log('📢 配置/线路详情/防御档位变化，触发计价');
     debouncedCalculate();
   };
 
   // 监听配置变化并触发计价
   watch(collectConfig, schedulePriceCalculate, { deep: true, immediate: true });
-  // 镜像、线路详情、防御档位不写在 collectConfig 上，需单独监听，否则 OS 默认选中后不会重新计价
-  watch([osTypes, osVersions, lineDetail, defenses], schedulePriceCalculate, { deep: true });
+  // 线路详情、防御选项与 collectConfig 更新不同步时需单独监听（与操作系统无关）
+  watch([lineDetail, defenses], schedulePriceCalculate, { deep: true });
 
   // 底部用户选择的数据
   const userServerConf = reactive({
