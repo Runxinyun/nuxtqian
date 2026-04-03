@@ -58,7 +58,7 @@ const payStatusStyle = computed(() => {
     return 'text-green-500';
   } else if (props.detail.orderStatus === -2) {
     // 已退款
-    return 'text-blue-500';
+    return 'text-red-500';
   } else if (props.detail.orderStatus === -3) {
     // 退款中
     return 'text-orange-500';

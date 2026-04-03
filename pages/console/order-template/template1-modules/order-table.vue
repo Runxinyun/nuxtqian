@@ -134,7 +134,15 @@
           <el-table-column prop="status" :label="$t('order.status')" min-width="100" align="center">
             <template #default="{ row }">
               <el-button
-                :type="row.status().v === 2 ? 'success' : row.status().v === 0 ? 'warning' : 'info'"
+                :type="
+                  row.status().v === 2
+                    ? 'success'
+                    : row.status().v === 0
+                      ? 'warning'
+                      : row.status().v === 3
+                        ? 'danger'
+                        : 'info'
+                "
                 bg
                 text
                 size="small"

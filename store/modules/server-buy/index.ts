@@ -63,83 +63,84 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     return errors;
   }
 
-  const isValidValue = (value: any, key: string) => {
-    if (['regionId', 'availableId', 'lineId', 'cpu', 'ram'].includes(key)) {
-      const valid = value !== null && value !== undefined;
-      if (!valid) {
-        console.log(`❌ 校验失败: ${key} = ${value}`);
-      }
-      return valid;
-    }
-    if (['bandwidth', 'number', 'months'].includes(key)) {
-      const valid = value !== null && value !== undefined && value > 0;
-      if (!valid) {
-        console.log(`❌ 校验失败: ${key} = ${value}`);
-      }
-      return valid;
-    }
-    if (['loginPassword', 'loginPassword2'].includes(key)) {
-      return value !== null && value !== undefined && value !== '';
-    }
-    // 其它键不参与 allValid 判断（默认通过）
+  /** 镜像在组件里用 osTypes/osVersions 的 active 维护，与 collectConfig.systemVersionId 不同步，计价前必须已选镜像 */
+  const hasSelectedOperatingSystem = () => {
+    const typeOk = osTypes.value.some((t: any) => t.active && t.id != null && t.id !== '');
+    const verOk = osVersions.value.some((v: any) => v.active && v.id != null && v.id !== '');
+    return typeOk && verOk;
+  };
+
+  /** 登录密码不应参与计价门槛（自动生成密码会导致未选系统时仍通过旧校验） */
+  const canCalculateCloudPrice = () => {
+    if (!lineDetail.value) return false;
+    const c = collectConfig;
+    if (c.regionId == null || c.availableId == null || c.lineId == null) return false;
+    if (c.cpu == null || c.ram == null) return false;
+    if (c.bandwidth == null || c.bandwidth <= 0) return false;
+    if (c.number == null || c.number <= 0) return false;
+    if (c.months == null || c.months <= 0) return false;
+    if (c.systemDiskSize == null || c.systemDiskSize <= 0) return false;
+    if (!hasSelectedOperatingSystem()) return false;
     return true;
   };
+
   let isLoading = ref(false);
 
   // 定义防抖函数
   const debouncedCalculate = useDebounceFn(async () => {
     console.log('🔍 开始校验配置:', { ...collectConfig });
-    const allValid = Object.entries(collectConfig).every(([key, value]) => isValidValue(value, key));
+    const allValid = canCalculateCloudPrice();
     console.log('✅ 校验结果 allValid:', allValid);
-    if (allValid) {
-      console.log('🚀 准备调用计价接口...');
-      const restConfig = Object.fromEntries(
-        Object.entries(collectConfig).filter(
-          ([key]) =>
-            key !== 'systemVersionId' &&
-            key !== 'systemClassId' &&
-            key !== 'availableId' &&
-            key !== 'dataDiskFreeSize' &&
-            key !== 'loginPassword' &&
-            key !== 'loginPassword2' &&
-            key !== 'months' &&
-            key !== 'regionId'
-        )
-      );
-
-      const { data: res } = await useApiFetch('/server/calculate', {
-        body: {
-          ...restConfig,
-          dataDisks: [collectConfig.dataDiskFreeSize],
-          duration: collectConfig.months,
-          systemDisk: collectConfig.systemDiskSize,
-          defense: defenses.value.find((item: any) => item.active === true)?.v || 0,
-        },
-        method: 'POST',
-      });
-      console.log('📡 计价接口返回:', res);
-      if (res.code === 200) {
-        console.log(res, '计算价格');
-
-        priceData.value = res.data;
-        isLoading.value = false;
-      }
-    } else {
+    if (!allValid) {
       console.log('❌ 条件不满足，不调用计价接口. allValid:', allValid);
+      priceData.value = null;
       isLoading.value = false;
+      return;
     }
+    console.log('🚀 准备调用计价接口...');
+    const restConfig = Object.fromEntries(
+      Object.entries(collectConfig).filter(
+        ([key]) =>
+          key !== 'systemVersionId' &&
+          key !== 'systemClassId' &&
+          key !== 'availableId' &&
+          key !== 'dataDiskFreeSize' &&
+          key !== 'loginPassword' &&
+          key !== 'loginPassword2' &&
+          key !== 'months' &&
+          key !== 'regionId'
+      )
+    );
+
+    const { data: res } = await useApiFetch('/server/calculate', {
+      body: {
+        ...restConfig,
+        dataDisks: [collectConfig.dataDiskFreeSize],
+        duration: collectConfig.months,
+        systemDisk: collectConfig.systemDiskSize,
+        defense: defenses.value.find((item: any) => item.active === true)?.v || 0,
+      },
+      method: 'POST',
+    });
+    console.log('📡 计价接口返回:', res);
+    if (res.code === 200) {
+      console.log(res, '计算价格');
+
+      priceData.value = res.data;
+    }
+    isLoading.value = false;
   }, 500); // 1000ms 防抖延迟
 
+  const schedulePriceCalculate = () => {
+    isLoading.value = true;
+    console.log('📢 配置/镜像/线路变化，触发计价');
+    debouncedCalculate();
+  };
+
   // 监听配置变化并触发计价
-  watch(
-    collectConfig,
-    async (newConfig) => {
-      isLoading.value = true;
-      console.log('📢 配置变化，触发计价:', JSON.parse(JSON.stringify(newConfig)));
-      await debouncedCalculate();
-    },
-    { deep: true, immediate: true }
-  );
+  watch(collectConfig, schedulePriceCalculate, { deep: true, immediate: true });
+  // 镜像、线路详情、防御档位不写在 collectConfig 上，需单独监听，否则 OS 默认选中后不会重新计价
+  watch([osTypes, osVersions, lineDetail, defenses], schedulePriceCalculate, { deep: true });
 
   // 底部用户选择的数据
   const userServerConf = reactive({

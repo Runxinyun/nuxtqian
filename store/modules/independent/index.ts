@@ -402,8 +402,17 @@ export const independentStore = defineStore('independent', () => {
     });
   }
 
+  /** 镜像在页面里用 osTypes/osVersions 的 active 维护；未选齐前不调计价，避免接口报错 */
+  const hasSelectedIndependentOs = () =>
+    osTypes.value.some((t: any) => t.active && t.id != null && t.id !== '') &&
+    osVersions.value.some((v: any) => v.active && v.id != null && v.id !== '');
+
   // 定义防抖函数
   const debouncedCalculate = useDebounceFn(async () => {
+    if (!isFieldsTruthy(userSelectData.value, requiredFields1, false) || !hasSelectedIndependentOs()) {
+      isLoading.value = false;
+      return;
+    }
     console.log(selectGroups.value[1].options.find((item) => item.active === true)?.id, '88888888');
 
     const body = {
@@ -430,10 +439,11 @@ export const independentStore = defineStore('independent', () => {
   }, 500); // 1000ms 防抖延迟
 
   watch(
-    () => userSelectData.value,
+    [userSelectData, osTypes, osVersions],
     async () => {
       isLoading.value = true;
-      const isValid = isFieldsTruthy(userSelectData.value, requiredFields1, false);
+      const isValid =
+        isFieldsTruthy(userSelectData.value, requiredFields1, false) && hasSelectedIndependentOs();
       console.log(selectGroups.value, 'isValid', userSelectData.value);
       if (isValid) {
         console.log('watchEffect triggered with config:'); // 调试：确认 watchEffect 触发

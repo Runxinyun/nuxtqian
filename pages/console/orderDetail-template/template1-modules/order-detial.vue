@@ -252,18 +252,15 @@ const payStatusValue = computed(() => {
   }
 });
 
-// 是否显示下单操作区域（保持你的原有判断）
+// 是否显示支付方式与去支付区域（按订单状态，避免依赖文案语言）
 const isShowOrder = computed(() => {
-  if (
-    payStatusValue.value === '已支付' ||
-    payStatusValue.value === 'Paid' ||
-    payStatusValue.value === '已取消' ||
-    payStatusValue.value === 'Cancelled'
-  ) {
+  const s = detail.value?.orderStatus;
+  if (s === undefined || s === null) return false;
+  // 已支付、已取消、已退款、退款中：不显示支付区
+  if (s === 1 || s === -1 || s === -2 || s === -3) {
     return false;
-  } else {
-    return true;
   }
+  return true;
 });
 // 时长映射
 const unitMap = {

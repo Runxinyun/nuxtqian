@@ -88,11 +88,50 @@ export const orderDetailStore = defineStore('orderDetail', () => {
               if (res.code === 200) {
                 console.log(res, '///////');
                 link.value = res.data;
+                // PC 微信扫码无法自动跳回，轮询订单详情（即 /member/order/detail）直至已支付
+                const orderNoForPoll = data.orderNo as string;
+                let pollTimer: ReturnType<typeof setInterval> | null = null;
+                let pollStopped = false;
+                let pollInFlight = false;
+
+                const stopOrderPayPoll = () => {
+                  pollStopped = true;
+                  if (pollTimer !== null) {
+                    clearInterval(pollTimer);
+                    pollTimer = null;
+                  }
+                };
+
+                const checkOrderPaid = async () => {
+                  if (pollStopped || pollInFlight) return;
+                  pollInFlight = true;
+                  try {
+                    const { data: detailRes } = await useApiFetch('/order/detail', {
+                      params: { orderNo: orderNoForPoll },
+                    });
+                    if (pollStopped) return;
+                    if (detailRes?.code === 200 && detailRes.data?.orderStatus === 1) {
+                      stopOrderPayPoll();
+                      window.$messagebox.close();
+                      window.$message.success(t('store.payment_success'));
+                      window.location.reload();
+                    }
+                  } finally {
+                    pollInFlight = false;
+                  }
+                };
+
+                pollTimer = setInterval(() => {
+                  checkOrderPaid();
+                }, 3000);
+                checkOrderPaid();
+
                 window.$messagebox({
                   title: '扫码支付',
                   message: h(wxCode, { link: link.value }),
                   showConfirmButton: false,
                   beforeClose: async (action, instance, done) => {
+                    stopOrderPayPoll();
                     if (action === 'confirm') {
                       instance.confirmButtonLoading = true;
                       instance.confirmButtonText = 'Loading...';
