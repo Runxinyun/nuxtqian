@@ -46,28 +46,6 @@ export const NAV_DATA = [
 
     list: [
       {
-        icon: 'mdi:wallet-outline', // 财务中心 - 简洁的钱包轮廓
-        t0: 'financeCenter',
-
-        list1: [
-          {
-            icon: 'mdi:cash-plus', // 充值中心 - 带加号的现金图标
-            t1: 'rechargeCenter',
-            path1: '/console/payment',
-          },
-          {
-            icon: 'mdi:receipt-text', // 收支明细 - 详细的收据图标
-            t1: 'transactionDetails',
-            path1: '/console/money',
-          },
-          {
-            icon: 'mdi:cart-check', // 订单管理 - 购物车确认图标
-            t1: 'orderManagement',
-            path1: '/console/order',
-          },
-        ],
-      },
-      {
         icon: 'mdi:cog-outline', // 账号设置 - 简洁的齿轮轮廓
         t0: 'accountSettings',
         path: '18',
@@ -88,6 +66,37 @@ export const NAV_DATA = [
             path1: '/console/verified',
           },
         ],
+      },
+    ],
+  },
+  {
+    icon: 'mdi:wallet-outline', // 财务中心 - 一级目录
+    t: 'financeCenter',
+    list: [
+      {
+        icon: 'mdi:cash-plus', // 充值中心 - 带加号的现金图标
+        t0: 'rechargeCenter',
+        path: '/console/payment',
+      },
+      {
+        icon: 'mdi:receipt-text', // 收支明细 - 详细的收据图标
+        t0: 'transactionDetails',
+        path: '/console/money',
+      },
+      {
+        icon: 'mdi:cart-check', // 订单管理 - 购物车确认图标
+        t0: 'orderManagement',
+        path: '/console/order',
+      },
+      {
+        icon: 'mdi:cash-refund', // 退款管理 - 退款回流图标
+        t0: 'refundManagement',
+        path: '/console/refund-management',
+      },
+      {
+        icon: 'mdi:file-document-outline', // 退款记录 - 文档列表图标
+        t0: 'refundRecord',
+        path: '/console/refund-record',
       },
     ],
   },

@@ -1,29 +1,6 @@
 <template>
   <div class="w-full animate-emerge-up mt-2">
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full">
-      <div class="px-6 py-5 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex items-center gap-2">
-          <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
-            <Icon name="mdi:file-document-multiple-outline" class="w-5 h-5" />
-          </div>
-          <h2 class="text-base font-bold text-gray-800">{{ $t('payment.search_income_expense_details') }}</h2>
-        </div>
-
-        <div class="w-full md:w-80">
-          <el-input
-            v-model="pageData.searchKey"
-            :placeholder="$t('payment.please_search')"
-            class="custom-input"
-            clearable
-            @input="inputH"
-          >
-            <template #prefix>
-              <Icon name="mdi:magnify" class="w-5 h-5 text-gray-400" />
-            </template>
-          </el-input>
-        </div>
-      </div>
-
       <div class="p-0">
         <el-table
           ref="tableRef"

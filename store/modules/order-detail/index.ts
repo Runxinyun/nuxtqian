@@ -2,6 +2,14 @@ import { defineStore } from 'pinia';
 import wxCode from './modules/wxCode.vue';
 import { rechargeStore } from '@/store/modules/recharge/index';
 
+const getWechatPayLink = (payload: unknown) => {
+  if (typeof payload === 'string') return payload;
+  if (payload && typeof payload === 'object' && 'payData' in payload && typeof payload.payData === 'string') {
+    return payload.payData;
+  }
+  return '';
+};
+
 export const orderDetailStore = defineStore('orderDetail', () => {
   // 点击支付函数
   const clickPay = async (data: any, t?: any) => {
@@ -68,8 +76,9 @@ export const orderDetailStore = defineStore('orderDetail', () => {
               });
               if (res.code === 200) {
                 console.log(res, '///////');
+                const wechatPayLink = getWechatPayLink(res.data);
                 // 跳转到res.data
-                window.location.href = res.data;
+                if (wechatPayLink) window.location.href = wechatPayLink;
               }
             } else {
               let link = ref('');
@@ -87,7 +96,7 @@ export const orderDetailStore = defineStore('orderDetail', () => {
 
               if (res.code === 200) {
                 console.log(res, '///////');
-                link.value = res.data;
+                link.value = getWechatPayLink(res.data);
                 // PC 微信扫码无法自动跳回，轮询订单详情（即 /member/order/detail）直至已支付
                 const orderNoForPoll = data.orderNo as string;
                 let pollTimer: ReturnType<typeof setInterval> | null = null;
@@ -211,10 +220,11 @@ export const orderDetailStore = defineStore('orderDetail', () => {
                 orderNo: res.data.orderNo,
                 chain: res.data.chain || 'TRC20',
                 rate: res.data.rate,
+                source: 'order',
               });
               done();
               instance.confirmButtonLoading = false;
-              navigateTo('/console/usdt-pay');
+              navigateTo('/console/usdt-pay?source=order');
               return;
             }
           } else {

@@ -117,7 +117,7 @@
               {{ $t('usdtPay.remaining_time') }}
             </div>
             <div class="text-2xl font-bold text-primary-600 font-mono tabular-nums">
-              {{ countdownText }}
+              {{ isPaid ? $t('usdtPay.payment_successful') : countdownText }}
             </div>
           </div>
 
@@ -130,34 +130,19 @@
 
           <!-- 支付状态流程 -->
           <div class="p-5 rounded-xl border border-gray-200 bg-white">
-            <div class="space-y-4">
-              <div class="flex items-center gap-3">
-                <div
-                  class="w-10 h-10 rounded-full border-2 flex items-center justify-center flex-shrink-0 border-primary-500 bg-primary-50"
-                >
-                  <Icon name="mdi:clock-outline" class="w-5 h-5 text-primary-600" />
-                </div>
-                <div>
-                  <div class="font-medium text-gray-800">{{ $t('usdtPay.waiting_payment') }}</div>
-                </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full border-2 flex items-center justify-center flex-shrink-0"
+                :class="isPaid ? 'border-success-500 bg-success-50' : 'border-primary-500 bg-primary-50'"
+              >
+                <Icon
+                  :name="isPaid ? 'mdi:check' : 'mdi:clock-outline'"
+                  class="w-5 h-5"
+                  :class="isPaid ? 'text-success-600' : 'text-primary-600'"
+                />
               </div>
-              <div class="h-6 w-px bg-gray-200 ml-5" />
-              <div class="flex items-center gap-3 opacity-60">
-                <div
-                  class="w-10 h-10 rounded-full border-2 border-gray-200 flex items-center justify-center flex-shrink-0"
-                >
-                  <Icon name="mdi:clock-outline" class="w-5 h-5 text-gray-400" />
-                </div>
-                <div class="font-medium text-gray-500">{{ $t('usdtPay.processing_payment') }}</div>
-              </div>
-              <div class="h-6 w-px bg-gray-200 ml-5" />
-              <div class="flex items-center gap-3 opacity-60">
-                <div
-                  class="w-10 h-10 rounded-full border-2 border-gray-200 flex items-center justify-center flex-shrink-0"
-                >
-                  <Icon name="mdi:check" class="w-5 h-5 text-gray-400" />
-                </div>
-                <div class="font-medium text-gray-500">{{ $t('usdtPay.payment_successful') }}</div>
+              <div class="font-medium" :class="isPaid ? 'text-success-600' : 'text-gray-800'">
+                {{ isPaid ? $t('usdtPay.payment_successful') : $t('usdtPay.waiting_payment') }}
               </div>
             </div>
           </div>
@@ -183,11 +168,16 @@ useHead({
 });
 
 const { t } = useI18n();
+const route = useRoute();
 const recharge = rechargeStore();
 
 const payData = ref<UsdtPayData | null>(null);
+const isPaid = ref(false);
 const countdownSeconds = ref(30 * 60); // 30 分钟
 let countdownTimer: ReturnType<typeof setInterval> | null = null;
+let pollTimer: ReturnType<typeof setInterval> | null = null;
+let pollInFlight = false;
+let paidRedirectHandled = false;
 
 const amountDisplay = computed(() => {
   if (!payData.value?.amountUsdt) return '0';
@@ -201,6 +191,14 @@ const countdownText = computed(() => {
   const m = Math.floor(s / 60);
   const sec = s % 60;
   return `${m}分${String(sec).padStart(2, '0')}秒`;
+});
+
+const paymentSource = computed<'recharge' | 'order'>(() => {
+  const routeSource = route.query.source;
+  if (routeSource === 'recharge' || routeSource === 'order') return routeSource;
+  if (payData.value?.source === 'recharge' || payData.value?.source === 'order') return payData.value.source;
+  if (payData.value?.rechargeId) return 'recharge';
+  return 'order';
 });
 
 function goBack() {
@@ -228,18 +226,88 @@ function copyToClipboard(text: string) {
   }
 }
 
+function stopPolling() {
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
+  }
+}
+
+function stopCountdown() {
+  if (countdownTimer) {
+    clearInterval(countdownTimer);
+    countdownTimer = null;
+  }
+}
+
+async function redirectAfterPaid() {
+  if (!payData.value || paidRedirectHandled) return;
+  paidRedirectHandled = true;
+
+  if (paymentSource.value === 'recharge') {
+    await navigateTo('/console/payment', { replace: true });
+    return;
+  }
+
+  await navigateTo(`/console/orderDetail?id=${payData.value.orderNo}&refresh=${Date.now()}`, { replace: true });
+}
+
+async function checkPaymentStatus() {
+  if (!payData.value || isPaid.value || pollInFlight) return;
+  pollInFlight = true;
+  try {
+    if (paymentSource.value === 'recharge') {
+      const rechargeRecordId = payData.value.rechargeId || payData.value.orderNo;
+      if (!rechargeRecordId) return;
+      const { data: detailRes } = await useApiFetch('/recharge/detail', {
+        params: { id: rechargeRecordId },
+      });
+      if (detailRes?.code === 200 && Number(detailRes.data?.status) === 2) {
+        isPaid.value = true;
+      }
+    } else {
+      const { data: detailRes } = await useApiFetch('/order/detail', {
+        params: { orderNo: payData.value.orderNo },
+      });
+      if (detailRes?.code === 200 && Number(detailRes.data?.orderStatus) === 1) {
+        isPaid.value = true;
+      }
+    }
+
+    if (isPaid.value) {
+      stopPolling();
+      stopCountdown();
+      window.$message?.success(t('usdtPay.payment_successful'));
+      await redirectAfterPaid();
+    }
+  } finally {
+    pollInFlight = false;
+  }
+}
+
 onMounted(() => {
   payData.value = recharge.usdtPayData;
+  if (payData.value && !payData.value.source && (route.query.source === 'recharge' || route.query.source === 'order')) {
+    payData.value.source = route.query.source;
+  }
   if (payData.value) {
     recharge.clearUsdtPayData();
   }
   countdownTimer = setInterval(() => {
     if (countdownSeconds.value > 0) countdownSeconds.value -= 1;
   }, 1000);
+
+  if (payData.value) {
+    pollTimer = setInterval(() => {
+      checkPaymentStatus();
+    }, 3000);
+    checkPaymentStatus();
+  }
 });
 
 onBeforeUnmount(() => {
-  if (countdownTimer) clearInterval(countdownTimer);
+  stopCountdown();
+  stopPolling();
 });
 </script>
 

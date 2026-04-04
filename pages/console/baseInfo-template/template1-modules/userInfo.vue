@@ -1,86 +1,110 @@
 <template>
-  <div class="py-5">
-    <!-- 友情提示 -->
-    <div
-      class="rounded-lg bg-gray-50 border border-gray-200 p-6 md:p-8 transition-all duration-300 bg-gradient-to-r from-blue-50 to-purple-50"
-    >
-      <h2 class="text-xl md:text-2xl font-bold text-gray-800 flex items-center">{{ $t('userinfo.tip_message') }}</h2>
-      <el-divider />
-      <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+  <div class="user-info-page py-4 md:py-5">
+    <section class="info-panel notice-panel">
+      <div class="section-heading">
+        <div class="section-icon">
+          <Icon name="mdi:information-outline" />
+        </div>
+        <div>
+          <h2 class="section-title">{{ $t('userinfo.tip_message') }}</h2>
+          <p class="section-desc">完善资料后，后续开票、产品申请和服务通知会更顺畅。</p>
+        </div>
+      </div>
+      <div class="notice-content">
         {{ $t('userinfo.friendship_tip') }}
       </div>
-    </div>
-    <el-divider />
+    </section>
 
-    <el-form
-      ref="ruleFormRef"
-      style="max-width: 700px"
-      :model="ruleForm"
-      :rules="rules"
-      label-width="auto"
-      class="userinfoform"
-      :size="formSize"
-      status-icon
-    >
-      <el-form-item>
-        <el-text class="formtitme" type="primary">{{ $t('userinfo.basic_info') }}</el-text>
-      </el-form-item>
-      <el-form-item :label="$t('userinfo.member_id')">
-        <div class="lableright">{{ ruleForm.id }}</div>
-      </el-form-item>
-      <el-form-item :label="$t('userinfo.account_entity')">
-        <div class="lableright">
-          <span>{{ ruleForm.isAuth }}</span> ({{ ruleForm.name }})
+    <section class="info-panel">
+      <div class="section-heading">
+        <div>
+          <h3 class="section-title">{{ $t('userinfo.basic_info') }}</h3>
+          <p class="section-desc">以下信息用于识别当前账号主体及联系方式。</p>
         </div>
-      </el-form-item>
-      <el-form-item :label="$t('userinfo.contact_person')">
-        <div class="lableright">{{ ruleForm.phone }}</div>
-      </el-form-item>
-      <el-form-item>
-        <el-text class="formtitme" type="primary">通信地址</el-text>
-      </el-form-item>
-      <el-form-item :label="$t('userinfo.location')" prop="region">
-        <div class="selectbox">
-          <el-select
-            v-model="ruleForm.optionv1"
-            :placeholder="$t('userinfo.select_province')"
-            multiple
-            filterable
-            remote
-            reserve-keyword
-            remote-show-suffix
-            :remote-method="remoteMethod"
-            :loading="loading"
-          >
-            <el-option v-for="(item, index) in ruleForm.option1" :key="index" :label="item.label" :value="item.value" />
-          </el-select>
-          <el-select v-model="ruleForm.optionv2" :placeholder="$t('userinfo.select_city')">
-            <el-option v-for="(item, index) in ruleForm.option2" :key="index" :label="item.label" :value="item.value" />
-          </el-select>
-          <el-select v-model="ruleForm.optionv3" :placeholder="$t('userinfo.select_county')">
-            <el-option v-for="(item, index) in ruleForm.option3" :key="index" :label="item.label" :value="item.value" />
-          </el-select>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="summary-label">{{ $t('userinfo.member_id') }}</span>
+          <span class="summary-value">{{ ruleForm.id || '暂无数据' }}</span>
         </div>
-      </el-form-item>
-      <el-form-item :label="$t('userinfo.detailed_address')" prop="address">
-        <el-input v-model="ruleForm.address" :placeholder="$t('userinfo.enter_detailed_address')" />
-      </el-form-item>
-      <el-form-item :label="$t('userinfo.postal_code')" prop="code">
-        <el-input v-model="ruleForm.code" :placeholder="$t('userinfo.enter_postal_code')" />
-      </el-form-item>
-      <el-form-item :label="$t('userinfo.fixed_telephone')" prop="phone">
-        <el-input v-model="ruleForm.phone" :placeholder="$t('userinfo.enter_fixed_telephone')" />
-      </el-form-item>
-      <el-form-item :label="$t('userinfo.fax')" prop="fax">
-        <el-input v-model="ruleForm.fax" :placeholder="$t('userinfo.enter_fax')" />
-      </el-form-item>
+        <div class="summary-item">
+          <span class="summary-label">{{ $t('userinfo.account_entity') }}</span>
+          <div class="summary-value summary-value--stack">
+            <span class="auth-tag" :class="ruleForm.isAuth === '已认证' ? 'auth-tag--success' : 'auth-tag--warn'">
+              {{ ruleForm.isAuth || '未认证' }}
+            </span>
+            <span>{{ ruleForm.name || '暂无数据' }}</span>
+          </div>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">{{ $t('userinfo.contact_person') }}</span>
+          <span class="summary-value">{{ ruleForm.phone || '暂无数据' }}</span>
+        </div>
+      </div>
+    </section>
 
-      <el-form-item>
-        <el-button class="submitbtn" type="primary" @click="submitForm(ruleFormRef)">
-          {{ $t('userinfo.save') }}
-        </el-button>
-      </el-form-item>
-    </el-form>
+    <section class="info-panel">
+      <div class="section-heading">
+        <div>
+          <h3 class="section-title">通信地址</h3>
+          <p class="section-desc">请填写常用联系地址，方便业务联系及资料邮寄。</p>
+        </div>
+      </div>
+
+      <el-form
+        ref="ruleFormRef"
+        :model="ruleForm"
+        :rules="rules"
+        label-position="top"
+        class="userinfoform"
+        :size="formSize"
+        status-icon
+      >
+        <el-form-item :label="$t('userinfo.location')" prop="region">
+          <div class="selectbox">
+            <el-select
+              v-model="ruleForm.optionv1"
+              :placeholder="$t('userinfo.select_province')"
+              filterable
+              remote
+              reserve-keyword
+              remote-show-suffix
+              :remote-method="remoteMethod"
+              :loading="loading"
+            >
+              <el-option v-for="(item, index) in ruleForm.option1" :key="index" :label="item.label" :value="item.value" />
+            </el-select>
+            <el-select v-model="ruleForm.optionv2" :placeholder="$t('userinfo.select_city')">
+              <el-option v-for="(item, index) in ruleForm.option2" :key="index" :label="item.label" :value="item.value" />
+            </el-select>
+            <el-select v-model="ruleForm.optionv3" :placeholder="$t('userinfo.select_county')">
+              <el-option v-for="(item, index) in ruleForm.option3" :key="index" :label="item.label" :value="item.value" />
+            </el-select>
+          </div>
+        </el-form-item>
+
+        <div class="form-grid">
+          <el-form-item :label="$t('userinfo.detailed_address')" prop="address" class="form-grid-span-2">
+            <el-input v-model="ruleForm.address" :placeholder="$t('userinfo.enter_detailed_address')" />
+          </el-form-item>
+          <el-form-item :label="$t('userinfo.postal_code')" prop="code">
+            <el-input v-model="ruleForm.code" :placeholder="$t('userinfo.enter_postal_code')" />
+          </el-form-item>
+          <el-form-item :label="$t('userinfo.fixed_telephone')" prop="phone">
+            <el-input v-model="ruleForm.phone" :placeholder="$t('userinfo.enter_fixed_telephone')" />
+          </el-form-item>
+          <el-form-item :label="$t('userinfo.fax')" prop="fax">
+            <el-input v-model="ruleForm.fax" :placeholder="$t('userinfo.enter_fax')" />
+          </el-form-item>
+        </div>
+
+        <div class="form-actions">
+          <el-button class="submitbtn" type="primary" @click="submitForm(ruleFormRef)">
+            {{ $t('userinfo.save') }}
+          </el-button>
+        </div>
+      </el-form>
+    </section>
   </div>
 </template>
 
@@ -266,48 +290,212 @@ const submitForm = async (formEl: FormInstance | undefined) => {
 </script>
 
 <style lang="scss" scoped>
-:deep(.el-form-item) {
-  min-height: 40px;
+.user-info-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
-:deep(.el-select__wrapper) {
-  min-height: 40px;
+
+.info-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
 }
-:deep(.el-form-item__label-wrap) {
+
+.notice-panel {
+  background: linear-gradient(135deg, #f8fbff 0%, #f7f4ff 100%);
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  background: #e0edff;
+  color: #2563eb;
+  font-size: 20px;
+  flex-shrink: 0;
 }
-:deep(.el-form-item--default .el-form-item__label) {
-  font-family: 'han';
+
+.section-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #111827;
+}
+
+.section-desc {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.notice-content {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #4b5563;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(191, 219, 254, 0.8);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.summary-item {
+  min-height: 92px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid #eef2f7;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-label {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.summary-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  word-break: break-word;
+}
+
+.summary-value--stack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.auth-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.auth-tag--success {
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.auth-tag--warn {
+  color: #b45309;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+:deep(.el-form-item) {
+  margin-bottom: 18px;
+}
+
+:deep(.el-form-item__label) {
+  padding-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.4;
+}
+
+:deep(.el-select__wrapper),
+:deep(.el-input__wrapper) {
+  min-height: 42px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #e5e7eb inset;
+}
+
+:deep(.el-select__wrapper.is-focused),
+:deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
 }
 
 :deep(.el-input__inner) {
   font-family: 'han';
-  min-height: 40px !important;
 }
 
 .userinfoform {
-  .formtitme {
-    font-weight: 700;
-    font-size: 16px;
-    margin: 6px 0;
+  width: 100%;
+}
+
+.selectbox {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.form-grid-span-2 {
+  grid-column: span 2;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 4px;
+}
+
+.submitbtn {
+  min-width: 116px;
+  min-height: 40px;
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
   }
-  .selectbox {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0 10px;
+}
+
+@media (max-width: 768px) {
+  .info-panel {
+    padding: 16px;
+    border-radius: 14px;
   }
-  .lableright {
-    display: flex;
-    gap: 5px;
-    align-items: center;
-    color: var(--el-color-success);
-    span {
-      color: var(--el-color-success);
-    }
+
+  .selectbox,
+  .form-grid {
+    grid-template-columns: 1fr;
   }
-  .submitbtn {
-    min-width: 100px;
-    min-height: 35px;
+
+  .form-grid-span-2 {
+    grid-column: span 1;
   }
 }
 </style>

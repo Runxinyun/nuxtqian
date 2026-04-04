@@ -17,6 +17,8 @@ export type Pages =
   | 'forget-login'
   | 'server-admin'
   | 'order'
+  | 'refund-management'
+  | 'refund-record'
   | 'orderDetail'
   | 'payment'
   | 'money'

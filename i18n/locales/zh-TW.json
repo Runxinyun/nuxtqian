@@ -482,6 +482,8 @@
     "rechargeCenter": "充值中心",
     "transactionDetails": "收支明細",
     "orderManagement": "訂單管理",
+    "refundManagement": "退款管理",
+    "refundRecord": "退款記錄",
     "accountSettings": "賬號設置",
     "securitySettings": "安全設置",
     "basicInfo": "基本資料",

@@ -482,6 +482,8 @@
     "rechargeCenter": "Recharge Center",
     "transactionDetails": "Transaction Details",
     "orderManagement": "Order Management",
+    "refundManagement": "Refund Management",
+    "refundRecord": "Refund Record",
     "accountSettings": "Account Settings",
     "securitySettings": "Security Settings",
     "basicInfo": "Basic Information",

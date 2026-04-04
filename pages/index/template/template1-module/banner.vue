@@ -5,7 +5,18 @@
       <el-carousel-item v-for="(item, index) in imgs" :key="index">
         <div class="w-full h-full relative">
           <!-- SEO: alt + 首屏优先加载 -->
+          <video
+            v-if="isVideoMedia(item.img)"
+            :src="item.img"
+            class="w-full h-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          />
           <img
+            v-else
             :src="item.img"
             :alt="`${item.h1} - ${item.h2}`"
             class="w-full h-full object-cover"
@@ -75,6 +86,7 @@ interface SlideItem {
 const imgs = ref<SlideItem[]>([]);
 
 const isExternalLink = (url: string) => /^https?:\/\//i.test(url || '');
+const isVideoMedia = (url: string) => /\.(mp4)(?:$|[?#])/i.test(url || '');
 const normalizeInternalLink = (url: string) => {
   if (!url) return '/products/cloud-server-buy';
   return url.startsWith('/') ? url : `/${url}`;

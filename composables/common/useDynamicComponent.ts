@@ -192,6 +192,26 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
       ...asyncComponentOptions,
     }),
   },
+  'refund-management': {
+    template1: defineAsyncComponent({
+      loader: () => import('@/pages/console/refund-management-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+    template2: defineAsyncComponent({
+      loader: () => import('@/pages/console/refund-management-template/template2.vue'),
+      ...asyncComponentOptions,
+    }),
+  },
+  'refund-record': {
+    template1: defineAsyncComponent({
+      loader: () => import('@/pages/console/refund-record-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+    template2: defineAsyncComponent({
+      loader: () => import('@/pages/console/refund-record-template/template2.vue'),
+      ...asyncComponentOptions,
+    }),
+  },
   orderDetail: {
     template1: defineAsyncComponent({
       loader: () => import('@/pages/console/orderDetail-template/template1.vue'),

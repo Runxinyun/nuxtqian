@@ -127,6 +127,14 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
 
     serverBuy.lineDetail = null;
     clearOS();
+    if (zones.value.length > 0) {
+      await setActive(0, zones.value, 'zone');
+    } else {
+      serverBuy.collectConfig.availableId = null;
+      serverBuy.collectConfig.lineId = null;
+      serverBuy.collectConfig.lineName = null;
+      serverBuy.userServerConf.available = '';
+    }
   } else if (type === 'zone') {
     // 点击可用区：拉取新线路列表后，默认选中该可用区下第一条线路（复用点击线路的更新逻辑）
     await getLine(zones.value[selectedIndex].id);
