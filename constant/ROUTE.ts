@@ -67,6 +67,11 @@ export const NAV_DATA = [
           },
         ],
       },
+      {
+        icon: 'mdi:ticket-percent-outline', // 优惠券 - 用户权益相关
+        t0: 'couponMarketing',
+        path: '/console/coupon',
+      },
     ],
   },
   {

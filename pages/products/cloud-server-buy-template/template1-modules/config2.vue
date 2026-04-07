@@ -92,7 +92,7 @@
     <div class="config-row grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start">
       <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">防御峰值：</div>
       <div class="row-content min-w-0 flex flex-col gap-3">
-        <div class="grid grid-cols-2 md:grid-cols-10 gap-3 w-full">
+        <div class="option-grid w-full">
           <el-button
             v-if="serverBuy.lineDetail"
             v-for="(defense, index) in serverBuy.defenses"
@@ -243,6 +243,17 @@ watch(
 </script>
 
 <style lang="scss" scoped>
+.option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.option-btn {
+  min-width: 110px;
+  flex: 0 0 auto;
+}
+
 .isactive {
   border: 1px solid var(--el-color-primary-light-5);
   background: #f0f7ff;
@@ -265,6 +276,16 @@ watch(
 }
 
 @media screen and (max-width: 768px) {
+  .option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .option-btn {
+    min-width: 0;
+    width: 100%;
+  }
+
   :deep(.el-input-number) {
     width: 100px !important;
   }

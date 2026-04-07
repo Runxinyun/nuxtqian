@@ -5,14 +5,22 @@
       <!-- 横幅图片 -->
       <MyBanner />
 
-      <!-- 主要内容区域：移动端占满宽，防止右侧空白 -->
-      <div class="main-content w-full min-w-0 max-w-full mx-auto md:w-[1300px] px-4 sm:px-6 flex flex-col gap-y-4 py-4 pb-10">
-        <MyRegion />
-        <MySystem />
+      <div class="main-content w-full min-w-0 max-w-full mx-auto md:w-[1380px] px-4 sm:px-6 py-4 pb-10">
+        <div class="flex flex-col gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start xl:gap-8">
+          <div class="min-w-0 flex flex-col gap-y-4">
+            <MyRegion />
+            <MySystem />
+          </div>
+
+          <aside class="hidden xl:block xl:sticky xl:top-[92px]">
+            <ClientOnly>
+              <MyFooter compact />
+            </ClientOnly>
+          </aside>
+        </div>
       </div>
 
-      <!-- 购买信息栏：sticky 固定底部，与 main-content 等宽 -->
-      <div class="sticky bottom-0 z-50 w-full flex justify-center pointer-events-none">
+      <div class="sticky bottom-0 z-50 w-full flex justify-center pointer-events-none xl:hidden">
         <div class="w-full md:w-[1300px] px-4 sm:px-6 pb-4 pointer-events-auto">
           <ClientOnly>
             <MyFooter />

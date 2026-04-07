@@ -1,6 +1,6 @@
 <template>
   <section 
-    class="os-select p-6 bg-white rounded-xl shadow-sm min-w-0 overflow-hidden" 
+    class="os-select p-5 xl:p-4 bg-white rounded-xl shadow-sm min-w-0 overflow-hidden" 
     id="os-selectx"
     v-loading="loading"
     element-loading-text="加载操作系统数据中..."

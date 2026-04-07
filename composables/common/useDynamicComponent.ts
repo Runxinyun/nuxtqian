@@ -242,6 +242,16 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
       ...asyncComponentOptions,
     }),
   },
+  coupon: {
+    template1: defineAsyncComponent({
+      loader: () => import('@/pages/console/coupon-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+    template2: defineAsyncComponent({
+      loader: () => import('@/pages/console/coupon-template/template2.vue'),
+      ...asyncComponentOptions,
+    }),
+  },
   safesetting: {
     template1: defineAsyncComponent({
       loader: () => import('@/pages/console/safesetting-template/template1.vue'),

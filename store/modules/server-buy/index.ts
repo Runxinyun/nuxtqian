@@ -5,6 +5,11 @@ import { useDebounceFn } from '@vueuse/core';
 export const serverBuyStore: any = defineStore('serverBuy', () => {
   const { myPush } = useLocaleRouter();
 
+  const couponLoading = ref(false);
+  const couponList = ref<any[]>([]);
+  const selectedCouponCode = ref('');
+  const appliedCouponCode = ref('');
+
   // 线路详情数据
   const lineDetail: any = ref(null);
 
@@ -63,6 +68,80 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     return errors;
   }
 
+  const isCouponAvailableForCloud = (item: any) => {
+    const status = Number(item?.status);
+    const remainingUseCount = Number(item?.remainingUseCount ?? 0);
+    const applyTypes = String(item?.applyProductTypes ?? '')
+      .split(',')
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const matchProductType = applyTypes.length === 0 || applyTypes.includes('1');
+    return status === 0 && remainingUseCount > 0 && matchProductType;
+  };
+
+  const isCouponRelatedError = (msg?: string) => {
+    const text = String(msg ?? '');
+    return text.includes('优惠券') || text.toLowerCase().includes('coupon');
+  };
+
+  const normalizeCouponItem = (item: any) => ({
+    ...item,
+    couponName: item?.couponName || '未命名优惠券',
+    couponDescription: item?.couponDescription || '',
+    couponCode: item?.couponCode || '',
+    remainingUseCount: Number(item?.remainingUseCount ?? 0),
+    usedCount: Number(item?.usedCount ?? 0),
+  });
+
+  const fetchAvailableCoupons = async () => {
+    couponLoading.value = true;
+    try {
+      const { data: res } = await useApiFetch('/marketing/coupon/page', {
+        params: {
+          status: '0',
+          current: 1,
+          size: 100,
+          sortField: 'createTime',
+          sortOrder: 'DESCEND',
+        },
+      });
+      if (res.code === 200) {
+        couponList.value = (res.data?.records || []).filter(isCouponAvailableForCloud).map(normalizeCouponItem);
+        if (selectedCouponCode.value && !couponList.value.some((item: any) => item.couponCode === selectedCouponCode.value)) {
+          selectedCouponCode.value = '';
+        }
+        if (appliedCouponCode.value && !couponList.value.some((item: any) => item.couponCode === appliedCouponCode.value)) {
+          appliedCouponCode.value = '';
+        }
+        return couponList.value;
+      }
+      couponList.value = [];
+      return [];
+    } finally {
+      couponLoading.value = false;
+    }
+  };
+
+  const setSelectedCouponCode = (couponCode = '') => {
+    selectedCouponCode.value = String(couponCode || '').trim();
+  };
+
+  const applyCoupon = async () => {
+    const code = selectedCouponCode.value.trim();
+    if (!code) {
+      window.$message.warning('请选择优惠券');
+      return false;
+    }
+    appliedCouponCode.value = code;
+    return true;
+  };
+
+  const clearCoupon = (silent = false) => {
+    selectedCouponCode.value = '';
+    appliedCouponCode.value = '';
+    if (!silent) window.$message.success('已清空优惠券');
+  };
+
   /** 云服务器新购计价接口不含操作系统；仅校验与 calculatePriceParam 一致的必填项，登录密码不参与 */
   const canCalculateCloudPrice = () => {
     if (!lineDetail.value) return false;
@@ -111,6 +190,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         duration: collectConfig.months,
         systemDisk: collectConfig.systemDiskSize,
         defense: defenses.value.find((item: any) => item.active === true)?.v || 0,
+        ...(appliedCouponCode.value ? { couponCode: appliedCouponCode.value } : {}),
       },
       method: 'POST',
     });
@@ -119,6 +199,10 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
       console.log(res, '计算价格');
 
       priceData.value = res.data;
+    } else if (appliedCouponCode.value && isCouponRelatedError(res?.msg)) {
+      window.$message.warning(res.msg || '优惠券不可用，已为您恢复原价');
+      appliedCouponCode.value = '';
+      selectedCouponCode.value = '';
     }
     isLoading.value = false;
   }, 500); // 1000ms 防抖延迟
@@ -133,6 +217,9 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
   watch(collectConfig, schedulePriceCalculate, { deep: true, immediate: true });
   // 线路详情、防御选项与 collectConfig 更新不同步时需单独监听（与操作系统无关）
   watch([lineDetail, defenses], schedulePriceCalculate, { deep: true });
+  watch(appliedCouponCode, () => {
+    schedulePriceCalculate();
+  });
 
   // 底部用户选择的数据
   const userServerConf = reactive({
@@ -200,6 +287,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         duration: collectConfig.months,
         // 是否自动续费
         renewAuto: 1,
+        ...(appliedCouponCode.value ? { couponCode: appliedCouponCode.value } : {}),
       };
 
       const { data: res } = await useApiFetch('/order/create', { method: 'post', body: obj });
@@ -221,5 +309,13 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     osTypes,
     osVersions,
     defenses,
+    couponLoading,
+    couponList,
+    selectedCouponCode,
+    appliedCouponCode,
+    fetchAvailableCoupons,
+    setSelectedCouponCode,
+    applyCoupon,
+    clearCoupon,
   };
 });

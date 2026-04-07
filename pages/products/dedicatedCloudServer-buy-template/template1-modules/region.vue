@@ -1,6 +1,6 @@
 <template>
   <section 
-    class="region-select p-6 bg-white rounded-xl shadow-sm w-full relative z-0"
+    class="region-select p-5 xl:p-4 bg-white rounded-xl shadow-sm w-full relative z-0"
     v-loading="loading"
     element-loading-text="加载区域数据中..."
     element-loading-background="rgba(255, 255, 255, 0.9)"
@@ -11,16 +11,65 @@
     <div v-for="(group, groupIndex) in independent.selectGroups" :key="group.label" class="select-group mb-6">
       <!-- 规格 -->
       <div
-        class="select-options flex flex-col md:flex-row gap-4 mb-6"
+        class="select-options flex flex-col md:flex-row md:items-start gap-4 mb-6"
         v-if="group.key === 'conf' && group.options.length !== 0"
       >
         <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
         <div class="block md:hidden">
+          <div class="mb-3">
+            <div class="config-toolbar">
+              <div class="config-toolbar__label">筛选规格：</div>
+              <div class="config-toolbar__item config-toolbar__item--select">
+                <el-select
+                  v-model="confCpuKeyword"
+                  clearable
+                  filterable
+                  placeholder="请选择CPU"
+                  class="config-filter"
+                >
+                  <el-option
+                    v-for="cpu in getConfCpuOptions(group.options)"
+                    :key="cpu"
+                    :label="cpu"
+                    :value="cpu"
+                  />
+                </el-select>
+              </div>
+              <div class="config-toolbar__item config-toolbar__item--select">
+                <el-select
+                  v-model="confMemoryKeyword"
+                  clearable
+                  filterable
+                  placeholder="请选择内存"
+                  class="config-filter"
+                >
+                  <el-option
+                    v-for="memory in getConfMemoryOptions(group.options)"
+                    :key="memory"
+                    :label="memory"
+                    :value="memory"
+                  />
+                </el-select>
+              </div>
+              <div class="config-toolbar__item config-toolbar__item--input">
+                <el-input
+                  v-model="confNameKeyword"
+                  clearable
+                  placeholder="规格名称"
+                  class="config-search"
+                >
+                  <template #suffix>
+                    <Icon name="mdi:magnify" class="text-base text-gray-400" />
+                  </template>
+                </el-input>
+              </div>
+            </div>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 w-full">
             <div
-              v-for="(item, index) in group.options"
+              v-for="(item, index) in getFilteredConfOptions(group.options)"
               :key="index"
-              @click="independent.setActive(index, groupIndex, group.key, item)"
+              @click="independent.setActive(getConfOptionIndex(group.options, item), groupIndex, group.key, item)"
               :class="['rounded-lg border p-3 shadow-sm transition hover:shadow-md cursor-pointer', item.active ? 'border-[#0066ff]/40 bg-[#eff6ff]' : 'border-gray-200 bg-white']"
             >
               <div class="flex flex-col gap-1.5 text-xs text-[#1e293b]">
@@ -31,22 +80,25 @@
                     :label="index"
                     size="small"
                     class="config-radio mr-2"
-                    @update:model-value="(idx) => independent.setActive(idx, groupIndex, group.key, group.options[idx])"
+                    @update:model-value="() => independent.setActive(getConfOptionIndex(group.options, item), groupIndex, group.key, item)"
                   >
                     <span>{{ item.name }}</span>
                   </el-radio>
                 </div>
                 <div class="grid grid-cols-4 gap-1.5">
                   <div class="col-span-1 text-[#64748b]">处理器：</div>
-                  <div class="col-span-3">{{ item.specs.core }}</div>
+                  <div class="col-span-3 font-semibold text-[#1e293b]">{{ item.specs.core }}</div>
 
                   <div class="col-span-1 text-[#64748b]">内存：</div>
-                  <div class="col-span-3">{{ item.specs.memory }}</div>
+                  <div class="col-span-3 font-semibold text-[#1e293b]">{{ item.specs.memory }}</div>
+
+                  <div class="col-span-1 text-[#64748b]">带宽：</div>
+                  <div class="col-span-3 font-semibold text-[#1e293b]">{{ item.specs.bandwidth }}</div>
 
                   <div class="col-span-1 text-[#64748b]">硬盘：</div>
-                  <div class="col-span-3">{{ item.specs.disk }}</div>
+                  <div class="col-span-3 font-semibold text-[#1e293b]">{{ item.specs.disk }}</div>
                   <div class="col-span-1 text-[#64748b]">IP数量：</div>
-                  <div class="col-span-3">{{ item.specs.cpu }}</div>
+                  <div class="col-span-3 font-semibold text-[#1e293b]">{{ item.specs.cpu }}</div>
 
                   <div class="col-span-1 text-[#64748b]">价格预估：</div>
                   <div class="col-span-3">
@@ -58,22 +110,72 @@
               </div>
             </div>
           </div>
+          <el-empty v-if="getFilteredConfOptions(group.options).length === 0" description="暂无匹配规格" :image-size="80" />
         </div>
-        <div class="hidden md:block">
+        <div class="hidden md:block min-w-0 flex-1">
           <!-- 规格（表格 + Checkbox） -->
           <div
-            class="select-options flex flex-col gap-4 mb-6"
+            class="select-options flex flex-col gap-4 mb-6 min-w-0"
             v-if="group.key === 'conf' && group.options.length !== 0"
           >
-            <div class="w-full overflow-x-auto">
+            <div class="w-full min-w-0 overflow-x-auto">
               <!-- 规格（表格 + Radio 风格，仅改结构与样式，不改动逻辑） -->
               <div class="hidden md:block">
                 <div
-                  class="select-options flex flex-col gap-4 mb-6"
+                  class="select-options flex flex-col gap-4 mb-6 min-w-0"
                   v-if="group.key === 'conf' && group.options.length !== 0"
                 >
-                  <div class="w-full overflow-x-auto">
+                  <div class="w-full min-w-0 overflow-x-auto">
                     <el-card shadow="never" class="w-full">
+                      <div class="mb-4">
+                        <div class="config-toolbar">
+                          <div class="config-toolbar__label">筛选规格：</div>
+                          <div class="config-toolbar__item config-toolbar__item--select">
+                            <el-select
+                              v-model="confCpuKeyword"
+                              clearable
+                              filterable
+                              placeholder="请选择CPU"
+                              class="config-filter"
+                            >
+                              <el-option
+                                v-for="cpu in getConfCpuOptions(group.options)"
+                                :key="cpu"
+                                :label="cpu"
+                                :value="cpu"
+                              />
+                            </el-select>
+                          </div>
+                          <div class="config-toolbar__item config-toolbar__item--select">
+                            <el-select
+                              v-model="confMemoryKeyword"
+                              clearable
+                              filterable
+                              placeholder="请选择内存"
+                              class="config-filter"
+                            >
+                              <el-option
+                                v-for="memory in getConfMemoryOptions(group.options)"
+                                :key="memory"
+                                :label="memory"
+                                :value="memory"
+                              />
+                            </el-select>
+                          </div>
+                          <div class="config-toolbar__item config-toolbar__item--input">
+                            <el-input
+                              v-model="confNameKeyword"
+                              clearable
+                              placeholder="规格名称"
+                              class="config-search"
+                            >
+                              <template #suffix>
+                                <Icon name="mdi:magnify" class="text-base text-gray-400" />
+                              </template>
+                            </el-input>
+                          </div>
+                        </div>
+                      </div>
                       <template #footer>
                         <div class="flex items-center gap-2 text-[13px]">
                           <span class="text-gray-500"> 当前已选择:</span>
@@ -91,14 +193,14 @@
                       </template>
 
                       <el-table
-                        :data="group.options"
-                        class="config-spec-table hidden md:block min-w-[720px]"
+                        :data="getFilteredConfOptions(group.options)"
+                        class="config-spec-table hidden md:block w-full"
                         style="width: 100%"
                         max-height="300"
                         :row-class-name="({ row }) => (row.active ? 'config-row-selected' : '')"
                       >
                         <!-- 规格名称（用 el-radio 呈现，事件仍调用 setActive，不引入任何新状态） -->
-                        <el-table-column label="规格名称" min-width="220">
+                        <el-table-column label="规格名称" min-width="140" show-overflow-tooltip>
                           <template #default="{ row, $index }">
                             <el-radio
                               :model-value="!!row.active"
@@ -112,37 +214,41 @@
                         </el-table-column>
 
                         <!-- 处理器 -->
-                        <el-table-column label="vCPU / 处理器" align="center" min-width="140">
+                        <el-table-column label="vCPU" align="center" min-width="80">
                           <template #default="{ row }">
-                            <span>{{ row.specs?.core }}</span>
+                            <span class="font-semibold text-[#1e293b]">{{ row.specs?.core }}</span>
                           </template>
                         </el-table-column>
 
                         <!-- 内存 -->
-                        <el-table-column label="内存" align="center" min-width="120">
+                        <el-table-column label="内存" align="center" min-width="90">
                           <template #default="{ row }">
-                            <el-tag type="success" size="small">
-                              {{ row.specs?.memory }}
-                            </el-tag>
+                            <span class="font-semibold text-[#1e293b]">{{ row.specs?.memory }}</span>
+                          </template>
+                        </el-table-column>
+
+                        <el-table-column label="带宽" align="center" min-width="95">
+                          <template #default="{ row }">
+                            <span class="font-semibold text-[#1e293b]">{{ row.specs?.bandwidth }}</span>
                           </template>
                         </el-table-column>
 
                         <!-- 硬盘 -->
-                        <el-table-column label="硬盘" align="center" min-width="140">
+                        <el-table-column label="硬盘" align="center" min-width="95">
                           <template #default="{ row }">
-                            <span>{{ row.specs?.disk }}</span>
+                            <span class="font-semibold text-[#1e293b]">{{ row.specs?.disk }}</span>
                           </template>
                         </el-table-column>
 
                         <!-- 赠送 IP 数量（保持 specs.cpu 不改） -->
-                        <el-table-column label="IP数量" align="center" min-width="120">
+                        <el-table-column label="IP数量" align="center" min-width="85">
                           <template #default="{ row }">
-                            <span>{{ row.specs?.cpu }}</span>
+                            <span class="font-semibold text-[#1e293b]">{{ row.specs?.cpu }}</span>
                           </template>
                         </el-table-column>
 
                         <!-- 价格预估 -->
-                        <el-table-column label="价格预估" align="center" min-width="140">
+                        <el-table-column label="价格预估" align="center" min-width="105">
                           <template #default="{ row }">
                             <span class="font-semibold text-[#ef4444] text-base">{{ row.specs?.monthlyPrice }}</span>
                             <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-[#94a3b8] ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
@@ -218,7 +324,7 @@
         <div class="select-options grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start" v-if="group.options.length !== 0">
           <div class="option-label text-sm text-[#64748b] shrink-0 pt-0.5">{{ group.label }}：</div>
           <div class="row-content min-w-0 flex flex-col gap-4">
-            <div class="option-items grid grid-cols-2 md:grid-cols-10 gap-3 w-full">
+            <div class="option-grid w-full">
               <el-button
                 v-for="(item, index) in group.options"
                 :key="index"
@@ -245,7 +351,7 @@
       <div v-else-if="group.key === 'auto'">
         <div class="select-options flex flex-col md:flex-row gap-4" v-if="group.options.length !== 0">
           <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
-          <div class="option-items grid grid-cols-2 md:!grid-cols-6 gap-3 w-full">
+          <div class="option-grid w-full">
             <div
               v-for="(item, index) in group.options"
               :key="index"
@@ -272,10 +378,7 @@
       <div v-else>
         <div class="select-options flex flex-col md:flex-row gap-4" v-if="group.options.length !== 0">
           <div class="option-label min-w-[70px] text-sm text-[#64748b] pt-4">{{ group.label }}：</div>
-          <div
-            class="option-items grid grid-cols-2 md:grid-cols-8 gap-3 w-full"
-            :class="group.key === 'auto' ? 'md:!grid-cols-6' : ''"
-          >
+          <div class="option-grid w-full">
             <div
               v-for="(item, index) in group.options"
               :key="index"
@@ -302,15 +405,37 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { independentStore } from '@/store/modules/independent/index';
 
 const loading = ref(false); // 加载状态
 const independent = independentStore();
+const confNameKeyword = ref('');
+const confCpuKeyword = ref('');
+const confMemoryKeyword = ref('');
 
 // 机型规格手机端：当前选中的索引（与云服务器 el-radio 一致）
 const getSelectedConfIndex = (group: { options: { active: boolean }[] }) =>
   group.options.findIndex((o) => o.active);
+
+const normalizeText = (value: unknown) => String(value ?? '').trim().toLowerCase();
+
+const getFilteredConfOptions = (options: any[] = []) => {
+  return options.filter((item) => {
+    const matchName = !confNameKeyword.value || normalizeText(item.name).includes(normalizeText(confNameKeyword.value));
+    const matchCpu = !confCpuKeyword.value || normalizeText(item.specs?.core) === normalizeText(confCpuKeyword.value);
+    const matchMemory = !confMemoryKeyword.value || normalizeText(item.specs?.memory) === normalizeText(confMemoryKeyword.value);
+    return matchName && matchCpu && matchMemory;
+  });
+};
+
+const getConfCpuOptions = (options: any[] = []) =>
+  [...new Set(options.map((item) => String(item.specs?.core ?? '').trim()).filter(Boolean))];
+
+const getConfMemoryOptions = (options: any[] = []) =>
+  [...new Set(options.map((item) => String(item.specs?.memory ?? '').trim()).filter(Boolean))];
+
+const getConfOptionIndex = (options: any[] = [], target: any) => options.findIndex((item) => item?.id === target?.id);
 
 // 仅用于显示的刻度：按 max 的 25%、50%、75%、100%（与云服务器一致）
 function getSliderMarks(min: number, max: number, unit: string): Record<number, string> {
@@ -398,11 +523,160 @@ initData();
 :deep(.el-button + .el-button) {
   margin-left: 0;
 }
+
+:deep(.config-toolbar .el-select),
+:deep(.config-toolbar .el-input) {
+  width: 100%;
+}
+
+:deep(.config-toolbar .el-select__wrapper),
+:deep(.config-toolbar .el-input__wrapper) {
+  min-height: 46px;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+:deep(.config-toolbar .el-select__placeholder),
+:deep(.config-toolbar .el-input__inner),
+:deep(.config-toolbar .el-select__selected-item) {
+  color: #64748b;
+  font-size: 14px;
+}
+
+:deep(.config-toolbar .el-input__suffix),
+:deep(.config-toolbar .el-select__caret) {
+  color: #94a3b8;
+}
+
+.config-toolbar {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.config-toolbar__label {
+  flex-shrink: 0;
+  padding: 0 14px;
+  color: #94a3b8;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.config-toolbar__item {
+  min-width: 0;
+  border-left: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.config-toolbar__item--select {
+  flex: 0 0 160px;
+}
+
+.config-toolbar__item--input {
+  flex: 0 0 220px;
+}
+
+.config-search,
+.config-filter {
+  width: 100%;
+}
+
+.option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.option-btn,
+.select-item {
+  flex: 0 0 auto;
+}
+
+.option-btn {
+  min-width: 110px;
+}
+
+.select-item {
+  min-width: 140px;
+  max-width: 220px;
+}
+
+@media (max-width: 1400px) {
+  .config-toolbar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 12px;
+    background: transparent;
+    border: none;
+    gap: 10px;
+  }
+
+  .config-toolbar__label {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+
+  .config-toolbar__item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .config-toolbar__item--select,
+  .config-toolbar__item--input {
+    flex: none;
+  }
+}
+
 @media screen and (max-width: 768px) {
+  .option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .option-btn,
+  .select-item {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+
   :deep(.el-input-number) {
     width: 100px !important;
   }
+
+  .config-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 12px;
+    background: transparent;
+    border: none;
+    gap: 10px;
+  }
+
+  .config-toolbar__label {
+    padding: 0;
+  }
+
+  .config-toolbar__item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .config-toolbar__item--select,
+  .config-toolbar__item--input {
+    flex: none;
+  }
 }
+
 </style>
 <style>
 /* 滑动条：与云服务器 config2 一致（轨道、刻度、把手右对齐、竖杠） */

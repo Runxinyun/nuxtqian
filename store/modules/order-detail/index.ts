@@ -10,6 +10,33 @@ const getWechatPayLink = (payload: unknown) => {
   return '';
 };
 
+const buildPayBody = ({
+  orderNo,
+  actionType,
+  renewAuto,
+  payType,
+  platform,
+  couponCode,
+}: {
+  orderNo: string;
+  actionType: string;
+  renewAuto: boolean;
+  payType: number;
+  platform: string;
+  couponCode?: string;
+}) => {
+  const body: Record<string, any> = {
+    orderNo,
+    actionType,
+    renewAuto,
+    payType,
+    platform,
+  };
+  const normalizedCouponCode = String(couponCode ?? '').trim();
+  if (normalizedCouponCode) body.couponCode = normalizedCouponCode;
+  return body;
+};
+
 export const orderDetailStore = defineStore('orderDetail', () => {
   // 点击支付函数
   const clickPay = async (data: any, t?: any) => {
@@ -66,13 +93,14 @@ export const orderDetailStore = defineStore('orderDetail', () => {
               // 微信支付
               const { data: res } = await useApiFetch('/order/pay', {
                 method: 'post',
-                body: {
+                body: buildPayBody({
                   orderNo: data.orderNo,
                   actionType: '1',
                   renewAuto,
                   payType: data.type,
                   platform,
-                },
+                  couponCode: data.couponCode,
+                }),
               });
               if (res.code === 200) {
                 console.log(res, '///////');
@@ -85,13 +113,14 @@ export const orderDetailStore = defineStore('orderDetail', () => {
 
               const { data: res } = await useApiFetch('/order/pay', {
                 method: 'post',
-                body: {
+                body: buildPayBody({
                   orderNo: data.orderNo,
                   actionType: '1',
                   renewAuto,
                   payType: data.type,
                   platform,
-                },
+                  couponCode: data.couponCode,
+                }),
               });
 
               if (res.code === 200) {
@@ -161,13 +190,14 @@ export const orderDetailStore = defineStore('orderDetail', () => {
 
               const { data: res } = await useApiFetch('/order/pay', {
                 method: 'post',
-                body: {
+                body: buildPayBody({
                   orderNo: data.orderNo,
                   actionType: '1',
                   renewAuto,
                   payType: data.type,
                   platform,
-                },
+                  couponCode: data.couponCode,
+                }),
               });
 
               if (res.code === 200) {
@@ -181,13 +211,14 @@ export const orderDetailStore = defineStore('orderDetail', () => {
 
               const { data: res } = await useApiFetch('/order/pay', {
                 method: 'post',
-                body: {
+                body: buildPayBody({
                   orderNo: data.orderNo,
                   actionType: '1',
                   renewAuto,
                   payType: data.type,
                   platform,
-                },
+                  couponCode: data.couponCode,
+                }),
               });
 
               if (res.code === 200) {
@@ -204,13 +235,14 @@ export const orderDetailStore = defineStore('orderDetail', () => {
             // USDT 订单支付：与在线充值一致，返回钱包地址等数据后跳转 USDT 支付页
             const { data: res } = await useApiFetch('/order/pay', {
               method: 'post',
-              body: {
+              body: buildPayBody({
                 orderNo: data.orderNo,
                 actionType: '1',
                 renewAuto,
                 payType: data.type,
                 platform,
-              },
+                couponCode: data.couponCode,
+              }),
             });
             if (res.code === 200 && res.data && typeof res.data === 'object' && res.data.walletAddress) {
               const recharge = rechargeStore();
@@ -231,13 +263,14 @@ export const orderDetailStore = defineStore('orderDetail', () => {
             // 余额支付
             const { data: res } = await useApiFetch('/order/pay', {
               method: 'post',
-              body: {
+              body: buildPayBody({
                 orderNo: data.orderNo,
                 actionType: '4',
                 renewAuto,
                 payType: data.type,
                 platform,
-              },
+                couponCode: data.couponCode,
+              }),
             });
             if (res.code === 200) {
               // // 创建一个新的窗口

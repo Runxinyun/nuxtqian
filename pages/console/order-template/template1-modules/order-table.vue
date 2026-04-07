@@ -99,12 +99,28 @@
             </template>
           </el-table-column>
 
+          <el-table-column prop="couponPrice" label="优惠券抵扣金额" min-width="140" align="center">
+            <template #default="{ row }">
+              <div class="font-mono text-sm">
+                <span class="text-orange-600 font-semibold">{{ row.couponPrice }}</span>
+                <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-gray-400 text-xs ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+              </div>
+            </template>
+          </el-table-column>
+
           <el-table-column prop="payPrice" label="实付金额" min-width="120" align="center">
             <template #default="{ row }">
               <div class="font-mono text-sm">
                 <span class="text-gray-900 font-bold">{{ row.payPrice.toFixed(2) }}</span>
                 <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-gray-400 text-xs ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               </div>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="couponCode" label="优惠券编码" min-width="180" align="center">
+            <template #default="{ row }">
+              <span v-if="row.couponCode" class="font-mono text-xs text-orange-600 break-all">{{ row.couponCode }}</span>
+              <span v-else class="text-gray-400">—</span>
             </template>
           </el-table-column>
 
@@ -193,6 +209,11 @@ import { useDebounceFn } from '@vueuse/core';
 const { myPush } = useLocaleRouter();
 const { t } = useI18n();
 
+const formatAmount = (value: string | number | undefined | null) => {
+  const amount = Number(value ?? 0);
+  return Number.isNaN(amount) ? '0.00' : amount.toFixed(2);
+};
+
 // 页面数据
 const pageData = reactive({
   currentPage: 1,
@@ -247,7 +268,9 @@ const getOrderPage = async () => {
         orderType: map[item.orderType],
         upgradeItem: item.upgradeItem ? map2[item.upgradeItem] : '暂无数据',
         totalPrice: item.totalPrice || 0,
+        couponPrice: formatAmount(item.couponPrice),
         payPrice: item.payPrice || 0,
+        couponCode: item.couponCode || '',
         payType: item.payType,
         createTime: useDateFormat(item.orderCreateTime, 'YYYY-MM-DD HH:mm:ss').value,
         status: () => {

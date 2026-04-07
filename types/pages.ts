@@ -22,6 +22,7 @@ export type Pages =
   | 'orderDetail'
   | 'payment'
   | 'money'
+  | 'coupon'
   | 'safesetting'
   | 'verified'
   | 'personal'

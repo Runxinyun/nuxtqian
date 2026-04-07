@@ -1,6 +1,6 @@
 <template>
   <section class="hero-section bg-[#f5f7fa] border-b border-gray-200 py-8 md:py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1380px] px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <!-- 左侧：标题和描述 -->
         <div class="flex-1">

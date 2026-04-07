@@ -25,6 +25,10 @@ interface SelectGroup {
 export const independentStore = defineStore('independent', () => {
   const serverBuy = serverBuyStore();
   const { myPush } = useLocaleRouter();
+  const couponLoading = ref(false);
+  const couponList = ref<any[]>([]);
+  const selectedCouponCode = ref('');
+  const appliedCouponCode = ref('');
 
   // 使用统一结构管理所有选项组
   const selectGroups = ref<SelectGroup[]>([
@@ -93,9 +97,86 @@ export const independentStore = defineStore('independent', () => {
     osVersions.value = data;
   };
 
+  const isCouponAvailableForIndependent = (item: any) => {
+    const status = Number(item?.status);
+    const remainingUseCount = Number(item?.remainingUseCount ?? 0);
+    const applyTypes = String(item?.applyProductTypes ?? '')
+      .split(',')
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const matchProductType = applyTypes.length === 0 || applyTypes.includes('2');
+    return status === 0 && remainingUseCount > 0 && matchProductType;
+  };
+
+  const isCouponRelatedError = (msg?: string) => {
+    const text = String(msg ?? '');
+    return text.includes('优惠券') || text.toLowerCase().includes('coupon');
+  };
+
+  const normalizeCouponItem = (item: any) => ({
+    ...item,
+    couponName: item?.couponName || '未命名优惠券',
+    couponDescription: item?.couponDescription || '',
+    couponCode: item?.couponCode || '',
+    remainingUseCount: Number(item?.remainingUseCount ?? 0),
+    usedCount: Number(item?.usedCount ?? 0),
+  });
+
+  const fetchAvailableCoupons = async () => {
+    couponLoading.value = true;
+    try {
+      const { data: res } = await useApiFetch('/marketing/coupon/page', {
+        params: {
+          status: '0',
+          current: 1,
+          size: 100,
+          sortField: 'createTime',
+          sortOrder: 'DESCEND',
+        },
+      });
+      if (res.code === 200) {
+        couponList.value = (res.data?.records || []).filter(isCouponAvailableForIndependent).map(normalizeCouponItem);
+        if (selectedCouponCode.value && !couponList.value.some((item: any) => item.couponCode === selectedCouponCode.value)) {
+          selectedCouponCode.value = '';
+        }
+        if (appliedCouponCode.value && !couponList.value.some((item: any) => item.couponCode === appliedCouponCode.value)) {
+          appliedCouponCode.value = '';
+        }
+        return couponList.value;
+      }
+      couponList.value = [];
+      return [];
+    } finally {
+      couponLoading.value = false;
+    }
+  };
+
+  const setSelectedCouponCode = (couponCode = '') => {
+    selectedCouponCode.value = String(couponCode || '').trim();
+  };
+
+  const applyCoupon = async () => {
+    const code = selectedCouponCode.value.trim();
+    if (!code) {
+      window.$message.warning('请选择优惠券');
+      return false;
+    }
+    appliedCouponCode.value = code;
+    return true;
+  };
+
+  const clearCoupon = (silent = false) => {
+    selectedCouponCode.value = '';
+    appliedCouponCode.value = '';
+    if (!silent) window.$message.success('已清空优惠券');
+  };
+
   // 下单（计价与下单均需线路 ID）
   const requiredFields = ['regionId', 'lineId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
   const requiredFields1 = ['regionId', 'lineId', 'machineId', 'bandwidth', 'defense', 'ipQuantity', 'months', 'number'];
+  let lineRequestToken = 0;
+  let lineDetailRequestToken = 0;
+  let machineDetailRequestToken = 0;
 
   // 设置激活项
   const setActive = (selectedIndex: number, groupIndex: number, key: string, item: any) => {
@@ -111,6 +192,8 @@ export const independentStore = defineStore('independent', () => {
     // 开始逻辑
     if (key === 'region') {
       console.log(item, '选择的当前地域');
+      lineDetailRequestToken += 1;
+      machineDetailRequestToken += 1;
       // 切换地域时，清空线路、机型、配置等数据
       selectGroups.value[1].options = []; // 清空线路
       selectGroups.value[3].options = []; // 清空机型规格
@@ -129,6 +212,8 @@ export const independentStore = defineStore('independent', () => {
       getLine(item.id);
     } else if (key === 'line') {
       console.log(item, '选择的当前线路');
+      lineDetailRequestToken += 1;
+      machineDetailRequestToken += 1;
       // 切换线路时，清空机型规格和配置数据
       selectGroups.value[3].options = []; // 清空机型规格
       selectGroups.value[4].flag = false; // 隐藏独立IP
@@ -176,7 +261,9 @@ export const independentStore = defineStore('independent', () => {
   };
   // 根据地域查询线路
   const getLine = async (id: string) => {
+    const requestToken = ++lineRequestToken;
     const { data: res } = await useApiFetch(`/independent/line/region?regionId=${id}`);
+    if (requestToken !== lineRequestToken) return;
     if (res.code === 200) {
       if (res.data.length === 0) {
         // 没有线路时，清空所有后续配置
@@ -204,7 +291,9 @@ export const independentStore = defineStore('independent', () => {
 
   // 根据线路查询机型规格
   const getLineDetail = async (id: string) => {
+    const requestToken = ++lineDetailRequestToken;
     const { data: res } = await useApiFetch(`/independent/machine/find/line?lineId=${id}`);
+    if (requestToken !== lineDetailRequestToken) return;
     if (res.code === 200) {
       console.log(res, '根据线路查询配置详情');
 
@@ -225,6 +314,7 @@ export const independentStore = defineStore('independent', () => {
                 disk: item.disksInfo
                   ? `${item.disksInfo.split(':')[1]}G ${item.disksInfo.split(':')[2]}*${item.disksInfo.split(':')[0]}`
                   : '---',
+                bandwidth: `${item.bandwidthMinSize ?? 0}Mbps`,
                 cpu: item.ipFreeSize + '个',
                 monthlyPrice: item.machineMonthPrice,
               },
@@ -240,6 +330,7 @@ export const independentStore = defineStore('independent', () => {
                 disk: item.disksInfo
                   ? `${item.disksInfo.split(':')[1]}G ${item.disksInfo.split(':')[2]}*${item.disksInfo.split(':')[0]}`
                   : '---',
+                bandwidth: `${item.bandwidthMinSize ?? 0}Mbps`,
                 cpu: item.ipFreeSize + '个',
                 monthlyPrice: item.machineMonthPrice,
               },
@@ -262,7 +353,9 @@ export const independentStore = defineStore('independent', () => {
 
   // 根据机型规格查询机型详情
   const getMachineDetail = async (id: string) => {
+    const requestToken = ++machineDetailRequestToken;
     const { data: res } = await useApiFetch(`/independent/machine/detail?id=${id}`);
+    if (requestToken !== machineDetailRequestToken) return;
     if (res.code === 200) {
       console.log(res, '根据机型规格查询机型详情WWWWWWWWWWWWWWWWWWWWWWWWWWWw');
       // 设置自动化
@@ -402,9 +495,29 @@ export const independentStore = defineStore('independent', () => {
     });
   }
 
+  const canCalculateIndependent = (data: Record<string, any>) => {
+    if (!isFieldsTruthy(data, ['regionId', 'lineId', 'machineId', 'months', 'number'], false)) {
+      return false;
+    }
+    if (!selectGroups.value[4].flag || !selectGroups.value[5].flag || !selectGroups.value[6].flag) {
+      return false;
+    }
+
+    const bandwidth = Number(data.bandwidth);
+    const ipQuantity = Number(data.ipQuantity);
+    const defense = Number(data.defense);
+
+    return !Number.isNaN(bandwidth)
+      && bandwidth > 0
+      && !Number.isNaN(ipQuantity)
+      && ipQuantity > 0
+      && !Number.isNaN(defense)
+      && defense >= 0;
+  };
+
   // 定义防抖函数（独立服务器计价接口不含操作系统参数，与下单必填镜像无关）
   const debouncedCalculate = useDebounceFn(async () => {
-    if (!isFieldsTruthy(userSelectData.value, requiredFields1, false)) {
+    if (!canCalculateIndependent(userSelectData.value)) {
       isLoading.value = false;
       return;
     }
@@ -421,6 +534,7 @@ export const independentStore = defineStore('independent', () => {
       unit: 'm',
       duration: userSelectData.value.months,
       number: userSelectData.value.number,
+      ...(appliedCouponCode.value ? { couponCode: appliedCouponCode.value } : {}),
     };
     const { data: res } = await useApiFetch('/independent/server/calculate', {
       body,
@@ -429,6 +543,10 @@ export const independentStore = defineStore('independent', () => {
     if (res.code === 200) {
       console.log(res.data, '计算价格');
       priceDada.value = res.data;
+    } else if (appliedCouponCode.value && isCouponRelatedError(res?.msg)) {
+      window.$message.warning(res.msg || '优惠券不可用，已为您恢复原价');
+      appliedCouponCode.value = '';
+      selectedCouponCode.value = '';
     }
     isLoading.value = false;
   }, 500); // 1000ms 防抖延迟
@@ -437,7 +555,7 @@ export const independentStore = defineStore('independent', () => {
     () => userSelectData.value,
     async () => {
       isLoading.value = true;
-      const isValid = isFieldsTruthy(userSelectData.value, requiredFields1, false);
+      const isValid = canCalculateIndependent(userSelectData.value);
       console.log(selectGroups.value, 'isValid', userSelectData.value);
       if (isValid) {
         console.log('watchEffect triggered with config:'); // 调试：确认 watchEffect 触发
@@ -449,6 +567,14 @@ export const independentStore = defineStore('independent', () => {
     },
     { deep: true, immediate: true }
   );
+  watch(appliedCouponCode, () => {
+    if (!canCalculateIndependent(userSelectData.value)) {
+      isLoading.value = false;
+      return;
+    }
+    isLoading.value = true;
+    debouncedCalculate();
+  });
 
   // 创建订单-独立云服务器
   const createOrderD = async () => {
@@ -479,6 +605,7 @@ export const independentStore = defineStore('independent', () => {
       systemClassId: osTypes.value.find((item: any) => item.active === true)?.id,
       systemId: osVersions.value.find((item: any) => item.active === true)?.id,
       regionId: selectGroups.value[0].options.find((item: any) => item.active === true)?.id,
+      ...(appliedCouponCode.value ? { couponCode: appliedCouponCode.value } : {}),
     };
     console.log(obj, '88888888');
     if (isValid) {
@@ -509,5 +636,13 @@ export const independentStore = defineStore('independent', () => {
     isLoading,
     priceDada,
     createOrderD,
+    couponLoading,
+    couponList,
+    selectedCouponCode,
+    appliedCouponCode,
+    fetchAvailableCoupons,
+    setSelectedCouponCode,
+    applyCoupon,
+    clearCoupon,
   };
 });

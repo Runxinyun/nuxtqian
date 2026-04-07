@@ -36,6 +36,21 @@
     </div>
   </div>
 
+  <div v-show="props.isShowOrder" class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 mb-4 md:mb-6 shadow-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
+        <Icon name="mdi:ticket-percent-outline" class="w-5 h-5 text-orange-500" />
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 text-base font-semibold text-gray-800">
+          <span>优惠券：</span>
+          <span v-if="appliedCouponCode" class="break-all">{{ appliedCouponCode }}</span>
+          <span v-else class="text-sm font-normal text-gray-400">该订单未使用优惠券</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 总金额和支付按钮卡片 -->
   <div v-show="isShowOrder" class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
     <div class="bg-gradient-to-r from-primary-50 to-blue-50 px-4 md:px-6 py-4 md:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -102,6 +117,7 @@ onMounted(async () => {
 
 const props = defineProps(['detail', 'isShowOrder']);
 const selectedPayment = ref(payTypeAlipay);
+const appliedCouponCode = computed(() => String(props.detail?.couponCode ?? '').trim());
 
 const paymentMethods = computed(() => {
   const list = [];
@@ -164,8 +180,8 @@ const totalAmount = computed(() => {
     return props.detail?.memberServerConfig.payPrice;
   }
 });
+
 </script>
 
 <style lang="scss" scoped>
-/* 样式已移除,使用原生div实现 */
 </style>

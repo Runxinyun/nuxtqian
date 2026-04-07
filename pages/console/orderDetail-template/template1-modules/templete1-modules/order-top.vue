@@ -67,6 +67,12 @@ const payStatusStyle = computed(() => {
     return 'text-red-500';
   }
 });
+
+const formatCouponPrice = (value: string | number | undefined | null) => {
+  if (value === '' || value === undefined || value === null) return '0.00';
+  const amount = Number(value);
+  return Number.isNaN(amount) ? '0.00' : amount.toFixed(2);
+};
 // 订单信息动态数据
 const orderInfo = computed(() => {
   if (props.detail) {
@@ -97,6 +103,18 @@ const orderInfo = computed(() => {
           icon: 'mdi:cash-check',
           iconColor: 'text-blue-500',
           valueClass: payStatusStyle.value,
+        },
+        {
+          label: '优惠券编码',
+          value: props.detail?.couponCode || '------',
+          icon: 'mdi:ticket-percent-outline',
+          iconColor: 'text-blue-500',
+        },
+        {
+          label: '优惠券抵扣金额',
+          value: formatCouponPrice(props.detail?.couponPrice),
+          icon: 'mdi:cash-minus',
+          iconColor: 'text-blue-500',
         },
       ];
     } else {
@@ -132,6 +150,18 @@ const orderInfo = computed(() => {
           icon: 'mdi:cash-check',
           iconColor: 'text-blue-500',
           valueClass: payStatusStyle.value,
+        },
+        {
+          label: '优惠券编码',
+          value: props.detail?.couponCode || '------',
+          icon: 'mdi:ticket-percent-outline',
+          iconColor: 'text-blue-500',
+        },
+        {
+          label: '优惠券抵扣金额',
+          value: formatCouponPrice(props.detail?.couponPrice),
+          icon: 'mdi:cash-minus',
+          iconColor: 'text-blue-500',
         },
       ];
     }

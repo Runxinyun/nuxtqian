@@ -4,14 +4,23 @@
     <div class="cloud-server-page w-full min-w-0 bg-[#f5f7fa] !max-h-fit flex flex-col gap-y-4">
       <BannerPackage />
 
-      <div class="main-content w-full min-w-0 max-w-full mx-auto md:w-[1300px] px-4 sm:px-6 flex flex-col gap-y-4 py-4 pb-10">
-        <Region />
-        <ConfigPackage />
-        <System />
+      <div class="main-content w-full min-w-0 max-w-full px-4 sm:px-6 py-4 pb-10">
+        <div class="mx-auto flex max-w-[1644px] flex-col gap-4 xl:flex-row xl:items-start xl:gap-6">
+          <div class="min-w-0 flex flex-1 flex-col gap-y-4 xl:max-w-[1300px]">
+            <Region />
+            <ConfigPackage />
+            <System />
+          </div>
+
+          <aside class="hidden xl:block xl:w-[320px] xl:shrink-0 xl:sticky xl:top-[92px]">
+            <ClientOnly>
+              <ServerFooter compact />
+            </ClientOnly>
+          </aside>
+        </div>
       </div>
 
-      <!-- 当前配置：sticky 固定底部，与 main-content 等宽 -->
-      <div class="sticky bottom-0 z-50 w-full flex justify-center pointer-events-none">
+      <div class="sticky bottom-0 z-50 w-full flex justify-center pointer-events-none xl:hidden">
         <div class="w-full md:w-[1300px] px-4 sm:px-6 pb-4 pointer-events-auto">
           <ClientOnly>
             <ServerFooter />
