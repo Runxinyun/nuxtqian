@@ -34,7 +34,7 @@
       >
         <!-- 当是配置升级时 -->
 
-        <ConfigUpgradePanel :changeH0="changeH0" :changeH1="changeH1" v-if="flag === 0" />
+        <ConfigUpgradePanel :reCount="reCount" v-if="flag === 0" />
         <!-- 当是带宽升级时 -->
 
         <BandwidthUpgradePanel :reCount="reCount" v-else-if="flag === 1" />
@@ -108,14 +108,8 @@ watchEffect(async () => {
       server.serverDetail?.systemDisk
     );
     // 选择cpu
-    await upCpu.cpuClickH({
-      cpu: server.serverDetail?.cpu,
-      lineId: route.query.lineId,
-      ram: server.serverDetail?.ram,
-      routeCpu: server.serverDetail?.cpu,
-    });
-    upCpu.ruleForm.optionV1 = server.serverDetail?.cpu;
-    upCpu.ruleForm.optionV2 = server.serverDetail?.ram;
+    upCpu.ruleForm.optionV1 = null;
+    upCpu.ruleForm.optionV2 = null;
   }
 });
 let flag = ref(0);
@@ -156,21 +150,6 @@ import type { ComponentSize, FormInstance, FormRules } from 'element-plus';
 const formSize = ref<ComponentSize>('default');
 const ruleFormRef = ref();
 
-const changeH0 = async (v: any) => {
-  console.log(v);
-
-  await upCpu.cpuClickH({
-    cpu: v,
-    lineId: route.query.lineId,
-    ram: server.serverDetail?.ram,
-    routeCpu: server.serverDetail?.cpu,
-  });
-  reCount();
-};
-// 选择内存
-const changeH1 = () => {
-  reCount();
-};
 const validator0 = (rule: any, value: any, callback: any) => {
   if (value === null || value === undefined) {
     callback(new Error('请选择CPU'));

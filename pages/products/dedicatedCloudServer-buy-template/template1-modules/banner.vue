@@ -1,9 +1,9 @@
 <template>
   <section class="hero-section bg-[#f5f7fa] border-b border-gray-200 py-8 md:py-12">
-    <div class="mx-auto max-w-[1380px] px-4 sm:px-6">
+    <div class="mx-auto max-w-[1644px] px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <!-- 左侧：标题和描述 -->
-        <div class="flex-1">
+        <div class="flex-1 xl:max-w-[1300px]">
           <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
             {{ $t('dedicatedCloudServer') }}
           </h1>

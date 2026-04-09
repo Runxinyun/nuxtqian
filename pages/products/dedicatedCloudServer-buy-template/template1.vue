@@ -5,14 +5,14 @@
       <!-- 横幅图片 -->
       <MyBanner />
 
-      <div class="main-content w-full min-w-0 max-w-full mx-auto md:w-[1380px] px-4 sm:px-6 py-4 pb-10">
-        <div class="flex flex-col gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start xl:gap-8">
-          <div class="min-w-0 flex flex-col gap-y-4">
+      <div class="main-content w-full min-w-0 max-w-full px-4 sm:px-6 py-4 pb-10">
+        <div class="mx-auto flex max-w-[1644px] flex-col gap-4 xl:flex-row xl:items-start xl:gap-6">
+          <div class="min-w-0 flex flex-1 flex-col gap-y-4 xl:max-w-[1300px]">
             <MyRegion />
             <MySystem />
           </div>
 
-          <aside class="hidden xl:block xl:sticky xl:top-[92px]">
+          <aside class="hidden xl:block xl:w-[320px] xl:shrink-0 xl:sticky xl:top-[92px]">
             <ClientOnly>
               <MyFooter compact />
             </ClientOnly>
