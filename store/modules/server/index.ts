@@ -224,6 +224,8 @@ export const serverStore = defineStore('server', () => {
                     duration: instance.message.component.exposed.formData.optionV1,
                     payType: '2',
                     serverId: instance.message.component.exposed.serverId,
+                    orderCoupon: instance.message.component.exposed.formData.orderCoupon,
+                    couponCode: instance.message.component.exposed.formData.couponCode,
                   },
                 });
 

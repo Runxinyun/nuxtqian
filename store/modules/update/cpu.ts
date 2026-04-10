@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { reactive } from 'vue';
+import { reactive, ref } from 'vue';
 
 export const upCpuStore: any = defineStore('upCpu', () => {
   const ruleForm: any = reactive({
@@ -44,6 +44,106 @@ export const upCpuStore: any = defineStore('upCpu', () => {
       option2: [],
     },
   });
+
+  const couponLoading = ref(false);
+  const couponList = ref<any[]>([]);
+  const selectedCouponCode = ref('');
+  const appliedCouponCode = ref('');
+
+  const isCouponAvailableForCloud = (item: any) => {
+    const status = Number(item?.status);
+    const remainingUseCount = Number(item?.remainingUseCount ?? 0);
+    const applyTypes = String(item?.applyProductTypes ?? '')
+      .split(',')
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const matchProductType = applyTypes.length === 0 || applyTypes.includes('1');
+    return status === 0 && remainingUseCount > 0 && matchProductType;
+  };
+
+  const isCouponRelatedError = (msg?: string) => {
+    const text = String(msg ?? '');
+    return text.includes('优惠券') || text.toLowerCase().includes('coupon');
+  };
+
+  const normalizeCouponItem = (item: any) => ({
+    ...item,
+    couponName: item?.couponName || '未命名优惠券',
+    couponDescription: item?.couponDescription || '',
+    couponCode: item?.couponCode || '',
+    remainingUseCount: Number(item?.remainingUseCount ?? 0),
+    usedCount: Number(item?.usedCount ?? 0),
+  });
+
+  const fetchAvailableCoupons = async () => {
+    couponLoading.value = true;
+    try {
+      const { data: res } = await useApiFetch('/marketing/coupon/page', {
+        params: {
+          status: '0',
+          current: 1,
+          size: 100,
+          sortField: 'createTime',
+          sortOrder: 'DESCEND',
+        },
+      });
+
+      if (res.code === 200) {
+        couponList.value = (res.data?.records || []).filter(isCouponAvailableForCloud).map(normalizeCouponItem);
+        if (selectedCouponCode.value && !couponList.value.some((item: any) => item.couponCode === selectedCouponCode.value)) {
+          selectedCouponCode.value = '';
+        }
+        if (appliedCouponCode.value && !couponList.value.some((item: any) => item.couponCode === appliedCouponCode.value)) {
+          appliedCouponCode.value = '';
+        }
+        return couponList.value;
+      }
+
+      couponList.value = [];
+      return [];
+    } finally {
+      couponLoading.value = false;
+    }
+  };
+
+  const setSelectedCouponCode = (couponCode = '') => {
+    selectedCouponCode.value = String(couponCode || '').trim();
+  };
+
+  const applyCoupon = async () => {
+    const code = selectedCouponCode.value.trim();
+    if (!code) {
+      window.$message.warning('请选择优惠券');
+      return false;
+    }
+    appliedCouponCode.value = code;
+    return true;
+  };
+
+  const clearCoupon = (silent = false) => {
+    selectedCouponCode.value = '';
+    appliedCouponCode.value = '';
+    if (!silent) window.$message.success('已清空优惠券');
+  };
+
+  const resetCouponState = () => {
+    couponList.value = [];
+    clearCoupon(true);
+  };
+
+  const buildCouponPayload = () => ({
+    orderCoupon: appliedCouponCode.value ? 1 : 0,
+    couponCode: appliedCouponCode.value || '',
+  });
+
+  const handleCouponFailure = (msg?: string) => {
+    if (appliedCouponCode.value && isCouponRelatedError(msg)) {
+      window.$message.warning(msg || '优惠券不可用，已为您恢复原价');
+      clearCoupon(true);
+      return true;
+    }
+    return false;
+  };
 
   /**
    *  @description 获取线路详情
@@ -121,7 +221,14 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const upCpuH = async (data: any) => {
-    const res = await useApiFetch('/order/upgrade/core', { method: 'post', body: data });
+    const res = await useApiFetch('/order/upgrade/core', {
+      method: 'post',
+      body: {
+        ...data,
+        ...buildCouponPayload(),
+      },
+    });
+    handleCouponFailure(res.data?.msg);
     return res;
   };
 
@@ -130,7 +237,14 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const upbandwidthH = async (data: any) => {
-    const res = await useApiFetch('/order/upgrade/bandwidth', { method: 'post', body: data });
+    const res = await useApiFetch('/order/upgrade/bandwidth', {
+      method: 'post',
+      body: {
+        ...data,
+        ...buildCouponPayload(),
+      },
+    });
+    handleCouponFailure(res.data?.msg);
     return res;
   };
 
@@ -139,7 +253,14 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const uphardDisksH = async (data: any) => {
-    const res = await useApiFetch('/order/upgrade/disk', { method: 'post', body: data });
+    const res = await useApiFetch('/order/upgrade/disk', {
+      method: 'post',
+      body: {
+        ...data,
+        ...buildCouponPayload(),
+      },
+    });
+    handleCouponFailure(res.data?.msg);
     return res;
   };
 
@@ -148,7 +269,14 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const updefenseH = async (data: any) => {
-    const res = await useApiFetch('/order/upgrade/defense', { method: 'post', body: data });
+    const res = await useApiFetch('/order/upgrade/defense', {
+      method: 'post',
+      body: {
+        ...data,
+        ...buildCouponPayload(),
+      },
+    });
+    handleCouponFailure(res.data?.msg);
     return res;
   };
 
@@ -190,54 +318,95 @@ export const upCpuStore: any = defineStore('upCpu', () => {
    */
 
   const computedCpuPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/calculate/upgrade/core', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/calculate/upgrade/core', {
+      method: 'post',
+      body: {
+        ...data,
+        ...buildCouponPayload(),
+      },
+    });
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.payPrice || 0;
     } else {
       ruleForm.reducePrice = 0;
+      handleCouponFailure(res?.msg);
     }
+    return res;
   };
 
   /**
    * @description 带宽升级计算升级后的cpu价格
    */
   const computedbandwidthPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/calculate/upgrade/bandwidth', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/calculate/upgrade/bandwidth', {
+      method: 'post',
+      body: {
+        ...data,
+        ...buildCouponPayload(),
+      },
+    });
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.payPrice || 0;
     } else {
       ruleForm.reducePrice = 0;
+      handleCouponFailure(res?.msg);
     }
+    return res;
   };
 
   /**
    * @description 磁盘升级计算升级后的cpu价格
    */
   const computedhardDisksPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/calculate/upgrade/disk', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/calculate/upgrade/disk', {
+      method: 'post',
+      body: {
+        ...data,
+        ...buildCouponPayload(),
+      },
+    });
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.payPrice || 0;
     } else {
       ruleForm.reducePrice = 0;
+      handleCouponFailure(res?.msg);
     }
+    return res;
   };
 
   /**
    * @description 防御升级计算升级后的cpu价格
    */
   const computeddefensesPriceH = async (data: any) => {
-    const { data: res } = await useApiFetch('/calculate/upgrade/defense', { method: 'post', body: data });
+    const { data: res } = await useApiFetch('/calculate/upgrade/defense', {
+      method: 'post',
+      body: {
+        ...data,
+        ...buildCouponPayload(),
+      },
+    });
     if (res.code === 200) {
       ruleForm.reducePrice = res.data.payPrice || 0;
     } else {
       ruleForm.reducePrice = 0;
+      handleCouponFailure(res?.msg);
     }
+    return res;
   };
 
   return {
     ruleForm,
+    couponLoading,
+    couponList,
+    selectedCouponCode,
+    appliedCouponCode,
     getLineDetail,
     cpuClickH,
+    fetchAvailableCoupons,
+    setSelectedCouponCode,
+    applyCoupon,
+    clearCoupon,
+    resetCouponState,
     computedCpuPriceH,
     computedbandwidthPriceH,
     computedhardDisksPriceH,

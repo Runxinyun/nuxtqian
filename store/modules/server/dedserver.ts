@@ -4,7 +4,7 @@ import reinstallServer from '@/pages/console/dedserver-admin-template/template1-
 import renewalDialog from '@/pages/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/renewal-dialog.vue';
 import updateCofDialog from '@/pages/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/updateCof-dialog.vue';
 import TransferDialog from '@/pages/console/dedserver-admin-template/template1-modules/server-admin-index-modules/dialog-modules/transferDialog.vue';
-import { upCpuStore } from '../update/cpu';
+import { upCpuStore } from '../update/dedcpu';
 
 export const serverStore = defineStore('dedserver', () => {
   const { myPush } = useLocaleRouter();
@@ -224,6 +224,8 @@ export const serverStore = defineStore('dedserver', () => {
                     duration: instance.message.component.exposed.formData.optionV1,
                     payType: '2',
                     serverId: instance.message.component.exposed.serverId,
+                    orderCoupon: instance.message.component.exposed.formData.orderCoupon,
+                    couponCode: instance.message.component.exposed.formData.couponCode,
                   },
                 });
 

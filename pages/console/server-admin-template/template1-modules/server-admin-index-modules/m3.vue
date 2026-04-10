@@ -13,17 +13,17 @@
         </template>
         <div class="chartbox">
           <el-table height="250" :data="t1Data" style="width: 100%">
-            <el-table-column prop="v0" label="ID" />
-            <el-table-column prop="v1" label="IP">
+            <el-table-column prop="v0" label="ID" align="center" />
+            <el-table-column prop="v1" label="IP" align="center">
               <template #default="{ row }">
-                <div class="flex">
+                <div class="flex items-center justify-center gap-2">
                   <el-button class="!p-0" text>{{ row.v1 }}</el-button>
                   <el-button size="small" plain type="primary">{{ row.v4 }}</el-button>
                 </div>
               </template>
             </el-table-column>
-            <el-table-column prop="v2" :label="$t('m3.subnet_mask_1')" />
-            <el-table-column prop="v3" :label="$t('m3.gateway_1')" />
+            <el-table-column prop="v2" :label="$t('m3.subnet_mask_1')" align="center" />
+            <el-table-column prop="v3" :label="$t('m3.gateway_1')" align="center" />
           </el-table>
           <el-divider style="margin: 15px 0" />
           <el-pagination

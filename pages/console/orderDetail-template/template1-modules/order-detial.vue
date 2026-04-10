@@ -48,16 +48,16 @@
       <!-- 云服务器/裸金属：配置表格 -->
       <div v-else-if="orderArr.length > 0" v-for="(item, index) in orderArr" :key="index" class="mb-4">
         <el-table size="small" :data="[item]" class="order-detail-table" :show-header="true">
-          <el-table-column prop="productName" :label="$t('order_detail.product_name')" min-width="100">
+          <el-table-column prop="productName" :label="$t('order_detail.product_name')" min-width="100" align="center">
             <template #default="{ row }">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center justify-center gap-2">
                 <Icon name="mdi:cube-outline" class="w-4 h-4 text-gray-500 flex-shrink-0" />
                 <span class="text-sm font-medium text-gray-800">{{ row.productName }}</span>
               </div>
             </template>
           </el-table-column>
 
-          <el-table-column prop="type" :label="$t('order_detail.type')" min-width="80">
+          <el-table-column prop="type" :label="$t('order_detail.type')" min-width="80" align="center">
             <template #default="{ row }">
               <span
                 class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200"
@@ -67,7 +67,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column v-if="item.upgradeItem" prop="upgradeItem" label="升级项目" min-width="100">
+          <el-table-column v-if="item.upgradeItem" prop="upgradeItem" label="升级项目" min-width="100" align="center">
             <template #default="{ row }">
               <span
                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-purple-50 text-purple-700 border border-purple-200"
@@ -83,9 +83,10 @@
             v-if="item.hostName?.length > 0 && item.serverIds?.length > 0"
             label="关联实例"
             min-width="160"
+            align="center"
           >
             <template #default="{ row }">
-              <div class="flex flex-col gap-1.5">
+              <div class="flex flex-col items-center gap-1.5">
                 <span
                   v-for="(sid, i) in row.serverIds"
                   :key="sid"
@@ -99,17 +100,17 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="spec" :label="$t('order_detail.configuration')" min-width="180">
+          <el-table-column prop="spec" :label="$t('order_detail.configuration')" min-width="180" align="center">
             <template #default="{ row }">
-              <div class="py-2">
+              <div class="flex justify-center py-2">
                 <component :is="row.spec" />
               </div>
             </template>
           </el-table-column>
 
-          <el-table-column prop="systemVersionName" label="操作系统" min-width="120">
+          <el-table-column prop="systemVersionName" label="操作系统" min-width="120" align="center">
             <template #default="{ row }">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center justify-center gap-2">
                 <Icon :name="getOsIcon(row.systemVersionName)" class="w-4 h-4 text-gray-500 flex-shrink-0" />
                 <span class="text-sm text-gray-700">{{ row.systemVersionName }}</span>
               </div>
@@ -124,9 +125,9 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="duration" label="购买时长" min-width="100">
+          <el-table-column prop="duration" label="购买时长" min-width="100" align="center">
             <template #default="{ row }">
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center justify-center gap-1.5">
                 <Icon name="mdi:clock-outline" class="w-4 h-4 text-gray-500 flex-shrink-0" />
                 <span class="text-sm text-gray-700">{{ row.duration }}</span>
               </div>
@@ -353,7 +354,7 @@ const buildSpecFC = (td, isBareMetal) => {
     const IconComponent = resolveComponent('Icon');
     return h(
       'div',
-      { class: 'bg-gray-50 rounded-lg p-3 space-y-2.5' },
+      { class: 'w-fit max-w-full mx-auto text-left bg-gray-50 rounded-lg p-3 space-y-2.5' },
       items.map((it) =>
         h('div', { class: 'flex items-center gap-2 text-xs' }, [
           it.icon

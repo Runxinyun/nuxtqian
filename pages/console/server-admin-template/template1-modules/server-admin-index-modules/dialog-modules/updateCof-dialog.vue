@@ -45,6 +45,19 @@
 
         <DefenseUpgradePanel :reCount="reCount" v-else-if="flag === 3" />
 
+        <CouponSelector
+          v-if="token"
+          class="mb-4"
+          :coupons="upCpu.couponList"
+          :loading="upCpu.couponLoading"
+          :selected-coupon-code="upCpu.selectedCouponCode"
+          :applied-coupon-code="upCpu.appliedCouponCode"
+          @open="handleOpenCoupon"
+          @apply="handleApplyCoupon"
+          @clear="handleClearCoupon"
+          @update:selectedCouponCode="upCpu.setSelectedCouponCode"
+        />
+
         <div class="flex flex-col md:flex-row md:items-center md:justify-between">
           <el-form-item>
             <div class="flex items-center gap-1">
@@ -75,11 +88,12 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, reactive, ref, watchEffect, computed } from 'vue';
+import { onMounted, onUnmounted, reactive, ref, watch, watchEffect, computed } from 'vue';
 import ConfigUpgradePanel from './updateCof-dialog-modules/ConfigUpgradePanel.vue';
 import BandwidthUpgradePanel from './updateCof-dialog-modules/BandwidthUpgradePanel.vue';
 import DiskUpgradePanel from './updateCof-dialog-modules/DiskUpgradePanel.vue';
 import DefenseUpgradePanel from './updateCof-dialog-modules/DefenseUpgradePanel.vue';
+import CouponSelector from '@/components/CouponSelector.vue';
 import { upCpuStore } from '@/store/modules/update/cpu';
 import { useTimeout } from '@vueuse/core';
 import { useRouter, useRoute } from 'vue-router';
@@ -92,6 +106,7 @@ const upCpu = upCpuStore();
 const router = useRouter();
 const route = useRoute();
 const server = serverStore();
+const token = useCookie('token');
 let isLastStep = ref(false);
 
 // 监听是否是下一步进行查询线路详情
@@ -113,6 +128,28 @@ watchEffect(async () => {
   }
 });
 let flag = ref(0);
+
+watch(flag, (newValue, oldValue) => {
+  if (newValue === oldValue) return;
+  upCpu.clearCoupon(true);
+  upCpu.ruleForm.reducePrice = 0;
+});
+
+watch(
+  () => upCpu.appliedCouponCode,
+  (value, oldValue) => {
+    if (!isLastStep.value || value === oldValue) return;
+    reCount();
+  }
+);
+
+onMounted(() => {
+  upCpu.resetCouponState();
+});
+
+onUnmounted(() => {
+  upCpu.resetCouponState();
+});
 // 升级选项
 const upgradeOptions = [
   {
@@ -303,6 +340,21 @@ const reCount = async () => {
   console.log(888);
   loading.value = true;
   await debouncedFn();
+};
+
+const handleOpenCoupon = async () => {
+  await upCpu.fetchAvailableCoupons();
+};
+
+const handleApplyCoupon = async () => {
+  const applied = await upCpu.applyCoupon();
+  if (applied) {
+    window.$message.success('优惠券已应用，正在重新计价');
+  }
+};
+
+const handleClearCoupon = () => {
+  upCpu.clearCoupon();
 };
 
 // 动态计算最终确认的处理函数
