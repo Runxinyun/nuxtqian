@@ -11,6 +11,16 @@ export interface UsdtPayData {
   rechargeId?: string;
 }
 
+interface FaceQrPayData {
+  orderNo?: string;
+  outTradeNo?: string;
+  payType?: number;
+  payMode?: string;
+  qrCode?: string;
+  expireTime?: string;
+  rechargeId?: string;
+}
+
 const getWechatPayLink = (payload: unknown) => {
   if (typeof payload === 'string') return payload;
   if (payload && typeof payload === 'object' && 'payData' in payload && typeof payload.payData === 'string') {
@@ -31,9 +41,93 @@ const getRechargeId = (payload: unknown) => {
   return '';
 };
 
+const isFaceQrPayData = (payload: unknown): payload is FaceQrPayData => {
+  if (!payload || typeof payload !== 'object') return false;
+  const value = payload as FaceQrPayData;
+  return Number(value.payType) === 2 && value.payMode === 'FACE_QR' && typeof value.qrCode === 'string' && value.qrCode.length > 0;
+};
+
 export const rechargeStore = defineStore('recharge', () => {
   /** USDT 支付页展示用数据，跳转 usdt-pay 后由页面读取并清空 */
   const usdtPayData = ref<UsdtPayData | null>(null);
+
+  const startRechargePoll = (rechargeId: string) => {
+    let pollTimer: ReturnType<typeof setInterval> | null = null;
+    let pollStopped = false;
+    let pollInFlight = false;
+
+    const stopRechargePoll = () => {
+      pollStopped = true;
+      if (pollTimer !== null) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    };
+
+    const checkRechargePaid = async () => {
+      if (!rechargeId || pollStopped || pollInFlight) return;
+      pollInFlight = true;
+      try {
+        const { data: detailRes } = await useApiFetch('/recharge/detail', {
+          params: { id: rechargeId },
+        });
+        if (pollStopped) return;
+        if (detailRes?.code === 200 && Number(detailRes.data?.status) === 2) {
+          stopRechargePoll();
+          window.$messagebox.close();
+          window.$message.success('充值成功');
+        }
+      } finally {
+        pollInFlight = false;
+      }
+    };
+
+    pollTimer = setInterval(() => {
+      checkRechargePaid();
+    }, 3000);
+    checkRechargePaid();
+
+    return stopRechargePoll;
+  };
+
+  const showRechargeQrDialog = ({
+    link,
+    payChannel,
+    orderNo,
+    expireTime,
+    rechargeId,
+  }: {
+    link: string;
+    payChannel: 'wechat' | 'alipay';
+    orderNo: string;
+    expireTime?: string;
+    rechargeId: string;
+  }) => {
+    const stopRechargePoll = startRechargePoll(rechargeId);
+    window.$messagebox({
+      title: '扫码支付',
+      message: h(wxCode, {
+        link,
+        payChannel,
+        orderNo,
+        expireTime: expireTime || '',
+      }),
+
+      showConfirmButton: false,
+      beforeClose: async (action, instance, done) => {
+        stopRechargePoll();
+        if (action === 'confirm') {
+          instance.confirmButtonLoading = true;
+          instance.confirmButtonText = 'Loading...';
+
+          instance.confirmButtonLoading = false;
+          instance.confirmButtonText = '确定';
+        } else {
+          done();
+        }
+      },
+    });
+  };
 
   // 用户充值
   const rechargeH = async (data?: any) => {
@@ -50,62 +144,15 @@ export const rechargeStore = defineStore('recharge', () => {
         } else {
           let link = ref('');
           link.value = wechatPayLink;
-          let pollTimer: ReturnType<typeof setInterval> | null = null;
-          let pollStopped = false;
-          let pollInFlight = false;
-
-          const stopRechargePoll = () => {
-            pollStopped = true;
-            if (pollTimer !== null) {
-              clearInterval(pollTimer);
-              pollTimer = null;
-            }
-          };
-
-          const checkRechargePaid = async () => {
-            if (!rechargeId || pollStopped || pollInFlight) return;
-            pollInFlight = true;
-            try {
-              const { data: detailRes } = await useApiFetch('/recharge/detail', {
-                params: { id: rechargeId },
-              });
-              if (pollStopped) return;
-              if (detailRes?.code === 200 && Number(detailRes.data?.status) === 2) {
-                stopRechargePoll();
-                window.$messagebox.close();
-                window.$message.success('充值成功');
-              }
-            } finally {
-              pollInFlight = false;
-            }
-          };
-
-          if (rechargeId) {
-            pollTimer = setInterval(() => {
-              checkRechargePaid();
-            }, 3000);
-            checkRechargePaid();
+          if (rechargeId && link.value) {
+            // 微信充值
+            showRechargeQrDialog({
+              link: link.value,
+              payChannel: 'wechat',
+              orderNo: rechargeId,
+              rechargeId,
+            });
           }
-
-          // 微信充值
-          window.$messagebox({
-            title: '扫码支付',
-            message: h(wxCode, { link: link.value }),
-
-            showConfirmButton: false,
-            beforeClose: async (action, instance, done) => {
-              stopRechargePoll();
-              if (action === 'confirm') {
-                instance.confirmButtonLoading = true;
-                instance.confirmButtonText = 'Loading...';
-
-                instance.confirmButtonLoading = false;
-                instance.confirmButtonText = '确定';
-              } else {
-                done();
-              }
-            },
-          });
         }
       } else if (data.payType === 5) {
         // USDT 充值：返回对象时跳转 USDT 支付页
@@ -131,15 +178,27 @@ export const rechargeStore = defineStore('recharge', () => {
           }
         }
       } else {
-        if (isIOS.value) {
-          // ios
-          //  支付宝支付
-          const { generateFormPageUrl } = useFormPage();
-          const url = generateFormPageUrl(res.data);
-          window.location.href = url;
-        } else {
-          const { openExternalWindow } = useExternalWindow();
-          openExternalWindow(res.data, `云服务器支付`);
+        // 支付宝充值：兼容网页支付 HTML 和 FACE_QR 对象两种返回
+        if (isFaceQrPayData(res.data)) {
+          const rechargeId = getRechargeId(res.data);
+          if (rechargeId) {
+            showRechargeQrDialog({
+              link: res.data.qrCode || '',
+              payChannel: 'alipay',
+              orderNo: String(res.data.orderNo || res.data.outTradeNo || rechargeId),
+              expireTime: res.data.expireTime,
+              rechargeId,
+            });
+          }
+        } else if (typeof res.data === 'string') {
+          if (isIOS.value) {
+            const { generateFormPageUrl } = useFormPage();
+            const url = generateFormPageUrl(res.data);
+            window.location.href = url;
+          } else {
+            const { openExternalWindow } = useExternalWindow();
+            openExternalWindow(res.data, `云服务器支付`);
+          }
         }
       }
 

@@ -2,12 +2,27 @@ import { defineStore } from 'pinia';
 import wxCode from './modules/wxCode.vue';
 import { rechargeStore } from '@/store/modules/recharge/index';
 
+interface FaceQrPayData {
+  orderNo?: string;
+  outTradeNo?: string;
+  payType?: number;
+  payMode?: string;
+  qrCode?: string;
+  expireTime?: string;
+}
+
 const getWechatPayLink = (payload: unknown) => {
   if (typeof payload === 'string') return payload;
   if (payload && typeof payload === 'object' && 'payData' in payload && typeof payload.payData === 'string') {
     return payload.payData;
   }
   return '';
+};
+
+const isFaceQrPayData = (payload: unknown): payload is FaceQrPayData => {
+  if (!payload || typeof payload !== 'object') return false;
+  const value = payload as FaceQrPayData;
+  return Number(value.payType) === 2 && value.payMode === 'FACE_QR' && typeof value.qrCode === 'string' && value.qrCode.length > 0;
 };
 
 const buildPayBody = ({
@@ -86,6 +101,80 @@ export const orderDetailStore = defineStore('orderDetail', () => {
           console.log(platform, 'platformplatformplatformplatform');
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
+          const startOrderPayPoll = (orderNoForPoll: string) => {
+            let pollTimer: ReturnType<typeof setInterval> | null = null;
+            let pollStopped = false;
+            let pollInFlight = false;
+
+            const stopOrderPayPoll = () => {
+              pollStopped = true;
+              if (pollTimer !== null) {
+                clearInterval(pollTimer);
+                pollTimer = null;
+              }
+            };
+
+            const checkOrderPaid = async () => {
+              if (pollStopped || pollInFlight) return;
+              pollInFlight = true;
+              try {
+                const { data: detailRes } = await useApiFetch('/order/detail', {
+                  params: { orderNo: orderNoForPoll },
+                });
+                if (pollStopped) return;
+                if (detailRes?.code === 200 && Number(detailRes.data?.orderStatus) === 1) {
+                  stopOrderPayPoll();
+                  window.$messagebox.close();
+                  window.$message.success(t('store.payment_success'));
+                  window.location.reload();
+                }
+              } finally {
+                pollInFlight = false;
+              }
+            };
+
+            pollTimer = setInterval(() => {
+              checkOrderPaid();
+            }, 3000);
+            checkOrderPaid();
+
+            return stopOrderPayPoll;
+          };
+
+          const showQrPayDialog = ({
+            link,
+            payChannel,
+            orderNo,
+            expireTime,
+          }: {
+            link: string;
+            payChannel: 'wechat' | 'alipay';
+            orderNo: string;
+            expireTime?: string;
+          }) => {
+            const stopOrderPayPoll = startOrderPayPoll(orderNo);
+            window.$messagebox({
+              title: '扫码支付',
+              message: h(wxCode, {
+                link,
+                payChannel,
+                orderNo,
+                expireTime: expireTime || '',
+              }),
+              showConfirmButton: false,
+              beforeClose: async (closeAction, closeInstance, closeDone) => {
+                stopOrderPayPoll();
+                if (closeAction === 'confirm') {
+                  closeInstance.confirmButtonLoading = true;
+                  closeInstance.confirmButtonText = 'Loading...';
+                  closeInstance.confirmButtonLoading = false;
+                  closeInstance.confirmButtonText = '确定';
+                } else {
+                  closeDone();
+                }
+              },
+            });
+          };
           if (data.type === 1) {
             // 微信支付
 
@@ -126,110 +215,51 @@ export const orderDetailStore = defineStore('orderDetail', () => {
               if (res.code === 200) {
                 console.log(res, '///////');
                 link.value = getWechatPayLink(res.data);
-                // PC 微信扫码无法自动跳回，轮询订单详情（即 /member/order/detail）直至已支付
-                const orderNoForPoll = data.orderNo as string;
-                let pollTimer: ReturnType<typeof setInterval> | null = null;
-                let pollStopped = false;
-                let pollInFlight = false;
-
-                const stopOrderPayPoll = () => {
-                  pollStopped = true;
-                  if (pollTimer !== null) {
-                    clearInterval(pollTimer);
-                    pollTimer = null;
-                  }
-                };
-
-                const checkOrderPaid = async () => {
-                  if (pollStopped || pollInFlight) return;
-                  pollInFlight = true;
-                  try {
-                    const { data: detailRes } = await useApiFetch('/order/detail', {
-                      params: { orderNo: orderNoForPoll },
-                    });
-                    if (pollStopped) return;
-                    if (detailRes?.code === 200 && detailRes.data?.orderStatus === 1) {
-                      stopOrderPayPoll();
-                      window.$messagebox.close();
-                      window.$message.success(t('store.payment_success'));
-                      window.location.reload();
-                    }
-                  } finally {
-                    pollInFlight = false;
-                  }
-                };
-
-                pollTimer = setInterval(() => {
-                  checkOrderPaid();
-                }, 3000);
-                checkOrderPaid();
-
-                window.$messagebox({
-                  title: '扫码支付',
-                  message: h(wxCode, { link: link.value }),
-                  showConfirmButton: false,
-                  beforeClose: async (action, instance, done) => {
-                    stopOrderPayPoll();
-                    if (action === 'confirm') {
-                      instance.confirmButtonLoading = true;
-                      instance.confirmButtonText = 'Loading...';
-
-                      instance.confirmButtonLoading = false;
-                      instance.confirmButtonText = '确定';
-                    } else {
-                      done();
-                    }
-                  },
-                });
+                if (link.value) {
+                  // PC 微信扫码无法自动跳回，轮询订单详情（即 /member/order/detail）直至已支付
+                  showQrPayDialog({
+                    link: link.value,
+                    payChannel: 'wechat',
+                    orderNo: String(data.orderNo ?? ''),
+                  });
+                }
               }
             }
           } else if (data.type === 2) {
-            if (isIOS.value) {
-              // ios
-              //  支付宝支付
+            // 支付宝支付：兼容网页支付 HTML 和 FACE_QR 对象两种返回
+            const { data: res } = await useApiFetch('/order/pay', {
+              method: 'post',
+              body: buildPayBody({
+                orderNo: data.orderNo,
+                actionType: '1',
+                renewAuto,
+                payType: data.type,
+                platform,
+                couponCode: data.couponCode,
+              }),
+            });
 
-              const { data: res } = await useApiFetch('/order/pay', {
-                method: 'post',
-                body: buildPayBody({
-                  orderNo: data.orderNo,
-                  actionType: '1',
-                  renewAuto,
-                  payType: data.type,
-                  platform,
-                  couponCode: data.couponCode,
-                }),
-              });
-
-              if (res.code === 200) {
-                console.log(res, 'iosres');
-                const { generateFormPageUrl } = useFormPage();
-                const url = generateFormPageUrl(res.data);
-                window.location.href = url;
+            if (res.code === 200) {
+              if (isFaceQrPayData(res.data)) {
+                showQrPayDialog({
+                  link: res.data.qrCode || '',
+                  payChannel: 'alipay',
+                  orderNo: String(res.data.orderNo || res.data.outTradeNo || data.orderNo || ''),
+                  expireTime: res.data.expireTime,
+                });
+              } else if (typeof res.data === 'string') {
+                if (isIOS.value) {
+                  console.log(res, 'iosres');
+                  const { generateFormPageUrl } = useFormPage();
+                  const url = generateFormPageUrl(res.data);
+                  window.location.href = url;
+                } else {
+                  const { openExternalWindow } = useExternalWindow();
+                  openExternalWindow(res.data, `云服务器支付`);
+                }
               }
-            } else {
-              //  支付宝支付
-
-              const { data: res } = await useApiFetch('/order/pay', {
-                method: 'post',
-                body: buildPayBody({
-                  orderNo: data.orderNo,
-                  actionType: '1',
-                  renewAuto,
-                  payType: data.type,
-                  platform,
-                  couponCode: data.couponCode,
-                }),
-              });
-
-              if (res.code === 200) {
-                // // 创建一个新的窗口
-
-                const { openExternalWindow } = useExternalWindow();
-
-                openExternalWindow(res.data, `云服务器支付`);
-              } else if (res.msg === '用户余额不足') {
-                window.$message.error('用户余额不足,需要跳转到充值页面');
-              }
+            } else if (res.msg === '用户余额不足') {
+              window.$message.error('用户余额不足,需要跳转到充值页面');
             }
           } else if (data.type === 5) {
             // USDT 订单支付：与在线充值一致，返回钱包地址等数据后跳转 USDT 支付页
