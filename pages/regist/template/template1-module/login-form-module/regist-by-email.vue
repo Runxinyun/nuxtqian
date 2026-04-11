@@ -101,6 +101,8 @@ import { useSendEmailCode } from '@/composables/useSendEmailCode';
 const EMAIL_REG = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const { t } = useI18n();
+const route = useRoute();
+const { getAgentCode, clearAgentCode } = useAgentCode();
 const formRef = ref<any>(null);
 const formData = ref({
   username: '',
@@ -114,6 +116,7 @@ const formData = ref({
 
 const { countdown, isSending, sendCode } = useSendEmailCode({ countdownTime: 60 });
 const isValidEmail = computed(() => EMAIL_REG.test(formData.value.email));
+const agentCode = computed(() => getAgentCode(route.query.agentCode));
 
 const formRules = {
   username: [
@@ -177,6 +180,7 @@ const handleSubmit = () => {
         password: formData.value.password,
         passwordConfirm: formData.value.confirmPassword,
       };
+      if (agentCode.value) body.agentCode = agentCode.value;
       if (wxUser?.value) body.authUser = wxUser.value;
 
       const { data: res } = await useApiFetch('/auth/c/registerByEmail', {
@@ -184,6 +188,7 @@ const handleSubmit = () => {
         body,
       });
       if (res.code === 200) {
+        clearAgentCode();
         window.$message?.success(t('register_success_then_login'));
         await navigateTo('/login');
       }

@@ -7,6 +7,8 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
   // 获取 Token (Cookie 中)
   const token = useCookie('token');
+  const { saveAgentCode } = useAgentCode();
+  saveAgentCode(to.query.agentCode);
 
   // 定义全局用户状态 (useState 会在服务端和客户端之间同步数据)
   // 默认值为 null，表示未登录或数据未加载

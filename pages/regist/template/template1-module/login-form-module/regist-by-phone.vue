@@ -99,6 +99,8 @@ import { useI18n } from 'vue-i18n';
 import { useSendCode } from '@/composables/useSendCode';
 
 const { t } = useI18n();
+const route = useRoute();
+const { getAgentCode, clearAgentCode } = useAgentCode();
 const formRef = ref<any>(null);
 const formData = ref({
   username: '',
@@ -112,6 +114,7 @@ const formData = ref({
 
 const { countdown, isSending, sendCode } = useSendCode({ countdownTime: 60 });
 const isValidPhone = computed(() => /^1[3-9]\d{9}$/.test(formData.value.phone));
+const agentCode = computed(() => getAgentCode(route.query.agentCode));
 
 const formRules = {
   username: [
@@ -167,18 +170,22 @@ const handleSubmit = () => {
     }
     formData.value.loading = true;
     try {
+      const body: Record<string, string> = {
+        account: formData.value.username,
+        phone: formData.value.phone,
+        validCode: formData.value.code,
+        validCodeReqNo: formData.value.validCodeReqNo,
+        password: formData.value.password,
+        passwordConfirm: formData.value.confirmPassword,
+      };
+      if (agentCode.value) body.agentCode = agentCode.value;
+
       const { data: res } = await useApiFetch('/auth/c/register', {
         method: 'POST',
-        body: {
-          account: formData.value.username,
-          phone: formData.value.phone,
-          validCode: formData.value.code,
-          validCodeReqNo: formData.value.validCodeReqNo,
-          password: formData.value.password,
-          passwordConfirm: formData.value.confirmPassword,
-        },
+        body,
       });
       if (res.code === 200) {
+        clearAgentCode();
         window.$message?.success(t('register_success_then_login'));
         await navigateTo('/login');
       }
