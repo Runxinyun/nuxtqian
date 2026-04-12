@@ -364,8 +364,8 @@
             >
               <div class="item-content flex items-center gap-3">
                 <div class="item-main flex items-center gap-3 flex-1">
-                  <div class="item-info flex flex-col gap-1">
-                    <span class="item-name text-sm font-medium text-[#1e293b]">{{ item.name }}</span>
+                  <div class="item-info w-full flex flex-col gap-1">
+                    <span class="item-name text-center text-sm font-medium text-[#1e293b]">{{ item.name }}</span>
                   </div>
                 </div>
               </div>
