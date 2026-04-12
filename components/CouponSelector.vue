@@ -35,7 +35,10 @@
           @update:model-value="handleInputChange"
           @keyup.enter="$emit('apply')"
         />
-        <div class="coupon-selector__actions coupon-selector__actions--inline">
+        <div
+          v-if="selectedCouponCode !== appliedCouponCode || selectedCouponCode || appliedCouponCode"
+          class="coupon-selector__actions coupon-selector__actions--inline"
+        >
           <el-button
             v-if="selectedCouponCode !== appliedCouponCode"
             type="primary"
@@ -328,10 +331,21 @@ const handleInputChange = (value: string) => {
 .coupon-selector__input {
   flex: 1 1 240px;
   min-width: 0;
+  width: 100%;
+}
+
+.coupon-selector__input :deep(.el-input) {
+  width: 100%;
 }
 
 .coupon-selector__input :deep(.el-input__wrapper) {
+  height: 40px;
   min-height: 40px;
+}
+
+.coupon-selector__input :deep(.el-input__inner) {
+  height: 40px;
+  line-height: 40px;
 }
 
 .coupon-selector__actions {
@@ -367,7 +381,8 @@ const handleInputChange = (value: string) => {
   }
 
   .coupon-selector__input-wrap {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     align-items: stretch;
   }
 
