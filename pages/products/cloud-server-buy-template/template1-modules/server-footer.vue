@@ -32,11 +32,11 @@
       <div class="mt-4 space-y-4 border-t border-[#f1f5f9] pt-4">
         <CouponSelector
           v-if="token"
+          mode="input"
           :coupons="serverBuy.couponList"
           :loading="serverBuy.couponLoading"
           :selected-coupon-code="serverBuy.selectedCouponCode"
           :applied-coupon-code="serverBuy.appliedCouponCode"
-          @open="handleOpenCoupon"
           @apply="handleApplyCoupon"
           @clear="handleClearCoupon"
           @update:selectedCouponCode="serverBuy.setSelectedCouponCode"
@@ -92,11 +92,11 @@
       <div class="py-3 space-y-3">
         <CouponSelector
           v-if="token"
+          mode="input"
           :coupons="serverBuy.couponList"
           :loading="serverBuy.couponLoading"
           :selected-coupon-code="serverBuy.selectedCouponCode"
           :applied-coupon-code="serverBuy.appliedCouponCode"
-          @open="handleOpenCoupon"
           @apply="handleApplyCoupon"
           @clear="handleClearCoupon"
           @update:selectedCouponCode="serverBuy.setSelectedCouponCode"
@@ -176,11 +176,11 @@
 
       <CouponSelector
         v-if="token"
+        mode="input"
         :coupons="serverBuy.couponList"
         :loading="serverBuy.couponLoading"
         :selected-coupon-code="serverBuy.selectedCouponCode"
         :applied-coupon-code="serverBuy.appliedCouponCode"
-        @open="handleOpenCoupon"
         @apply="handleApplyCoupon"
         @clear="handleClearCoupon"
         @update:selectedCouponCode="serverBuy.setSelectedCouponCode"
@@ -277,10 +277,6 @@ const initData = async () => {
   serverBuy.collectConfig.months = 1;
 };
 initData();
-
-const handleOpenCoupon = async () => {
-  await serverBuy.fetchAvailableCoupons();
-};
 
 const handleApplyCoupon = async () => {
   const applied = await serverBuy.applyCoupon();

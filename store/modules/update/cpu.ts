@@ -113,7 +113,7 @@ export const upCpuStore: any = defineStore('upCpu', () => {
   const applyCoupon = async () => {
     const code = selectedCouponCode.value.trim();
     if (!code) {
-      window.$message.warning('请选择优惠券');
+      window.$message.warning('请输入优惠券码');
       return false;
     }
     appliedCouponCode.value = code;

@@ -32,11 +32,11 @@
       <div class="mt-4 space-y-4 border-t border-[#f1f5f9] pt-4">
         <CouponSelector
           v-if="token"
+          mode="input"
           :coupons="independent.couponList"
           :loading="independent.couponLoading"
           :selected-coupon-code="independent.selectedCouponCode"
           :applied-coupon-code="independent.appliedCouponCode"
-          @open="handleOpenCoupon"
           @apply="handleApplyCoupon"
           @clear="handleClearCoupon"
           @update:selectedCouponCode="independent.setSelectedCouponCode"
@@ -95,11 +95,11 @@
       <div class="py-3 space-y-3">
         <CouponSelector
           v-if="token"
+          mode="input"
           :coupons="independent.couponList"
           :loading="independent.couponLoading"
           :selected-coupon-code="independent.selectedCouponCode"
           :applied-coupon-code="independent.appliedCouponCode"
-          @open="handleOpenCoupon"
           @apply="handleApplyCoupon"
           @clear="handleClearCoupon"
           @update:selectedCouponCode="independent.setSelectedCouponCode"
@@ -189,11 +189,11 @@
 
       <CouponSelector
         v-if="token"
+        mode="input"
         :coupons="independent.couponList"
         :loading="independent.couponLoading"
         :selected-coupon-code="independent.selectedCouponCode"
         :applied-coupon-code="independent.appliedCouponCode"
-        @open="handleOpenCoupon"
         @apply="handleApplyCoupon"
         @clear="handleClearCoupon"
         @update:selectedCouponCode="independent.setSelectedCouponCode"
@@ -327,10 +327,6 @@ const handlePurchase = () => {
 const mobileInfoExpanded = ref(true);
 const toggleMobileInfo = () => {
   mobileInfoExpanded.value = !mobileInfoExpanded.value;
-};
-
-const handleOpenCoupon = async () => {
-  await independent.fetchAvailableCoupons();
 };
 
 const handleApplyCoupon = async () => {

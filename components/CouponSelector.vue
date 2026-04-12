@@ -1,23 +1,83 @@
 <template>
   <div class="coupon-selector rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3 md:p-4">
-    <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-      <div class="min-w-0">
+    <div
+      class="flex flex-col gap-3"
+      :class="mode === 'input' ? 'coupon-selector__input-mode' : 'md:flex-row md:items-center md:justify-between'"
+    >
+      <div v-if="mode !== 'input'" class="min-w-0">
         <div class="flex items-center gap-2">
           <Icon name="mdi:ticket-percent-outline" class="h-5 w-5 text-orange-500" />
           <span class="text-sm font-medium text-[#1e293b]">优惠券</span>
         </div>
         <div class="mt-1 text-xs text-[#64748b]">
-          <template v-if="appliedCoupon">
-            已应用：`{{ appliedCoupon.couponName }}`（{{ appliedCoupon.couponCode }}）
+          <template v-if="mode === 'input' && appliedCouponCode">
+            已应用券码：{{ appliedCouponCode }}
+          </template>
+          <template v-else-if="mode === 'input' && selectedCouponCode">
+            已输入券码：{{ selectedCouponCode }}，点击“应用优惠券”后重新计价
+          </template>
+          <template v-else-if="appliedCoupon">
+            已应用：{{ appliedCoupon.couponName }}（{{ appliedCoupon.couponCode }}）
           </template>
           <template v-else-if="selectedCoupon">
-            已选择：`{{ selectedCoupon.couponName }}`，点击“应用优惠券”后重新计价
+            已选择：{{ selectedCoupon.couponName }}，点击“应用优惠券”后重新计价
           </template>
           <template v-else>未使用优惠券</template>
         </div>
       </div>
 
-      <div class="coupon-selector__actions">
+      <div v-if="mode === 'input'" class="coupon-selector__input-wrap">
+        <el-input
+          class="coupon-selector__input"
+          :model-value="selectedCouponCode"
+          :placeholder="placeholder"
+          clearable
+          @update:model-value="handleInputChange"
+          @keyup.enter="$emit('apply')"
+        />
+        <div class="coupon-selector__actions coupon-selector__actions--inline">
+          <el-button
+            v-if="selectedCouponCode !== appliedCouponCode"
+            type="primary"
+            class="coupon-selector__action-btn !rounded-lg"
+            @click="$emit('apply')"
+          >
+            应用优惠券
+          </el-button>
+          <el-button
+            v-if="selectedCouponCode || appliedCouponCode"
+            plain
+            class="coupon-selector__action-btn !rounded-lg !border-[#f59e0b] !text-[#b45309]"
+            @click="$emit('clear')"
+          >
+            清空优惠券
+          </el-button>
+        </div>
+      </div>
+
+      <div v-if="mode === 'input' && appliedCouponCode" class="coupon-selector__status coupon-selector__status--applied">
+        <div class="coupon-selector__status-main">
+          <Icon name="mdi:check-circle" class="coupon-selector__status-icon" />
+          <div class="coupon-selector__status-content">
+            <span class="coupon-selector__status-title">已使用优惠券：<span class="coupon-selector__status-code">{{ appliedCouponCode }}</span></span>
+          </div>
+        </div>
+        <span class="coupon-selector__status-tip">当前价格已按该券重新计算</span>
+      </div>
+      <div
+        v-else-if="mode === 'input' && selectedCouponCode"
+        class="coupon-selector__status coupon-selector__status--pending"
+      >
+        <div class="coupon-selector__status-main">
+          <Icon name="mdi:ticket-percent-outline" class="coupon-selector__status-icon" />
+          <div class="coupon-selector__status-content">
+            <span class="coupon-selector__status-title">已输入券码：<span class="coupon-selector__status-code">{{ selectedCouponCode }}</span></span>
+          </div>
+        </div>
+        <span class="coupon-selector__status-tip">点击“应用优惠券”后生效</span>
+      </div>
+
+      <div v-if="mode !== 'input'" class="coupon-selector__actions">
         <el-button plain class="coupon-selector__action-btn !rounded-lg" @click="openSelector">选择优惠券</el-button>
         <el-button
           v-if="selectedCoupon && selectedCouponCode !== appliedCouponCode"
@@ -117,6 +177,14 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  mode: {
+    type: String as () => 'select' | 'input',
+    default: 'select',
+  },
+  placeholder: {
+    type: String,
+    default: '请输入优惠券码',
+  },
 });
 
 const emit = defineEmits<{
@@ -179,9 +247,93 @@ const openSelector = () => {
   dialogVisible.value = true;
   emit('open');
 };
+
+const handleInputChange = (value: string) => {
+  emit('update:selectedCouponCode', String(value || '').trim());
+};
 </script>
 
 <style scoped>
+.coupon-selector__input-mode {
+  width: 100%;
+}
+
+.coupon-selector__status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.coupon-selector__status--applied {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.coupon-selector__status--pending {
+  border: 1px solid #dbeafe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.coupon-selector__status-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.coupon-selector__status-content {
+  display: flex;
+  min-width: 0;
+}
+
+.coupon-selector__status-title {
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.coupon-selector__status-code {
+  font-size: 13px;
+}
+
+.coupon-selector__status-icon {
+  flex: 0 0 auto;
+  font-size: 16px;
+}
+
+.coupon-selector__status-tip {
+  padding-left: 24px;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.coupon-selector__input-wrap {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+  align-items: center;
+}
+
+.coupon-selector__input {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.coupon-selector__input :deep(.el-input__wrapper) {
+  min-height: 40px;
+}
+
 .coupon-selector__actions {
   display: grid;
   grid-auto-rows: minmax(36px, auto);
@@ -190,8 +342,18 @@ const openSelector = () => {
   flex: 0 0 132px;
 }
 
-.coupon-selector__action-btn {
+.coupon-selector__actions--inline {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   width: 100%;
+  gap: 8px;
+}
+
+.coupon-selector__action-btn {
+  width: auto;
+  min-width: 112px;
   margin: 0 !important;
 }
 
@@ -200,9 +362,26 @@ const openSelector = () => {
 }
 
 @media (max-width: 767px) {
+  .coupon-selector__status-tip {
+    padding-left: 0;
+  }
+
+  .coupon-selector__input-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .coupon-selector__actions {
     width: 100%;
     flex: 1 1 auto;
+  }
+
+  .coupon-selector__actions--inline {
+    justify-content: stretch;
+  }
+
+  .coupon-selector__action-btn {
+    width: 100%;
   }
 
   .coupon-selector :deep(.el-dialog) {

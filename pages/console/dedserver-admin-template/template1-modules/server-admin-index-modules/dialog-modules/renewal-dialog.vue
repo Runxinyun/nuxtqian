@@ -46,11 +46,11 @@
           </el-col>
           <el-col :span="24" v-if="token">
             <CouponSelector
+              mode="input"
               :coupons="couponList"
               :loading="couponLoading"
               :selected-coupon-code="selectedCouponCode"
               :applied-coupon-code="appliedCouponCode"
-              @open="handleOpenCoupon"
               @apply="handleApplyCoupon"
               @clear="handleClearCoupon"
               @update:selectedCouponCode="setSelectedCouponCode"
@@ -233,7 +233,7 @@ const setSelectedCouponCode = (couponCode = '') => {
 const applyCoupon = async () => {
   const code = selectedCouponCode.value.trim();
   if (!code) {
-    window.$message.warning('请选择优惠券');
+    window.$message.warning('请输入优惠券码');
     return false;
   }
   appliedCouponCode.value = code;
@@ -304,10 +304,6 @@ watch(appliedCouponCode, (value, oldValue) => {
 onUnmounted(() => {
   resetCouponState();
 });
-
-const handleOpenCoupon = async () => {
-  await fetchAvailableCoupons();
-};
 
 const handleApplyCoupon = async () => {
   const applied = await applyCoupon();

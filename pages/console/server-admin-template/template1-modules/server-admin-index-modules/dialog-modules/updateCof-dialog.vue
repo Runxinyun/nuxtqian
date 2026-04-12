@@ -48,11 +48,11 @@
         <CouponSelector
           v-if="token"
           class="mb-4"
+          mode="input"
           :coupons="upCpu.couponList"
           :loading="upCpu.couponLoading"
           :selected-coupon-code="upCpu.selectedCouponCode"
           :applied-coupon-code="upCpu.appliedCouponCode"
-          @open="handleOpenCoupon"
           @apply="handleApplyCoupon"
           @clear="handleClearCoupon"
           @update:selectedCouponCode="upCpu.setSelectedCouponCode"
@@ -340,10 +340,6 @@ const reCount = async () => {
   console.log(888);
   loading.value = true;
   await debouncedFn();
-};
-
-const handleOpenCoupon = async () => {
-  await upCpu.fetchAvailableCoupons();
 };
 
 const handleApplyCoupon = async () => {
