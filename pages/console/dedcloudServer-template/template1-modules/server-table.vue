@@ -647,10 +647,10 @@ const handleEditRemark = (row: any) => {
         instance.confirmButtonLoading = true;
         instance.confirmButtonText = 'Loading...';
 
-        const { data: res } = await useApiFetch('/cloud/server/editRemark', {
+        const { data: res } = await useApiFetch('/independent/editRemark', {
           method: 'post',
           body: {
-            id: row.id,
+            id: String(row.id),
             memberRemark: instance.message.component.exposed.model.remark,
           },
         });
