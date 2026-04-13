@@ -440,14 +440,14 @@ const getOsIcon = (osName) => {
   return 'mdi:server';
 };
 
-// 跳转到云服务器详情
+// 跳转到云服务器 / 裸金属详情（必须使用点击的那台实例 id，不能传整单全部 serverMap）
 const goServerDetail = async (id, row) => {
-  const serverIds = Object.keys(tableData.value?.serverMap);
+  if (id == null || id === '') return;
 
   if (row.productName === '裸金属服务器') {
     const { data: res } = await useApiFetch('/independent/detail', {
       method: 'get',
-      params: { id: serverIds },
+      params: { id },
     });
     if (res.code === 200) {
       myPush(
@@ -457,7 +457,7 @@ const goServerDetail = async (id, row) => {
   } else {
     const { data: res } = await useApiFetch('/cloud/server/detail', {
       method: 'get',
-      params: { id: serverIds },
+      params: { id },
     });
     if (res.code === 200) {
       myPush(

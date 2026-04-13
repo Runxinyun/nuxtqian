@@ -7,14 +7,17 @@ const getBaseURL = () => {
     // 开发环境
     return 'http://aaa.baidu.com:82/member';
   } else {
-    // 生产环境
+    // 生产环境：与当前页面协议一致，避免用 http 打开站点时仍请求 https 导致接口失败、页面不渲染
     if (import.meta.client) {
-      return `https://${window.location.host}/member-api/member`;
-    } else {
-      const headers = useRequestHeaders(['host']);
-      const host = headers.host; // 默认值兜底
-      return `https://${host}/member-api/member`;
+      return `${window.location.origin}/member-api/member`;
     }
+    const headers = useRequestHeaders(['host', 'x-forwarded-proto']);
+    const host = headers.host || 'localhost';
+    const forwarded = headers['x-forwarded-proto'];
+    const proto = forwarded
+      ? String(forwarded).split(',')[0].trim()
+      : 'https';
+    return `${proto}://${host}/member-api/member`;
   }
 };
 
