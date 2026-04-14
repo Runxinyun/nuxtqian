@@ -95,13 +95,14 @@
           </div>
         </section>
 
-        <!-- 配置信息 -->
+        <!-- 配置信息：改为上下分组，避免半栏过窄导致内容折行 -->
         <section class="overview-panel min-w-0 xl:col-span-5">
           <header class="overview-panel__head">
             <Icon name="mdi:cog" class="overview-panel__head-icon" />
             <h3 class="overview-panel__title">{{ $t('server_main.config_info') }}</h3>
           </header>
           <div class="overview-sheet">
+            <!-- 上下分组：上「计算与存储」、下「远程连接」 -->
             <div class="overview-config-split">
               <div class="overview-config-split__col">
                 <div class="overview-group-head">{{ $t('server_main.spec_section') }}</div>
@@ -606,19 +607,19 @@ watch(
 }
 
 .overview-config-split {
-  @apply flex flex-col lg:flex-row;
+  @apply flex flex-col;
 }
 
 .overview-config-split__col {
-  @apply min-w-0 flex-1 lg:w-1/2;
+  @apply min-w-0;
 }
 
 .overview-config-split__col:first-child {
-  @apply border-b border-gray-100 lg:border-b-0 lg:border-r lg:border-gray-100 lg:pr-3;
+  @apply border-b border-gray-100;
 }
 
 .overview-config-split__col:last-child {
-  @apply lg:pl-2;
+  @apply pl-0;
 }
 
 .overview-line {
@@ -638,7 +639,7 @@ watch(
 }
 
 .overview-line__text {
-  @apply min-w-0 flex-1 break-all text-right text-[13px] leading-snug text-gray-800;
+  @apply min-w-0 flex-1 overflow-x-auto break-normal whitespace-nowrap text-right text-[13px] leading-snug text-gray-800;
 }
 
 .overview-line__value {
@@ -646,11 +647,11 @@ watch(
 }
 
 .overview-line__value--cluster {
-  @apply max-w-full flex-nowrap justify-end gap-1;
+  @apply max-w-full flex-nowrap justify-end gap-1 overflow-x-auto;
 }
 
 .overview-line__text--os {
-  @apply min-w-0 flex-none break-all text-left text-[13px] leading-snug text-gray-800;
+  @apply min-w-0 flex-none overflow-x-auto break-normal whitespace-nowrap text-left text-[13px] leading-snug text-gray-800;
 }
 
 .overview-line__os-icon {

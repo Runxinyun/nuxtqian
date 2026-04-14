@@ -95,14 +95,14 @@
           </div>
         </section>
 
-        <!-- 配置信息：占 5 列，内部分左右两栏 -->
+        <!-- 配置信息：改为上下分组，避免半栏过窄导致内容折行 -->
         <section class="overview-panel min-w-0 xl:col-span-5">
           <header class="overview-panel__head">
             <Icon name="mdi:cog" class="overview-panel__head-icon" />
             <h3 class="overview-panel__title">{{ $t('server_main.config_info') }}</h3>
           </header>
           <div class="overview-sheet">
-            <!-- 整块左右：左「计算与存储」、右「远程连接」；小屏上下堆叠 -->
+            <!-- 上下分组：上「计算与存储」、下「远程连接」 -->
             <div class="overview-config-split">
               <div class="overview-config-split__col">
                 <div class="overview-group-head">{{ $t('server_main.spec_section') }}</div>
@@ -595,21 +595,20 @@ const handleAction = (action: any) => {
   @apply border-b border-gray-100 bg-slate-50 px-3 py-2 text-xs font-semibold text-gray-600 sm:px-3.5;
 }
 
-/* 配置：左右两栏（大屏并排） */
 .overview-config-split {
-  @apply flex flex-col lg:flex-row;
+  @apply flex flex-col;
 }
 
 .overview-config-split__col {
-  @apply min-w-0 flex-1 lg:w-1/2;
+  @apply min-w-0;
 }
 
 .overview-config-split__col:first-child {
-  @apply border-b border-gray-100 lg:border-b-0 lg:border-r lg:border-gray-100 lg:pr-3;
+  @apply border-b border-gray-100;
 }
 
 .overview-config-split__col:last-child {
-  @apply lg:pl-2;
+  @apply pl-0;
 }
 
 .overview-line {
@@ -629,7 +628,7 @@ const handleAction = (action: any) => {
 }
 
 .overview-line__text {
-  @apply min-w-0 flex-1 break-all text-right text-[13px] leading-snug text-gray-800;
+  @apply min-w-0 flex-1 overflow-x-auto break-normal whitespace-nowrap text-right text-[13px] leading-snug text-gray-800;
 }
 
 .overview-line__value {
@@ -637,12 +636,12 @@ const handleAction = (action: any) => {
 }
 
 .overview-line__value--cluster {
-  @apply max-w-full flex-nowrap justify-end gap-1;
+  @apply max-w-full flex-nowrap justify-end gap-1 overflow-x-auto;
 }
 
 /* 操作系统：图标与文案紧挨（不用 .overview-line__text 的 flex-1 + 右对齐） */
 .overview-line__text--os {
-  @apply min-w-0 flex-none break-all text-left text-[13px] leading-snug text-gray-800;
+  @apply min-w-0 flex-none overflow-x-auto break-normal whitespace-nowrap text-left text-[13px] leading-snug text-gray-800;
 }
 
 .overview-line__os-icon {
