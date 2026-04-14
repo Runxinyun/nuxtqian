@@ -1,5 +1,5 @@
 /**
- * @description 自动生成随机密码 hook，与系统密码规则一致：至少6位、不以 \/ 开头、须含大小写字母和数字、仅允许指定特殊符号
+ * @description 自动生成随机密码 hook，与购买页操作系统登录密码规则一致
  */
 import { generateRandomPassword } from './useGenerateRandomStr';
 

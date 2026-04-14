@@ -96,7 +96,22 @@
       </el-table-column>
       <el-table-column min-width="110px" prop="ip" label="IP" align="center" />
       <el-table-column min-width="110px" prop="port" label="远程端口" align="center" />
-      <el-table-column min-width="110px" prop="lineName" label="线路名称" align="center" />
+      <el-table-column min-width="150px" :label="$t('server_list.dedicated_region_line')" align="center">
+        <template #default="{ row }">
+          <div class="flex w-full justify-center">
+            <span class="text-center text-[12px] leading-snug text-gray-700">{{ row.regionName }} / {{ row.lineName }}</span>
+          </div>
+        </template>
+      </el-table-column>
+      <el-table-column min-width="120px" :label="$t('server_list.machine_name')" align="center">
+        <template #default="{ row }">
+          <div class="flex w-full justify-center">
+            <span class="max-w-[200px] truncate text-center text-[12px] leading-snug text-gray-700" :title="row.machineName">
+              {{ row.machineName }}
+            </span>
+          </div>
+        </template>
+      </el-table-column>
       <el-table-column min-width="70px" prop="system" :label="$t('server_list.system')" align="center">
         <template #default="{ row }">
           <div class="flex justify-center">
@@ -110,10 +125,8 @@
       </el-table-column>
       <el-table-column min-width="150px" prop="config" :label="$t('server_list.configuration')" align="center">
         <template #default="{ row }">
-          <div class="flex justify-center">
-            <ul class="text-left">
-              <li style="color: var(--el-menu-active-color)" class="text-[13px]" v-html="row.config"></li>
-            </ul>
+          <div class="flex w-full justify-center">
+            <div class="text-[13px]" v-html="row.config" />
           </div>
         </template>
       </el-table-column>
@@ -148,15 +161,22 @@
         </template>
       </el-table-column>
 
-      <!-- 运行状态 -->
-      <el-table-column min-width="100px" :label="$t('server_list.running_status')" align="center">
+      <!-- 运行状态：列宽 + nowrap，避免「运行中」被挤成两行 -->
+      <el-table-column min-width="132px" :label="$t('server_list.running_status')" align="center">
         <template #default="{ row }">
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5">
-            <Icon :name="row.serverStatus().icon" class="text-[16px] text-gray-500" />
-            <span class="text-[12px] font-semibold leading-4" :style="{ color: row.serverStatus().color }">
-              {{ row.serverStatus().t }}
+          <div class="flex w-full justify-center">
+            <span
+              class="inline-flex max-w-full shrink-0 flex-nowrap items-center gap-1.5 whitespace-nowrap rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5"
+            >
+              <Icon :name="row.serverStatus().icon" class="shrink-0 text-[16px] text-gray-500" />
+              <span
+                class="shrink-0 whitespace-nowrap text-[12px] font-semibold leading-4"
+                :style="{ color: row.serverStatus().color }"
+              >
+                {{ row.serverStatus().t }}
+              </span>
             </span>
-          </span>
+          </div>
         </template>
       </el-table-column>
 
@@ -318,13 +338,15 @@ const initTableData = async () => {
 
         ip: item.serverIp || '暂无数据',
 
+        regionName: item.regionName || '暂无数据',
         lineName: item.lineName || '暂无数据',
+        machineName: item.machineName || '暂无数据',
         port: item.port || '暂无数据',
         system: {
           icon: icon,
           name: item.systemName,
         },
-        config: `<div class="flex flex-col gap-1.5">
+        config: `<div class="flex flex-col items-center gap-1.5">
     <span class="inline-flex w-fit items-center rounded-full border border-primary-200 bg-primary-50 px-2.5 py-0.5 text-[11px] leading-4">
       <svg class="mr-1.5" width="13" height="13" viewBox="0 0 24 24"><path fill="#6366f1" d="M6 18h12v2H6zm1-4h10v2H7zm-3-4h16v2H4zm2-4h12v2H6zm-2-4h16v2H4z"/></svg>
       <span class="text-gray-600 mr-1">CPU</span>
@@ -519,8 +541,8 @@ watch(
   { immediate: true } // 不立即执行，仅在 activeName 变化时触发
 );
 const handleSizeChange = (val: number) => {
-  console.log(`${val} items per page`);
   pageData.pageSize = val;
+  pageData.currentPage = 1;
   initTableData();
 };
 const handleCurrentChange = (val: number) => {

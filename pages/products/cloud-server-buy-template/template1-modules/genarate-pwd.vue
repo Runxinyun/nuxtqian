@@ -45,10 +45,13 @@
                   type="password"
                   show-password
                   v-model="form.password"
-                  placeholder="6位以上，须含大小写字母和数字"
+                  placeholder="≥14位，须含大小写+数字+特殊符号"
                   class="w-full"
                 />
-                <small class="text-xs text-gray-500 mt-1 block"> 至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:&lt;&gt;?,.\/ ；须含小写、大写、数字 </small>
+                <small class="text-xs text-gray-500 mt-1 block">
+                  至少 14 位；须含大写、小写、数字与特殊符号；禁止中文、全角、空格、emoji 及 \ / : * ? 双引号 尖括号 竖线；禁止 3
+                  位及以上连续相同字符与弱序列（如 123456、abcdef、password）
+                </small>
               </el-form-item>
 
               <el-form-item prop="confirmPassword">
@@ -88,10 +91,13 @@
                 type="password"
                 show-password
                 v-model="form.password"
-                placeholder="6位以上，须含大小写字母和数字"
+                placeholder="≥14位，须含大小写+数字+特殊符号"
                 class="w-full"
               />
-              <small class="text-xs text-gray-500 mt-1 block"> 至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:&lt;&gt;?,.\/ ；须含小写、大写、数字 </small>
+              <small class="text-xs text-gray-500 mt-1 block">
+                至少 14 位；须含大写、小写、数字与特殊符号；禁止中文、全角、空格、emoji 及 \ / : * ? 双引号 尖括号 竖线；禁止 3
+                位及以上连续相同字符与弱序列（如 123456、abcdef、password）
+              </small>
             </el-form-item>
             <el-form-item prop="confirmPassword">
               <label class="block text-sm text-[#475569] mb-1">确认密码</label>
@@ -113,8 +119,10 @@
 <script setup lang="ts">
 import { ref, reactive, watch, computed } from 'vue';
 import { serverBuyStore } from '@/store/modules/server-buy/index';
+import { getOsLoginPasswordError } from '@/composables/osLoginPassword';
+import { generateRandomPassword } from '@/composables/useGenerateRandomStr';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{ onlyContent?: boolean; showPasswordForm?: boolean }>(),
   { onlyContent: false, showPasswordForm: true }
 );
@@ -124,8 +132,27 @@ const loading = ref(false); // 加载状态
 
 const serverBuy = serverBuyStore();
 
-// 模式：自动 or 自定义
+// 模式：自动 or 自定义（独立整段「登录方式」用）；嵌入操作系统时以 showPasswordForm 为准
 const passwordMode = ref<'auto' | 'custom'>('auto');
+
+/** 嵌入块以父级 showPasswordForm 为准；独立「登录方式」区块以 passwordMode 为准 */
+const isCustomEntry = computed(() =>
+  props.onlyContent ? props.showPasswordForm : passwordMode.value === 'custom'
+);
+
+watch(
+  () => props.showPasswordForm,
+  (show) => {
+    if (!props.onlyContent) return;
+    if (!show) {
+      form.password = '';
+      form.confirmPassword = '';
+      const n = generateRandomPassword();
+      serverBuy.collectConfig.loginPassword = n;
+      serverBuy.collectConfig.loginPassword2 = n;
+    }
+  }
+);
 
 // 表单引用
 const formRef = ref();
@@ -136,72 +163,54 @@ const form = reactive({
   confirmPassword: '',
 });
 
-// 系统密码规则：至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:<>?,.\/ ；须含小写、大写、数字
-const SYS_PWD_ALLOWED = /^[A-Za-z0-9~!@#$&*()_\-+=|{}[\];:<>?,./\\]+$/
 const rules = {
   password: [
-    { required: true, message: '请输入密码', trigger: 'blur' },
+    { required: true, message: '请输入密码', trigger: ['blur', 'change'] },
     {
-      validator: (_: any, value: string, callback: any) => {
+      validator: (_: any, value: string, callback: (e?: Error) => void) => {
         if (!value) return callback();
-        if (value.length < 6) {
-          callback(new Error('密码至少6位'));
-          return;
-        }
-        if (/^[\\/]/.test(value)) {
-          callback(new Error('密码不能以 \\ 或 / 开头'));
-          return;
-        }
-        if (!SYS_PWD_ALLOWED.test(value)) {
-          callback(new Error('仅允许大写、小写、数字及 ~!@#$&*()_-+=|{}[];:<>?,.\\/'));
-          return;
-        }
-        if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/[0-9]/.test(value)) {
-          callback(new Error('必须包含小写字母、大写字母和数字'));
-          return;
-        }
-        callback();
+        const err = getOsLoginPasswordError(value);
+        if (err) callback(new Error(err));
+        else callback();
       },
-      trigger: 'blur',
+      trigger: ['blur', 'change'],
     },
   ],
   confirmPassword: [
-    { required: true, message: '请再次输入密码', trigger: 'blur' },
+    { required: true, message: '请再次输入密码', trigger: ['blur', 'change'] },
     {
-      validator: (_: any, value: string, callback: any) => {
+      validator: (_: any, value: string, callback: (e?: Error) => void) => {
         if (value !== form.password) {
           callback(new Error('两次密码输入不一致'));
         } else {
           callback();
         }
       },
-      trigger: 'blur',
+      trigger: ['blur', 'change'],
     },
   ],
 };
 onMounted(() => {
-  // 初始化密码
-  let n = generateRandomPassword();
+  const n = generateRandomPassword();
   serverBuy.collectConfig.loginPassword = n;
   serverBuy.collectConfig.loginPassword2 = n;
 });
 watch(
-  () => [form.password, form.confirmPassword],
+  () => [form.password, form.confirmPassword, isCustomEntry.value] as const,
   async () => {
-    if (passwordMode.value === 'custom' && form.password.length > 0 && form.confirmPassword.length > 0) {
+    if (!isCustomEntry.value) return;
+    if (form.password.length > 0 && form.confirmPassword.length > 0) {
       try {
-        // 只在两个字段都填写后才校验
         await formRef.value?.validateField(['password', 'confirmPassword']);
-        console.log('✅ 校验通过，可以执行后续逻辑');
-        // 初始化密码
         serverBuy.collectConfig.loginPassword = form.password;
         serverBuy.collectConfig.loginPassword2 = form.confirmPassword;
-
-        console.log(serverBuy.collectConfig.loginPassword, ' serverBuy.collectConfig.loginPassword');
-      } catch (e) {
+      } catch {
         serverBuy.collectConfig.loginPassword = '';
         serverBuy.collectConfig.loginPassword2 = '';
       }
+    } else {
+      serverBuy.collectConfig.loginPassword = '';
+      serverBuy.collectConfig.loginPassword2 = '';
     }
   },
   { immediate: true }

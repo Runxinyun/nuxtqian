@@ -31,35 +31,52 @@
       <el-form-item label="远程操作系统" prop="optionObj">
         <div class="box1 flex">
           <el-select @change="changeH" v-model="ruleForm.optionObj.optionV1" placeholder="请选择选择系统">
+            <template #prefix>
+              <Icon v-if="selectedClassIcon" :name="selectedClassIcon" class="reinstall-os-select__icon" />
+            </template>
             <el-option
               v-for="item in ruleForm.optionObj.option1"
               :key="item.value"
               :label="item.label"
               :value="item.value"
-            />
+            >
+              <div class="reinstall-os-option-row">
+                <Icon v-if="item.icon" :name="item.icon" class="reinstall-os-select__icon reinstall-os-select__icon--opt" />
+                <span>{{ item.label }}</span>
+              </div>
+            </el-option>
           </el-select>
-          <el-select v-model="ruleForm.optionObj.optionV2" placeholder="请选择选择系统版本">
+          <el-select
+            v-model="ruleForm.optionObj.optionV2"
+            placeholder="请选择选择系统版本"
+            :disabled="!ruleForm.optionObj.optionV1"
+          >
+            <template #prefix>
+              <Icon v-if="selectedClassIcon" :name="selectedClassIcon" class="reinstall-os-select__icon" />
+            </template>
             <el-option
               v-for="item in ruleForm.optionObj.option2"
               :key="item.value"
               :label="item.label"
               :value="item.value"
-            />
+            >
+              <div class="reinstall-os-option-row">
+                <Icon v-if="selectedClassIcon" :name="selectedClassIcon" class="reinstall-os-select__icon reinstall-os-select__icon--opt" />
+                <span>{{ item.label }}</span>
+              </div>
+            </el-option>
           </el-select>
         </div>
       </el-form-item>
       <el-form-item label="重装后的系统密码" prop="inputValue">
-        <div class="flex flex-col gap-2 w-full">
-          <div class="flex gap-x-4 w-full">
-            <el-input v-model="ruleForm.inputValue" placeholder="6位以上，须含大小写字母和数字" type="password" show-password />
+        <div class="flex gap-x-4 w-full">
+          <el-input v-model="ruleForm.inputValue" placeholder="≥14位，须含大小写+数字+特殊符号" type="password" show-password />
           <el-button @click="generatePwd" type="primary">
             <template #icon>
               <Icon name="mdi-key-plus" class="text-24px" />
             </template>
             生成随机密码
           </el-button>
-          </div>
-          <small class="text-xs text-gray-500">至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:&lt;&gt;?,.\/ ；须含小写、大写、数字</small>
         </div>
       </el-form-item>
     </el-form>
@@ -67,7 +84,9 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, reactive, ref } from 'vue';
+import { onMounted, reactive, ref, computed } from 'vue';
+import { getOsLoginPasswordError } from '@/composables/osLoginPassword';
+import { resolveOsClassIcon } from '@/composables/osTypeIcon';
 const { generatePassword } = useGeneratePassword();
 import { useRouter, useRoute } from 'vue-router';
 
@@ -111,9 +130,19 @@ function buildClassOptionsFromRecords(records: any[]) {
     byClass.set(sid, { id: sid, name: String(name || sid) });
   }
   return Array.from(byClass.values())
-    .map((t) => ({ label: t.name, value: t.id }))
+    .map((t) => ({
+      label: t.name,
+      value: t.id,
+      icon: resolveOsClassIcon(t.name),
+    }))
     .sort((a, b) => (a.label || '').localeCompare(b.label || '', 'zh-CN'));
 }
+
+const selectedClassIcon = computed(() => {
+  const id = ruleForm.optionObj.optionV1;
+  const row = ruleForm.optionObj.option1.find((x: any) => x.value === id);
+  return row?.icon || '';
+});
 
 function applyVersionsForClass(osClassId: string) {
   ruleForm.optionObj.option2 = zoneOsRecords.value
@@ -160,33 +189,15 @@ const changeH = (value: any) => {
   applyVersionsForClass(String(value));
 };
 
-// 系统密码规则：至少6位；不能以 \ / 开头；仅限大小写字母、数字及 ~!@#$&*()_-+=|{}[];:<>?,.\/ ；须含小写、大写、数字
-const SYS_PWD_ALLOWED = /^[A-Za-z0-9~!@#$&*()_\-+=|{}[\];:<>?,./\\]+$/;
 const validator1 = (rule: any, value: any, callback: any) => {
-  if (!value) {
-    callback(new Error('请输入重装后的系统密码'));
-    return;
-  }
-  if (value.length < 6) {
-    callback(new Error('密码至少6位'));
-    return;
-  }
-  if (/^[\\/]/.test(value)) {
-    callback(new Error('密码不能以 \\ 或 / 开头'));
-    return;
-  }
-  if (!SYS_PWD_ALLOWED.test(value)) {
-    callback(new Error('仅允许大写、小写、数字及 ~!@#$&*()_-+=|{}[];:<>?,.\\/'));
-    return;
-  }
-  if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/[0-9]/.test(value)) {
-    callback(new Error('必须包含小写字母、大写字母和数字'));
+  const err = getOsLoginPasswordError(String(value ?? ''), '请输入重装后的系统密码');
+  if (err) {
+    callback(new Error(err));
     return;
   }
   callback();
 };
 const validator2 = (rule: any, value: any, callback: any) => {
-  console.log(value, 'valuevaluevaluevaluevalue');
   if (value.optionV1 === null) {
     callback(new Error('请选择操作系统'));
   } else if (value.optionV2 === null) {
@@ -233,6 +244,20 @@ defineExpose({
 }
 :deep(.el-select__placeholder) {
   font-family: 'han';
+}
+.reinstall-os-select__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #64748b;
+}
+.reinstall-os-select__icon--opt {
+  color: #64748b;
+}
+.reinstall-os-option-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .dialog0 {
   padding: 10px 15px;

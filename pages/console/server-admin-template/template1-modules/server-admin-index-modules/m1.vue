@@ -48,68 +48,110 @@
       </div>
     </div>
 
-    <!-- 详细信息 -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-gray-100">
-      <!-- 基本信息 -->
-      <div class="px-5 py-4">
-        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
-          <Icon name="mdi:information-outline" class="text-base text-primary-500" />
-          <h3 class="text-sm font-semibold text-gray-800">{{ $t('server_main.basic_info') }}</h3>
-        </div>
-        <dl class="space-y-2.5">
-          <div v-for="(item, index) in basicInfo" :key="index" class="flex items-start gap-2 text-xs">
-            <Icon :name="item.icon" class="text-sm text-gray-400 mt-0.5 flex-shrink-0" />
-            <div class="flex-1 min-w-0">
-              <dt class="inline text-gray-500 font-medium">{{ item.label }}:</dt>
-              <dd class="inline ml-1 text-gray-800 break-all">{{ item.value }}</dd>
-            </div>
-          </div>
-        </dl>
-      </div>
-
-      <!-- 配置信息 -->
-      <div class="px-5 py-4">
-        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
-          <Icon name="mdi:cog" class="text-base text-primary-500" />
-          <h3 class="text-sm font-semibold text-gray-800">{{ $t('server_main.config_info') }}</h3>
-        </div>
-        <dl class="space-y-2.5">
-          <div v-for="(item, index) in configInfo" :key="index" class="flex items-start gap-2 text-xs">
-            <Icon :name="item.icon" class="text-sm text-gray-400 mt-0.5 flex-shrink-0" />
-            <div class="flex-1 min-w-0 flex items-center gap-1.5">
-              <div class="flex-1 min-w-0">
-                <dt class="inline text-gray-500 font-medium">{{ item.label }}:</dt>
-                <dd class="inline ml-1 text-gray-800 break-all">{{ item.value }}</dd>
+    <!-- 详细信息：12 栅格 4+5+3，缩小栏间距与外边距，保证左右两卡有足够宽度 -->
+    <div class="overview-body px-3 py-4 sm:px-4 lg:px-4 xl:px-5">
+      <div class="grid grid-cols-1 gap-3 xl:grid-cols-12 xl:items-start xl:gap-3">
+        <!-- 基本信息 -->
+        <section class="overview-panel min-w-0 xl:col-span-4">
+          <header class="overview-panel__head">
+            <Icon name="mdi:information-outline" class="overview-panel__head-icon" />
+            <h3 class="overview-panel__title">{{ $t('server_main.basic_info') }}</h3>
+          </header>
+          <div class="overview-sheet">
+            <div v-for="(item, index) in basicInfo" :key="index" class="overview-line">
+              <div class="overview-line__inner">
+                <template v-if="item.kind === 'hostStatus'">
+                  <span class="overview-line__label">{{ item.label }}</span>
+                  <div class="overview-line__value">
+                    <span
+                      v-if="server.serverDetail?.serverStatus"
+                      class="overview-pill"
+                    >
+                      <Icon :name="serverStatusData?.icon" class="text-[14px] text-gray-500" />
+                      <span class="text-[12px] font-semibold" :style="{ color: serverStatusData?.colorHex }">
+                        {{ serverStatusData?.label }}
+                      </span>
+                    </span>
+                    <span v-else class="text-[13px] text-gray-400">暂无数据</span>
+                  </div>
+                </template>
+                <template v-else-if="item.kind === 'os'">
+                  <span class="overview-line__label">{{ item.label }}</span>
+                  <div class="overview-line__value overview-line__value--cluster">
+                    <Icon v-if="osDetailIcon" :name="osDetailIcon" class="overview-line__os-icon shrink-0 text-slate-500" />
+                    <span class="overview-line__text--os">{{ item.value }}</span>
+                  </div>
+                </template>
+                <template v-else-if="item.kind === 'zoneLine'">
+                  <span class="overview-line__label">{{ item.label }}</span>
+                  <span class="overview-line__text overview-line__text--remote">{{ item.value }}</span>
+                </template>
+                <template v-else>
+                  <span class="overview-line__label">{{ item.label }}</span>
+                  <span class="overview-line__text">{{ item.value }}</span>
+                </template>
               </div>
-              <!-- 复制按钮 -->
-              <button
-                v-if="['远程地址', t('server_main.remote_password')].includes(item.label)"
-                @click="copyToClipboard(item.value)"
-                class="p-1 text-gray-400 hover:text-primary-500 hover:bg-primary-50 rounded transition-all flex-shrink-0"
-                title="复制"
-              >
-                <Icon name="mdi:content-copy" class="text-xs" />
-              </button>
             </div>
           </div>
-        </dl>
-      </div>
+        </section>
 
-      <!-- 其他信息 -->
-      <div class="px-5 py-4">
-        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
-          <Icon name="mdi:file-document-outline" class="text-base text-primary-500" />
-          <h3 class="text-sm font-semibold text-gray-800">{{ $t('server_main.other_info') }}</h3>
-        </div>
-        <dl class="space-y-2.5">
-          <div v-for="(item, index) in otherInfo" :key="index" class="flex items-start gap-2 text-xs">
-            <Icon :name="item.icon" class="text-sm text-gray-400 mt-0.5 flex-shrink-0" />
-            <div class="flex-1 min-w-0">
-              <dt class="inline text-gray-500 font-medium">{{ item.label }}:</dt>
-              <dd class="inline ml-1 text-gray-800 break-all">{{ item.value }}</dd>
+        <!-- 配置信息：占 5 列，内部分左右两栏 -->
+        <section class="overview-panel min-w-0 xl:col-span-5">
+          <header class="overview-panel__head">
+            <Icon name="mdi:cog" class="overview-panel__head-icon" />
+            <h3 class="overview-panel__title">{{ $t('server_main.config_info') }}</h3>
+          </header>
+          <div class="overview-sheet">
+            <!-- 整块左右：左「计算与存储」、右「远程连接」；小屏上下堆叠 -->
+            <div class="overview-config-split">
+              <div class="overview-config-split__col">
+                <div class="overview-group-head">{{ $t('server_main.spec_section') }}</div>
+                <div v-for="(item, index) in configSpecInfo" :key="'s' + index" class="overview-line">
+                  <div class="overview-line__inner">
+                    <span class="overview-line__label">{{ item.label }}</span>
+                    <span class="overview-line__text">{{ item.value }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="overview-config-split__col">
+                <div class="overview-group-head">{{ $t('server_main.remote_section') }}</div>
+                <div v-for="(item, index) in configRemoteInfo" :key="'r' + index" class="overview-line overview-line--remote">
+                  <div class="overview-line__inner">
+                    <span class="overview-line__label">{{ item.label }}</span>
+                    <div class="overview-line__value overview-line__value--remote">
+                      <span class="overview-line__text overview-line__text--remote overview-line__mono">{{ item.value }}</span>
+                      <button
+                        v-if="isCopyableConfigLabel(item.label)"
+                        type="button"
+                        @click="copyToClipboard(item.value)"
+                        class="overview-copy-btn"
+                        title="复制"
+                      >
+                        <Icon name="mdi:content-copy" class="text-sm" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </dl>
+        </section>
+
+        <!-- 其他信息 -->
+        <section class="overview-panel xl:col-span-3">
+          <header class="overview-panel__head">
+            <Icon name="mdi:file-document-outline" class="overview-panel__head-icon" />
+            <h3 class="overview-panel__title">{{ $t('server_main.other_info') }}</h3>
+          </header>
+          <div class="overview-sheet">
+            <div v-for="(item, index) in otherInfo" :key="index" class="overview-line">
+              <div class="overview-line__inner">
+                <span class="overview-line__label">{{ item.label }}</span>
+                <span class="overview-line__text">{{ item.value }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -120,13 +162,28 @@ import { ref, computed, getCurrentInstance, watch } from 'vue';
 import { useClipboard } from '@vueuse/core';
 import { serverStore } from '@/store/modules/server/index';
 import { useDateFormat } from '@vueuse/core';
+import { resolveOsClassIcon } from '@/composables/osTypeIcon';
 const { t } = useI18n();
+
+function isCopyableConfigLabel(label: string) {
+  return (
+    label === '远程地址' ||
+    label === t('server_main.remote_address') ||
+    label === t('server_main.remote_port') ||
+    label === t('server_main.remote_username') ||
+    label === t('server_main.remote_password')
+  );
+}
 
 const { appContext } = getCurrentInstance()!;
 
 const server = serverStore();
 const router = useRouter();
 const route = useRoute();
+
+const osDetailIcon = computed(() =>
+  resolveOsClassIcon(String(server.serverDetail?.systemClass || server.serverDetail?.systemName || ''))
+);
 
 const loading = ref(false);
 
@@ -363,191 +420,89 @@ const buttonStatuses: any = computed(() => {
 // 基本信息
 const basicInfo = computed(() => {
   if (server.serverDetail) {
+    const zone = server.serverDetail?.areaName || '暂无数据';
+    const line = server.serverDetail?.lineName || '暂无数据';
     return [
       {
         label: t('server_main.hostname'),
         value: server.serverDetail?.hostName || '暂无数据',
-        icon: 'mdi:desktop-classic',
       },
-      { label: t('server_main.region'), value: server.serverDetail?.areaName || '暂无数据', icon: 'mdi:map-marker' },
-      { label: t('server_main.network_line'), value: server.serverDetail?.lineName || '暂无数据', icon: 'mdi:network' },
       {
+        kind: 'zoneLine' as const,
+        label: t('server_list.cloud_line_name'),
+        value: `${zone} / ${line}`,
+      },
+      {
+        kind: 'os' as const,
         label: t('server_main.operating_system'),
         value: server.serverDetail?.systemName || '暂无数据',
-        icon: 'mdi:windows',
       },
       {
-        label: '主机状态',
-        value: (() => {
-          const s = server.serverDetail?.serverStatus;
-          if (!s) return '暂无数据';
-
-          switch (s) {
-            case 'CREATING':
-              return '创建中';
-            case 'STARTING':
-              return '启动中';
-            case 'RUNNING':
-              return '运行中';
-            case 'STOPPING':
-              return '关机中';
-            case 'STOP':
-              return '已关机';
-            case 'LOCKING':
-              return '锁定中';
-            case 'LOCKED':
-              return '锁定';
-            case 'UNLOCKING':
-              return '解锁中';
-            case 'UNLOCK':
-              return '已解锁';
-            case 'REINSTALLING':
-              return '系统重装中';
-            case 'REBUILDING':
-              return '重建中';
-            case 'DELETING':
-              return '删除中';
-            case 'UPGRADE':
-              return '升级中';
-            case 'REBOOTING':
-              return '重启中';
-            case 'POWERING':
-              return '断电中';
-            case 'POWER':
-              return '已断电';
-            case 'DISCONNECTING':
-              return '断网中';
-            case 'DISCONNECT':
-              return '已断网';
-            case 'CONNECTING':
-              return '断网恢复中';
-            case 'CONNECT':
-              return '断网恢复';
-            case 'UNKNOWN':
-              return '未知状态';
-            default:
-              return '异常';
-          }
-        })(),
-        icon: (() => {
-          const s = server.serverDetail?.serverStatus;
-          if (!s) return 'mdi:shield-check';
-
-          switch (s) {
-            case 'CREATING':
-              return 'mdi:progress-wrench';
-            case 'STARTING':
-              return 'mdi:play-circle-outline';
-            case 'RUNNING':
-              return 'mdi:server';
-            case 'STOPPING':
-              return 'mdi:progress-close';
-            case 'STOP':
-              return 'mdi:power';
-            case 'LOCKING':
-              return 'mdi:lock-clock';
-            case 'LOCKED':
-              return 'mdi:lock';
-            case 'UNLOCKING':
-              return 'mdi:lock-open-variant-outline';
-            case 'UNLOCK':
-              return 'mdi:lock-open-variant';
-            case 'REINSTALLING':
-              return 'mdi:desktop-classic';
-            case 'REBUILDING':
-              return 'tabler-refresh-dot';
-            case 'DELETING':
-              return 'mdi:delete';
-            case 'UPGRADE':
-              return 'mdi:progress-wrench';
-            case 'REBOOTING':
-              return 'mdi:restart';
-            case 'POWERING':
-              return 'mdi:flash-alert';
-            case 'POWER':
-              return 'mdi:flash-off';
-            case 'DISCONNECTING':
-              return 'mdi:lan-disconnect';
-            case 'DISCONNECT':
-              return 'mdi:lan-disconnect';
-            case 'CONNECTING':
-              return 'mdi:lan-connect';
-            case 'CONNECT':
-              return 'mdi:lan-check';
-            case 'UNKNOWN':
-              return 'mdi:help-circle-outline';
-            default:
-              return 'mdi:alert-circle';
-          }
-        })(),
+        kind: 'hostStatus' as const,
+        label: t('server_main.host_status'),
+        value: '',
       },
     ];
   }
   return [];
 });
 
-// 配置信息
-const configInfo = computed(() => {
-  if (server.serverDetail) {
-    return [
-      {
-        label: t('server_main.core_count'),
-        value: server.serverDetail?.cpu ? `${server.serverDetail?.cpu}核` : '暂无数据',
-        icon: 'mdi:cpu-64-bit',
-      },
-      {
-        label: t('server_main.actual_memory'),
-        value: server.serverDetail?.ram ? `${server.serverDetail?.ram}G` : '暂无数据',
-        icon: 'mdi:memory',
-      },
-      {
-        label: t('server_main.actual_bandwidth'),
-        value: server.serverDetail?.bandwidth ? `${server.serverDetail?.bandwidth}M` : '暂无数据',
-        icon: 'mdi:speedometer',
-      },
-      {
-        label: t('server_main.data_disk'),
-        value: Array.isArray(server.serverDetail?.dataDisks) ? `${server.serverDetail?.dataDisks[0]}GB` : '暂无数据',
-        icon: 'mdi:harddisk',
-      },
-      {
-        label: '系统盘',
-        value: server.serverDetail.systemDisk ? `${server.serverDetail.systemDisk}GB` : '暂无数据',
-        icon: 'mdi:harddisk',
-      },
-      {
-        label: t('server_main.defense_peak'),
-        value: `${server.serverDetail?.defense}GB`,
-        icon: 'mdi:shield',
-      },
-      ...(route.query.shareIp === '1'
-        ? [
-            {
-              label: t('server_main.remote_address'),
-              value: server.serverDetail?.masterIp || '暂无数据',
-              icon: 'mdi:ip',
-            },
-          ]
-        : [{ label: '远程地址', value: server.serverDetail?.publicIp || '暂无数据', icon: 'mdi:ip' }]),
-      { label: t('server_main.remote_port'), value: server.serverDetail?.port || '暂无数据', icon: 'mdi:door' },
-      {
-        label: t('server_main.remote_username'),
-        value: server.serverDetail?.systemUserName || '暂无数据',
-        icon: 'mdi:account',
-      },
-      {
-        label: t('server_main.remote_password'),
-        value: server.serverDetail?.systemPassword || '暂无数据',
-        icon: 'mdi:key',
-      },
-      {
-        label: t('server_main.sync_physical_machine_time'),
-        value: server.serverDetail?.syncTimeFlag === 1 ? '是' : '否',
-        icon: 'mdi:clock',
-      },
-    ];
-  }
-  return [];
+// 配置信息：规格与远程拆栏，避免单栏过长
+const configSpecInfo = computed(() => {
+  if (!server.serverDetail) return [];
+  return [
+    {
+      label: t('server_main.core_count'),
+      value: server.serverDetail?.cpu ? `${server.serverDetail?.cpu} H` : '暂无数据',
+    },
+    {
+      label: t('server_main.actual_memory'),
+      value: server.serverDetail?.ram ? `${server.serverDetail?.ram} G` : '暂无数据',
+    },
+    {
+      label: t('server_main.actual_bandwidth'),
+      value: server.serverDetail?.bandwidth ? `${server.serverDetail?.bandwidth} M` : '暂无数据',
+    },
+    {
+      label: t('server_main.data_disk'),
+      value: Array.isArray(server.serverDetail?.dataDisks) ? `${server.serverDetail?.dataDisks[0]} GB` : '暂无数据',
+    },
+    {
+      label: '系统盘',
+      value: server.serverDetail.systemDisk ? `${server.serverDetail.systemDisk} GB` : '暂无数据',
+    },
+    {
+      label: t('server_main.defense_peak'),
+      value: `${server.serverDetail?.defense} GB`,
+    },
+  ];
+});
+
+const configRemoteInfo = computed(() => {
+  if (!server.serverDetail) return [];
+  return [
+    ...(route.query.shareIp === '1'
+      ? [
+          {
+            label: t('server_main.remote_address'),
+            value: server.serverDetail?.masterIp || '暂无数据',
+          },
+        ]
+      : [{ label: '远程地址', value: server.serverDetail?.publicIp || '暂无数据' }]),
+    { label: t('server_main.remote_port'), value: server.serverDetail?.port || '暂无数据' },
+    {
+      label: t('server_main.remote_username'),
+      value: server.serverDetail?.systemUserName || '暂无数据',
+    },
+    {
+      label: t('server_main.remote_password'),
+      value: server.serverDetail?.systemPassword || '暂无数据',
+    },
+    {
+      label: t('server_main.sync_physical_machine_time'),
+      value: server.serverDetail?.syncTimeFlag === 1 ? '是' : '否',
+    },
+  ];
 });
 
 // 其他信息
@@ -559,24 +514,20 @@ const otherInfo = computed(() => {
         value: server.serverDetail?.buyTime
           ? useDateFormat(server.serverDetail?.buyTime, 'YYYY-MM-DD HH:mm:ss').value
           : '暂无数据',
-        icon: 'mdi:calendar-start',
       },
       {
         label: t('server_main.expiration_date'),
         value: server.serverDetail?.endTime
           ? useDateFormat(server.serverDetail?.endTime, 'YYYY-MM-DD HH:mm:ss').value
           : '暂无数据',
-        icon: 'mdi:calendar-end',
       },
       {
         label: t('server_main.member_id'),
         value: server.serverDetail?.memberNo || '暂无数据',
-        icon: 'mdi:account-box',
       },
       {
         label: t('server_main.renewal_price'),
         value: server.serverDetail?.renewPrice ? `${server.serverDetail?.renewPrice.toFixed(2)}${useSysBaseConfig('PAYMENT_AMOUNT_UNIT') ? ' ' + useSysBaseConfig('PAYMENT_AMOUNT_UNIT') : ''}` : '暂无数据',
-        icon: 'mdi:cash',
       },
     ];
   }
@@ -612,7 +563,115 @@ const handleAction = (action: any) => {
 
 <style scoped>
 .server-overview {
-  @apply bg-white rounded-lg border border-gray-200;
+  @apply overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm;
+}
+
+.overview-body {
+  @apply bg-slate-50/40;
+}
+
+.overview-panel {
+  @apply rounded-xl border border-gray-200 bg-white p-3 sm:p-4;
+}
+
+.overview-panel__head {
+  @apply mb-3 flex items-center gap-2 border-b border-gray-100 pb-3;
+}
+
+.overview-panel__head-icon {
+  @apply shrink-0 text-lg text-primary-500;
+}
+
+.overview-panel__title {
+  @apply text-sm font-semibold tracking-tight text-gray-800;
+}
+
+/* 表格式内容区 */
+.overview-sheet {
+  @apply overflow-hidden rounded-lg border border-gray-100 bg-white;
+}
+
+.overview-group-head {
+  @apply border-b border-gray-100 bg-slate-50 px-3 py-2 text-xs font-semibold text-gray-600 sm:px-3.5;
+}
+
+/* 配置：左右两栏（大屏并排） */
+.overview-config-split {
+  @apply flex flex-col lg:flex-row;
+}
+
+.overview-config-split__col {
+  @apply min-w-0 flex-1 lg:w-1/2;
+}
+
+.overview-config-split__col:first-child {
+  @apply border-b border-gray-100 lg:border-b-0 lg:border-r lg:border-gray-100 lg:pr-3;
+}
+
+.overview-config-split__col:last-child {
+  @apply lg:pl-2;
+}
+
+.overview-line {
+  @apply border-b border-gray-100 last:border-b-0;
+}
+
+.overview-line__inner {
+  @apply flex min-h-[2.4rem] items-center justify-between gap-3 px-3 py-2 sm:px-3.5;
+}
+
+.overview-line:hover .overview-line__inner {
+  @apply bg-slate-50/70;
+}
+
+.overview-line__label {
+  @apply min-w-[6.5rem] max-w-[46%] shrink-0 text-[13px] leading-snug text-gray-500 sm:min-w-[8.25rem] sm:max-w-[40%];
+}
+
+.overview-line__text {
+  @apply min-w-0 flex-1 break-all text-right text-[13px] leading-snug text-gray-800;
+}
+
+.overview-line__value {
+  @apply flex min-w-0 flex-1 items-center justify-end;
+}
+
+.overview-line__value--cluster {
+  @apply max-w-full flex-nowrap justify-end gap-1;
+}
+
+/* 操作系统：图标与文案紧挨（不用 .overview-line__text 的 flex-1 + 右对齐） */
+.overview-line__text--os {
+  @apply min-w-0 flex-none break-all text-left text-[13px] leading-snug text-gray-800;
+}
+
+.overview-line__os-icon {
+  @apply text-[18px];
+}
+
+.overview-line__value--remote {
+  @apply gap-1.5;
+}
+
+.overview-line__mono {
+  @apply font-mono text-[12px] text-gray-800;
+}
+
+/* 远程连接：半栏较窄时不要用 break-all 拆 IP/账号；单行溢出横向滚动 */
+.overview-line--remote .overview-line__label {
+  @apply max-w-[40%] min-w-0 shrink-0 sm:max-w-[38%] sm:min-w-[4.75rem];
+}
+
+.overview-line__text.overview-line__text--remote {
+  @apply max-w-full flex-1 overflow-x-auto break-normal text-right whitespace-nowrap;
+}
+
+.overview-pill {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5;
+}
+
+.overview-copy-btn {
+  @apply shrink-0 rounded p-1 text-gray-400 transition-colors hover:bg-primary-50 hover:text-primary-600;
 }
 
 /* 移除 Element Plus 按钮默认的 margin */

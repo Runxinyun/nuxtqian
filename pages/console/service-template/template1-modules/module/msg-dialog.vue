@@ -1,187 +1,211 @@
 <template>
   <el-card shadow="never" class="workorder-card" v-loading="loading" element-loading-text="加载中...">
-    <template #header>
-      <div class="card-header">
-        <div class="header-top">
-          <div class="header-title">
-            <Icon name="mdi:ticket" class="title-icon" />
-            <span class="title-text">{{ workorderInfo?.title || '工单详情' }}</span>
-          </div>
-          <el-button
-            :disabled="workorderInfo?.statusOut === 1"
-            :type="workorderInfo?.statusOut === 1 ? 'primary' : 'success'"
-            size="small"
-            @click="setWorkorderSolvedH"
-            class="action-btn"
-            :plain="workorderInfo?.statusOut !== 1"
-          >
-            <Icon :name="workorderInfo?.statusOut === 1 ? 'mdi:check-circle' : 'mdi:check'" class="mr-1" />
-            {{ workorderInfo?.statusOut === 1 ? '已解决' : '标记为已解决' }}
-          </el-button>
-        </div>
-        
-        <div class="header-info">
-          <div class="info-grid">
-            <div class="info-item">
-              <div class="info-label">
-                <Icon name="mdi:pound" class="label-icon" />
-                <span>工单编号</span>
-              </div>
-              <div class="info-value text-primary">{{ workorderInfo?.id || '-' }}</div>
-            </div>
-            
-            <div class="info-item">
-              <div class="info-label">
-                <Icon name="mdi:shape" class="label-icon" />
-                <span>分类</span>
-              </div>
-              <div class="info-value">{{ workorderInfo?.productName || '-' }}</div>
-            </div>
-            
-            <div class="info-item">
-              <div class="info-label">
-                <Icon name="mdi:clock-outline" class="label-icon" />
-                <span>创建时间</span>
-              </div>
-              <div class="info-value">{{ formatDate(workorderInfo?.orderCreateTime) }}</div>
-            </div>
-            
-            <div class="info-item">
-              <div class="info-label">
-                <Icon name="mdi:comment-check" class="label-icon" />
-                <span>回复状态</span>
-              </div>
-              <div class="info-value">
-                <el-tag 
-                  size="small" 
-                  :type="workorderInfo?.statusReply === 1 ? 'success' : 'danger'"
-                  effect="light"
-                  class="status-tag"
-                >
-                  <Icon :name="workorderInfo?.statusReply === 1 ? 'mdi:check-circle' : 'mdi:clock-alert'" class="mr-1" />
-                  {{ workorderInfo?.statusReply === 1 ? '已回复' : '未回复' }}
-                </el-tag>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </template>
-
-    <div class="chat-area">
-      <el-scrollbar ref="wrapRef" height="350px" class="message-scrollbar">
-        <div class="messages-container">
-          <div
-            v-for="(message, index) in messages"
-            :key="index"
-            :class="['message', message.sender === 'me' ? 'right' : 'left']"
-          >
-            <div class="message-bubble">
-              <div class="message-time">
-                <Icon name="mdi:clock-outline" class="time-icon" />
-                <span>{{ message.time || '...' }}</span>
-              </div>
-
-              <div class="message-text">
-                <!-- 如果消息包含图片 -->
-                <template v-if="message.images && message.images.length > 0">
-                  <div class="message-images">
-                    <el-image
-                      v-for="(img, imgIndex) in message.images"
-                      :key="imgIndex"
-                      :src="img"
-                      class="message-image"
-                      :preview-src-list="message.images"
-                      :initial-index="imgIndex"
-                      fit="cover"
-                      hide-on-click-modal
-                      :preview-teleported="true"
-                    >
-                      <template #error>
-                        <div class="image-error">
-                          <Icon name="mdi:image-broken" class="text-2xl" />
-                          <div class="text-xs mt-1">图片加载失败</div>
-                        </div>
-                      </template>
-                    </el-image>
+    <div class="workorder-layout">
+      <div class="workorder-main">
+        <div class="chat-area">
+          <el-scrollbar ref="wrapRef" height="100%" class="message-scrollbar">
+            <div class="messages-container">
+              <div
+                v-for="(message, index) in messages"
+                :key="index"
+                :class="['message', message.sender === 'me' ? 'right' : 'left']"
+              >
+                <div class="message-bubble">
+                  <div class="message-time">
+                    <Icon name="mdi:clock-outline" class="time-icon" />
+                    <span>{{ message.time || '...' }}</span>
                   </div>
-                </template>
-                <!-- 如果有文字内容 -->
-                <template v-if="message.content">
-                  <div class="message-content-text">{{ message.content }}</div>
-                </template>
+
+                  <div class="message-text">
+                    <template v-if="message.images && message.images.length > 0">
+                      <div class="message-images">
+                        <el-image
+                          v-for="(img, imgIndex) in message.images"
+                          :key="imgIndex"
+                          :src="img"
+                          class="message-image"
+                          :preview-src-list="message.images"
+                          :initial-index="imgIndex"
+                          fit="cover"
+                          hide-on-click-modal
+                          :preview-teleported="true"
+                        >
+                          <template #error>
+                            <div class="image-error">
+                              <Icon name="mdi:image-broken" class="text-2xl" />
+                              <div class="text-xs mt-1">图片加载失败</div>
+                            </div>
+                          </template>
+                        </el-image>
+                      </div>
+                    </template>
+                    <template v-if="message.content">
+                      <div class="message-content-text">{{ message.content }}</div>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </el-scrollbar>
+        </div>
+
+        <div class="input-area">
+          <div v-if="uploadedImages.length > 0" class="image-preview-area">
+            <div
+              v-for="(img, index) in uploadedImages"
+              :key="index"
+              class="preview-item"
+            >
+              <el-image
+                :src="img"
+                class="preview-image"
+                fit="cover"
+                :preview-src-list="[img]"
+              />
+              <div class="remove-btn" @click="removeImage(index)">
+                <Icon name="mdi:close-circle" />
               </div>
             </div>
           </div>
-        </div>
-      </el-scrollbar>
-    </div>
 
-    <template #footer>
-      <div class="input-area">
-        <!-- 图片预览区域 -->
-        <div v-if="uploadedImages.length > 0" class="image-preview-area">
-          <div 
-            v-for="(img, index) in uploadedImages" 
-            :key="index" 
-            class="preview-item"
-          >
-            <el-image
-              :src="img"
-              class="preview-image"
-              fit="cover"
-              :preview-src-list="[img]"
+          <div class="input-wrapper">
+            <el-input
+              :rows="3"
+              type="textarea"
+              resize="none"
+              v-model="ipt"
+              class="message-input"
+              placeholder="请输入您想咨询的问题..."
+              @keyup.enter.exact="keydownH"
+              :disabled="props.row?.statusOut === 1"
             />
-            <div class="remove-btn" @click="removeImage(index)">
-              <Icon name="mdi:close-circle" />
-            </div>
+          </div>
+
+          <div class="action-buttons">
+            <el-upload
+              class="upload-button"
+              action="#"
+              :http-request="handleUpload"
+              :show-file-list="false"
+              accept=".jpg,.jpeg,.png,.gif,.webp"
+              :disabled="props.row?.statusOut === 1"
+              multiple
+            >
+              <el-button
+                :disabled="props.row?.statusOut === 1"
+                class="btn-upload"
+              >
+                <Icon class="text-lg" name="mdi:image-outline" />
+                <span class="ml-1">上传图片</span>
+              </el-button>
+            </el-upload>
+
+            <el-button
+              @click="keydownH"
+              type="primary"
+              :disabled="props.row?.statusOut === 1 || (ipt.length === 0 && uploadedImages.length === 0)"
+              class="btn-send"
+            >
+              <Icon class="text-lg" name="mdi:send" />
+              <span class="ml-2">发送</span>
+            </el-button>
           </div>
         </div>
-
-        <div class="input-wrapper">
-          <el-input
-            :rows="3"
-            type="textarea"
-            resize="none"
-            v-model="ipt"
-            class="message-input"
-            placeholder="请输入您想咨询的问题..."
-            @keyup.enter.exact="keydownH"
-            :disabled="props.row?.statusOut === 1"
-          />
-        </div>
-        
-        <div class="action-buttons">
-          <el-upload
-            class="upload-button"
-            action="#"
-            :http-request="handleUpload"
-            :show-file-list="false"
-            accept=".jpg,.jpeg,.png,.gif,.webp"
-            :disabled="props.row?.statusOut === 1"
-            multiple
-          >
-            <el-button 
-              :disabled="props.row?.statusOut === 1"
-              class="btn-upload"
-            >
-              <Icon class="text-lg" name="mdi:image-outline" />
-              <span class="ml-1">上传图片</span>
-            </el-button>
-          </el-upload>
-          
-          <el-button 
-            @click="keydownH" 
-            type="primary" 
-            :disabled="props.row?.statusOut === 1 || (ipt.length === 0 && uploadedImages.length === 0)"
-            class="btn-send"
-          >
-            <Icon class="text-lg" name="mdi:send" />
-            <span class="ml-2">发送</span>
-          </el-button>
-        </div>
       </div>
-    </template>
+
+      <aside class="workorder-sidebar">
+        <div class="sidebar-panel">
+          <div class="sidebar-head">
+            <div class="header-title">
+              <Icon name="mdi:ticket" class="title-icon" />
+              <span class="title-text">{{ workorderInfo?.title || '工单详情' }}</span>
+            </div>
+          </div>
+
+          <div class="header-info">
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-label">
+                  <Icon name="mdi:pound" class="label-icon" />
+                  <span>工单编号</span>
+                </div>
+                <div class="info-value text-primary">{{ workorderInfo?.id || '-' }}</div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-label">
+                  <Icon name="mdi:shape" class="label-icon" />
+                  <span>分类</span>
+                </div>
+                <div class="info-value">{{ workorderInfo?.productName || '-' }}</div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-label">
+                  <Icon name="mdi:ip-network-outline" class="label-icon" />
+                  <span>关联产品IP</span>
+                </div>
+                <div class="info-value text-primary">{{ workorderInfo?.productIp || props.row?.productIp || '-' }}</div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-label">
+                  <Icon name="mdi:clock-outline" class="label-icon" />
+                  <span>创建时间</span>
+                </div>
+                <div class="info-value">{{ formatDate(workorderInfo?.orderCreateTime) }}</div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-label">
+                  <Icon name="mdi:comment-check" class="label-icon" />
+                  <span>回复状态</span>
+                </div>
+                <div class="info-value">
+                  <el-tag
+                    size="small"
+                    :type="workorderInfo?.statusReply === 1 ? 'success' : 'danger'"
+                    effect="light"
+                    class="status-tag"
+                  >
+                    <Icon :name="workorderInfo?.statusReply === 1 ? 'mdi:check-circle' : 'mdi:clock-alert'" class="mr-1" />
+                    {{ workorderInfo?.statusReply === 1 ? '已回复' : '未回复' }}
+                  </el-tag>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-illustration" aria-hidden="true">
+            <div class="sidebar-illustration__badge">
+              <span class="sidebar-illustration__badge-dot"></span>
+              在线服务中
+            </div>
+            <div class="sidebar-illustration__avatar">
+              <Icon name="mdi:headset" class="sidebar-illustration__avatar-icon" />
+            </div>
+            <div class="sidebar-illustration__title">专属客服支持</div>
+            <div class="sidebar-illustration__desc">
+              提交问题后，客服会在当前工单会话中持续跟进并回复处理进度。
+            </div>
+          </div>
+
+          <div class="sidebar-foot">
+            <el-button
+              :disabled="workorderInfo?.statusOut === 1"
+              :type="workorderInfo?.statusOut === 1 ? 'primary' : 'success'"
+              size="small"
+              @click="setWorkorderSolvedH"
+              class="action-btn"
+              :plain="workorderInfo?.statusOut !== 1"
+            >
+              <Icon :name="workorderInfo?.statusOut === 1 ? 'mdi:check-circle' : 'mdi:check'" class="mr-1" />
+              {{ workorderInfo?.statusOut === 1 ? '已解决' : '标记为已解决' }}
+            </el-button>
+          </div>
+        </div>
+      </aside>
+    </div>
   </el-card>
 </template>
 
@@ -219,7 +243,12 @@ const formatDate = (time: string | number | Date | undefined) => {
 // 2. 判断图片
 const isImageUrl = (url: string) => {
   if (!url || typeof url !== 'string') return false;
-  return /\.(jpeg|jpg|gif|png|webp|bmp)$/i.test(url) || (url.startsWith('http') && url.includes('image'));
+  const value = url.trim();
+  return (
+    /^data:image\//i.test(value) ||
+    /\.(jpeg|jpg|gif|png|webp|bmp)(\?.*)?$/i.test(value) ||
+    (value.startsWith('http') && value.includes('image'))
+  );
 };
 
 // 3. 滚动到底部 (核心方法)
@@ -235,25 +264,38 @@ const scrollToBottom = () => {
 
 // --- API 逻辑 ---
 
-// 解析消息内容（支持文本+图片混合）
+// 解析消息内容（支持文本 + 图片 URL + base64 Data URL 混合）
 const parseMessageContent = (content: string) => {
   if (!content) return { content: '', images: [] };
-  
-  const parts = content.split('|||');
+
   const images: string[] = [];
+  let remainingContent = content;
+
+  // 兼容 data:image/png;base64,... 这类直接内嵌在消息里的图片数据
+  const dataImageMatches = content.match(/data:image\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=\r\n]+/g) || [];
+  dataImageMatches.forEach((match) => {
+    const normalized = match.replace(/\s+/g, '');
+    if (normalized) images.push(normalized);
+    remainingContent = remainingContent.replace(match, '');
+  });
+
+  const parts = remainingContent
+    .split('|||')
+    .map((part) => part.trim())
+    .filter(Boolean);
+
   let textContent = '';
-  
   parts.forEach((part) => {
     if (isImageUrl(part)) {
       images.push(part);
-    } else if (part.trim()) {
+    } else {
       textContent = textContent ? `${textContent}\n${part}` : part;
     }
   });
-  
+
   return {
-    content: textContent,
-    images: images,
+    content: textContent.trim(),
+    images: [...new Set(images)],
   };
 };
 
@@ -479,8 +521,9 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
-// 卡片整体样式
 .workorder-card {
+  width: min(1080px, calc(100vw - 120px));
+
   :deep(.el-card__header) {
     padding: 20px;
     background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
@@ -492,13 +535,226 @@ defineExpose({
   }
 }
 
-// 头部信息区域
+.workorder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.workorder-main {
+  min-width: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.workorder-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: stretch;
+}
+
+.sidebar-panel {
+  border: 1px solid #e4e7ed;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fafcff 0%, #ffffff 100%);
+  padding: 14px 14px 10px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ebeef5;
+  margin-bottom: 10px;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .title-icon {
+    font-size: 22px;
+    color: var(--el-color-primary);
+  }
+
+  .title-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #303133;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.action-btn {
+  width: fit-content;
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 8px 16px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+}
+
+.header-info {
+  flex: 1;
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .info-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #909399;
+      font-weight: 500;
+
+      .label-icon {
+        font-size: 14px;
+        color: #909399;
+      }
+    }
+
+    .info-value {
+      font-size: 14px;
+      color: #303133;
+      padding-left: 20px;
+      word-break: break-word;
+      line-height: 1.45;
+
+      &.text-primary {
+        color: var(--el-color-primary);
+        font-weight: 600;
+        font-family: 'Consolas', 'Monaco', monospace;
+      }
+    }
+
+    .status-tag {
+      font-weight: 500;
+      padding: 3px 9px;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      border-radius: 4px;
+    }
+  }
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #ebeef5;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.sidebar-illustration {
+  margin-top: 14px;
+  min-height: 132px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at top right, rgba(191, 219, 254, 0.55), transparent 34%),
+    linear-gradient(180deg, #f8fbff 0%, #f3f8ff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 14px;
+  color: #93a4bf;
+}
+
+.sidebar-illustration__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ecfdf3;
+  color: #16a34a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sidebar-illustration__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+.sidebar-illustration__avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #eaf2ff 100%);
+  border: 1px solid #dbeafe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.12);
+}
+
+.sidebar-illustration__avatar-icon {
+  font-size: 34px;
+  color: #4f8df7;
+}
+
+.sidebar-illustration__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.sidebar-illustration__desc {
+  max-width: 220px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+// 兼容旧结构类名，保留样式定义
 .card-header {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  
-  // 顶部标题栏
+
   .header-top {
     display: flex;
     justify-content: space-between;
@@ -603,11 +859,15 @@ defineExpose({
   }
 }
 
-// 聊天区域
 .chat-area {
-  width: 750px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
   
   .message-scrollbar {
+    flex: 1;
+
     :deep(.el-scrollbar__wrap) {
       overflow-x: hidden;
     }
@@ -762,6 +1022,32 @@ defineExpose({
   flex-direction: column;
   gap: 12px;
   width: 100%;
+  margin-top: auto;
+}
+
+@media (max-width: 1100px) {
+  .workorder-card {
+    width: min(920px, calc(100vw - 48px));
+  }
+
+  .workorder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .workorder-sidebar {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .workorder-card {
+    width: calc(100vw - 24px);
+  }
+
+  .message-bubble {
+    max-width: 82%;
+  }
 }
 
 // 图片预览区域

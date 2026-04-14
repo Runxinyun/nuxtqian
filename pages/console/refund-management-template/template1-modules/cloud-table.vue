@@ -38,7 +38,11 @@
         </template>
       </el-table-column>
       <el-table-column min-width="90px" prop="port" label="远程端口" align="center" />
-      <el-table-column min-width="110px" prop="lineName" :label="$t('server_list.cloud_line_name')" align="center" />
+      <el-table-column min-width="150px" :label="$t('server_list.cloud_line_name')" align="center">
+        <template #default="{ row }">
+          <span class="text-[12px] leading-snug text-gray-700">{{ row.areaName }} / {{ row.lineName }}</span>
+        </template>
+      </el-table-column>
       <el-table-column min-width="70px" prop="system" :label="$t('server_list.system')" align="center">
         <template #default="{ row }">
           <div class="flex justify-center">
@@ -282,6 +286,7 @@ const initTableData = async () => {
     hostname: item.hostName || '暂无数据',
     port: item.port || '暂无数据',
     ip: item.shareIp === 1 ? item.masterIp || '暂无数据' : item.publicIp || '暂无数据',
+    areaName: item.areaName || item.availableName || '暂无数据',
     lineName: item.lineName || '暂无数据',
     system: {
       icon: iconMap[item.systemClass] || 'fa-globe',
@@ -311,6 +316,7 @@ const handleSearch = () => {
 
 const handleSizeChange = (val: number) => {
   pageData.pageSize = val;
+  pageData.currentPage = 1;
   initTableData();
 };
 
