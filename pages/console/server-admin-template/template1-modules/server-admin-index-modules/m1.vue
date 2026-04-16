@@ -481,14 +481,10 @@ const configSpecInfo = computed(() => {
 const configRemoteInfo = computed(() => {
   if (!server.serverDetail) return [];
   return [
-    ...(route.query.shareIp === '1'
-      ? [
-          {
-            label: t('server_main.remote_address'),
-            value: server.serverDetail?.masterIp || '暂无数据',
-          },
-        ]
-      : [{ label: '远程地址', value: server.serverDetail?.publicIp || '暂无数据' }]),
+    {
+      label: t('server_main.remote_address'),
+      value: server.serverDetail?.publicIp || '暂无数据',
+    },
     { label: t('server_main.remote_port'), value: server.serverDetail?.port || '暂无数据' },
     {
       label: t('server_main.remote_username'),

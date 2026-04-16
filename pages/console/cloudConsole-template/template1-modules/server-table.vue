@@ -347,7 +347,7 @@ const initTableData = async () => {
         shareIp: item.shareIp,
         hostname: item.hostName || '暂无数据',
         port: item.port || '暂无数据',
-        ...(item.shareIp === 1 ? { ip: item.masterIp || '暂无数据' } : { ip: item.publicIp || '暂无数据' }),
+        ip: item.publicIp || '暂无数据',
         areaName: item.areaName || item.availableName || '暂无数据',
         lineName: item.lineName || '暂无数据',
         system: {

@@ -95,6 +95,11 @@ onMounted(() => {
   console.log(route.query.shareIp, 'MMMM');
 });
 
+const isResourcePoolServer = computed(() => {
+  const areaName = String(server.serverDetail?.areaName || server.serverDetail?.availableName || '');
+  return areaName.includes('资源池');
+});
+
 // tabs数据
 const tabs = computed(() => {
   return [
@@ -106,7 +111,9 @@ const tabs = computed(() => {
     { name: t('server_main.backup'), vc: m6 },
     { name: t('server_main.firewall_policy'), vc: m7 },
     { name: t('server_main.operation_log'), vc: m8 },
-    ...(route.query.shareIp === '1' ? [{ name: t('server_main.port_mapping'), vc: m9 }] : []),
+    ...(route.query.shareIp === '1' && !isResourcePoolServer.value
+      ? [{ name: t('server_main.port_mapping'), vc: m9 }]
+      : []),
   ];
 });
 </script>
