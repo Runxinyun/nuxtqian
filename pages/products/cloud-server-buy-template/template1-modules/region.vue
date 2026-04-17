@@ -113,6 +113,7 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
     lines.value = [];
     serverBuy.collectConfig.harddisks = 0;
     serverBuy.collectConfig.bandwidth = 0;
+    serverBuy.collectConfig.ipNum = 0;
     serverBuy.priceData = null;
 
     serverBuy.lineDetail = null;
@@ -136,6 +137,7 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
     });
     serverBuy.collectConfig.harddisks = 0;
     serverBuy.collectConfig.bandwidth = 0;
+    serverBuy.collectConfig.ipNum = 0;
     serverBuy.priceData = null;
     clearOS();
     if (lines.value.length > 0) {
@@ -159,6 +161,7 @@ const setActive = async (selectedIndex: number, arr: any, type: string) => {
       }
     });
     serverBuy.collectConfig.bandwidth = serverBuy.lineDetail.bandwidthMinSize;
+    serverBuy.collectConfig.ipNum = serverBuy.lineDetail.ipMinSize;
     console.log('✅ 更新 bandwidth:', serverBuy.lineDetail.bandwidthMinSize);
     console.log(lines.value, '点击后');
     clearOS();
@@ -213,6 +216,7 @@ const getRightRegion = async (regionId: string) => {
       serverBuy.collectConfig.lineId = null;
       serverBuy.collectConfig.harddisks = 0;
       serverBuy.collectConfig.bandwidth = 0;
+      serverBuy.collectConfig.ipNum = 0;
       serverBuy.userServerConf.ssd = 0;
       serverBuy.userServerConf.cpu = '0';
       serverBuy.userServerConf.ram = '0';
@@ -309,11 +313,13 @@ const initData = async () => {
       serverBuy.collectConfig.dataDiskFreeSize = serverBuy.lineDetail.dataDiskMinSize;
       serverBuy.collectConfig.systemDiskSize = serverBuy.lineDetail.systemDiskMinSize;
       serverBuy.collectConfig.bandwidth = serverBuy.lineDetail.bandwidthMinSize;
+      serverBuy.collectConfig.ipNum = serverBuy.lineDetail.ipMinSize;
       serverBuy.collectConfig.defense = serverBuy.lineDetail?.defenseFreeSize;
       console.log('✅ 设置磁盘和带宽:', {
         dataDisk: serverBuy.lineDetail.dataDiskMinSize,
         systemDisk: serverBuy.lineDetail.systemDiskMinSize,
         bandwidth: serverBuy.lineDetail.bandwidthMinSize,
+        ipNum: serverBuy.lineDetail.ipMinSize,
       });
 
       if (serverBuy.lineDetail.serverLineSkuList && serverBuy.lineDetail.serverLineSkuList.length > 0) {

@@ -6,7 +6,13 @@
         <Icon name="mdi:file-document-outline" class="w-6 h-6 text-primary-500" />
         <h2 class="text-lg font-semibold text-gray-800">订单信息</h2>
       </div>
-      <OrderTop :detail="detail" :orderTypeMap="orderTypeMap" :payStatusValue="payStatusValue" />
+      <OrderTop
+        :detail="detail"
+        :orderTypeMap="orderTypeMap"
+        :productTypeMap="productTypeMap"
+        :upgradeItemMap="upgradeItemMap"
+        :payStatusValue="payStatusValue"
+      />
     </div>
 
     <!-- 配置详情卡片（云/裸金属）或域名信息卡片（域名订单） -->
@@ -39,6 +45,12 @@
               <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
             </template>
           </el-table-column>
+          <el-table-column prop="rawTotalPrice" label="原价" min-width="100" align="right">
+            <template #default="{ row }">
+              <span class="font-mono font-medium">{{ formatPrice(row.rawTotalPrice) }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            </template>
+          </el-table-column>
           <el-table-column prop="createTime" label="创建时间" min-width="160">
             <template #default="{ row }">{{ row.createTime ? useDateFormat(row.createTime, 'YYYY-MM-DD HH:mm').value : '—' }}</template>
           </el-table-column>
@@ -48,16 +60,7 @@
       <!-- 云服务器/裸金属：配置表格 -->
       <div v-else-if="orderArr.length > 0" v-for="(item, index) in orderArr" :key="index" class="mb-4">
         <el-table size="small" :data="[item]" class="order-detail-table" :show-header="true">
-          <el-table-column prop="productName" :label="$t('order_detail.product_name')" min-width="100" align="center">
-            <template #default="{ row }">
-              <div class="flex items-center justify-center gap-2">
-                <Icon name="mdi:cube-outline" class="w-4 h-4 text-gray-500 flex-shrink-0" />
-                <span class="text-sm font-medium text-gray-800">{{ row.productName }}</span>
-              </div>
-            </template>
-          </el-table-column>
-
-          <el-table-column prop="type" :label="$t('order_detail.type')" min-width="80" align="center">
+          <el-table-column prop="type" label="订单类型" min-width="90" align="center">
             <template #default="{ row }">
               <span
                 class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200"
@@ -137,7 +140,15 @@
           <el-table-column prop="renewPrice" label="续费价格" min-width="110" align="right">
             <template #default="{ row }">
               <div class="text-sm font-mono">
-                <span class="text-gray-900 font-semibold">{{ row.renewPrice }}</span>
+                <span class="text-gray-900 font-semibold">{{ formatPrice(row.renewPrice) }}</span>
+                <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="totalPrice" label="原价" min-width="110" align="right">
+            <template #default="{ row }">
+              <div class="text-sm font-mono">
+                <span class="text-gray-900 font-semibold">{{ formatPrice(row.totalPrice) }}</span>
                 <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-1 whitespace-nowrap inline-block">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
               </div>
             </template>
@@ -228,6 +239,11 @@ const orderTypeMap = {
   4: '团购',
   5: '预定',
 };
+const productTypeMap = {
+  1: '云服务器',
+  2: '独立服务器',
+  3: '域名',
+};
 
 // 支付状态动态值
 const payStatusValue = computed(() => {
@@ -299,13 +315,14 @@ const tableData = computed(() => {
 const payPrice = computed(() => {
   if (detail.value) {
     if (detail.value?.productType === 3) {
-      return detail.value?.payPrice != null ? Number(detail.value.payPrice).toFixed(2) : '0.00';
+      return formatPrice(detail.value?.payPrice);
     }
     if (detail.value?.productType === 2) {
-      return detail.value?.memberIndependentOrderServerConfig?.payPrice;
+      return formatPrice(detail.value?.memberIndependentOrderServerConfig?.payPrice);
     }
-    return detail.value?.memberServerConfig?.payPrice;
+    return formatPrice(detail.value?.memberServerConfig?.payPrice);
   }
+  return '0.00';
 });
 const buildSpecFC = (td, isBareMetal) => {
   const parseDisksInfo = (disksInfo = '') => {
@@ -336,13 +353,14 @@ const buildSpecFC = (td, isBareMetal) => {
         { label: 'CPU', value: `${td.cpu}核`, icon: 'mdi:cpu-64-bit' },
         { label: t('order_detail.memory'), value: `${td.ram}G`, icon: 'mdi:memory' },
         { label: t('order_detail.bandwidth'), value: `${td.bandwidth}M`, icon: 'mdi:speedometer' },
-        { label: t('order_detail.defense'), value: `${td.defense}G`, icon: 'mdi:shield-check' },
         { label: t('order_detail.system_disk'), value: `${td.systemDisk}G`, icon: 'mdi:harddisk' },
         {
           label: t('order_detail.data_disk'),
           value: `${Array.isArray(td.dataDisks) ? td.dataDisks[0] : 0}G`,
           icon: 'mdi:database',
         },
+        { label: t('order_detail.defense'), value: `${td.defense}G`, icon: 'mdi:shield-check' },
+        { label: '弹性IP数量', value: `${td.ipNum || 0}个`, icon: 'mdi:ip-network' },
         {
           label: '计费',
           value: detail.value?.billingMode === 1 ? '包年包月' : '按量计费',
@@ -395,6 +413,7 @@ watchEffect(async () => {
           quantity: tableData.value?.number || 0,
           price: tableData.value?.payPrice,
           renewPrice: tableData.value?.renewPrice || '暂无数据',
+          totalPrice: tableData.value?.totalPrice,
           hostName: Object.values(tableData.value?.serverMap || {}) || [],
           serverIds: Object.keys(tableData.value?.serverMap || {}) || [],
           upgradeItem: upgradeItemMap[tableData.value?.upgradeItem] || null,
@@ -412,6 +431,7 @@ watchEffect(async () => {
             quantity: tableData.value?.number || 0,
             price: tableData.value?.payPrice,
             renewPrice: tableData.value?.renewPrice || '暂无数据',
+            totalPrice: tableData.value?.totalPrice,
             hostName: Object.values(tableData.value?.serverMap || {}) || [],
             serverIds: Object.keys(tableData.value?.serverMap || {}) || [],
             upgradeItem: upgradeItemMap[tableData.value?.upgradeItem] || null,

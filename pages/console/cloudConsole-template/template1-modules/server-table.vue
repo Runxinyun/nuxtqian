@@ -132,6 +132,16 @@
               <span class="font-mono text-gray-600 ml-0.5">Mbps</span>
             </span>
 
+            <!-- 系统盘 -->
+            <span
+              class="inline-flex w-fit items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4"
+            >
+              <Icon name="mdi:harddisk" class="mr-1.5 text-[13px] text-gray-400" />
+              <span class="text-gray-500 mr-1">系统盘</span>
+              <span class="font-mono font-semibold text-gray-900">{{ row.systemDisk || '—' }}</span>
+              <span class="font-mono text-gray-600 ml-0.5">GB</span>
+            </span>
+
             <!-- 数据盘 -->
             <span
               class="inline-flex w-fit items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4"
@@ -139,7 +149,7 @@
               <Icon name="mdi:harddisk" class="mr-1.5 text-[13px] text-gray-400" />
               <span class="text-gray-500 mr-1">{{ $t('server_list.data_disk') }}</span>
               <span class="font-mono font-semibold text-gray-900">{{ row.hardDisks || '—' }}</span>
-              <span class="font-mono text-gray-600 ml-0.5">G</span>
+              <span class="font-mono text-gray-600 ml-0.5">GB</span>
             </span>
           </div>
         </template>
@@ -338,6 +348,7 @@ const initTableData = async () => {
         cpu: item.cpu,
         ram: item.ram,
         bandwidth: item.bandwidth,
+        systemDisk: item.systemDisk,
         hardDisks: Array.isArray(item.dataDisks) ? item.dataDisks[0] : '0',
         lineId: item.lineId,
         defense: item.defense,
@@ -358,6 +369,7 @@ const initTableData = async () => {
           cpu: item.cpu,
           ram: item.ram,
           bandwidth: item.bandwidth,
+          systemDisk: item.systemDisk,
           hardDisks: Array.isArray(item.dataDisks) ? item.dataDisks[0] : '0',
         },
 

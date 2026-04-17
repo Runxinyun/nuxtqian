@@ -477,12 +477,16 @@ const configSpecInfo = computed(() => {
   const d = server.serverDetail;
   return [
     {
-      label: t('server_main.core_count'),
+      label: 'CPU信息',
       value: formatDedCpuDisplay(d),
     },
     {
       label: t('server_main.actual_memory'),
       value: d?.ramInfo != null && d?.ramInfo !== '' ? `${d.ramInfo} G` : '暂无数据',
+    },
+    {
+      label: '硬盘信息',
+      value: formatDiskSpecStr(d?.disksInfo),
     },
     {
       label: t('server_main.actual_bandwidth'),
@@ -493,8 +497,8 @@ const configSpecInfo = computed(() => {
       value: d?.defense != null && d?.defense !== '' ? `${d.defense} GB` : '暂无数据',
     },
     {
-      label: '硬盘信息',
-      value: formatDiskSpecStr(d?.disksInfo),
+      label: '独立IP数量',
+      value: d?.ipSize != null && d?.ipSize !== '' ? `${d.ipSize} 个` : '暂无数据',
     },
   ];
 });

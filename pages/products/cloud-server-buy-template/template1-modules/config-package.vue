@@ -53,6 +53,10 @@
                 <span class="text-gray-800 font-medium">{{ item.downlinkBandwidth }}M</span>
               </div>
               <div class="spec-row flex justify-between items-center py-2.5 border-b border-gray-100">
+                <span class="text-gray-500 shrink-0">弹性IP:</span>
+                <span class="text-gray-800 font-medium">{{ item.ipNum }}个</span>
+              </div>
+              <div class="spec-row flex justify-between items-center py-2.5 border-b border-gray-100">
                 <span class="text-gray-500 shrink-0">系统盘:</span>
                 <span class="text-gray-800 font-medium">{{ item.systemDisk }}GB(赠送)</span>
               </div>
@@ -106,6 +110,7 @@ const cardList = computed(() => {
   const systemDisk = detail.systemDiskMinSize ?? 0;
   const dataDisk = detail.dataDiskMinSize ?? 0;
   const bandwidth = detail.bandwidthMinSize ?? 0;
+  const ipNum = detail.ipMinSize ?? 0;
   const downlinkBandwidth = detail.bandwidthInValue ?? 0;
   const defense = detail.defenseFreeSize ?? 0;
   return detail.serverLineSkuList.map((item: any) => ({
@@ -117,6 +122,7 @@ const cardList = computed(() => {
     systemDisk,
     dataDisk,
     bandwidth,
+    ipNum,
     downlinkBandwidth,
     defense,
   }));
@@ -135,6 +141,7 @@ function selectCard(item: (typeof cardList.value)[0]) {
   serverBuy.collectConfig.systemDiskSize = item.systemDisk;
   serverBuy.collectConfig.dataDiskFreeSize = item.dataDisk;
   serverBuy.collectConfig.bandwidth = item.bandwidth;
+  serverBuy.collectConfig.ipNum = item.ipNum;
   serverBuy.userServerConf.cpu = String(item.vcpu);
   serverBuy.userServerConf.ram = String(item.memory);
   serverBuy.defenses = [

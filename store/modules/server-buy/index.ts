@@ -33,6 +33,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     ram: null,
     dataDiskFreeSize: 0,
     bandwidth: 0,
+    ipNum: 0,
     defense: 0,
     systemVersionId: null,
     systemClassId: null,
@@ -149,6 +150,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
     if (c.regionId == null || c.availableId == null || c.lineId == null) return false;
     if (c.cpu == null || c.ram == null) return false;
     if (c.bandwidth == null || c.bandwidth <= 0) return false;
+    if (c.ipNum == null || c.ipNum <= 0) return false;
     if (c.number == null || c.number <= 0) return false;
     if (c.months == null || c.months <= 0) return false;
     if (c.systemDiskSize == null || c.systemDiskSize <= 0) return false;
@@ -190,6 +192,7 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         duration: collectConfig.months,
         systemDisk: collectConfig.systemDiskSize,
         defense: defenses.value.find((item: any) => item.active === true)?.v || 0,
+        ipNum: collectConfig.ipNum,
         ...(appliedCouponCode.value ? { couponCode: appliedCouponCode.value } : {}),
       },
       method: 'POST',
@@ -272,6 +275,8 @@ export const serverBuyStore: any = defineStore('serverBuy', () => {
         systemDisk: collectConfig.systemDiskSize,
         //  公网带宽
         bandwidth: collectConfig.bandwidth,
+        // 弹性IP数量
+        ipNum: collectConfig.ipNum,
         // 防御峰值
         defense: defenses.value.find((item: any) => item.active === true)?.v || 0,
         // 系统版本

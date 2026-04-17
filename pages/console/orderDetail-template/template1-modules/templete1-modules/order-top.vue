@@ -38,6 +38,14 @@ const props = defineProps({
     type: Object,
     default: {},
   },
+  productTypeMap: {
+    type: Object,
+    default: {},
+  },
+  upgradeItemMap: {
+    type: Object,
+    default: {},
+  },
   payStatusValue: {
     type: String,
     default: '',
@@ -76,95 +84,78 @@ const formatCouponPrice = (value: string | number | undefined | null) => {
 // 订单信息动态数据
 const orderInfo = computed(() => {
   if (props.detail) {
+    const commonItems = [
+      {
+        label: t('order_detail.order_number'),
+        value: props.detail?.orderNo,
+        icon: 'mdi:numeric',
+        iconColor: 'text-blue-500',
+      },
+      {
+        label: t('order_detail.create_time'),
+        value: useDateFormat(props.detail?.createTime, 'YYYY-MM-DD HH:mm:ss'),
+        icon: 'mdi:calendar-clock',
+        iconColor: 'text-blue-500',
+      },
+      {
+        label: '产品类型',
+        value: props.productTypeMap[props.detail?.productType] || '未知产品',
+        icon: 'mdi:cube-outline',
+        iconColor: 'text-blue-500',
+      },
+      {
+        label: t('order_detail.order_type'),
+        value: props.orderTypeMap[props.detail?.orderType],
+        icon: 'mdi:tag-outline',
+        iconColor: 'text-blue-500',
+      },
+      {
+        label: t('order_detail.payment_status'),
+        value: props.payStatusValue,
+        icon: 'mdi:cash-check',
+        iconColor: 'text-blue-500',
+        valueClass: payStatusStyle.value,
+      },
+      ...(props.detail?.orderType === 2
+        ? [
+            {
+              label: '升级项目',
+              value: props.upgradeItemMap[props.detail?.upgradeItem] || '------',
+              icon: 'mdi:arrow-up-circle',
+              iconColor: 'text-blue-500',
+            },
+          ]
+        : []),
+      {
+        label: '优惠券编码',
+        value: props.detail?.couponCode || '------',
+        icon: 'mdi:ticket-percent-outline',
+        iconColor: 'text-blue-500',
+      },
+      {
+        label: '优惠券抵扣金额',
+        value: formatCouponPrice(props.detail?.couponPrice),
+        icon: 'mdi:cash-minus',
+        iconColor: 'text-blue-500',
+      },
+    ];
+
     if (props.detail?.orderStatus === 0) {
-      return [
-        {
-          label: t('order_detail.order_number'),
-          value: props.detail?.orderNo,
-          icon: 'mdi:numeric',
-          iconColor: 'text-blue-500',
-        },
-        {
-          label: t('order_detail.create_time'),
-          value: useDateFormat(props.detail?.createTime, 'YYYY-MM-DD HH:mm:ss'),
-          icon: 'mdi:calendar-clock',
-          iconColor: 'text-blue-500',
-        },
-
-        {
-          label: t('order_detail.order_type'),
-          value: props.orderTypeMap[props.detail?.orderType],
-          icon: 'mdi:tag-outline',
-          iconColor: 'text-blue-500',
-        },
-        {
-          label: t('order_detail.payment_status'),
-          value: props.payStatusValue,
-          icon: 'mdi:cash-check',
-          iconColor: 'text-blue-500',
-          valueClass: payStatusStyle.value,
-        },
-        {
-          label: '优惠券编码',
-          value: props.detail?.couponCode || '------',
-          icon: 'mdi:ticket-percent-outline',
-          iconColor: 'text-blue-500',
-        },
-        {
-          label: '优惠券抵扣金额',
-          value: formatCouponPrice(props.detail?.couponPrice),
-          icon: 'mdi:cash-minus',
-          iconColor: 'text-blue-500',
-        },
-      ];
-    } else {
-      return [
-        {
-          label: t('order_detail.order_number'),
-          value: props.detail?.orderNo,
-          icon: 'mdi:numeric',
-          iconColor: 'text-blue-500',
-        },
-        {
-          label: t('order_detail.create_time'),
-          value: useDateFormat(props.detail?.createTime, 'YYYY-MM-DD HH:mm:ss'),
-          icon: 'mdi:calendar-clock',
-          iconColor: 'text-blue-500',
-        },
-        {
-          label: t('order_detail.order_type'),
-          value: props.orderTypeMap[props.detail?.orderType],
-          icon: 'mdi:tag-outline',
-          iconColor: 'text-blue-500',
-        },
-
-        {
-          label: t('order_detail.payment_time'),
-          value: props.detail?.payTime ? useDateFormat(props.detail?.payTime, 'YYYY-MM-DD HH:mm:ss') : '------',
-          icon: 'mdi:clock-check-outline',
-          iconColor: 'text-blue-500',
-        },
-        {
-          label: t('order_detail.payment_status'),
-          value: props.payStatusValue,
-          icon: 'mdi:cash-check',
-          iconColor: 'text-blue-500',
-          valueClass: payStatusStyle.value,
-        },
-        {
-          label: '优惠券编码',
-          value: props.detail?.couponCode || '------',
-          icon: 'mdi:ticket-percent-outline',
-          iconColor: 'text-blue-500',
-        },
-        {
-          label: '优惠券抵扣金额',
-          value: formatCouponPrice(props.detail?.couponPrice),
-          icon: 'mdi:cash-minus',
-          iconColor: 'text-blue-500',
-        },
-      ];
+      return commonItems;
     }
+
+    return [
+      commonItems[0],
+      commonItems[1],
+      commonItems[2],
+      {
+        label: t('order_detail.payment_time'),
+        value: props.detail?.payTime ? useDateFormat(props.detail?.payTime, 'YYYY-MM-DD HH:mm:ss') : '------',
+        icon: 'mdi:clock-check-outline',
+        iconColor: 'text-blue-500',
+      },
+      ...commonItems.slice(3),
+    ];
   }
 });
 </script>

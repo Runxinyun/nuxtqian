@@ -475,6 +475,10 @@ const configSpecInfo = computed(() => {
       label: t('server_main.defense_peak'),
       value: `${server.serverDetail?.defense} GB`,
     },
+    {
+      label: '弹性IP数量',
+      value: server.serverDetail?.ipNum ? `${server.serverDetail?.ipNum} 个` : '暂无数据',
+    },
   ];
 });
 

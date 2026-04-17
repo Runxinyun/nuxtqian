@@ -367,7 +367,7 @@ const initTableData = async () => {
       <span class="font-mono text-gray-600 ml-0.5">Mbps</span>
     </span>
 
-    <span class="inline-flex w-fit items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4">
+    <span class="inline-flex w-fit items-center whitespace-nowrap rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] leading-4">
       <svg class="mr-1.5" width="13" height="13" viewBox="0 0 24 24"><path fill="#9ca3af" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m0 2v16h12V4zm7 14v2h-2v-2zm0-12v10h-2V6z"/></svg>
       <span class="text-gray-500 mr-1">硬盘</span>
       <span class="font-mono font-semibold text-gray-900">${str || '—'}</span>

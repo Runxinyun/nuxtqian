@@ -243,6 +243,7 @@ const serverInfo = computed(() => {
     { label: '系统盘', value: `${serverBuy.collectConfig.systemDiskSize || 0}G` },
     { label: '数据盘', value: `${serverBuy.collectConfig.dataDiskFreeSize || 0}G` },
     { label: '配置', value: `${serverBuy.userServerConf.cpu}核${serverBuy.userServerConf.ram}GB | ${serverBuy.collectConfig.bandwidth || 0}Mbps` },
+    { label: '弹性IP', value: `${serverBuy.collectConfig.ipNum || 0}个` },
     { label: '防御', value: `${serverBuy.defenses.find((item: any) => item.active === true)?.v || 0}G` },
     { label: '购买数量', value: `${serverBuy.collectConfig.number}台` },
     { label: '购买时长', value: durationText },

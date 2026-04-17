@@ -124,6 +124,31 @@
         </p>
       </div>
     </div>
+    <!-- 弹性IP数量 -->
+    <div class="config-row grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start">
+      <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">弹性IP数量：</div>
+      <div class="row-content min-w-0">
+        <div class="slider-container flex items-center gap-4">
+          <div class="flex flex-col gap-6 w-full slider-track-short">
+            <el-slider
+              v-model="serverBuy.collectConfig.ipNum"
+              :min="serverBuy.lineDetail?.ipMinSize"
+              :max="serverBuy.lineDetail?.ipMaxSize"
+              :step="1"
+              :marks="ipMarks"
+              show-input
+              :disabled="serverBuy.lineDetail ? false : true"
+            />
+            <p class="bg-[#f8fafc] text-[#1e293b] text-sm p-1">
+              已选择：
+              <el-button type="primary" text size="small">{{ serverBuy.collectConfig.ipNum }}个</el-button>
+              最大可选择
+              <el-button type="primary" text size="small">{{ serverBuy.lineDetail?.ipMaxSize || 0 }}个</el-button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- 公网带宽选择 -->
     <div class="config-row grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] gap-x-4 gap-y-2 mb-6 items-start">
       <div class="row-label text-sm text-[#1e293b] shrink-0 pt-0.5">公网带宽：</div>
@@ -206,6 +231,13 @@ const bandwidthMarks = computed(() => {
   const min = Number(d.bandwidthMinSize) ?? 0;
   const max = Number(d.bandwidthMaxSize) ?? 100;
   return getSliderMarks(min, max, 'M');
+});
+const ipMarks = computed(() => {
+  const d = serverBuy.lineDetail;
+  if (!d || d.ipMaxSize == null) return {};
+  const min = Number(d.ipMinSize) ?? 0;
+  const max = Number(d.ipMaxSize) ?? 0;
+  return getSliderMarks(min, max, '个');
 });
 const downlinkBandwidthText = computed(() => {
   const value = Number(serverBuy.lineDetail?.bandwidthInValue);
