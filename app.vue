@@ -34,8 +34,14 @@ const route = useRoute();
 // 在 setup 阶段一次性计算，避免在 useHead 动态解析时再次调用 Nuxt composable
 const siteUrl = (() => {
   if (import.meta.server) {
-    const headers = useRequestHeaders(['host']);
-    return headers?.host ? `https://${headers.host}` : 'https://runxinyun.com';
+    const requestURL = useRequestURL();
+    if (requestURL?.origin && requestURL.host) {
+      return requestURL.origin;
+    }
+    const headers = useRequestHeaders(['host', 'x-forwarded-host', 'x-forwarded-proto']);
+    const host = headers['x-forwarded-host'] || headers.host || 'runxinyun.com';
+    const proto = headers['x-forwarded-proto'] ? String(headers['x-forwarded-proto']).split(',')[0].trim() : 'http';
+    return `${proto}://${host}`;
   }
   return window.location.origin;
 })();

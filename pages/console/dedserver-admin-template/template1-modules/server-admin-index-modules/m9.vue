@@ -155,16 +155,17 @@ const handleAddPort = () => {
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
           console.log(instance.message.component.exposed);
+          const form = instance.message.component.exposed.form;
+          const isEqualMode = form.allocateMode === 'equal';
           const { data: res } = await useApiFetch('/cloud/port/add', {
             method: 'post',
             body: {
-              portName: instance.message.component.exposed.form.serviceName,
+              portName: form.serviceName,
               serverId: route.query.id,
               serverName: server.serverDetail?.hostName,
               publicIp: server.serverDetail?.publicIp,
               privateIp: server.serverDetail?.privateIp,
-              // publicPort: 0,
-              privatePort: instance.message.component.exposed.form.privatePort,
+              ...(isEqualMode ? {} : { privatePort: form.privatePort }),
             },
           });
           console.log(res, 'KKKK');
@@ -263,4 +264,5 @@ const handleCurrentChange = (val: number) => {
     @apply transition-colors duration-200;
   }
 }
+
 </style>

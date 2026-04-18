@@ -71,7 +71,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue';
+import { ref } from 'vue';
 const localePath = useLocalePath();
 
 interface SlideItem {
@@ -111,6 +111,8 @@ const fetchSlides = async () => {
   }
 };
 
+await fetchSlides();
+
 // 追踪当前轮播项索引
 const activeIndex = ref(0);
 
@@ -118,10 +120,6 @@ const activeIndex = ref(0);
 const onCarouselChange = (index: number) => {
   activeIndex.value = index;
 };
-
-onMounted(() => {
-  fetchSlides();
-});
 </script>
 
 <style lang="scss" scoped>

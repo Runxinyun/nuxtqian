@@ -1,23 +1,42 @@
 import type { FetchOptions } from 'ofetch';
 import { appStore } from '@/store/modules/app/index';
 
+const getServerOrigin = () => {
+  const requestURL = useRequestURL();
+  if (requestURL?.origin && requestURL.host) {
+    return requestURL.origin;
+  }
+
+  const headers = useRequestHeaders(['host', 'x-forwarded-host', 'x-forwarded-proto', 'origin', 'referer']);
+  const host = headers['x-forwarded-host'] || headers.host || 'localhost';
+  const forwardedProto = headers['x-forwarded-proto'];
+  const protocolFromHeader = forwardedProto ? String(forwardedProto).split(',')[0].trim() : '';
+
+  const protocolFromUrlHeader = [headers.origin, headers.referer]
+    .map((value) => {
+      if (!value) return '';
+      try {
+        return new URL(String(value)).protocol.replace(':', '');
+      } catch {
+        return '';
+      }
+    })
+    .find(Boolean);
+
+  return `${protocolFromHeader || protocolFromUrlHeader || 'http'}://${host}`;
+};
+
 // 获取 baseURL 的通用函数
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
     return 'http://aaa.baidu.com:82/member';
   } else {
-    // 生产环境：与当前页面协议一致，避免用 http 打开站点时仍请求 https 导致接口失败、页面不渲染
+    // 生产环境：与当前请求保持同源，避免 SSR 首屏把 HTTP 请求误拼成 HTTPS。
     if (import.meta.client) {
       return `${window.location.origin}/member-api/member`;
     }
-    const headers = useRequestHeaders(['host', 'x-forwarded-proto']);
-    const host = headers.host || 'localhost';
-    const forwarded = headers['x-forwarded-proto'];
-    const proto = forwarded
-      ? String(forwarded).split(',')[0].trim()
-      : 'https';
-    return `${proto}://${host}/member-api/member`;
+    return `${getServerOrigin()}/member-api/member`;
   }
 };
 

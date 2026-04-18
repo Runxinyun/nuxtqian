@@ -21,8 +21,8 @@ export default defineNuxtConfig({
     viewTransition: true, // 启用视图过渡动画
   },
   site: {
-    url: 'https://www.runxinyun.com', // 替换成你真实的线上域名
-    name: '润信云',
+    url: 'https://www.reckonkvm.com', // 替换成你真实的线上域名
+    name: 'Reckonkvm',
   },
   sitemap: {
     autoI18n: true, // 是否自动生成多语言 sitemap（结合 @nuxtjs/i18n 使用）

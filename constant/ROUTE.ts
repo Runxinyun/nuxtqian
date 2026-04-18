@@ -65,6 +65,11 @@ export const NAV_DATA = [
             t1: 'realNameAuth',
             path1: '/console/verified',
           },
+          {
+            icon: 'mdi:history', // 登录日志 - 操作历史图标
+            t1: 'loginLog',
+            path1: '/console/login-log',
+          },
         ],
       },
       {

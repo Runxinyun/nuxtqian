@@ -489,6 +489,7 @@
     "securitySettings": "安全设置",
     "basicInfo": "基本资料",
     "realNameAuth": "实名认证",
+    "loginLog": "登录日志",
     "supportService": "支持与服务",
     "transferPlus": "PUSH管理",
     "ticketManagement": "工单管理",
@@ -782,6 +783,21 @@
     "fax": "传真",
     "enter_fax": "请填写您的传真",
     "save": "保存"
+  },
+  "loginLog": {
+    "title": "登录日志",
+    "subtitle": "查看当前账号的登录记录与访问环境信息",
+    "time": "登录时间",
+    "name": "日志名称",
+    "status": "执行状态",
+    "message": "具体消息",
+    "ip": "登录IP",
+    "address": "登录地址",
+    "browser_os": "浏览器 / 系统",
+    "request": "请求信息",
+    "success": "成功",
+    "failed": "失败",
+    "unknown": "未知"
   },
   "auth": {
     "real_name_authentication": "实名认证",

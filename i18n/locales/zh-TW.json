@@ -489,6 +489,7 @@
     "securitySettings": "安全設置",
     "basicInfo": "基本資料",
     "realNameAuth": "實名認證",
+    "loginLog": "登入日誌",
     "supportService": "支持與服務",
     "transferPlus": "PUSH管理",
     "ticketManagement": "工單管理",
@@ -781,6 +782,21 @@
     "fax": "傳真",
     "enter_fax": "請填寫您的傳真",
     "save": "儲存"
+  },
+  "loginLog": {
+    "title": "登入日誌",
+    "subtitle": "查看目前帳號的登入記錄與訪問環境資訊",
+    "time": "登入時間",
+    "name": "日誌名稱",
+    "status": "執行狀態",
+    "message": "具體訊息",
+    "ip": "登入IP",
+    "address": "登入地址",
+    "browser_os": "瀏覽器 / 系統",
+    "request": "請求資訊",
+    "success": "成功",
+    "failed": "失敗",
+    "unknown": "未知"
   },
   "auth": {
     "real_name_authentication": "實名認證",

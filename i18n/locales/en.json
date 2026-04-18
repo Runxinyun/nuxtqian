@@ -489,6 +489,7 @@
     "securitySettings": "Security Settings",
     "basicInfo": "Basic Information",
     "realNameAuth": "Real Name Authentication",
+    "loginLog": "Login Log",
     "supportService": "Support & Service",
     "transferPlus": "PUSH Management",
     "ticketManagement": "Ticket Management",
@@ -782,6 +783,21 @@
     "fax": "Fax",
     "enter_fax": "Please enter your fax",
     "save": "Save"
+  },
+  "loginLog": {
+    "title": "Login Log",
+    "subtitle": "View login records and access environment details for the current account",
+    "time": "Login Time",
+    "name": "Log Name",
+    "status": "Execution Status",
+    "message": "Message",
+    "ip": "Login IP",
+    "address": "Login Address",
+    "browser_os": "Browser / OS",
+    "request": "Request Info",
+    "success": "Success",
+    "failed": "Failed",
+    "unknown": "Unknown"
   },
   "auth": {
     "real_name_authentication": "Real Name Authentication",
