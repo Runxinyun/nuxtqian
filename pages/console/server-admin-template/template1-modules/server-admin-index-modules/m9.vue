@@ -157,14 +157,20 @@ const handleAddPort = () => {
           console.log(instance.message.component.exposed);
           const form = instance.message.component.exposed.form;
           const isEqualMode = form.allocateMode === 'equal';
+          const shareIp = Array.isArray(route.query.shareIp) ? route.query.shareIp[0] : route.query.shareIp;
+          const isSharedIp = shareIp === '1';
           const { data: res } = await useApiFetch('/cloud/port/add', {
             method: 'post',
             body: {
               portName: form.serviceName,
               serverId: route.query.id,
               serverName: server.serverDetail?.hostName,
-              publicIp: server.serverDetail?.publicIp,
-              privateIp: server.serverDetail?.privateIp,
+              ...(isSharedIp
+                ? {}
+                : {
+                    publicIp: server.serverDetail?.publicIp,
+                    privateIp: server.serverDetail?.privateIp,
+                  }),
               ...(isEqualMode ? {} : { privatePort: form.privatePort }),
             },
           });
