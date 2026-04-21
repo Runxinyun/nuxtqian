@@ -33,6 +33,7 @@ export function useSendCode(options = { countdownTime: 60 }) {
       window.$messagebox({
         title: t('captcha_title'),
         message: h(GetPhoneCodeDialog), // 使用动态组件
+        customClass: 'captcha-message-box',
         showCancelButton: true,
         confirmButtonText: t('confirm'),
         cancelButtonText: t('cancel'),

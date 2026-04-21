@@ -283,6 +283,7 @@
 
 .el-message-box__message > * {
   width: 100%;
+  max-width: 100%;
 }
 
 .el-message-box .el-form-item {
@@ -314,6 +315,29 @@
 
 .el-message-box__content {
   padding: 18px 22px 8px;
+}
+
+.el-message-box.captcha-message-box {
+  --el-messagebox-width: min(460px, calc(100vw - 32px));
+  width: min(460px, calc(100vw - 32px));
+  min-width: min(460px, calc(100vw - 32px));
+}
+
+.el-message-box.captcha-message-box .el-message-box__content {
+  padding: 20px 24px 10px;
+}
+
+.el-message-box.captcha-message-box .el-message-box__message {
+  display: flex;
+  justify-content: center;
+}
+
+.el-message-box.captcha-message-box .el-message-box__message > * {
+  width: min(100%, 360px);
+}
+
+.el-message-box.captcha-message-box .el-message-box__btns {
+  padding: 8px 24px 20px;
 }
 /* 如果正文里有强调（你可以把“同步”包一层 <b> 或 <span class="...">） */
 .el-message-box__message b,

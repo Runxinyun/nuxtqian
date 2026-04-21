@@ -8,7 +8,7 @@
       background-color="transparent"
       :default-openeds="defaultOpeneds"
     >
-      <template v-for="(item, index) in NAV_DATA" :key="index">
+      <template v-for="(item, index) in navData" :key="index">
         <!-- 一级菜单（无子菜单，直接作为菜单项） -->
         <el-menu-item v-if="!item.list" @click="navigateTo(item.path)" :index="item.path">
           <Icon :name="item.icon" class="mr-2 text-xl" />
@@ -55,9 +55,57 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { computed } from 'vue';
 import { NAV_DATA } from '@/constant/ROUTE';
+
 const route = useRoute();
+
+const PRODUCT_SWITCH_BY_PATH: Record<string, string> = {
+  '/console/cloud-console': 'CLOUD_SERVER_PRODUCT_SWITCH',
+  '/console/dedcloudServer': 'INDEPENDENT_SERVER_PRODUCT_SWITCH',
+  '/console/domain': 'DOMAIN_PRODUCT_SWITCH',
+  '/console/domain-template-page': 'DOMAIN_PRODUCT_SWITCH',
+};
+
+const isConfigEnabled = (configKey?: string) => {
+  if (!configKey) return true;
+  return String(useSysBaseConfig(configKey) ?? '').trim() === '1';
+};
+
+const getSwitchKeyByPath = (path?: string) => {
+  if (!path) return undefined;
+  return PRODUCT_SWITCH_BY_PATH[path];
+};
+
+const navData = computed(() =>
+  NAV_DATA
+    .map((item) => {
+      if (!item.list) return item;
+
+      const list = item.list
+        .map((subItem) => {
+          if (subItem.list1 && subItem.list1.length) {
+            const list1 = subItem.list1.filter((childItem) => isConfigEnabled(getSwitchKeyByPath(childItem.path1)));
+            if (list1.length === 0) return null;
+            return {
+              ...subItem,
+              list1,
+            };
+          }
+
+          if (!isConfigEnabled(getSwitchKeyByPath(subItem.path))) return null;
+          return subItem;
+        })
+        .filter(Boolean);
+
+      return {
+        ...item,
+        list,
+      };
+    })
+    .filter((item) => !item.list || item.list.length > 0),
+);
+
 // 当前激活的路径
 const activePath = computed(() => {
   return route.meta.active as string;
@@ -73,7 +121,7 @@ const navigateTo = (path: string) => {
 
 const defaultOpeneds = computed(() => {
   const openeds: string[] = [];
-  NAV_DATA.forEach((item, index) => {
+  navData.value.forEach((item, index) => {
     if (item.list) {
       openeds.push(String(index)); // 只展开一级菜单
     }

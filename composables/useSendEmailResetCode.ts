@@ -28,6 +28,7 @@ export function useSendEmailResetCode(options = { countdownTime: 60 }) {
       window.$messagebox({
         title: t('captcha_title'),
         message: h(GetPhoneCodeDialog),
+        customClass: 'captcha-message-box',
         showCancelButton: true,
         confirmButtonText: t('confirm'),
         cancelButtonText: t('cancel'),
