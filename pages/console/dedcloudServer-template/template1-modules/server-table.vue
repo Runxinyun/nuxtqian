@@ -347,7 +347,7 @@ const initTableData = async () => {
           name: item.systemName,
         },
         config: `<div class="flex flex-col items-center gap-1.5">
-    <span class="inline-flex w-fit items-center rounded-full border border-primary-200 bg-primary-50 px-2.5 py-0.5 text-[11px] leading-4">
+    <span class="inline-flex w-fit items-center whitespace-nowrap rounded-full border border-primary-200 bg-primary-50 px-2.5 py-0.5 text-[11px] leading-4">
       <svg class="mr-1.5" width="13" height="13" viewBox="0 0 24 24"><path fill="#6366f1" d="M6 18h12v2H6zm1-4h10v2H7zm-3-4h16v2H4zm2-4h12v2H6zm-2-4h16v2H4z"/></svg>
       <span class="text-gray-600 mr-1">CPU</span>
       <span class="font-mono font-semibold text-gray-900">${item.cpuInfo || '—'}</span>
