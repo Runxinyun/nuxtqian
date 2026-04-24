@@ -5,7 +5,7 @@
       <el-avatar :size="56" class="safe-user-avatar">{{ home.userInfo?.name }}</el-avatar>
       <div class="safe-user-meta">
         <span class="safe-user-line">{{ $t('safe.member_id') }}: {{ home.userInfo?.id }}</span>
-        <span class="safe-user-line">{{ $t('safe.reg_date') || '注册日期' }}: {{ useDateFormat(home.userInfo?.createTime || home.userInfo?.lastLoginTime, 'YYYY-MM-DD HH:mm:ss') }}</span>
+        <span class="safe-user-line">{{ $t('safe.reg_date') || '注册日期' }}: {{ registerDateText }}</span>
         <span class="safe-user-line">
           {{ $t('safe.security_level_short') || '安全级别' }}:
           <span class="safe-user-level-bar"><span class="safe-user-level-fill"></span></span>
@@ -67,9 +67,10 @@
           <Icon name="simple-icons:wechat" class="safe-row-icon" />
           <div class="safe-row-content">
             <span class="safe-row-name">{{ $t('safe.wechat_login_binding') }}</span>
-            <span class="safe-row-desc">{{ $t('safe.wechat_login_tip') }}</span>
+            <span class="safe-row-desc">{{ isWechatBound ? '当前账号已绑定微信登录' : $t('safe.wechat_login_tip') }}</span>
           </div>
-          <a class="safe-row-link" href="#">{{ $t('safe.bind_now_4') }}</a>
+          <span v-if="isWechatBound" class="safe-row-link-disabled">已绑定</span>
+          <a v-else class="safe-row-link" href="#" @click.prevent="openWechatBindDialog">{{ $t('safe.bind_now_4') }}</a>
         </div>
       </div>
     </section>
@@ -141,18 +142,35 @@
         <el-button type="primary" :loading="bindPhoneSubmitting" @click="onBindPhoneConfirm">确认</el-button>
       </template>
     </el-dialog>
+
+    <el-dialog
+      v-model="bindWechatVisible"
+      title="绑定微信"
+      width="360px"
+      append-to-body
+      destroy-on-close
+      @close="handleWechatBindDialogClose"
+    >
+      <div class="wechat-bind-dialog">
+        <p class="wechat-bind-dialog__desc">请使用微信扫码完成账号绑定</p>
+        <LoginByWx />
+      </div>
+    </el-dialog>
   </div>
 </template>
 
 
 <script setup lang="ts">
-import { ref, h, nextTick } from 'vue';
+import { computed, ref, h, nextTick } from 'vue';
 import MyMessageBox from './module/message-box.vue';
 import BindEmailDialog from './module/bind-email-dialog.vue';
 import BindPhoneDialog from './module/bind-phone-dialog.vue';
+import LoginByWx from '@/pages/login/template/template1-module/login-form-module/login-by-wx.vue';
 import { loginStore } from '@/store/modules/login/index';
 import { safeSettingStore } from '@/store/modules/safesetting/safesetting';
 import { homeStore } from '@/store/modules/home';
+
+const WX_BIND_CONTEXT_KEY = 'wx_bind_context';
 
 const { myPush } = useLocaleRouter();
 const home = homeStore();
@@ -161,10 +179,20 @@ const setting = safeSettingStore();
 
 const bindEmailVisible = ref(false);
 const bindPhoneVisible = ref(false);
+const bindWechatVisible = ref(false);
 const bindEmailSubmitting = ref(false);
 const bindPhoneSubmitting = ref(false);
 const bindEmailFormRef = ref<InstanceType<typeof BindEmailDialog> | null>(null);
 const bindPhoneFormRef = ref<InstanceType<typeof BindPhoneDialog> | null>(null);
+
+const registerDateText = computed(() =>
+  home.userInfo?.registerTime ? useDateFormat(home.userInfo.registerTime, 'YYYY-MM-DD HH:mm:ss').value : '—',
+);
+
+const isWechatBound = computed(() => {
+  const value = home.userInfo?.bindWechat;
+  return value === true || value === 1 || value === '1' || value === 'true';
+});
 
 const openBindEmailDialog = async () => {
   await home.getUserInfo();
@@ -180,6 +208,25 @@ const openBindPhoneDialog = async () => {
   nextTick(() => {
     bindPhoneFormRef.value?.resetForm();
   });
+};
+
+const openWechatBindDialog = () => {
+  if (process.client) {
+    sessionStorage.setItem(
+      WX_BIND_CONTEXT_KEY,
+      JSON.stringify({
+        scene: 'account_security_bind',
+        redirect: '/console/safesetting',
+      }),
+    );
+  }
+  bindWechatVisible.value = true;
+};
+
+const handleWechatBindDialogClose = () => {
+  if (process.client) {
+    sessionStorage.removeItem(WX_BIND_CONTEXT_KEY);
+  }
 };
 
 const onBindEmailConfirm = async () => {
@@ -457,5 +504,17 @@ const changePassword = () => {
   font-size: 14px;
   color: #9ca3af;
   cursor: default;
+}
+
+.wechat-bind-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wechat-bind-dialog__desc {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #6b7280;
 }
 </style>

@@ -3,6 +3,7 @@ import { defineNuxtRouteMiddleware, navigateTo } from 'nuxt/app';
 
 export default defineNuxtRouteMiddleware(async (to, from) => {
   const { myPush } = useLocaleRouter();
+  const WX_BIND_CONTEXT_KEY = 'wx_bind_context';
   // 获取 token 从 Cookie
   if (to.path.includes('wxloginbackup') && process.client) {
     // 如果是微信扫码并且是客户端
@@ -25,6 +26,18 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
       sessionStorage.setItem('wx_processed_code', code);
 
       try {
+        const token = useCookie('token');
+        const bindContextRaw = sessionStorage.getItem(WX_BIND_CONTEXT_KEY);
+        const bindContext = bindContextRaw
+          ? (() => {
+              try {
+                return JSON.parse(bindContextRaw);
+              } catch {
+                return null;
+              }
+            })()
+          : null;
+        const redirectPath = bindContext?.redirect || '/console/safesetting';
         const { data: res }: any = await useApiFetch('/auth/third/callback', {
           method: 'GET',
           params: {
@@ -34,10 +47,48 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
           },
         });
         console.log(res, '微信回调接口返回结果');
-        
+
+        if (bindContext?.scene === 'account_security_bind' && token.value) {
+          if (res.code === 200) {
+            sessionStorage.removeItem('wx_processed_code');
+            sessionStorage.removeItem(WX_BIND_CONTEXT_KEY);
+            window.history.replaceState({}, '', '/wxloginbackup');
+            window.$message?.error('该微信已绑定其他账号，无法绑定到当前账号');
+            myPush(redirectPath);
+            return;
+          }
+
+          const wxUser = useState('wxUser');
+          wxUser.value = res.data;
+
+          const { data: bindRes }: any = await useApiFetch('/auth/third/bind', {
+            method: 'POST',
+            body: {
+              authUser: res.data,
+            },
+          });
+
+          sessionStorage.removeItem('wx_processed_code');
+          sessionStorage.removeItem(WX_BIND_CONTEXT_KEY);
+          window.history.replaceState({}, '', '/wxloginbackup');
+
+          if (bindRes?.code === 200) {
+            const { data: userRes } = await useApiFetch(`/auth/c/getLoginUser`);
+            if (userRes?.code === 200) {
+              const userInfo2 = useState('userInfo');
+              userInfo2.value = userRes.data;
+            }
+            window.$message?.success('微信绑定成功');
+          } else {
+            window.$message?.error(bindRes?.msg || '微信绑定失败，请重试');
+          }
+
+          myPush(redirectPath);
+          return;
+        }
+
         if (res.code === 200) {
           console.log('✅ 微信账号已绑定，直接登录成功');
-          const token = useCookie('token');
           token.value = res.data; // 存储 token
           
           const { data: res2 } = await useApiFetch(`/auth/c/getLoginUser`, {
