@@ -267,24 +267,37 @@
               </tr>
             </tbody>
           </table>
-          <div class="px-5 py-4 bg-gray-50 flex items-center justify-between">
-            <div class="text-sm text-gray-600">
-              共 <span class="text-primary-600 font-bold">{{ cart.length }}</span> 个域名，
-              <template v-if="calculateLoading">价格计算中...</template>
-              <template v-else>
-                总价格：<span class="text-orange-500 font-bold text-base">{{ displayTotalPrice }}</span><span v-if="amountUnit" class="text-gray-600 font-normal text-xs ml-0.5">{{ amountUnit }}</span>
-                <span v-if="displayPayPrice != null && displayPayPrice !== displayTotalPrice" class="ml-2 text-gray-500">
-                  实付：<span class="text-orange-500 font-bold">{{ displayPayPrice }}</span><span v-if="amountUnit" class="font-normal text-xs ml-0.5">{{ amountUnit }}</span>
-                </span>
-              </template>
+          <div class="px-5 py-4 bg-gray-50 space-y-4">
+            <CouponSelector
+              v-if="token"
+              mode="input"
+              :coupons="couponList"
+              :loading="couponLoading"
+              :selected-coupon-code="selectedCouponCode"
+              :applied-coupon-code="appliedCouponCode"
+              @apply="handleApplyCoupon"
+              @clear="handleClearCoupon"
+              @update:selectedCouponCode="setSelectedCouponCode"
+            />
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-gray-600">
+                共 <span class="text-primary-600 font-bold">{{ cart.length }}</span> 个域名，
+                <template v-if="calculateLoading">价格计算中...</template>
+                <template v-else>
+                  总价格：<span class="text-orange-500 font-bold text-base">{{ displayTotalPrice }}</span><span v-if="amountUnit" class="text-gray-600 font-normal text-xs ml-0.5">{{ amountUnit }}</span>
+                  <span v-if="displayPayPrice != null && displayPayPrice !== displayTotalPrice" class="ml-2 text-gray-500">
+                    实付：<span class="text-orange-500 font-bold">{{ displayPayPrice }}</span><span v-if="amountUnit" class="font-normal text-xs ml-0.5">{{ amountUnit }}</span>
+                  </span>
+                </template>
+              </div>
+              <button
+                class="px-8 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-70"
+                :disabled="calculateLoading || checkoutLoading"
+                @click="handleCheckout"
+              >
+                {{ checkoutLoading ? '提交中...' : '立即结算' }}
+              </button>
             </div>
-            <button
-              class="px-8 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-70"
-              :disabled="calculateLoading || checkoutLoading"
-              @click="handleCheckout"
-            >
-              {{ checkoutLoading ? '提交中...' : '立即结算' }}
-            </button>
           </div>
         </div>
       </template>
@@ -296,12 +309,97 @@
 
 <script lang="ts" setup>
 import { ref, computed, onMounted, watch } from 'vue';
+import CouponSelector from '@/components/CouponSelector.vue';
 const { myPush } = useLocaleRouter();
 
 useHead({ title: '域名注册 - ' + useSysBaseConfig('RUNXIN_SYS_TITLE') });
 
 // 金额单位：采用配置键 PAYMENT_AMOUNT_UNIT
 const amountUnit = computed(() => useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '元');
+const token = useCookie('token');
+
+const couponLoading = ref(false);
+const couponList = ref<any[]>([]);
+const selectedCouponCode = ref('');
+const appliedCouponCode = ref('');
+
+const isCouponAvailableForDomain = (item: any) => {
+  const status = Number(item?.status);
+  const remainingUseCount = Number(item?.remainingUseCount ?? 0);
+  const applyTypes = String(item?.applyProductTypes ?? '')
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const matchProductType = applyTypes.length === 0 || applyTypes.includes('3');
+  return status === 0 && remainingUseCount > 0 && matchProductType;
+};
+
+const normalizeCouponItem = (item: any) => ({
+  ...item,
+  couponName: item?.couponName || '未命名优惠券',
+  couponDescription: item?.couponDescription || '',
+  couponCode: item?.couponCode || '',
+  remainingUseCount: Number(item?.remainingUseCount ?? 0),
+  usedCount: Number(item?.usedCount ?? 0),
+});
+
+const isCouponRelatedError = (msg?: string) => {
+  const text = String(msg ?? '');
+  return text.includes('优惠券') || text.toLowerCase().includes('coupon');
+};
+
+const fetchAvailableCoupons = async () => {
+  if (!token.value) {
+    couponList.value = [];
+    return [];
+  }
+  couponLoading.value = true;
+  try {
+    const { data: res } = await useApiFetch('/marketing/coupon/page', {
+      params: {
+        status: '0',
+        current: 1,
+        size: 100,
+        sortField: 'createTime',
+        sortOrder: 'DESCEND',
+      },
+    });
+    if (res.code === 200) {
+      couponList.value = (res.data?.records || []).filter(isCouponAvailableForDomain).map(normalizeCouponItem);
+      if (selectedCouponCode.value && !couponList.value.some((item: any) => item.couponCode === selectedCouponCode.value)) {
+        selectedCouponCode.value = '';
+      }
+      if (appliedCouponCode.value && !couponList.value.some((item: any) => item.couponCode === appliedCouponCode.value)) {
+        appliedCouponCode.value = '';
+      }
+      return couponList.value;
+    }
+    couponList.value = [];
+    return [];
+  } finally {
+    couponLoading.value = false;
+  }
+};
+
+const setSelectedCouponCode = (couponCode = '') => {
+  selectedCouponCode.value = String(couponCode || '').trim();
+};
+
+const applyCoupon = async () => {
+  const code = selectedCouponCode.value.trim();
+  if (!code) {
+    window.$message?.warning?.('请输入优惠券码');
+    return false;
+  }
+  appliedCouponCode.value = code;
+  return true;
+};
+
+const clearCoupon = (silent = false) => {
+  selectedCouponCode.value = '';
+  appliedCouponCode.value = '';
+  if (!silent) window.$message?.success?.('已清空优惠券');
+};
 
 // 接口返回的域名价格项（兼容常见字段名）
 interface DomainPriceItem {
@@ -613,6 +711,20 @@ watch(cart, (val) => {
   }
 }, { deep: true });
 
+watch(
+  [() => cart.value.length, () => token.value],
+  ([length, currentToken]) => {
+    if (length > 0 && currentToken) {
+      fetchAvailableCoupons();
+    }
+    if (!length) {
+      couponList.value = [];
+      clearCoupon(true);
+    }
+  },
+  { immediate: true },
+);
+
 // 价格计算器：POST /domain/calculate  body: { items: [{ domainName, tld, years }] }
 interface CalculateItemVO {
   domainName: string;
@@ -644,7 +756,13 @@ const fetchCalculate = async () => {
       code: number;
       msg?: string;
       data?: { items?: CalculateItemVO[]; totalPrice?: number; payPrice?: number };
-    }>('/domain/calculate', { method: 'POST', body: { items } });
+    }>('/domain/calculate', {
+      method: 'POST',
+      body: {
+        items,
+        ...(appliedCouponCode.value ? { couponCode: appliedCouponCode.value } : {}),
+      },
+    });
     if (res?.code === 200 && res?.data) {
       calculateResult.value = {
         items: res.data.items ?? [],
@@ -653,6 +771,10 @@ const fetchCalculate = async () => {
       };
     } else {
       calculateResult.value = null;
+      if (appliedCouponCode.value && isCouponRelatedError(res?.msg)) {
+        window.$message?.warning?.(res.msg || '优惠券不可用，已为您恢复原价');
+        clearCoupon(true);
+      }
     }
   } catch (_) {
     calculateResult.value = null;
@@ -662,6 +784,7 @@ const fetchCalculate = async () => {
 };
 
 watch(cart, () => fetchCalculate(), { deep: true });
+watch(appliedCouponCode, () => fetchCalculate());
 
 const getItemDisplayPrice = (item: any) => {
   const list = calculateResult.value?.items;
@@ -707,13 +830,18 @@ const handleCheckout = async () => {
     }));
     const { data: res } = await useApiFetch<{ code: number; data?: any; msg?: string }>('/domain/order/create', {
       method: 'POST',
-      body: { templateId: String(orderTemplateId.value), items },
+      body: {
+        templateId: String(orderTemplateId.value),
+        items,
+        ...(appliedCouponCode.value ? { couponCode: appliedCouponCode.value } : {}),
+      },
     });
     if (res?.code === 200) {
       window.$message?.success?.('订单创建成功');
       cart.value = [];
       orderTemplateId.value = '';
       hasLoadedTemplateList.value = false;
+      clearCoupon(true);
       const orderNo = res?.data?.orderNo ?? (typeof res?.data === 'string' ? res.data : null);
       if (orderNo) {
         myPush(`/console/orderDetail?id=${orderNo}`);
@@ -726,6 +854,17 @@ const handleCheckout = async () => {
   } finally {
     checkoutLoading.value = false;
   }
+};
+
+const handleApplyCoupon = async () => {
+  const applied = await applyCoupon();
+  if (applied) {
+    window.$message?.success?.('优惠券已应用，正在重新计价');
+  }
+};
+
+const handleClearCoupon = () => {
+  clearCoupon();
 };
 </script>
 
