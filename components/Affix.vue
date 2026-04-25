@@ -41,15 +41,15 @@
             </div>
           </div>
 
-          <!-- 售后：微信售后服务 + 二维码 -->
+          <!-- 售后：售后服务 + 二维码 -->
           <div v-else-if="item.key === 'aftersale'" class="affix-popover-content text-center">
-            <div class="text-base font-bold text-gray-800 mb-1">微信售后服务</div>
+            <div class="text-base font-bold text-gray-800 mb-1">售后服务</div>
             <div class="text-xs text-gray-500 mb-4">24小时为您提供售后保障</div>
             <div class="flex justify-center">
               <img
                 :src="useSysBaseConfig('RUNXIN_WECHAT_QR_CODE_URL')"
                 class="w-44 h-44 object-contain rounded-lg border border-gray-100"
-                alt="微信售后服务二维码"
+                alt="售后服务二维码"
               />
             </div>
           </div>

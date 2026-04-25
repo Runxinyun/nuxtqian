@@ -8,21 +8,21 @@
       class="login-box relative w-full bg-gradient-to-br from-white to-gray-50 backdrop-blur-md rounded-3xl shadow-lg flex p-4 sm:p-6 overflow-visible"
       :class="wechatQrUrl ? 'max-w-md md:max-w-2xl flex-col md:flex-row' : 'max-w-md flex-col'"
     >
-      <!-- 登录框左侧/下方：微信扫码关注（手机端在表单下方，桌面端在左侧） -->
+      <!-- 登录框左侧/下方：扫码关注（手机端在表单下方，桌面端在左侧） -->
       <div
         v-if="wechatQrUrl"
         class="wechat-qr-column flex flex-shrink-0 w-full md:w-56 flex-col items-center justify-center bg-white py-5 md:py-8 px-4 md:px-6 border-t md:border-t-0 md:border-r border-gray-100 order-2 md:order-1"
       >
         <div class="text-sm md:text-base font-medium text-gray-800 mb-2 md:mb-3">
-          {{ $t('wechat_scan_follow_title') }}
+          扫码关注
         </div>
         <img
           :src="wechatQrUrl"
           class="w-32 h-32 md:w-40 md:h-40 object-contain rounded-lg border border-gray-100 shrink-0"
-          alt="微信二维码"
+          alt="扫码二维码"
         />
         <p class="text-xs text-gray-500 text-center mt-2 md:mt-3">
-          {{ $t('wechat_scan_follow_desc') }}
+          扫码添加客服
         </p>
       </div>
 

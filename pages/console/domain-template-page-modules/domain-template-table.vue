@@ -139,7 +139,7 @@
           <el-input v-model="form.templateInfo.organizeNameCn" placeholder="注册所有人中文" clearable />
         </el-form-item>
         <el-form-item label="注册所有人英文" prop="templateInfo.organizeNameUk">
-          <el-input v-model="form.templateInfo.organizeNameUk" placeholder="注册所有人英文" clearable />
+          <el-input v-model="form.templateInfo.organizeNameUk" placeholder="注册所有人英文名字" clearable />
         </el-form-item>
         <el-form-item label="注册联系人中文" prop="templateInfo.userNameCn">
           <el-input v-model="form.templateInfo.userNameCn" placeholder="注册联系人中文" clearable />
@@ -151,14 +151,13 @@
           <el-input v-model="form.templateInfo.userNameUk" placeholder="名" clearable />
         </el-form-item>
         <el-form-item label="英文国家" prop="templateInfo.publicCountryUk">
-          <el-input v-model="form.templateInfo.publicCountryUk" placeholder="如 CN" clearable />
+          <el-input v-model="form.templateInfo.publicCountryUk" placeholder="固定为 CN" disabled />
         </el-form-item>
-        <el-form-item label="英文省份" prop="templateInfo.publicProvinceUk">
+        <el-form-item label="省份" prop="templateInfo.publicProvinceUk">
           <el-select
             v-model="form.templateInfo.publicProvinceUk"
-            placeholder="请先选择省份"
+            placeholder="请选择省份"
             filterable
-            clearable
             class="w-full"
             @change="onProvinceChange"
           >
@@ -170,12 +169,11 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="英文城市" prop="templateInfo.publicCityUk">
+        <el-form-item label="城市" prop="templateInfo.publicCityUk">
           <el-select
             v-model="form.templateInfo.publicCityUk"
             placeholder="请选择城市"
             filterable
-            clearable
             class="w-full"
             :disabled="!form.templateInfo.publicProvinceUk"
           >
@@ -197,7 +195,7 @@
           <el-input v-model="form.templateInfo.publicZipCode" placeholder="注册人邮政编码" clearable />
         </el-form-item>
         <el-form-item label="电话国家码" prop="templateInfo.userPhoneInter">
-          <el-input v-model="form.templateInfo.userPhoneInter" placeholder="默认86" clearable />
+          <el-input v-model="form.templateInfo.userPhoneInter" placeholder="请输入电话国家码" clearable />
         </el-form-item>
         <el-form-item label="电话区号" prop="templateInfo.userPhoneArea">
           <el-input v-model="form.templateInfo.userPhoneArea" placeholder="座机必填" clearable />
@@ -206,7 +204,7 @@
           <el-input v-model="form.templateInfo.userPhoneNumber" placeholder="注册人电话号码" clearable />
         </el-form-item>
         <el-form-item label="电话分机" prop="templateInfo.userPhoneExt">
-          <el-input v-model="form.templateInfo.userPhoneExt" placeholder="默认0" clearable />
+          <el-input v-model="form.templateInfo.userPhoneExt" placeholder="固定为 0" disabled />
         </el-form-item>
         <el-form-item label="传真国家码" prop="templateInfo.userFaxInter">
           <el-input v-model="form.templateInfo.userFaxInter" placeholder="默认86" clearable />
@@ -215,10 +213,10 @@
           <el-input v-model="form.templateInfo.userFaxArea" placeholder="选填" clearable />
         </el-form-item>
         <el-form-item label="传真号码" prop="templateInfo.userFaxNumber">
-          <el-input v-model="form.templateInfo.userFaxNumber" placeholder="注册人传真号码" clearable />
+          <el-input v-model="form.templateInfo.userFaxNumber" placeholder="填写电话号码" clearable />
         </el-form-item>
         <el-form-item label="传真分机" prop="templateInfo.userFaxExt">
-          <el-input v-model="form.templateInfo.userFaxExt" placeholder="默认0" clearable />
+          <el-input v-model="form.templateInfo.userFaxExt" placeholder="固定为 0" disabled />
         </el-form-item>
         <el-form-item label="注册人邮箱" prop="templateInfo.userEmail">
           <el-input v-model="form.templateInfo.userEmail" placeholder="注册人邮箱" clearable />
@@ -252,19 +250,12 @@
             <el-icon class="el-icon--upload"><Icon name="mdi:cloud-upload" /></el-icon>
             <div class="el-upload__text">拖拽到此处或 <em>点击上传</em></div>
             <template #tip>
-              <span class="text-gray-400 text-xs">将转为 JPG 的 base64 编码，选填</span>
+              <span class="text-gray-400 text-xs">支持 JPG、JPEG、PNG、GIF，必传</span>
             </template>
           </el-upload>
-          <div v-if="form.templateInfo.organizeFile" class="mt-2 flex items-center gap-2">
+          <div v-if="certPreviewSrc" class="mt-2 flex items-center gap-2">
             <img
-              v-if="isCertImageUrl(form.templateInfo.organizeFile)"
-              :src="form.templateInfo.organizeFile"
-              class="h-20 w-20 object-cover rounded border"
-              alt="证件扫描件"
-            />
-            <img
-              v-else
-              :src="'data:image/jpeg;base64,' + form.templateInfo.organizeFile"
+              :src="certPreviewSrc"
               class="h-20 w-20 object-cover rounded border"
               alt="证件扫描件"
             />
@@ -305,6 +296,7 @@ const submitLoading = ref(false);
 const formId = ref<string | number>('');
 const detail = ref<Record<string, any> | null>(null);
 const certFileList = ref<any[]>([]);
+const certPreviewUrl = ref('');
 const certUploading = ref(false);
 const submitAuditLoadingId = ref<string | number>('');
 
@@ -404,6 +396,52 @@ const onProvinceChange = () => {
   if (!hasCurrent) form.templateInfo.publicCityUk = '';
 };
 
+const EMAIL_REG = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MOBILE_PHONE_REG = /^1[3-9]\d{9}$/;
+const LANDLINE_NUMBER_REG = /^\d{6,12}$/;
+const AREA_CODE_REG = /^\d{2,6}$/;
+
+const isLandlinePhone = (value?: string) => {
+  const text = String(value ?? '').trim();
+  return !!text && !MOBILE_PHONE_REG.test(text) && LANDLINE_NUMBER_REG.test(text);
+};
+
+const validateEmail = (_rule: any, value: string, callback: (error?: Error) => void) => {
+  const text = String(value ?? '').trim();
+  if (!text) return callback(new Error('请输入注册人邮箱'));
+  if (!EMAIL_REG.test(text)) return callback(new Error('请输入正确的邮箱格式'));
+  callback();
+};
+
+const validatePhoneNumber = (_rule: any, value: string, callback: (error?: Error) => void) => {
+  const text = String(value ?? '').trim();
+  if (!text) return callback(new Error('请输入电话号码'));
+  if (MOBILE_PHONE_REG.test(text) || LANDLINE_NUMBER_REG.test(text)) return callback();
+  callback(new Error('请输入正确的手机号或座机号码'));
+};
+
+const validatePhoneArea = (_rule: any, value: string, callback: (error?: Error) => void) => {
+  const text = String(value ?? '').trim();
+  if (isLandlinePhone(form.templateInfo.userPhoneNumber)) {
+    if (!text) return callback(new Error('座机号码必须填写电话区号'));
+    if (!AREA_CODE_REG.test(text)) return callback(new Error('请输入正确的电话区号'));
+  }
+  callback();
+};
+
+const validateFaxNumber = (_rule: any, value: string, callback: (error?: Error) => void) => {
+  const text = String(value ?? '').trim();
+  if (!text) return callback(new Error('请输入传真号码'));
+  if (MOBILE_PHONE_REG.test(text) || LANDLINE_NUMBER_REG.test(text)) return callback();
+  callback(new Error('请输入正确的传真号码'));
+};
+
+const validateRequiredUpload = (_rule: any, value: string, callback: (error?: Error) => void) => {
+  const text = String(value ?? '').trim();
+  if (!text) return callback(new Error('请上传证件扫描件'));
+  callback();
+};
+
 const formRules = {
   name: [{ required: true, message: '请输入模板名称', trigger: 'blur' }],
   'templateInfo.userType': [{ required: true, message: '请选择用户类型', trigger: 'change' }],
@@ -412,14 +450,20 @@ const formRules = {
   'templateInfo.userNameCn': [{ required: true, message: '请输入注册联系人中文', trigger: 'blur' }],
   'templateInfo.userSurnameUk': [{ required: true, message: '请输入联系人英文-姓', trigger: 'blur' }],
   'templateInfo.userNameUk': [{ required: true, message: '请输入联系人英文-名', trigger: 'blur' }],
-  'templateInfo.publicCountryUk': [{ required: true, message: '请输入英文国家', trigger: 'blur' }],
+  'templateInfo.publicCountryUk': [{ required: true, message: '英文国家不能为空', trigger: 'blur' }],
+  'templateInfo.publicProvinceUk': [{ required: true, message: '请选择省份', trigger: 'change' }],
+  'templateInfo.publicCityUk': [{ required: true, message: '请选择城市', trigger: 'change' }],
   'templateInfo.publicStreetCn': [{ required: true, message: '请输入中文地址', trigger: 'blur' }],
   'templateInfo.publicStreetUk': [{ required: true, message: '请输入英文地址', trigger: 'blur' }],
   'templateInfo.publicZipCode': [{ required: true, message: '请输入邮政编码', trigger: 'blur' }],
-  'templateInfo.userPhoneNumber': [{ required: true, message: '请输入电话号码', trigger: 'blur' }],
-  'templateInfo.userFaxNumber': [{ required: true, message: '请输入传真号码', trigger: 'blur' }],
-  'templateInfo.userEmail': [{ required: true, message: '请输入注册人邮箱', trigger: 'blur' }],
+  'templateInfo.userPhoneInter': [{ required: true, message: '请输入电话国家码', trigger: 'blur' }],
+  'templateInfo.userPhoneArea': [{ validator: validatePhoneArea, trigger: 'blur' }],
+  'templateInfo.userPhoneNumber': [{ validator: validatePhoneNumber, trigger: 'blur' }],
+  'templateInfo.userFaxNumber': [{ validator: validateFaxNumber, trigger: 'blur' }],
+  'templateInfo.userEmail': [{ validator: validateEmail, trigger: 'blur' }],
+  'templateInfo.idType': [{ required: true, message: '请选择证件类型', trigger: 'change' }],
   'templateInfo.organCode': [{ required: true, message: '请输入所有人证件号码', trigger: 'blur' }],
+  'templateInfo.organizeFile': [{ validator: validateRequiredUpload, trigger: 'change' }],
 };
 
 const formatTime = (v: string) => {
@@ -574,64 +618,59 @@ const resetForm = () => {
   Object.assign(form.templateInfo, getDefaultTemplateInfo());
   formRef.value?.resetFields?.();
   certFileList.value = [];
+  revokeCertPreviewUrl();
 };
 
 function isCertImageUrl(str: string) {
   return typeof str === 'string' && (str.startsWith('http://') || str.startsWith('https://'));
 }
 
+const certPreviewSrc = computed(() => certPreviewUrl.value || (isCertImageUrl(form.templateInfo.organizeFile) ? form.templateInfo.organizeFile : ''));
+
+const revokeCertPreviewUrl = () => {
+  if (certPreviewUrl.value) {
+    URL.revokeObjectURL(certPreviewUrl.value);
+    certPreviewUrl.value = '';
+  }
+};
+
 function removeCertFile() {
+  revokeCertPreviewUrl();
   form.templateInfo.organizeFile = '';
   certFileList.value = [];
 }
 
-// 将图片文件转为 JPG 的 base64 编码写入 organizeFile（不传服务器）
-const onCertFileChange = (uploadFile: { raw: File; name: string; uid: number }) => {
+// 先上传图片，拿到返回的 url/fileId 后再写入 organizeFile
+const onCertFileChange = async (uploadFile: { raw: File; name: string; uid: number }) => {
   const file = uploadFile?.raw;
   if (!file) return;
   certUploading.value = true;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const dataUrl = reader.result as string;
-    const img = new Image();
-    img.onload = () => {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = img.naturalWidth;
-        canvas.height = img.naturalHeight;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          window.$message?.error('无法处理图片');
-          certFileList.value = [];
-          certUploading.value = false;
-          return;
-        }
-        ctx.drawImage(img, 0, 0);
-        const jpgDataUrl = canvas.toDataURL('image/jpeg', 0.9);
-        const base64 = jpgDataUrl.replace(/^data:image\/jpeg;base64,/, '');
-        form.templateInfo.organizeFile = base64;
-        certFileList.value = [{ name: file.name, uid: uploadFile.uid }];
-        window.$message?.success('已转为 JPG base64');
-      } catch (_) {
-        window.$message?.error('图片处理失败');
-        certFileList.value = [];
-      } finally {
-        certUploading.value = false;
-      }
-    };
-    img.onerror = () => {
-      window.$message?.error('图片加载失败');
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+    const { data: res } = await useApiFetch<{ code: number; msg?: string; data?: string }>('/tools/file/uploadDynamicReturnUrl', {
+      method: 'POST',
+      body: formData,
+    });
+    if (res?.code === 200 && res?.data) {
+      revokeCertPreviewUrl();
+      certPreviewUrl.value = URL.createObjectURL(file);
+      form.templateInfo.organizeFile = String(res.data);
+      certFileList.value = [{ name: file.name, uid: uploadFile.uid }];
+      formRef.value?.validateField?.('templateInfo.organizeFile');
+      window.$message?.success('图片上传成功');
+    } else {
       certFileList.value = [];
-      certUploading.value = false;
-    };
-    img.src = dataUrl;
-  };
-  reader.onerror = () => {
-    window.$message?.error('读取文件失败');
+      form.templateInfo.organizeFile = '';
+      window.$message?.error(res?.msg || '图片上传失败');
+    }
+  } catch (_) {
     certFileList.value = [];
+    form.templateInfo.organizeFile = '';
+    window.$message?.error('图片上传失败');
+  } finally {
     certUploading.value = false;
-  };
-  reader.readAsDataURL(file);
+  }
 };
 
 const openAdd = async () => {
@@ -691,6 +730,7 @@ const openEdit = async (row: any) => {
       form.templateInfo.organizeFile = info.organizeFile ?? '';
     }
   } catch (_) {}
+  revokeCertPreviewUrl();
   certFileList.value = [];
   formVisible.value = true;
 };
@@ -698,7 +738,15 @@ const openEdit = async (row: any) => {
 // 创建 POST /domain/template/add  body: { name, status, templateInfo }
 // 编辑 POST /domain/template/edit（若接口结构一致则传 id + name + status + templateInfo）
 const submitForm = async () => {
-  await formRef.value?.validate?.().catch(() => null);
+  form.templateInfo.publicCountryUk = 'CN';
+  form.templateInfo.userPhoneExt = '0';
+  form.templateInfo.userFaxExt = '0';
+  const valid = await formRef.value?.validate?.().then(() => true).catch(() => false);
+  if (!valid) return;
+  if (certUploading.value) {
+    window.$message?.warning('证件扫描件上传中，请稍后再试');
+    return;
+  }
   submitLoading.value = true;
   try {
     const templateInfo = {

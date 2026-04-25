@@ -120,7 +120,7 @@ const steps3 = computed(() => [
   },
   {
     title: '服务投诉',
-    text: `${useSysBaseConfig('RUNXIN_SYS_NAME')}欢迎您对我们的产品与服务进行监督，如果您发现世外云计算员工存在任何不合理、不正当行为，请告知我们，我们将及时核实并处理，确保公开透明、公平公正。`,
+    text: `${useSysBaseConfig('RUNXIN_SYS_NAME')}欢迎您对我们的产品与服务进行监督，如果您发现${useSysBaseConfig('RUNXIN_SYS_NAME')}员工存在任何不合理、不正当行为，请告知我们，我们将及时核实并处理，确保公开透明、公平公正。`,
     btnText: '我要投诉',
     img: supportImg('ServiceComplaints.png'),
   },

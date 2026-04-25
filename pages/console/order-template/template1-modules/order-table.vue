@@ -16,18 +16,49 @@
           </div>
         </el-button>
 
-        <div class="w-full md:w-80">
-          <el-input
-            v-model="pageData.searchKey"
-            @input="handleSearch"
-            :placeholder="$t('order.search_order_product')"
+        <div class="search-bar flex w-full flex-col gap-2 md:w-auto md:flex-row md:flex-wrap md:items-center">
+          <el-select
+            v-model="pageData.searchType"
+            class="search-bar-select w-full max-w-[240px] md:!max-w-none md:!w-[128px]"
+            placeholder="选择类型"
+            size="default"
+            @change="handleSearchTypeChange"
+          >
+            <el-option label="订单ID" value="id" />
+            <el-option label="订单编号" value="orderNo" />
+            <el-option label="订单类型" value="orderType" />
+            <el-option label="订单状态" value="orderStatus" />
+            <el-option label="支付类型" value="payType" />
+          </el-select>
+          <el-select
+            v-if="isSelectSearchType"
+            v-model="pageData.searchValue"
+            :placeholder="searchPlaceholder"
             clearable
-            class="custom-input"
+            class="search-bar-value w-full max-w-[240px] md:!max-w-none md:!w-[200px]"
+            size="default"
+          >
+            <el-option
+              v-for="item in currentSearchOptions"
+              :key="`${pageData.searchType}-${item.value}`"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
+          <el-input
+            v-else
+            v-model="pageData.searchValue"
+            :placeholder="searchPlaceholder"
+            clearable
+            class="search-bar-value search-bar-input w-full max-w-[240px] md:!max-w-none md:!w-[200px]"
+            size="default"
+            @keyup.enter="handleSearch"
           >
             <template #prefix>
               <Icon name="mdi:magnify" class="text-gray-400 text-lg" />
             </template>
           </el-input>
+          <el-button type="primary" size="default" class="search-bar-btn self-start" @click="handleSearch">查询</el-button>
         </div>
       </div>
 
@@ -202,9 +233,7 @@
 </template>
 
 <script lang="ts" setup>
-// 逻辑部分 100% 保持不变
 import { reactive, computed } from 'vue';
-import { useDebounceFn } from '@vueuse/core';
 
 const { myPush } = useLocaleRouter();
 const { t } = useI18n();
@@ -218,11 +247,50 @@ const formatAmount = (value: string | number | undefined | null) => {
 const pageData = reactive({
   currentPage: 1,
   pageSize: 12,
-  searchKey: '',
+  searchType: 'orderNo',
+  searchValue: '' as string | number,
   loading: false,
   data: [] as any[],
   total: 0,
 });
+
+const searchPlaceholderMap: Record<string, string> = {
+  id: '请输入订单ID',
+  orderNo: '请输入订单编号',
+  orderType: '请选择订单类型',
+  orderStatus: '请选择订单状态',
+  payType: '请选择支付类型',
+};
+
+const searchPlaceholder = computed(() => searchPlaceholderMap[pageData.searchType] || '请输入搜索内容');
+const selectSearchTypes = ['orderType', 'orderStatus', 'payType'];
+const isSelectSearchType = computed(() => selectSearchTypes.includes(pageData.searchType));
+const searchOptionsMap: Record<string, Array<{ label: string; value: string | number }>> = {
+  orderType: [
+    { label: '新购订单', value: 1 },
+    { label: '升级订单', value: 2 },
+    { label: '续费订单', value: 3 },
+  ],
+  orderStatus: [
+    { label: '未支付', value: 0 },
+    { label: '已取消', value: -1 },
+    { label: '已支付', value: 1 },
+    { label: '已退款', value: -2 },
+    { label: '退款中', value: -3 },
+    { label: '已过期', value: 2 },
+  ],
+  payType: [
+    { label: '微信', value: 1 },
+    { label: '支付宝', value: 2 },
+    { label: '积分', value: 3 },
+    { label: '余额', value: 4 },
+    { label: 'USDT', value: 5 },
+    { label: '其他', value: 6 },
+    { label: '管理员增额', value: 7 },
+    { label: '管理员扣减', value: 8 },
+  ],
+};
+const currentSearchOptions = computed(() => searchOptionsMap[pageData.searchType] || []);
 
 // 支付方式：1 微信、2 支付宝、3 积分、4 余额、5 USDT、6 其他、7 管理员增额、8 管理员扣减
 const getPayTypeStyle = (type: number) => {
@@ -253,8 +321,16 @@ const map2: any = {
 };
 const getOrderPage = async () => {
   pageData.loading = true;
+  const params: Record<string, string | number> = {
+    current: pageData.currentPage,
+    size: pageData.pageSize,
+  };
+  const searchValue = typeof pageData.searchValue === 'string' ? pageData.searchValue.trim() : pageData.searchValue;
+  if (searchValue !== '' && searchValue !== null && searchValue !== undefined) {
+    params[pageData.searchType] = searchValue;
+  }
   const { data: res } = await useApiFetch('/order/page', {
-    params: { current: pageData.currentPage, size: pageData.pageSize, searchKey: pageData.searchKey },
+    params,
   });
   pageData.loading = false;
   if (res.code === 200) {
@@ -337,33 +413,54 @@ const handleCurrentChange = (val: number) => {
   getOrderPage();
 };
 
-const debouncedSearch = useDebounceFn(() => {
-  getOrderPage();
-}, 500);
-
 const handleSearch = () => {
-  debouncedSearch();
+  pageData.currentPage = 1;
+  getOrderPage();
+};
+
+const handleSearchTypeChange = () => {
+  pageData.searchValue = '';
+  pageData.currentPage = 1;
+  getOrderPage();
 };
 </script>
 
 <style scoped>
 /* 深度定制 Element Plus 样式 */
 
-/* 输入框定制 */
-:deep(.custom-input .el-input__wrapper) {
-  box-shadow: 0 0 0 1px #e5e7eb;
-  border-radius: 0.5rem; /* rounded-lg */
-  padding: 8px 12px;
-  background-color: #f9fafb;
-  transition: all 0.2s;
-}
-:deep(.custom-input .el-input__wrapper:hover) {
-  box-shadow: 0 0 0 1px #d1d5db;
+/* 搜索栏定制 */
+:deep(.search-bar .el-select .el-input__wrapper),
+:deep(.search-bar .el-input .el-input__wrapper) {
+  height: 36px;
+  min-height: 36px;
+  padding-left: 12px;
+  padding-right: 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
   background-color: #fff;
+  box-shadow: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-:deep(.custom-input .el-input__wrapper.is-focus) {
-  box-shadow: 0 0 0 2px var(--el-color-primary-light-5);
-  background-color: #fff;
+:deep(.search-bar .el-select .el-input__wrapper:hover),
+:deep(.search-bar .el-input .el-input__wrapper:hover) {
+  border-color: #d1d5db;
+}
+:deep(.search-bar .el-select .el-input__wrapper.is-focus),
+:deep(.search-bar .el-input .el-input__wrapper.is-focus) {
+  border-color: var(--el-color-primary, #409eff);
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.12);
+}
+:deep(.search-bar .el-input__inner),
+:deep(.search-bar .el-select .el-input__inner) {
+  font-size: 14px;
+  color: #374151;
+}
+:deep(.search-bar .el-input__inner::placeholder),
+:deep(.search-bar .el-select .el-input__inner::placeholder) {
+  color: #9ca3af;
+}
+:deep(.search-bar .el-select .el-input .is-focus .el-input__wrapper) {
+  box-shadow: none;
 }
 
 /* 表格定制 */

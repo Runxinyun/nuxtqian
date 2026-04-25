@@ -1,17 +1,17 @@
 <template>
   <!-- 面临的问题 -->
   <div class="question">
-    <h1 class="text-4xl py-6 md:py-24 text-center">{{ t('solution.problemTitle') }}</h1>
+    <h1 class="text-4xl py-6 md:py-24 text-center">{{ translate('solution.problemTitle') }}</h1>
     <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-12">
       <el-card shadow="hover" v-for="(c, index) in cardData" :key="index">
         <template #header>
           <div class="flex items-center gap-2">
             <Icon style="color: var(--el-color-primary)" class="text-3xl" :name="c.icon" />
-            <span class="text-xl" style="color: var(--el-color-primary)">{{ t(c.title) }}</span>
+            <span class="text-xl" style="color: var(--el-color-primary)">{{ translate(c.title) }}</span>
           </div>
         </template>
         <p class="leading-8" style="color: var(--el-color-info)">
-          {{ t(c.text) }}
+          {{ translate(c.text) }}
         </p>
       </el-card>
     </div>
@@ -19,7 +19,7 @@
 
   <!-- 解决方案构架部署 -->
   <div class="question">
-    <h1 class="text-4xl py-6 md:py-24 text-center">{{ t('solution.deployTitle') }}</h1>
+    <h1 class="text-4xl py-6 md:py-24 text-center">{{ translate('solution.deployTitle') }}</h1>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-12">
       <!-- 图片部分 -->
       <div class="md:col-span-2 flex">
@@ -32,15 +32,15 @@
           <template #header>
             <div class="flex items-center gap-2">
               <Icon style="color: var(--el-color-primary)" class="text-3xl" name="mdi:cube-outline" />
-              <span class="text-xl" style="color: var(--el-color-primary)">{{ t('solution.architectureTitle') }}</span>
+              <span class="text-xl" style="color: var(--el-color-primary)">{{ translate('solution.architectureTitle') }}</span>
             </div>
           </template>
           <p class="leading-8" style="color: var(--el-color-info)">
-            {{ t('solution.architectureText') }}
+            {{ translate('solution.architectureText') }}
           </p>
           <template #footer>
             <el-button size="large" type="primary" @click="router.push({ name: 'login' })">
-              {{ t('solution.onlineConsult') }}
+              {{ translate('solution.onlineConsult') }}
             </el-button>
           </template>
         </el-card>
@@ -50,7 +50,7 @@
 
   <!-- 网站云服务优势 -->
   <div class="question">
-    <h1 class="text-4xl py-6 md:py-24 text-center">{{ t('solution.advantageTitle') }}</h1>
+    <h1 class="text-4xl py-6 md:py-24 text-center">{{ translate('solution.advantageTitle') }}</h1>
     <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-12">
       <el-card shadow="hover" v-for="(c, index) in cardData1" :key="index">
         <template #header>
@@ -59,7 +59,7 @@
           </div>
         </template>
         <p class="leading-8" style="color: var(--el-color-info)">
-          <span class="text-xl" style="color: var(--el-color-primary)">{{ t(c.title) }}：</span>{{ t(c.text) }}
+          <span class="text-xl" style="color: var(--el-color-primary)">{{ translate(c.title) }}：</span>{{ translate(c.text) }}
         </p>
       </el-card>
     </div>
@@ -67,7 +67,7 @@
 
   <!-- 更多行业解决方案 -->
   <div class="question">
-    <h1 class="text-4xl py-6 md:py-24 text-center">{{ t('solution.moreSolutions') }}</h1>
+    <h1 class="text-4xl py-6 md:py-24 text-center">{{ translate('solution.moreSolutions') }}</h1>
     <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-12">
       <el-card class="hover:cursor-pointer" shadow="hover" v-for="(c, index) in cardData2" :key="index">
         <template #header>
@@ -76,7 +76,7 @@
           </div>
         </template>
         <p class="text-xl text-center" style="color: var(--el-color-primary)">
-          {{ t(c.title) }}
+          {{ translate(c.title) }}
         </p>
       </el-card>
     </div>
@@ -84,13 +84,15 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 const router = useRouter();
 const route = useRoute();
+const siteName = computed(() => useSysBaseConfig('RUNXIN_SYS_NAME') || '');
+const translate = (key: string) => t(key, { RUNXIN_SYS_NAME: siteName.value });
 
 // 面临的问题 card 数据
 const cardData = [

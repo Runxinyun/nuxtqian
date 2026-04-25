@@ -30,7 +30,7 @@ const getServerOrigin = () => {
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
-    return 'https://www.runxinyun.com/member-api/member';
+    return 'http://www.runxinyun.com/member-api/member';
   } else {
     // 生产环境：与当前请求保持同源，避免 SSR 首屏把 HTTP 请求误拼成 HTTPS。
     if (import.meta.client) {

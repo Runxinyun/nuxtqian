@@ -1,10 +1,11 @@
 <template>
   <!-- 首页加载全屏动画 -->
-  <SplashScreen v-if="isFullLoading" />
+  <SplashScreen v-if="isFullLoading && !backendUnavailable" />
   <!-- 在页面导航之间显示一个进度条 -->
   <NuxtLoadingIndicator />
   <el-config-provider :locale="locale === 'en' ? en : locale === 'zh-TW' ? tw : cn">
-    <NuxtLayout>
+    <BackendUnavailableState v-if="backendUnavailable" :message="backendUnavailableMessage" />
+    <NuxtLayout v-else>
       <NuxtPage />
       <!-- 右下角固钉 -->
       <div class="hidden md:block">
@@ -21,9 +22,12 @@ import en from 'element-plus/es/locale/lang/en.mjs';
 import tw from 'element-plus/es/locale/lang/zh-tw.mjs';
 import { useRouter, useRoute } from 'vue-router';
 import Affix from '@/components/Affix.vue';
+import BackendUnavailableState from '@/components/BackendUnavailableState.vue';
 
 const router = useRouter();
 const route = useRoute();
+const backendUnavailable = useState<boolean>('backendUnavailable', () => false);
+const backendUnavailableMessage = useState<string>('backendUnavailableMessage', () => '');
 
 // ======= 这里开始是 SEO / 结构化数据配置 =======
 // app.vue
