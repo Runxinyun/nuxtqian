@@ -19,6 +19,28 @@ const getWechatPayLink = (payload: unknown) => {
   return '';
 };
 
+const isPayFormHtml = (value: string) => /<form[\s>]/i.test(value);
+
+const submitPayForm = (formHtml: string) => {
+  if (!import.meta.client) return false;
+
+  const container = document.createElement('div');
+  container.style.display = 'none';
+  container.innerHTML = formHtml;
+
+  const form = container.querySelector('form');
+  if (!(form instanceof HTMLFormElement)) return false;
+  form.style.display = 'none';
+
+  if (!form.getAttribute('target')) {
+    form.setAttribute('target', '_self');
+  }
+
+  document.body.appendChild(form);
+  HTMLFormElement.prototype.submit.call(form);
+  return true;
+};
+
 const isFaceQrPayData = (payload: unknown): payload is FaceQrPayData => {
   if (!payload || typeof payload !== 'object') return false;
   const value = payload as FaceQrPayData;
@@ -194,6 +216,9 @@ export const orderDetailStore = defineStore('orderDetail', () => {
               if (res.code === 200) {
                 console.log(res, '///////');
                 const wechatPayLink = getWechatPayLink(res.data);
+                if (wechatPayLink && isPayFormHtml(wechatPayLink) && submitPayForm(wechatPayLink)) {
+                  return;
+                }
                 // 跳转到res.data
                 if (wechatPayLink) window.location.href = wechatPayLink;
               }
@@ -215,6 +240,9 @@ export const orderDetailStore = defineStore('orderDetail', () => {
               if (res.code === 200) {
                 console.log(res, '///////');
                 link.value = getWechatPayLink(res.data);
+                if (link.value && isPayFormHtml(link.value) && submitPayForm(link.value)) {
+                  return;
+                }
                 if (link.value) {
                   // PC 微信扫码无法自动跳回，轮询订单详情（即 /member/order/detail）直至已支付
                   showQrPayDialog({

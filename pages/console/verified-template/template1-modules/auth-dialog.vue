@@ -7,14 +7,12 @@
     <Vue3NextQrcode :text="link" />
     <p class="flex-center">此二维码有效期为 <el-button link type="primary">5分钟</el-button></p>
     <el-button link type="danger">请勿将二维码转发给其他人，以免造成财产损失！</el-button>
-    <el-button class="status" :type="isAuth ? 'success' : 'danger'">
-      {{ isAuth ? '认证已通过' : '认证未通过' }}
-    </el-button>
+    <p class="flex-center text-gray-500">完成扫码认证后，系统会自动确认认证结果。</p>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from 'vue';
+import { ref } from 'vue';
 import { Vue3NextQrcode } from 'vue3-next-qrcode';
 import 'vue3-next-qrcode/es/style.css';
 

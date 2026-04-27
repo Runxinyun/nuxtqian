@@ -186,7 +186,7 @@ const fetchEnterpriseAuthInfo = async () => {
 
     for (const url of candidates) {
       try {
-        const { data: res } = await useApiFetch(url);
+        const { data: res } = await useApiFetch(url, { silentErrorMessage: true } as any);
         const data = res?.data;
         if (res?.code === 200 && data && (Array.isArray(data) ? data.length > 0 : true)) {
           enterpriseAuthInfo.value = Array.isArray(data) ? data[0] : data;
@@ -381,20 +381,18 @@ const submitForm = async (formEl: FormInstance | undefined) => {
                         const { data: res2 } = await useApiFetch('/alipay/face-verification/query', {
                           method: 'post',
                           body: formData0,
-                        });
+                          silentErrorMessage: true,
+                        } as any);
 
                         console.log(res2, 'res2CCCCCCCCCCCCCCCCCCCCC');
 
                         if (res2.code === 200) {
-                          instance.message.component.exposed.isAuth.value = true;
                           pause();
                           window.$message.success('认证成功');
                           login.getUserInfo();
                           done();
 
-                          router.back();
-                        } else {
-                          instance.message.component.exposed.isAuth.value = false;
+                          router.push('/console/verified');
                         }
                       }
                     }, 1000);
@@ -453,19 +451,17 @@ const submitForm = async (formEl: FormInstance | undefined) => {
                       const { data: res2 } = await useApiFetch('/alipay/face-verification/query', {
                         method: 'post',
                         body: formData0,
-                      });
+                        silentErrorMessage: true,
+                      } as any);
 
                       console.log(res2, 'res2CCCCCCCCCCCCCCCCCCCCC');
 
                       if (res2.code === 200) {
-                        instance.message.component.exposed.isAuth.value = true;
                         pause();
                         window.$message.success('认证成功');
                         login.getUserInfo();
                         done();
-                        router.back();
-                      } else {
-                        instance.message.component.exposed.isAuth.value = false;
+                        router.push('/console/verified');
                       }
                     }, 2000);
                   }

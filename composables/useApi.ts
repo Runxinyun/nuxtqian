@@ -30,7 +30,7 @@ const getServerOrigin = () => {
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
-    return 'http://www.runxinyun.com/member-api/member';
+    return 'http://aaa.baidu.com:82/member';
   } else {
     // 生产环境：与当前请求保持同源，避免 SSR 首屏把 HTTP 请求误拼成 HTTPS。
     if (import.meta.client) {
@@ -49,12 +49,14 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
     options.headers = { ...options.headers, token: token.value };
   }
 
+  const { silentErrorMessage, ...fetchOptions } = options as FetchOptions & { silentErrorMessage?: boolean };
+
   // 添加默认超时配置,防止请求卡死
   const defaultOptions = {
     timeout: 30000, // 30秒超时
     retry: 1, // 失败重试1次
     retryDelay: 500, // 重试延迟500ms
-    ...options,
+    ...fetchOptions,
   };
 
   // 服务端用 useFetch，客户端用 $fetch
@@ -62,7 +64,7 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
     const { data, pending, error, refresh } = await useFetch<T>(fullUrl, {
       ...defaultOptions,
       onResponse: ({ response }: any) => {
-        if (process.client && response._data?.code !== 200) {
+        if (process.client && response._data?.code !== 200 && !silentErrorMessage) {
           window.$message?.error(response._data.msg);
         }
       },
@@ -73,7 +75,7 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
       const data = await $fetch<T>(fullUrl, {
         ...defaultOptions,
         onResponse: ({ response }: any) => {
-          if (response._data?.code !== 200) {
+          if (response._data?.code !== 200 && !silentErrorMessage) {
             if (response._data?.msg !== '认证不通过') {
               window.$message?.error(response._data.msg);
               if (response._data.code === 401) {

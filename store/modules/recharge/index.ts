@@ -41,6 +41,28 @@ const getRechargeId = (payload: unknown) => {
   return '';
 };
 
+const isPayFormHtml = (value: string) => /<form[\s>]/i.test(value);
+
+const submitPayForm = (formHtml: string) => {
+  if (!import.meta.client) return false;
+
+  const container = document.createElement('div');
+  container.style.display = 'none';
+  container.innerHTML = formHtml;
+
+  const form = container.querySelector('form');
+  if (!(form instanceof HTMLFormElement)) return false;
+  form.style.display = 'none';
+
+  if (!form.getAttribute('target')) {
+    form.setAttribute('target', '_self');
+  }
+
+  document.body.appendChild(form);
+  HTMLFormElement.prototype.submit.call(form);
+  return true;
+};
+
 const isFaceQrPayData = (payload: unknown): payload is FaceQrPayData => {
   if (!payload || typeof payload !== 'object') return false;
   const value = payload as FaceQrPayData;
@@ -138,6 +160,10 @@ export const rechargeStore = defineStore('recharge', () => {
       if (data.payType === 1) {
         const wechatPayLink = getWechatPayLink(res.data);
         const rechargeId = getRechargeId(res.data);
+        if (wechatPayLink && isPayFormHtml(wechatPayLink) && submitPayForm(wechatPayLink)) {
+          return true;
+        }
+
         if (isMobile.value) {
           // h5
           if (wechatPayLink) window.location.href = wechatPayLink;

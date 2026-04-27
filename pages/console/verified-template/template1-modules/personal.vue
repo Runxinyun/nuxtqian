@@ -168,17 +168,15 @@ const submitForm = async (formEl: FormInstance | undefined) => {
                       headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
                       },
-                    });
+                      silentErrorMessage: true,
+                    } as any);
                     if (res2.code === 200) {
-                      instance.message.component.exposed.isAuth.value = true;
                       pause();
                       window.$message.success('认证成功');
                       login.getUserInfo();
 
                       done();
-                      router.back();
-                    } else {
-                      instance.message.component.exposed.isAuth.value = false;
+                      router.push('/console/verified');
                     }
                   }
                 }, 1000);
