@@ -41,7 +41,8 @@ const getBackupList = async () => {
   loading.value = true;
   try {
     const { data: res } = await useApiFetch('/cloud/server/backup/list', {
-      params: {
+      method: 'post',
+      body: {
         id: route.query.id,
       },
     });
