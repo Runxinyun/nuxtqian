@@ -40,6 +40,34 @@ const getBaseURL = () => {
   }
 };
 
+const isInvalidTokenResponse = (payload: any) => {
+  const code = Number(payload?.code);
+  const msg = String(payload?.msg ?? payload?.message ?? '').toLowerCase();
+  return (
+    code === 401 ||
+    msg.includes('无效token') ||
+    msg.includes('token无效') ||
+    msg.includes('token失效') ||
+    msg.includes('token过期') ||
+    msg.includes('登录已过期') ||
+    msg.includes('登录过期') ||
+    msg.includes('登录失效') ||
+    msg.includes('请先登录') ||
+    msg.includes('未登录')
+  );
+};
+
+const redirectToLoginForInvalidToken = (message?: string) => {
+  if (!import.meta.client) return;
+
+  const token = useCookie('token');
+  const userInfo = useState('userInfo');
+  token.value = null;
+  userInfo.value = null;
+  window.$message?.error(message || '登录已失效，请重新登录');
+  navigateTo('/login');
+};
+
 // 封装 useApiFetch
 export const useApiFetch = async <T = unknown>(url: string, options: FetchOptions = {}) => {
   const baseUrl = getBaseURL();
@@ -75,17 +103,15 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
       const data = await $fetch<T>(fullUrl, {
         ...defaultOptions,
         onResponse: ({ response }: any) => {
-          if (response._data?.code !== 200 && !silentErrorMessage) {
-            if (response._data?.msg !== '认证不通过') {
-              window.$message?.error(response._data.msg);
-              if (response._data.code === 401) {
-                // Token 失效：清理本地登录状态并跳转登录页
-                const token = useCookie('token');
-                token.value = null;
-                const userInfo = useState('userInfo');
-                userInfo.value = null;
-                navigateTo('/login');
-              }
+          const responseData = response._data;
+          if (responseData?.code !== 200 && isInvalidTokenResponse(responseData)) {
+            redirectToLoginForInvalidToken(responseData?.msg);
+            return;
+          }
+
+          if (responseData?.code !== 200 && !silentErrorMessage) {
+            if (responseData?.msg !== '认证不通过') {
+              window.$message?.error(responseData.msg);
             }
           }
         },
