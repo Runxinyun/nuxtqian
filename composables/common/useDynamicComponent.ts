@@ -1,11 +1,35 @@
 // composables/useDynamicPageComponent.js
-import { computed, defineAsyncComponent } from 'vue';
+import { computed, defineAsyncComponent, h } from 'vue';
 import { appStore } from '@/store/index';
 import type { Pages, TemplateName, AsyncComponent } from '@/types/pages';
 
+const DynamicPageLoading = {
+  name: 'DynamicPageLoading',
+  setup() {
+    return () =>
+      h('div', {
+        style:
+          'min-height: 65vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #ffffff;',
+        innerHTML: `
+          <svg width="48" height="48" viewBox="0 0 54 54" aria-label="页面加载中" role="img">
+            <g fill="none" stroke="#0b5cff" stroke-width="4">
+              <circle cx="27" cy="27" r="20" stroke-opacity="0.18"></circle>
+              <g>
+                <path d="M47 27a20 20 0 0 0-20-20" stroke-linecap="round"></path>
+                <animateTransform attributeName="transform" type="rotate" from="0 27 27" to="360 27 27" dur="0.9s" repeatCount="indefinite"></animateTransform>
+              </g>
+            </g>
+          </svg>
+          <span style="font-size: 13px; color: #64748b;">页面加载中...</span>
+        `,
+      });
+  },
+};
+
 // 异步组件加载配置
 const asyncComponentOptions = {
-  delay: 200, // 200ms 后显示 loading
+  delay: 0,
+  loadingComponent: DynamicPageLoading,
   timeout: 10000, // 10秒超时
   suspensible: false, // 不使用 Suspense
 };

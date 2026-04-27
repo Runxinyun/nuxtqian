@@ -71,8 +71,9 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 const localePath = useLocalePath();
+const homePageLoading = useState<boolean>('homePageLoading', () => true);
 
 interface SlideItem {
   img: string;
@@ -93,6 +94,7 @@ const normalizeInternalLink = (url: string) => {
 };
 
 const fetchSlides = async () => {
+  homePageLoading.value = true;
   try {
     const { data: res } = await useApiFetch('/tools/config/slideshow/list');
     const records = Array.isArray(res?.data) ? res.data : [];
@@ -108,10 +110,12 @@ const fetchSlides = async () => {
       }));
   } catch (_e) {
     imgs.value = [];
+  } finally {
+    homePageLoading.value = false;
   }
 };
 
-await fetchSlides();
+onMounted(fetchSlides);
 
 // 追踪当前轮播项索引
 const activeIndex = ref(0);

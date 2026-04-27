@@ -1,6 +1,27 @@
 <template>
   <!-- 首页加载全屏动画 -->
-  <SplashScreen v-if="isFullLoading && !backendUnavailable" />
+  <div
+    v-if="shouldShowSplash"
+    style="position: fixed; inset: 0; z-index: 999999999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #ffffff;"
+  >
+    <svg width="54" height="54" viewBox="0 0 54 54" aria-label="页面加载中" role="img">
+      <g fill="none" stroke="#0b5cff" stroke-width="4">
+        <circle cx="27" cy="27" r="20" stroke-opacity="0.18" />
+        <g>
+          <path d="M47 27a20 20 0 0 0-20-20" stroke-linecap="round" />
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            from="0 27 27"
+            to="360 27 27"
+            dur="0.9s"
+            repeatCount="indefinite"
+          />
+        </g>
+      </g>
+    </svg>
+    <span style="font-size: 13px; color: #64748b;">页面加载中...</span>
+  </div>
   <!-- 在页面导航之间显示一个进度条 -->
   <NuxtLoadingIndicator />
   <el-config-provider :locale="locale === 'en' ? en : locale === 'zh-TW' ? tw : cn">
@@ -28,6 +49,8 @@ const router = useRouter();
 const route = useRoute();
 const backendUnavailable = useState<boolean>('backendUnavailable', () => false);
 const backendUnavailableMessage = useState<string>('backendUnavailableMessage', () => '');
+const isHomePath = (path: string) => path === '/' || /^\/(en|zh-TW)\/?$/.test(path);
+const homePageLoading = useState<boolean>('homePageLoading', () => isHomePath(route.path));
 
 // ======= 这里开始是 SEO / 结构化数据配置 =======
 // app.vue
@@ -163,25 +186,57 @@ useHead(() => ({
 
 // ======= 你原来已有的逻辑保持不变 =======
 const nuxtApp = useNuxtApp();
-// 是否首次加载
+// 首屏和客户端路由切换都显示加载动画，避免接口/图片未完成时直接露出空白区域。
 const isFullLoading = ref(true);
+const shouldShowSplash = computed(() => (isFullLoading.value || homePageLoading.value) && !backendUnavailable.value);
 const { locale } = useI18n();
 
-let loadingTimer: NodeJS.Timeout | null = null;
+let loadingTimer: ReturnType<typeof setTimeout> | null = null;
+let loadingFallbackTimer: ReturnType<typeof setTimeout> | null = null;
 
-nuxtApp.hook('page:start', () => {
-  // 清除之前的定时器
+const clearLoadingTimers = () => {
   if (loadingTimer) {
     clearTimeout(loadingTimer);
     loadingTimer = null;
   }
+  if (loadingFallbackTimer) {
+    clearTimeout(loadingFallbackTimer);
+    loadingFallbackTimer = null;
+  }
+};
+
+nuxtApp.hook('page:start', () => {
+  clearLoadingTimers();
   isFullLoading.value = true;
+  loadingFallbackTimer = setTimeout(() => {
+    isFullLoading.value = false;
+  }, 8000);
 });
 
 nuxtApp.hook('page:finish', () => {
+  if (loadingFallbackTimer) {
+    clearTimeout(loadingFallbackTimer);
+    loadingFallbackTimer = null;
+  }
   // 确保加载动画至少显示 300ms，避免闪烁
   loadingTimer = setTimeout(() => {
     isFullLoading.value = false;
   }, 300);
 });
+
+nuxtApp.hook('app:mounted', () => {
+  clearLoadingTimers();
+  loadingTimer = setTimeout(() => {
+    isFullLoading.value = false;
+  }, 600);
+});
+
+watch(
+  () => route.path,
+  (path) => {
+    homePageLoading.value = isHomePath(path);
+  },
+  { immediate: true },
+);
 </script>
+

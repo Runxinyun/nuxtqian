@@ -57,7 +57,22 @@ export default defineNuxtConfig({
     vueI18n: '~/i18n.config.ts', // 添加此行以明确指定配置文件
   },
   icon: {
-    serverBundle: 'remote', // 预加载所有图标到服务端
+    serverBundle: {
+      collections: [
+        'mdi',
+        'devicon',
+        'twemoji',
+        'material-symbols',
+        'tabler',
+        'hugeicons',
+        'simple-icons',
+        'logos',
+        'carbon',
+        'oui',
+        'uil',
+        'fa-solid',
+      ],
+    },
   },
   devServer: {
     port: 3006,
@@ -67,6 +82,7 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2025-03-07',
   nitro: {
+    compressPublicAssets: true,
     externals: {
       external: ['echarts', 'echarts-liquidfill'],
     },

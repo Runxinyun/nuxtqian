@@ -1,5 +1,11 @@
 import { defineNuxtRouteMiddleware, navigateTo, useRequestHeaders } from '#app';
 
+type ApiResponse<T = any> = {
+  code?: number;
+  data?: T;
+  msg?: string;
+};
+
 export default defineNuxtRouteMiddleware(async (to, from) => {
   // =================================================================
   // 1. 初始化状态和获取 Token
@@ -15,7 +21,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
   const userInfo = useState('userInfo', () => null);
 
   // 定义全局系统配置状态
-  const sysBaseConfig = useState('sysBaseConfig', () => []);
+  const sysBaseConfig = useState<any[]>('sysBaseConfig', () => []);
   const backendUnavailable = useState('backendUnavailable', () => false);
   const backendUnavailableMessage = useState('backendUnavailableMessage', () => '');
   // =================================================================
@@ -31,8 +37,10 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
       const headers = useRequestHeaders(['cookie']);
 
       // 发起请求
-      const { data } = await useApiFetch('/auth/c/getLoginUser', {
+      const { data, error } = await useApiFetch<ApiResponse>('/auth/c/getLoginUser', {
         method: 'GET',
+        timeout: import.meta.server ? 5000 : 10000,
+        retry: 0,
         // 🔥 将获取到的 Headers (包含 Token) 透传给后端接口
         // 这样后端才能认出你是谁，否则后端会报 401
         headers: headers as any,
@@ -43,7 +51,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
       if (data?.code === 200) {
         userInfo.value = data.data;
         // console.log('✅ [Middleware] 用户信息同步成功');
-      } else {
+      } else if (data && !error) {
         // 如果后端返回非 200 (比如 Token 过期)，清理脏状态
         token.value = null;
         userInfo.value = null;
@@ -73,18 +81,23 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
       // 同样透传 headers，确保服务端请求畅通
       const headers = useRequestHeaders(['cookie']);
 
-      const { data } = await useApiFetch('/tools/config/sysBaseList', {
+      const { data, error } = await useApiFetch<ApiResponse<any[]>>('/tools/config/sysBaseList', {
         method: 'GET',
+        timeout: import.meta.server ? 5000 : 10000,
+        retry: 0,
         headers: headers as any,
       });
 
       if (data?.code === 200) {
-        sysBaseConfig.value = data.data;
+        sysBaseConfig.value = data.data ?? [];
         backendUnavailable.value = false;
         backendUnavailableMessage.value = '';
-      } else {
+      } else if (error || !data) {
         backendUnavailable.value = true;
-        backendUnavailableMessage.value = data?.msg || '系统配置加载失败，请稍后重试。';
+        backendUnavailableMessage.value = '当前无法连接后端服务，请检查接口服务是否正常后再刷新页面。';
+      } else {
+        backendUnavailable.value = false;
+        backendUnavailableMessage.value = '';
       }
     } catch (error) {
       console.error('❌ [Middleware] 获取系统配置失败:', error);

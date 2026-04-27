@@ -1,6 +1,13 @@
 import type { FetchOptions } from 'ofetch';
 import { appStore } from '@/store/modules/app/index';
 
+type ApiFetchResult<T = unknown> = {
+  data: T | null;
+  pending: boolean;
+  error: Error | null;
+  refresh?: () => unknown;
+};
+
 const getServerOrigin = () => {
   const requestURL = useRequestURL();
   if (requestURL?.origin && requestURL.host) {
@@ -30,7 +37,7 @@ const getServerOrigin = () => {
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
-    return 'http://aaa.baidu.com:82/member';
+    return 'https://www.runxinyun.com/member-api/member';
   } else {
     // 生产环境：与当前请求保持同源，避免 SSR 首屏把 HTTP 请求误拼成 HTTPS。
     if (import.meta.client) {
@@ -69,7 +76,7 @@ const redirectToLoginForInvalidToken = (message?: string) => {
 };
 
 // 封装 useApiFetch
-export const useApiFetch = async <T = unknown>(url: string, options: FetchOptions = {}) => {
+export const useApiFetch = async <T = unknown>(url: string, options: FetchOptions = {}): Promise<ApiFetchResult<T>> => {
   const baseUrl = getBaseURL();
   const fullUrl = `${baseUrl}${url}`;
   const token = useCookie('token');
@@ -84,20 +91,31 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
     timeout: 30000, // 30秒超时
     retry: 1, // 失败重试1次
     retryDelay: 500, // 重试延迟500ms
+    ignoreResponseError: true, // 业务或 HTTP 非 2xx 交给调用方判断，避免 SSR 直接进入 Nuxt error.vue
     ...fetchOptions,
   };
 
   // 服务端用 useFetch，客户端用 $fetch
   if (process.server) {
-    const { data, pending, error, refresh } = await useFetch<T>(fullUrl, {
-      ...defaultOptions,
-      onResponse: ({ response }: any) => {
-        if (process.client && response._data?.code !== 200 && !silentErrorMessage) {
-          window.$message?.error(response._data.msg);
-        }
-      },
-    } as any);
-    return { data: data.value as any | null, pending: pending.value, error: error.value, refresh };
+    try {
+      const { data, pending, error, refresh } = await useFetch<T>(fullUrl, {
+        ...defaultOptions,
+        onResponse: ({ response }: any) => {
+          if (process.client && response._data?.code !== 200 && !silentErrorMessage) {
+            window.$message?.error(response._data.msg);
+          }
+        },
+      } as any);
+      return { data: data.value as T | null, pending: pending.value, error: error.value, refresh };
+    } catch (err) {
+      console.error('服务端请求失败:', err);
+      return {
+        data: null,
+        pending: false,
+        error: err as Error,
+        refresh: () => useApiFetch(url, options),
+      };
+    }
   } else {
     try {
       const data = await $fetch<T>(fullUrl, {
