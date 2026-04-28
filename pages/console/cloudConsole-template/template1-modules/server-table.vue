@@ -56,10 +56,10 @@
     </div>
 
     <!-- 表格主体 -->
-    <el-table ref="tableRef" size="small" v-loading="pageData.loading" :data="pageData.data" style="width: 100%">
-      <el-table-column min-width="150px" prop="hostname" :label="$t('server_list.hostname')" align="center" />
+    <el-table ref="tableRef" size="small" v-loading="pageData.loading" :data="pageData.data" table-layout="auto" style="width: 100%">
+      <el-table-column prop="hostname" :label="$t('server_list.hostname')" align="center" />
 
-      <el-table-column prop="remark" label="备注" min-width="120px" max-width="150px" align="center">
+      <el-table-column prop="remark" label="备注" align="center">
         <template #default="{ row }">
           <div class="remark-row remark-wrapper flex w-full items-center justify-center gap-1">
             <!-- 备注内容显示（去掉悬浮提示框，仅展示文本），不占满宽度以便按钮紧贴文字 -->
@@ -87,19 +87,19 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="110px" prop="ip" label="IP" align="center">
+      <el-table-column prop="ip" label="IP" align="center">
         <template #default="{ row }">
           <span class="text-primary-500">{{ row.ip || '------' }}</span>
         </template>
       </el-table-column>
-      <el-table-column min-width="90px" prop="port" label="远程端口" align="center" />
+      <el-table-column prop="port" label="远程端口" align="center" />
 
-      <el-table-column min-width="150px" :label="$t('server_list.cloud_line_name')" align="center">
+      <el-table-column :label="$t('server_list.cloud_line_name')" align="center">
         <template #default="{ row }">
           <span class="text-[12px] leading-snug text-gray-700">{{ row.areaName }} / {{ row.lineName }}</span>
         </template>
       </el-table-column>
-      <el-table-column min-width="70px" prop="system" :label="$t('server_list.system')" align="center">
+      <el-table-column prop="system" :label="$t('server_list.system')" align="center">
         <template #default="{ row }">
           <div class="flex justify-center">
             <el-tooltip :content="row.system.name" placement="right">
@@ -110,7 +110,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="210px" prop="config" :label="$t('server_list.configuration')" align="center">
+      <el-table-column prop="config" :label="$t('server_list.configuration')" align="center">
         <template #default="{ row }">
           <div class="flex flex-col gap-1.5 items-center">
             <!-- 规格 -->
@@ -155,8 +155,8 @@
         </template>
       </el-table-column>
 
-      <el-table-column min-width="180px" prop="buyTime" :label="$t('server_list.purchase_time')" align="center" />
-      <el-table-column min-width="180px" prop="endTime" align="center">
+      <el-table-column prop="buyTime" :label="$t('server_list.purchase_time')" align="center" />
+      <el-table-column prop="endTime" align="center">
         <template #header>
           <span class="inline-flex items-center gap-0.5 cursor-pointer select-none" @click="toggleExpireSort">
             {{ $t('server_list.expiration_time') }}
@@ -169,11 +169,7 @@
       </el-table-column>
 
       <!-- 业务状态 -->
-      <el-table-column
-        min-width="90px"
-        :label="$t('server_list.business_status')"
-        align="center"
-      >
+      <el-table-column :label="$t('server_list.business_status')" align="center">
         <template #default="{ row }">
           <span
             class="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold leading-5"
@@ -190,11 +186,7 @@
       </el-table-column>
 
       <!-- 运行状态 -->
-      <el-table-column
-        min-width="110px"
-        :label="$t('server_list.running_status')"
-        align="center"
-      >
+      <el-table-column :label="$t('server_list.running_status')" align="center">
         <template #default="{ row }">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-2 py-0.5">
             <Icon :name="row.serverStatus().icon" class="text-[16px]" />
@@ -206,14 +198,9 @@
       </el-table-column>
 
       <!-- 操作列 -->
-      <el-table-column
-        v-if="props.activeName !== -2"
-        :label="$t('server_list.operation')"
-        width="150"
-        align="center"
-      >
+      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" align="center">
         <template #default="{ row }">
-          <div class="flex items-center justify-end gap-2">
+          <div class="flex items-center justify-center gap-2">
             <!-- 管理按钮：使用全局样式类 -->
             <el-button class="table-action-btn" @click="handleManage(row)">
               {{ $t('server_list.management') }}
@@ -590,7 +577,7 @@ const stateRules: any = {
     系统重装中: ['同步'],
     重建中: ['同步'],
     升级中: ['同步'],
-    锁定中: ['同步'],
+    锁定中: [],
     解锁中: ['同步'],
     删除中: ['同步'],
     重启中: ['同步'],
@@ -602,7 +589,7 @@ const stateRules: any = {
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
 
-    锁定: ['同步'],
+    锁定: [],
     运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
   },
 
@@ -640,6 +627,8 @@ const handleDropdownVisible = (visible: boolean, row: any) => {
 // // 处理按钮点击事件
 const HandleClickBtn = async (value: string, row: any) => {
   console.log(row, 'buttonStatusesbuttonStatuses');
+  const enabledButtons = stateRules[row.businessStatus.t]?.[row.serverStatus().t] || [];
+  if (!enabledButtons.includes(value)) return;
 
   await myPush(
     `/console/cloud-console?id=${row.id}&shareIp=${row.shareIp}&lineId=${row.lineId}&availableId=${row.availableId}`

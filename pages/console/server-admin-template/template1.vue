@@ -44,8 +44,6 @@ import { serverStore } from '@/store/modules/server/index';
 const m1 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m1.vue'));
 const m2 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m2.vue'));
 const m3 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m3.vue'));
-const m4 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m4.vue'));
-const m5 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m5.vue'));
 const m6 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m6.vue'));
 const m7 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m7.vue'));
 const m8 = defineAsyncComponent(() => import('./template1-modules/server-admin-index-modules/m8.vue'));
@@ -106,8 +104,6 @@ const tabs = computed(() => {
     { name: t('server_main.server_overview'), vc: m1 },
     { name: t('server_main.resource_monitoring'), vc: m2 },
     { name: t('server_main.network_configuration'), vc: m3 },
-    { name: t('server_main.optical_drive'), vc: m4 },
-    { name: t('server_main.snapshot'), vc: m5 },
     { name: t('server_main.backup'), vc: m6 },
     { name: t('server_main.firewall_policy'), vc: m7 },
     { name: t('server_main.operation_log'), vc: m8 },

@@ -52,16 +52,16 @@
       </div>
     </div>
 
-    <el-table ref="tableRef" size="small" v-loading="pageData.loading" :data="pageData.data" style="width: 100%">
-      <el-table-column min-width="180" prop="domainName" :label="$t('domain_list.domainName')" align="center">
+    <el-table ref="tableRef" size="small" v-loading="pageData.loading" :data="pageData.data" table-layout="auto" style="width: 100%">
+      <el-table-column prop="domainName" :label="$t('domain_list.domainName')" align="center">
         <template #default="{ row }">
           <span class="text-primary-600 font-medium">{{ row.domainName || '--' }}</span>
         </template>
       </el-table-column>
-      <el-table-column min-width="80" prop="tld" :label="$t('domain_list.tld')" align="center" />
-      <el-table-column min-width="150" prop="templateName" :label="$t('domain_list.templateName')" align="center" show-overflow-tooltip />
-      <el-table-column min-width="120" prop="registrar" :label="$t('domain_list.registrar')" align="center" />
-      <el-table-column min-width="100" prop="status" :label="$t('domain_list.status')" align="center">
+      <el-table-column prop="tld" :label="$t('domain_list.tld')" align="center" />
+      <el-table-column prop="templateName" :label="$t('domain_list.templateName')" align="center" show-overflow-tooltip />
+      <el-table-column prop="registrar" :label="$t('domain_list.registrar')" align="center" />
+      <el-table-column prop="status" :label="$t('domain_list.status')" align="center">
         <template #default="{ row }">
           <span
             class="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold leading-5"
@@ -71,7 +71,7 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column min-width="120" prop="registrationStatus" :label="$t('domain_list.registration_status')" align="center">
+      <el-table-column prop="registrationStatus" :label="$t('domain_list.registration_status')" align="center">
         <template #default="{ row }">
           <span
             v-if="row.registrationStatusLabel != null || (row.registrationStatus !== undefined && row.registrationStatus !== null)"
@@ -83,12 +83,12 @@
           <span v-else class="text-gray-400">--</span>
         </template>
       </el-table-column>
-      <el-table-column min-width="200" prop="expireTime" :label="$t('domain_list.expireTime')" align="center">
+      <el-table-column prop="expireTime" :label="$t('domain_list.expireTime')" align="center">
         <template #default="{ row }">
           {{ formatTime(row.expireTime) }}
         </template>
       </el-table-column>
-      <el-table-column :label="$t('domain_list.operation')" min-width="200" align="center" fixed="right">
+      <el-table-column :label="$t('domain_list.operation')" align="center">
         <template #default="{ row }">
           <div class="flex items-center justify-center gap-2">
             <el-button class="table-action-btn" @click="goResolve">
@@ -469,6 +469,11 @@ const fetchManagementPwd = async (domainName: string) => {
 
 <style lang="scss" scoped>
 /* 精准修复：统一表头与单元格对齐，消除 Element 自动布局下的像素级偏差 */
+.domain-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .domain-table-container :deep(.el-table) th,
 .domain-table-container :deep(.el-table) td {
   text-align: center !important;

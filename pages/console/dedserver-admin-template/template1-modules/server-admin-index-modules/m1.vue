@@ -33,7 +33,7 @@
           v-for="(action, index) in buttonStatuses"
           :key="index"
           :disabled="action.disabled"
-          @click="server.btnClick(action.label, route.query.id, appContext)"
+          @click="handleActionClick(action)"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200 border"
           :class="{
             // 启用状态 - 统一淡蓝色风格
@@ -353,7 +353,6 @@ const actions: any = ref([
   { label: '重设密码', icon: 'mdi:lock-reset', type: 'default', color: '#1e40af' },
   // { label: 'VNC连接', icon: 'mdi:monitor', type: 'default', color: '#1e40af' },
   { label: '重装系统', icon: 'mdi:reload', type: 'default', color: '#1e40af' },
-  { label: '同步', icon: 'mdi:sync', type: 'default', color: '#1e40af' },
   { label: '续费', icon: 'mdi:currency-usd', type: 'default', color: '#1e40af' },
   { label: '升级', icon: 'mdi:arrow-up-bold', type: 'default', color: '#1e40af' },
   { label: 'PUSH过户', icon: 'mdi-transfer', type: 'default', color: '#1e40af' },
@@ -362,32 +361,30 @@ const actions: any = ref([
 // 状态规则映射表
 const stateRules: any = {
   正常: {
-    // 所有 “xxx中” 统一只有【同步】
-    创建中: ['同步'],
-    启动中: ['同步'],
-    关机中: ['同步'],
-    系统重装中: ['同步'],
-    重建中: ['同步'],
-    升级中: ['同步'],
-    锁定中: ['同步'],
-    解锁中: ['同步'],
-    删除中: ['同步'],
-    重启中: ['同步'],
-    断电中: ['同步'],
-    断网中: ['同步'],
-    断网恢复中: ['同步'],
+    创建中: [],
+    启动中: [],
+    关机中: [],
+    系统重装中: [],
+    重建中: [],
+    升级中: [],
+    锁定中: [],
+    解锁中: [],
+    删除中: [],
+    重启中: [],
+    断电中: [],
+    断网中: [],
+    断网恢复中: [],
 
     // 非 “中” 状态，保留原来逻辑
-    已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
-    已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
+    已关机: ['开机', '重装系统', '重设密码', '续费', '升级'],
+    已断电: ['开机', '重装系统', '重设密码', '续费', '升级'],
 
-    锁定: ['同步'],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
+    锁定: [],
+    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '续费', '升级', 'PUSH过户'],
   },
 
   过期: {
-    已关机: ['续费', '同步'],
-    // 如果以后有 “xxx中” 的过期状态，同样只给 ['同步'] 就行
+    已关机: ['续费'],
   },
 };
 function computeButtonStatus(businessStatus: string, runStatus: string) {
@@ -415,6 +412,16 @@ const buttonStatuses: any = computed(() => {
     }
     return computeButtonStatus(str, serverStatusData.value.label as any);
   }
+});
+
+const handleActionClick = (action: any) => {
+  if (action.disabled) return;
+  server.btnClick(action.label, route.query.id, appContext);
+};
+
+const lockReasonText = computed(() => {
+  if (server.serverDetail?.serverStatus !== 'LOCKED') return '';
+  return server.serverDetail?.lockReason || '暂无锁定原因';
 });
 
 // 基本信息（独立机：地域/线路用 regionName + lineName；与列表 server_list.dedicated_region_line 一致）
@@ -446,6 +453,14 @@ const basicInfo = computed(() => {
         label: t('server_main.host_status'),
         value: '',
       },
+      ...(lockReasonText.value
+        ? [
+            {
+              label: '锁定原因',
+              value: lockReasonText.value,
+            },
+          ]
+        : []),
     ];
   }
   return [];

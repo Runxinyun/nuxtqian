@@ -54,10 +54,10 @@
     </div>
 
     <!-- 表格主体 -->
-    <el-table ref="tableRef" size="small" v-loading="pageData.loading" :data="pageData.data" style="width: 100%">
-      <el-table-column min-width="150px" prop="hostname" :label="$t('server_list.hostname')" align="center" />
+    <el-table ref="tableRef" size="small" v-loading="pageData.loading" :data="pageData.data" table-layout="auto" style="width: 100%">
+      <el-table-column prop="hostname" :label="$t('server_list.hostname')" align="center" />
 
-      <el-table-column prop="remark" label="备注" min-width="120px" max-width="150px" align="center">
+      <el-table-column prop="remark" label="备注" align="center">
         <template #default="{ row }">
           <div class="remark-row remark-wrapper flex w-full items-center justify-center gap-1">
             <!-- 备注内容显示，不占满宽度以便按钮紧贴文字 -->
@@ -94,16 +94,16 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="110px" prop="ip" label="IP" align="center" />
-      <el-table-column min-width="110px" prop="port" label="远程端口" align="center" />
-      <el-table-column min-width="150px" :label="$t('server_list.dedicated_region_line')" align="center">
+      <el-table-column prop="ip" label="IP" align="center" />
+      <el-table-column prop="port" label="远程端口" align="center" />
+      <el-table-column :label="$t('server_list.dedicated_region_line')" align="center">
         <template #default="{ row }">
           <div class="flex w-full justify-center">
             <span class="text-center text-[12px] leading-snug text-gray-700">{{ row.regionName }} / {{ row.lineName }}</span>
           </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="120px" :label="$t('server_list.machine_name')" align="center">
+      <el-table-column :label="$t('server_list.machine_name')" align="center">
         <template #default="{ row }">
           <div class="flex w-full justify-center">
             <span class="max-w-[200px] truncate text-center text-[12px] leading-snug text-gray-700" :title="row.machineName">
@@ -112,7 +112,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="70px" prop="system" :label="$t('server_list.system')" align="center">
+      <el-table-column prop="system" :label="$t('server_list.system')" align="center">
         <template #default="{ row }">
           <div class="flex justify-center">
             <el-tooltip :content="row.system.name" placement="right">
@@ -123,7 +123,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column min-width="150px" prop="config" :label="$t('server_list.configuration')" align="center">
+      <el-table-column prop="config" :label="$t('server_list.configuration')" align="center">
         <template #default="{ row }">
           <div class="flex w-full justify-center">
             <div class="text-[13px]" v-html="row.config" />
@@ -131,8 +131,8 @@
         </template>
       </el-table-column>
 
-      <el-table-column min-width="180px" prop="buyTime" :label="$t('server_list.purchase_time')" align="center" />
-      <el-table-column min-width="180px" prop="endTime" align="center">
+      <el-table-column prop="buyTime" :label="$t('server_list.purchase_time')" align="center" />
+      <el-table-column prop="endTime" align="center">
         <template #header>
           <span class="inline-flex items-center gap-0.5 cursor-pointer select-none" @click="toggleExpireSort">
             {{ $t('server_list.expiration_time') }}
@@ -145,7 +145,7 @@
       </el-table-column>
 
       <!-- 业务状态 -->
-      <el-table-column min-width="100px" :label="$t('server_list.business_status')" align="center">
+      <el-table-column :label="$t('server_list.business_status')" align="center">
         <template #default="{ row }">
           <span
             class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-semibold leading-4"
@@ -162,7 +162,7 @@
       </el-table-column>
 
       <!-- 运行状态：列宽 + nowrap，避免「运行中」被挤成两行 -->
-      <el-table-column min-width="132px" :label="$t('server_list.running_status')" align="center">
+      <el-table-column :label="$t('server_list.running_status')" align="center">
         <template #default="{ row }">
           <div class="flex w-full justify-center">
             <span
@@ -181,9 +181,9 @@
       </el-table-column>
 
       <!-- 操作列 -->
-      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" width="150" align="center">
+      <el-table-column v-if="props.activeName !== -2" :label="$t('server_list.operation')" align="center">
         <template #default="{ row }">
-          <div class="flex items-center justify-end gap-2">
+          <div class="flex items-center justify-center gap-2">
             <!-- 管理按钮：使用全局样式类 -->
             <el-button class="table-action-btn" @click="handleManage(row)">
               {{ $t('server_list.management') }}
@@ -560,7 +560,6 @@ const dropdownData = ref([
   // { label: 'VNC连接', value: 'VNC连接', icon: 'mdi:monitor-eye' },
   // { label: '重装系统', value: '重装系统', icon: 'mdi:desktop-classic' },
   { label: '断开电源', value: '断开电源', icon: 'mdi:power-plug-off' },
-  { label: '同步', value: '同步', icon: 'mdi:sync' },
   { label: '续费', value: '续费', icon: 'mdi:wallet-plus-outline' },
   { label: '升级', value: '升级', icon: 'mdi:arrow-up-bold-circle-outline' },
   { label: 'PUSH过户', value: 'PUSH过户', icon: 'mdi-transfer' },
@@ -586,31 +585,29 @@ const toggleExpireSort = () => {
 // 状态规则映射表
 const stateRules: any = {
   正常: {
-    // 所有 “xxx中” 统一只有【同步】
-    创建中: ['同步'],
-    启动中: ['同步'],
-    关机中: ['同步'],
-    系统重装中: ['同步'],
-    重建中: ['同步'],
-    升级中: ['同步'],
-    锁定中: ['同步'],
-    解锁中: ['同步'],
-    删除中: ['同步'],
-    重启中: ['同步'],
-    断电中: ['同步'],
-    断网中: ['同步'],
-    断网恢复中: ['同步'],
+    创建中: [],
+    启动中: [],
+    关机中: [],
+    系统重装中: [],
+    重建中: [],
+    升级中: [],
+    锁定中: [],
+    解锁中: [],
+    删除中: [],
+    重启中: [],
+    断电中: [],
+    断网中: [],
+    断网恢复中: [],
 
     // 非 “中” 状态，保留原来逻辑
-    已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
-    已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
-    锁定: ['同步'],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
+    已关机: ['开机', '重装系统', '重设密码', '续费', '升级'],
+    已断电: ['开机', '重装系统', '重设密码', '续费', '升级'],
+    锁定: [],
+    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '续费', '升级', 'PUSH过户'],
   },
 
   过期: {
-    已关机: ['续费', '同步'],
-    // 如果以后有 “xxx中” 的过期状态，同样只给 ['同步'] 就行
+    已关机: ['续费'],
   },
 };
 function computeButtonStatus(businessStatus: string, runStatus: string) {

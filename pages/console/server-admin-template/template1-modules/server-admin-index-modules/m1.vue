@@ -33,7 +33,7 @@
           v-for="(action, index) in buttonStatuses"
           :key="index"
           :disabled="action.disabled"
-          @click="server.btnClick(action.label, route.query.id, appContext)"
+          @click="handleActionClick(action)"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200 border"
           :class="{
             // 启用状态 - 统一淡蓝色风格
@@ -63,15 +63,14 @@
                 <template v-if="item.kind === 'hostStatus'">
                   <span class="overview-line__label">{{ item.label }}</span>
                   <div class="overview-line__value">
-                    <span
-                      v-if="server.serverDetail?.serverStatus"
-                      class="overview-pill"
-                    >
-                      <Icon :name="serverStatusData?.icon" class="text-[14px] text-gray-500" />
-                      <span class="text-[12px] font-semibold" :style="{ color: serverStatusData?.colorHex }">
-                        {{ serverStatusData?.label }}
+                    <template v-if="server.serverDetail?.serverStatus">
+                      <span class="overview-pill">
+                        <Icon :name="serverStatusData?.icon" class="text-[14px] text-gray-500" />
+                        <span class="text-[12px] font-semibold" :style="{ color: serverStatusData?.colorHex }">
+                          {{ serverStatusData?.label }}
+                        </span>
                       </span>
-                    </span>
+                    </template>
                     <span v-else class="text-[13px] text-gray-400">暂无数据</span>
                   </div>
                 </template>
@@ -369,7 +368,7 @@ const stateRules: any = {
     系统重装中: ['同步'],
     重建中: ['同步'],
     升级中: ['同步'],
-    锁定中: ['同步'],
+    锁定中: [],
     解锁中: ['同步'],
     删除中: ['同步'],
     重启中: ['同步'],
@@ -381,7 +380,7 @@ const stateRules: any = {
     已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
     已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
 
-    锁定: ['同步'],
+    锁定: [],
     运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
   },
 
@@ -417,6 +416,16 @@ const buttonStatuses: any = computed(() => {
   }
 });
 
+const handleActionClick = (action: any) => {
+  if (action.disabled) return;
+  server.btnClick(action.label, route.query.id, appContext);
+};
+
+const lockReasonText = computed(() => {
+  if (server.serverDetail?.serverStatus !== 'LOCKED') return '';
+  return server.serverDetail?.lockReason || '暂无锁定原因';
+});
+
 // 基本信息
 const basicInfo = computed(() => {
   if (server.serverDetail) {
@@ -442,6 +451,14 @@ const basicInfo = computed(() => {
         label: t('server_main.host_status'),
         value: '',
       },
+      ...(lockReasonText.value
+        ? [
+            {
+              label: '锁定原因',
+              value: lockReasonText.value,
+            },
+          ]
+        : []),
     ];
   }
   return [];
