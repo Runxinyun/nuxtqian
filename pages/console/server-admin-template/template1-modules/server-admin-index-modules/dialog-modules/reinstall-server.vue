@@ -27,7 +27,9 @@
       label-position="top"
       status-icon
     >
-      <el-form-item label-position="left" label="IP地址"> {{ route.query.ip }}</el-form-item>
+      <el-form-item label-position="left" label="IP地址">
+        <span class="reinstall-info-text">{{ displayIp }}</span>
+      </el-form-item>
       <el-form-item label="远程操作系统" prop="optionObj">
         <div class="box1 flex">
           <el-select @change="changeH" v-model="ruleForm.optionObj.optionV1" placeholder="请选择选择系统">
@@ -79,12 +81,21 @@
           </el-button>
         </div>
       </el-form-item>
+      <el-form-item v-if="showRemoteReinstallFields" label="远程端口" prop="remotePort">
+        <el-input v-model="ruleForm.remotePort" placeholder="请输入远程端口" />
+      </el-form-item>
+      <el-form-item v-if="showRemoteReinstallFields" label="是否格式化数据盘" prop="formatDataDisk">
+        <el-radio-group v-model="ruleForm.formatDataDisk">
+          <el-radio :value="0">不格式化</el-radio>
+          <el-radio :value="1">格式化</el-radio>
+        </el-radio-group>
+      </el-form-item>
     </el-form>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { onMounted, reactive, ref, computed } from 'vue';
+import { onMounted, reactive, ref, computed, watch } from 'vue';
 import { getOsLoginPasswordError } from '@/composables/osLoginPassword';
 import { resolveOsClassIcon } from '@/composables/osTypeIcon';
 const { generatePassword } = useGeneratePassword();
@@ -93,10 +104,17 @@ import { useRouter, useRoute } from 'vue-router';
 const router = useRouter();
 const route = useRoute();
 import type { ComponentSize, FormInstance, FormRules } from 'element-plus';
+const props = defineProps<{
+  serverIp?: string;
+  remotePort?: string | number;
+  showRemoteReinstallFields?: boolean;
+}>();
 // 是否是最后一步
 const isLastStep = ref(false);
 interface RuleForm {
   inputValue: string;
+  remotePort: string | null;
+  formatDataDisk: number;
   optionObj: any;
 }
 
@@ -104,6 +122,8 @@ const formSize = ref<ComponentSize>('default');
 const ruleFormRef = ref<FormInstance>();
 const ruleForm: any = reactive({
   inputValue: null,
+  remotePort: null,
+  formatDataDisk: 0,
   optionObj: {
     optionV1: null,
     optionV2: null,
@@ -112,8 +132,20 @@ const ruleForm: any = reactive({
   },
 });
 
+const displayIp = computed(() => props.serverIp || route.query.ip || '暂无数据');
+const showRemoteReinstallFields = computed(() => props.showRemoteReinstallFields === true);
+
 /** 当前可用区下接口返回的完整版本列表，与云服务器购买页一致：按可用区拉版本再聚合分类，避免分类接口重复项 */
 const zoneOsRecords = ref<any[]>([]);
+
+watch(
+  () => props.remotePort,
+  (port) => {
+    const value = Number(port);
+    ruleForm.remotePort = Number.isInteger(value) && value > 0 ? String(value) : null;
+  },
+  { immediate: true }
+);
 
 function classIdOf(record: any): string | null {
   const cid = record?.osClassId ?? record?.classId;
@@ -206,6 +238,18 @@ const validator2 = (rule: any, value: any, callback: any) => {
     callback();
   }
 };
+const validator3 = (rule: any, value: any, callback: any) => {
+  if (value === null || value === undefined || value === '') {
+    callback();
+    return;
+  }
+  const port = Number(value);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    callback(new Error('请输入 1-65535 的整数端口'));
+    return;
+  }
+  callback();
+};
 
 const rules = reactive<FormRules<RuleForm>>({
   inputValue: [
@@ -220,6 +264,11 @@ const rules = reactive<FormRules<RuleForm>>({
     required: true,
     trigger: 'change',
     validator: validator2,
+  },
+  remotePort: {
+    required: false,
+    trigger: 'change',
+    validator: validator3,
   },
 });
 const generatePwd = () => {
@@ -258,6 +307,10 @@ defineExpose({
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.reinstall-info-text {
+  font-family: 'han';
+  color: var(--text-color1);
 }
 .dialog0 {
   padding: 10px 15px;

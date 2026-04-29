@@ -135,12 +135,25 @@ export const serverStore = defineStore('server', () => {
   // 重装系统
   const reinstallSystemH = async (id: string, appContext: any) => {
     let systemDialogRef: any = ref(null);
+    if (!serverDetail.value || String(serverDetail.value?.id) !== String(id)) {
+      await getServerDetail(id);
+    }
+    const currentServerDetail = serverDetail.value;
+    const controlVersion =
+      currentServerDetail?.controlledVersion ??
+      currentServerDetail?.controlVersion ??
+      currentServerDetail?.controlPanelVersion ??
+      currentServerDetail?.managedVersion;
+    const showRemoteReinstallFields = Number(controlVersion) === 2;
 
     window.$messagebox(
       {
         title: '重装系统',
         message: h(reinstallServer, {
           ref: systemDialogRef.value,
+          serverIp: currentServerDetail?.publicIp || currentServerDetail?.ip || '',
+          remotePort: currentServerDetail?.port,
+          showRemoteReinstallFields,
         }),
         confirmButtonText: '下一步',
         cancelButtonText: '取消',
@@ -151,6 +164,8 @@ export const serverStore = defineStore('server', () => {
             if (instance.message.component.exposed.isLastStep.value) {
               instance.message.component.exposed.ruleFormRef.value.validate(async (valid: any, fields: any) => {
                 if (valid) {
+                  const ruleForm = instance.message.component.exposed.ruleForm;
+                  const remotePort = Number(ruleForm.remotePort);
                   // 进行最后一步
                   instance.confirmButtonLoading = true;
                   instance.confirmButtonText = 'Loading...';
@@ -160,14 +175,20 @@ export const serverStore = defineStore('server', () => {
                     body: {
                       id,
                       hostName: serverDetail.value?.hostName,
-                      osClassId: instance.message.component.exposed.ruleForm.optionObj.optionV1,
+                      osClassId: ruleForm.optionObj.optionV1,
 
-                      osVersionId: instance.message.component.exposed.ruleForm.optionObj.optionV2,
+                      osVersionId: ruleForm.optionObj.optionV2,
 
-                      osName: instance.message.component.exposed.ruleForm.optionObj.option2.filter(
-                        (item: any) => item.value === instance.message.component.exposed.ruleForm.optionObj.optionV2
+                      osName: ruleForm.optionObj.option2.filter(
+                        (item: any) => item.value === ruleForm.optionObj.optionV2
                       )[0].label,
-                      osPassword: instance.message.component.exposed.ruleForm.inputValue,
+                      osPassword: ruleForm.inputValue,
+                      ...(showRemoteReinstallFields
+                        ? {
+                            remotePort: Number.isInteger(remotePort) ? remotePort : undefined,
+                            formatDataDisk: ruleForm.formatDataDisk,
+                          }
+                        : {}),
                     },
                   });
 
