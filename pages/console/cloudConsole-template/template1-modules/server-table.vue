@@ -24,9 +24,10 @@
           size="default"
         >
           <el-option label="主机状态" value="status" />
+          <el-option label="主机名称" value="hostName" />
           <el-option label="服务器IP" value="serverIp" />
         </el-select>
-        <!-- 对应的输入：主机状态 → 状态下拉；服务器IP → 文本输入 -->
+        <!-- 对应的输入：主机状态 → 状态下拉；主机名称/服务器IP → 文本输入 -->
         <el-select
           v-if="pageData.searchType === 'status'"
           v-model="pageData.status"
@@ -41,9 +42,18 @@
           <el-option label="锁定" value="LOCKED" />
         </el-select>
         <el-input
-          v-else
+          v-else-if="pageData.searchType === 'serverIp'"
           v-model="pageData.serverIp"
           placeholder="请输入服务器IP"
+          clearable
+          class="search-bar-value search-bar-input w-full max-w-[240px] md:!max-w-none md:!w-[200px]"
+          size="default"
+          @keyup.enter="handleSearch"
+        />
+        <el-input
+          v-else
+          v-model="pageData.hostName"
+          placeholder="请输入主机名称"
           clearable
           class="search-bar-value search-bar-input w-full max-w-[240px] md:!max-w-none md:!w-[200px]"
           size="default"
@@ -276,8 +286,9 @@ const props = defineProps({
 const pageData = reactive({
   currentPage: 1,
   pageSize: 12,
-  searchType: 'status' as 'status' | 'serverIp',  // 搜索类型：主机状态 / 服务器IP
+  searchType: 'status' as 'status' | 'hostName' | 'serverIp',  // 搜索类型：主机状态 / 主机名称 / 服务器IP
   status: '' as string,       // 主机状态: CREATING RUNNING STOP LOCKED
+  hostName: '',               // 主机名称
   serverIp: '',               // 服务器IP
   sortOrder: 'DESCEND' as 'ASCEND' | 'DESCEND',  // 到期时间排序，默认降序
   data: [],
@@ -297,6 +308,7 @@ const initTableData = async () => {
   };
   // 按当前选择的搜索类型只传对应参数
   if (pageData.searchType === 'status' && pageData.status) params.status = pageData.status;
+  if (pageData.searchType === 'hostName' && pageData.hostName?.trim()) params.serverName = pageData.hostName.trim();
   if (pageData.searchType === 'serverIp' && pageData.serverIp?.trim()) params.serverIp = pageData.serverIp.trim();
   const { data: res } = await useApiFetch('/cloud/server/page', {
     params,

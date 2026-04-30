@@ -23,6 +23,7 @@
           size="default"
         >
           <el-option label="主机状态" value="status" />
+          <el-option label="主机名称" value="hostName" />
           <el-option label="服务器IP" value="serverIp" />
         </el-select>
         <el-select
@@ -39,9 +40,18 @@
           <el-option label="锁定" value="LOCKED" />
         </el-select>
         <el-input
-          v-else
+          v-else-if="pageData.searchType === 'serverIp'"
           v-model="pageData.serverIp"
           placeholder="请输入服务器IP"
+          clearable
+          class="search-bar-value search-bar-input w-full max-w-[240px] md:!max-w-none md:!w-[200px]"
+          size="default"
+          @keyup.enter="handleSearch"
+        />
+        <el-input
+          v-else
+          v-model="pageData.hostName"
+          placeholder="请输入主机名称"
           clearable
           class="search-bar-value search-bar-input w-full max-w-[240px] md:!max-w-none md:!w-[200px]"
           size="default"
@@ -261,8 +271,9 @@ const props = defineProps({
 const pageData = reactive({
   currentPage: 1,
   pageSize: 12,
-  searchType: 'status' as 'status' | 'serverIp',
+  searchType: 'status' as 'status' | 'hostName' | 'serverIp',
   status: '' as string,
+  hostName: '',
   serverIp: '',
   sortOrder: 'DESCEND' as 'ASCEND' | 'DESCEND',
   data: [],
@@ -281,6 +292,7 @@ const initTableData = async () => {
     sortOrder: pageData.sortOrder,
   };
   if (pageData.searchType === 'status' && pageData.status) params.status = pageData.status;
+  if (pageData.searchType === 'hostName' && pageData.hostName?.trim()) params.serverName = pageData.hostName.trim();
   if (pageData.searchType === 'serverIp' && pageData.serverIp?.trim()) params.serverIp = pageData.serverIp.trim();
   const { data: res } = await useApiFetch('/independent/page', {
     params,
