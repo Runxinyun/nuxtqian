@@ -8,6 +8,10 @@ type ApiFetchResult<T = unknown> = {
   refresh?: () => unknown;
 };
 
+type ApiFetchOptions = FetchOptions & {
+  silentErrorMessage?: boolean;
+};
+
 const getServerOrigin = () => {
   const requestURL = useRequestURL();
   if (requestURL?.origin && requestURL.host) {
@@ -37,7 +41,7 @@ const getServerOrigin = () => {
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
-    return 'http://aaa.baidu.com:82/member';
+    return 'http://logintest1.runxinyun.com/member-api/member';
   } else {
     // 生产环境：与当前请求保持同源，避免 SSR 首屏把 HTTP 请求误拼成 HTTPS。
     if (import.meta.client) {
@@ -76,7 +80,7 @@ const redirectToLoginForInvalidToken = (message?: string) => {
 };
 
 // 封装 useApiFetch
-export const useApiFetch = async <T = unknown>(url: string, options: FetchOptions = {}): Promise<ApiFetchResult<T>> => {
+export const useApiFetch = async <T = unknown>(url: string, options: ApiFetchOptions = {}): Promise<ApiFetchResult<T>> => {
   const baseUrl = getBaseURL();
   const fullUrl = `${baseUrl}${url}`;
   const token = useCookie('token');
@@ -84,7 +88,7 @@ export const useApiFetch = async <T = unknown>(url: string, options: FetchOption
     options.headers = { ...options.headers, token: token.value };
   }
 
-  const { silentErrorMessage, ...fetchOptions } = options as FetchOptions & { silentErrorMessage?: boolean };
+  const { silentErrorMessage, ...fetchOptions } = options;
 
   // 添加默认超时配置,防止请求卡死
   const defaultOptions = {

@@ -22,8 +22,6 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
   // 定义全局系统配置状态
   const sysBaseConfig = useState<any[]>('sysBaseConfig', () => []);
-  const backendUnavailable = useState('backendUnavailable', () => false);
-  const backendUnavailableMessage = useState('backendUnavailableMessage', () => '');
   // =================================================================
   // 2. 核心修复：同步用户信息 (支持 SSR 服务端执行)
   // =================================================================
@@ -90,23 +88,10 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
       if (data?.code === 200) {
         sysBaseConfig.value = data.data ?? [];
-        backendUnavailable.value = false;
-        backendUnavailableMessage.value = '';
-      } else if (error || !data) {
-        backendUnavailable.value = true;
-        backendUnavailableMessage.value = '当前无法连接后端服务，请检查接口服务是否正常后再刷新页面。';
-      } else {
-        backendUnavailable.value = false;
-        backendUnavailableMessage.value = '';
       }
     } catch (error) {
       console.error('❌ [Middleware] 获取系统配置失败:', error);
-      backendUnavailable.value = true;
-      backendUnavailableMessage.value = '当前无法连接后端服务，请检查接口服务是否正常后再刷新页面。';
     }
-  } else {
-    backendUnavailable.value = false;
-    backendUnavailableMessage.value = '';
   }
 
   // =================================================================

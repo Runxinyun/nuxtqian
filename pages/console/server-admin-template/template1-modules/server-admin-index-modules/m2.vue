@@ -1,11 +1,12 @@
 <template>
   <div>
-    <el-tabs v-model="activeTab">
+    <M2Rkhyperv v-if="isRkHypervServer" />
+    <el-tabs v-else v-model="activeTab">
       <el-tab-pane :label="$t('m2.realtime_monitoring')" name="realtime">
-        <m2-realtime v-if="activeTab === 'realtime'" :img="img" :loading="loading" />
+        <M2Realtime v-if="activeTab === 'realtime'" :img="img" :loading="loading" />
       </el-tab-pane>
       <el-tab-pane :label="$t('m2.history_monitoring')" name="history">
-        <m2-history v-if="activeTab === 'history'" />
+        <M2History v-if="activeTab === 'history'" />
       </el-tab-pane>
     </el-tabs>
   </div>
@@ -13,17 +14,24 @@
 
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue';
-import m2History from './m2-history.vue';
-import m2Realtime from './m2-realtime.vue';
+import M2Rkhyperv from './m2-rkhyperv.vue';
+import M2History from './m2-history.vue';
+import M2Realtime from './m2-realtime.vue';
 import { resorceStore } from '@/store/modules/resource/index';
-import { useRoute } from 'vue-router';
+import { serverStore } from '@/store/modules/server/index';
 
 const route = useRoute();
 const resource = resorceStore();
+const server = serverStore();
 
 const activeTab = ref('realtime');
 const loading = ref(true);
-let img = ref('');
+const img = ref('');
+
+const isRkHypervServer = computed(() => {
+  const detail = server.serverDetail ?? {};
+  return String(detail.guardVersion ?? '').trim() === '3';
+});
 
 const resolveSnapshotSrc = (payload: any) => {
   if (typeof payload === 'string') {
@@ -34,13 +42,7 @@ const resolveSnapshotSrc = (payload: any) => {
     return `data:image/png;base64,${directValue}`;
   }
 
-  const raw =
-    payload?.pic ??
-    payload?.snapshot ??
-    payload?.image ??
-    payload?.url ??
-    payload?.src ??
-    '';
+  const raw = payload?.pic ?? payload?.snapshot ?? payload?.image ?? payload?.url ?? payload?.src ?? '';
   if (!raw || typeof raw !== 'string') return '';
   const value = raw.trim();
   if (!value) return '';
@@ -50,6 +52,11 @@ const resolveSnapshotSrc = (payload: any) => {
 };
 
 onMounted(async () => {
+  if (isRkHypervServer.value) {
+    loading.value = false;
+    return;
+  }
+
   try {
     const { data: res } = await resource.getSnapshotH(route.query.id);
     if (res.code === 200) {

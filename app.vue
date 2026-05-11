@@ -26,7 +26,7 @@
   <NuxtLoadingIndicator />
   <el-config-provider :locale="locale === 'en' ? en : locale === 'zh-TW' ? tw : cn">
     <BackendUnavailableState v-if="backendUnavailable" :message="backendUnavailableMessage" />
-    <NuxtLayout v-else>
+    <NuxtLayout v-else-if="!backendChecking">
       <NuxtPage />
       <!-- 右下角固钉 -->
       <div class="hidden md:block">
@@ -49,8 +49,15 @@ const router = useRouter();
 const route = useRoute();
 const backendUnavailable = useState<boolean>('backendUnavailable', () => false);
 const backendUnavailableMessage = useState<string>('backendUnavailableMessage', () => '');
+const backendChecking = useState<boolean>('backendChecking', () => true);
 const isHomePath = (path: string) => path === '/' || /^\/(en|zh-TW)\/?$/.test(path);
 const homePageLoading = useState<boolean>('homePageLoading', () => isHomePath(route.path));
+
+type ApiResponse<T = any> = {
+  code?: number;
+  data?: T;
+  msg?: string;
+};
 
 // ======= 这里开始是 SEO / 结构化数据配置 =======
 // app.vue
@@ -81,6 +88,11 @@ const siteDescription = computed(() => getSysBaseConfigValue('RUNXIN_SYS_DEFAULT
 const siteLogo = computed(() => getSysBaseConfigValue('RUNXIN_WEBSITE_ICON_URL')); // 建议是一张 512x512 或类似的 PNG
 const qqNumber = computed(() => getSysBaseConfigValue('RUNXIN_QQ_NUMBER')); // QQ 号码(逗号分隔)
 const siteKeywords = computed(() => getSysBaseConfigValue('RUNXIN_SYS_KEYWORDS'));
+const homeTitle = computed(() =>
+  isHomePath(route.path)
+    ? getSysBaseConfigValue('RUNXIN_SYS_TITLE') || getSysBaseConfigValue('RUNXIN_SYS_NAME') || 'Reckonkvm'
+    : undefined,
+);
 // favicon 改为响应式：系统配置异步到达后自动覆盖默认图标
 const faviconLink = computed(() => {
   const faviconUrl =
@@ -96,6 +108,7 @@ const faviconLink = computed(() => {
 useHead(() => ({
   // ① 页面标题模板 —— 影响搜索结果“蓝色标题”怎么显示
   //    跟按钮没关系，只是把所有页面标题都统一成「具体页面 - 站点名」这种形式。
+  title: homeTitle.value,
 
   meta: [
     // ② 全局描述 —— 搜索结果标题下面那一小段灰色文字
@@ -188,7 +201,9 @@ useHead(() => ({
 const nuxtApp = useNuxtApp();
 // 首屏和客户端路由切换都显示加载动画，避免接口/图片未完成时直接露出空白区域。
 const isFullLoading = ref(true);
-const shouldShowSplash = computed(() => (isFullLoading.value || homePageLoading.value) && !backendUnavailable.value);
+const shouldShowSplash = computed(
+  () => (backendChecking.value || isFullLoading.value || homePageLoading.value) && !backendUnavailable.value,
+);
 const { locale } = useI18n();
 
 let loadingTimer: ReturnType<typeof setTimeout> | null = null;
@@ -202,6 +217,50 @@ const clearLoadingTimers = () => {
   if (loadingFallbackTimer) {
     clearTimeout(loadingFallbackTimer);
     loadingFallbackTimer = null;
+  }
+};
+
+const markBackendAvailable = () => {
+  backendUnavailable.value = false;
+  backendUnavailableMessage.value = '';
+  backendChecking.value = false;
+};
+
+const markBackendUnavailable = () => {
+  backendUnavailable.value = true;
+  backendUnavailableMessage.value = '当前无法连接后端服务，请检查接口服务是否正常后再刷新页面。';
+  backendChecking.value = false;
+};
+
+const checkBackendAvailability = async () => {
+  if (import.meta.server) return;
+
+  backendChecking.value = true;
+
+  if (sysBaseConfig.value?.length > 0) {
+    markBackendAvailable();
+    return;
+  }
+
+  try {
+    const { data, error } = await useApiFetch<ApiResponse<any[]>>('/tools/config/sysBaseList', {
+      method: 'GET',
+      timeout: 10000,
+      retry: 1,
+      retryDelay: 500,
+      silentErrorMessage: true,
+    });
+
+    if (!error && data?.code === 200) {
+      sysBaseConfig.value = data.data ?? [];
+      markBackendAvailable();
+      return;
+    }
+
+    markBackendUnavailable();
+  } catch (error) {
+    console.error('❌ [App] 后端可用性检查失败:', error);
+    markBackendUnavailable();
   }
 };
 
@@ -229,6 +288,7 @@ nuxtApp.hook('app:mounted', () => {
   loadingTimer = setTimeout(() => {
     isFullLoading.value = false;
   }, 600);
+  void checkBackendAvailability();
 });
 
 watch(
