@@ -7,7 +7,7 @@
   >
     <div class="m7box">
       <div class="m7t grid grid-cols-1 md:grid-cols-5 gap-3 flex-wrap">
-        <el-button @click="conf.addConfig" class="m7btn" type="primary">
+        <el-button @click="conf.addConfig(route.query.id)" class="m7btn" type="primary">
           <template #icon>
             <el-icon>
               <Icon name="ion-shield-outline" />
@@ -38,14 +38,24 @@
       <el-divider />
       <!-- 表格 -->
       <el-table :data="conf.tableData" border style="width: 100%">
-        <el-table-column prop="v0" :label="$t('m7.protocol_type')" />
-        <el-table-column prop="v1" :label="$t('m7.direction')" />
-        <el-table-column prop="v2" :label="$t('m7.strategy')" />
-        <el-table-column prop="v3" :label="$t('m7.port')" />
-        <el-table-column prop="v4" label="IP" />
-        <el-table-column prop="v5" :label="$t('m7.priority')" />
-        <el-table-column prop="v6" :label="$t('m7.operation')">
+        <el-table-column :label="$t('m7.protocol_type')">
+          <template #default="{ row }">{{ formatProtocol(row) }}</template>
+        </el-table-column>
+        <el-table-column :label="$t('m7.direction')">
+          <template #default="{ row }">{{ formatDirection(row) }}</template>
+        </el-table-column>
+        <el-table-column :label="$t('m7.strategy')">
+          <template #default="{ row }">{{ formatAction(row) }}</template>
+        </el-table-column>
+        <el-table-column :label="$t('m7.port')">
+          <template #default="{ row }">{{ row.v3 ?? row.port ?? '暂无数据' }}</template>
+        </el-table-column>
+        <el-table-column label="IP">
+          <template #default="{ row }">{{ row.v4 ?? row.ip ?? '暂无数据' }}</template>
+        </el-table-column>
+        <el-table-column :label="$t('m7.operation')" width="160">
           <template #default="{ row }">
+            <el-button type="primary" @click="conf.editConfig(row, route.query.id)">编辑</el-button>
             <el-button type="danger">{{ $t('m7.delete') }}</el-button>
           </template>
         </el-table-column>
@@ -66,11 +76,37 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive } from 'vue';
+import { ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { confStore } from '@/store/modules/conf/index';
 const conf = confStore();
+const route = useRoute();
 
 const loading = ref(false);
+
+const formatProtocol = (row: any) => {
+  const value = row.v0 ?? row.protocol;
+  const protocol = String(value ?? '').toLowerCase();
+  if (protocol === 'tcp') return 'TCP';
+  if (protocol === 'udp') return 'UDP';
+  if (protocol === 'icmp') return 'ICMP';
+  if (protocol === 'any' || protocol === 'all') return '全部协议';
+  return value || '暂无数据';
+};
+
+const formatDirection = (row: any) => {
+  const value = row.v1 ?? row.direction;
+  if (value === 1 || value === '1') return '入';
+  if (value === 2 || value === '2') return '出';
+  return value || '暂无数据';
+};
+
+const formatAction = (row: any) => {
+  const value = row.v2 ?? row.action;
+  if (value === 1 || value === '1') return '允许';
+  if (value === 2 || value === '2') return '拒绝';
+  return value || '暂无数据';
+};
 
 const handleSizeChange = (val: number) => {
   console.log(`${val} items per page`);

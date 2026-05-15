@@ -5,16 +5,15 @@
     element-loading-text="加载网络配置中..."
     element-loading-background="rgba(255, 255, 255, 0.9)"
   >
-    <!-- top -->
-    <div class="netT grid grid-cols-1 md:grid-cols-3 gap-4">
-      <el-card shadow="never" class="h-full sm:col-span-2">
+    <div class="ip-card-grid">
+      <el-card shadow="never" class="ip-card">
         <template #header>
-          <span class="flex spanx"> <Icon name="mdi:format-list-bulleted" /> {{ $t('m3.public_ip_list') }}</span>
+          <span class="card-title"> <Icon name="mdi:format-list-bulleted" /> {{ $t('m3.public_ip_list') }}</span>
         </template>
-        <div class="chartbox">
-          <el-table height="250" :data="t1Data" style="width: 100%">
-            <el-table-column prop="v0" label="ID" align="center" />
-            <el-table-column prop="v1" label="IP" align="center">
+        <div class="table-wrap">
+          <el-table height="120" :data="t1Data" style="width: 100%">
+            <el-table-column prop="v0" label="ID" align="center" min-width="150" />
+            <el-table-column prop="v1" label="IP" align="center" min-width="120">
               <template #default="{ row }">
                 <div class="flex items-center justify-center gap-2">
                   <el-button class="!p-0" text>{{ row.v1 }}</el-button>
@@ -22,72 +21,43 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column prop="v2" :label="$t('m3.subnet_mask_1')" align="center" />
-            <el-table-column prop="v3" :label="$t('m3.gateway_1')" align="center" />
+            <el-table-column prop="v2" :label="$t('m3.subnet_mask_1')" align="center" min-width="120" />
+            <el-table-column prop="v3" :label="$t('m3.gateway_1')" align="center" min-width="120" />
           </el-table>
-          <el-divider style="margin: 15px 0" />
           <el-pagination
             v-model:current-page="t1.current"
             v-model:page-size="t1.size"
-            :page-sizes="[12, 24, 36, 48]"
+            :page-sizes="[6, 12, 24, 36]"
             :size="size"
-            layout="total, sizes, prev, pager, next, jumper"
+            layout="total, sizes, prev, pager, next"
             :total="t1Total"
             @size-change="handleSizeChange1"
             @current-change="handleCurrentChange1"
           />
         </div>
       </el-card>
-      <el-card shadow="never" class="h-full sm:col-span-1">
-        <template #header>
-          <span class="flex spanx"
-            ><Icon name="mdi:swap-horizontal-bold" />
 
-            {{ $t('m3.bandwidth') }}</span
-          >
-        </template>
-        <div class="chartbox">
-          <spheRical :upNet="upNet" />
-        </div>
-      </el-card>
-    </div>
-
-    <!-- bottom -->
-    <div class="netB grid grid-cols-1 md:grid-cols-3 gap-4">
-      <el-card shadow="never" class="h-full sm:col-span-2">
+      <el-card shadow="never" class="ip-card">
         <template #header>
-          <span class="flex spanx"> <Icon name="mdi:shield-network" /> {{ $t('m3.private_ip_list') }}</span>
+          <span class="card-title"> <Icon name="mdi:shield-network" /> {{ $t('m3.private_ip_list') }}</span>
         </template>
-        <div class="chartbox">
-          <el-table height="250" :data="t2Data" style="width: 100%">
-            <el-table-column prop="v0" label="ID" />
-            <el-table-column prop="v1" label="IP" />
-            <el-table-column prop="v2" :label="$t('m3.subnet_mask_2')" />
-            <el-table-column prop="v3" :label="$t('m3.gateway_2')" />
+        <div class="table-wrap">
+          <el-table height="120" :data="t2Data" style="width: 100%">
+            <el-table-column prop="v0" label="ID" align="center" min-width="150" />
+            <el-table-column prop="v1" label="IP" align="center" min-width="120" />
+            <el-table-column prop="v2" :label="$t('m3.subnet_mask_2')" align="center" min-width="120" />
+            <el-table-column prop="v3" :label="$t('m3.gateway_2')" align="center" min-width="120" />
           </el-table>
-          <el-divider style="margin: 15px 0" />
           <el-pagination
             v-model:current-page="t2.current"
             v-model:page-size="t2.size"
-            :page-sizes="[12, 24, 36, 48]"
+            :page-sizes="[6, 12, 24, 36]"
             :size="size"
-            layout="total, sizes, prev, pager, next, jumper"
+            layout="total, sizes, prev, pager, next"
             :total="t2Total"
             @size-change="handleSizeChange2"
             @current-change="handleCurrentChange2"
           />
-        </div>
-      </el-card>
-      <el-card shadow="never" class="h-full sm:col-span-1">
-        <template #header>
-          <span class="flex spanx"
-            ><Icon name="mdi:chart-bar" />
-
-            {{ $t('m3.traffic_usage') }}</span
-          >
-        </template>
-        <div class="chartbox">
-          <BandWidth :upLine="upLine" :downLine="downLine" />
         </div>
       </el-card>
     </div>
@@ -95,19 +65,12 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, reactive, ref } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 import { netStore } from '@/store/modules/network/index';
-import { useResource } from '@/composables/business/resource';
-import BandWidth from './charts/Bandwidth-chart.vue';
-import spheRical from './charts/spherical-chart.vue';
 const net = netStore();
-import { resorceStore } from '@/store/modules/resource/index';
-const resource = resorceStore();
-import { useRouter, useRoute } from 'vue-router';
+import { useRoute } from 'vue-router';
 import type { ComponentSize } from 'element-plus';
-const router = useRouter();
 const route = useRoute();
-const { timeArr, upNet, upLine, downLine } = useResource(() => resource.getResourceData(route.query.id) as any, 1);
 
 const size = ref<ComponentSize>('small');
 const loading = ref(true);
@@ -119,13 +82,13 @@ let t1Total = ref<number>(0);
 let t2Total = ref<number>(0);
 let t1 = reactive({
   current: 1,
-  size: 10,
+  size: 6,
   serverId: route.query.id,
   type: 'PUBLIC',
 });
 let t2 = reactive({
   current: 1,
-  size: 10,
+  size: 6,
   serverId: route.query.id,
   type: 'PRIVATE',
 });
@@ -196,60 +159,53 @@ const handleCurrentChange2 = (val: number) => {
 
 <style lang="scss" scoped>
 .network {
-  .netT {
-    width: 100%;
-    gap: 0 20px;
-
-    .spanx {
-      gap: 0 10px;
-    }
-
-    .chartbox {
-      position: relative;
-      height: 300px;
-      :deep(el-scrollbar) {
-        padding-bottom: 15px;
-      }
-      .containerli {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        .item {
-          border: 1px solid var(--el-border-color);
-          min-height: 40px;
-          padding: 10px;
-        }
-      }
-    }
+  .ip-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
-  .netB {
-    margin-top: 30px;
-    gap: 0 20px;
-    .spanx {
-      gap: 0 10px;
-    }
-    .el-card:nth-child(1) {
-      flex: 2;
-      height: 100%;
-    }
-    .el-card:nth-child(2) {
-      flex: 1;
-      height: 100%;
-    }
-    .chartbox {
-      position: relative;
-      height: 300px;
-      :deep(el-scrollbar) {
-        padding-bottom: 15px;
-      }
-    }
-    .itemB {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      .li {
-        border: 1px solid var(--el-border-color);
-        min-height: 40px;
-        padding: 10px;
-      }
+
+  .ip-card {
+    min-width: 0;
+    border-radius: 8px;
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+  }
+
+  .table-wrap {
+    min-width: 0;
+  }
+
+  :deep(.el-card__header) {
+    padding: 14px 16px;
+    border-bottom-color: #f0f2f5;
+  }
+
+  :deep(.el-card__body) {
+    padding: 14px 16px 12px;
+  }
+
+  :deep(.el-table th.el-table__cell) {
+    background-color: #fafafa;
+    color: #606266;
+    font-weight: 500;
+  }
+
+  :deep(.el-pagination) {
+    margin-top: 12px;
+    justify-content: flex-start;
+  }
+
+  @media (max-width: 1024px) {
+    .ip-card-grid {
+      grid-template-columns: 1fr;
     }
   }
 }

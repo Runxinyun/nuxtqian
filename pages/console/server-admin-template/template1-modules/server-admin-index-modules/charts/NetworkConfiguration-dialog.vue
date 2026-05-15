@@ -27,32 +27,42 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item label="IP" prop="v3">
-        <el-input v-model="ruleForm.v3" placeholder="请输入IP" />
+      <el-form-item label="端口" prop="v3">
+        <el-input-number v-model="ruleForm.v3" :min="0" :max="65535" placeholder="请输入端口" />
       </el-form-item>
-      <el-form-item label="优先级" prop="v4">
-        <el-input-number v-model="ruleForm.v4" :min="1" :max="1000" placeholder="请输入优先级" />
-      </el-form-item>
-      <el-form-item label="端口" prop="v5">
-        <el-input-number v-model="ruleForm.v5" :min="-1" :max="10" placeholder="请输入端口" />
+      <el-form-item label="IP" prop="v4">
+        <el-input v-model="ruleForm.v4" placeholder="请输入IP地址">
+          <template #append>
+            <el-button native-type="button" @click="handleUnlimitedIp">不限制</el-button>
+          </template>
+        </el-input>
       </el-form-item>
     </el-form>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { reactive, ref } from 'vue';
-import type { ComponentSize, FormInstance, FormRules } from 'element-plus';
+import { nextTick, reactive, ref } from 'vue';
+import type { ComponentSize, FormInstance } from 'element-plus';
+
+const props = defineProps<{
+  initialData?: {
+    v0?: string | number | null;
+    v1?: string | number | null;
+    v2?: string | number | null;
+    v3?: string | number | null;
+    v4?: string | null;
+  };
+}>();
 
 const formSize = ref<ComponentSize>('default');
 const ruleFormRef = ref<FormInstance>();
 const ruleForm: any = reactive({
-  v0: null,
-  v1: null,
-  v2: null,
-  v3: '',
-  v4: null,
-  v5: null,
+  v0: props.initialData?.v0 ?? null,
+  v1: props.initialData?.v1 ?? null,
+  v2: props.initialData?.v2 ?? null,
+  v3: props.initialData?.v3 != null ? Number(props.initialData.v3) : null,
+  v4: props.initialData?.v4 ?? '',
   v1Options: [
     {
       label: '出',
@@ -97,10 +107,16 @@ const rules = reactive({
   v0: [{ required: true, message: '请选择规则方向', trigger: 'change' }],
   v1: [{ required: true, message: '请选择授权策略', trigger: 'change' }],
   v2: [{ required: true, message: '请选择协议类型', trigger: 'change' }],
-  v3: [{ required: true, message: '请输入IP', trigger: 'blur' }],
-  v4: [{ required: true, message: '请输入优先级', trigger: 'blur' }],
-  v5: [{ required: true, message: '请输入端口', trigger: 'blur' }],
+  v3: [{ required: true, message: '请输入端口', trigger: 'blur' }],
+  v4: [{ required: true, message: '请输入IP', trigger: 'blur' }],
 });
+
+const handleUnlimitedIp = () => {
+  ruleForm.v4 = '0.0.0.0/0';
+  nextTick(() => {
+    ruleFormRef.value?.validateField('v4');
+  });
+};
 
 defineExpose({
   ruleFormRef,
