@@ -166,15 +166,28 @@
       </el-table-column>
 
       <el-table-column prop="buyTime" :label="$t('server_list.purchase_time')" align="center" />
-      <el-table-column prop="endTime" align="center">
+      <el-table-column prop="endTime" align="center" min-width="168">
         <template #header>
           <span class="inline-flex items-center gap-0.5 cursor-pointer select-none" @click="toggleExpireSort">
             {{ $t('server_list.expiration_time') }}
             <Icon
+              v-if="pageData.sortField === 'endTime'"
               :name="pageData.sortOrder === 'DESCEND' ? 'mdi:chevron-down' : 'mdi:chevron-up'"
               class="text-base text-gray-500"
             />
           </span>
+        </template>
+        <template #default="{ row }">
+          <div class="flex flex-col items-center gap-0.5 leading-snug">
+            <span>{{ row.endTime }}</span>
+            <span
+              v-if="row.expireDaysHint"
+              class="text-[12px]"
+              :class="row.expireHintTone === 'warning' ? 'text-warning-600' : row.expireHintTone === 'danger' ? 'text-error-600' : 'text-gray-500'"
+            >
+              {{ row.expireDaysHint }}
+            </span>
+          </div>
         </template>
       </el-table-column>
 
@@ -269,7 +282,9 @@ import { useDateFormat } from '@vueuse/core';
 import { serverStore } from '@/store/modules/server/index';
 import AddRemarkDialog from './dialog/addRemarkDialog.vue';
 import { useMediaQuery } from '@vueuse/core';
+import { formatExpireDaysHint, getExpireHintTone } from '@/utils/expireDaysHint';
 
+const { t } = useI18n();
 const isMobile = useMediaQuery('(max-width: 767px)');
 const { myPush } = useLocaleRouter();
 const { appContext } = getCurrentInstance()!;
@@ -290,7 +305,8 @@ const pageData = reactive({
   status: '' as string,       // 主机状态: CREATING RUNNING STOP LOCKED
   hostName: '',               // 主机名称
   serverIp: '',               // 服务器IP
-  sortOrder: 'DESCEND' as 'ASCEND' | 'DESCEND',  // 到期时间排序，默认降序
+  sortField: 'buyTime' as 'buyTime' | 'endTime',
+  sortOrder: 'DESCEND' as 'ASCEND' | 'DESCEND',
   data: [],
   loading: false,
   total: 0,
@@ -303,7 +319,7 @@ const initTableData = async () => {
     current: pageData.currentPage,
     size: pageData.pageSize,
     businessStatus: props.activeName,
-    sortField: 'buyTime',   // 默认按购买时间排序（越近越靠前）
+    sortField: pageData.sortField,
     sortOrder: pageData.sortOrder,
   };
   // 按当前选择的搜索类型只传对应参数
@@ -375,6 +391,8 @@ const initTableData = async () => {
         memberNo: item.memberNo || '暂无数据',
         buyTime: item.buyTime ? useDateFormat(item.buyTime, 'YYYY-MM-DD HH:mm:ss') : '暂无数据',
         endTime: item.endTime ? useDateFormat(item.endTime, 'YYYY-MM-DD HH:mm:ss') : '暂无数据',
+        expireDaysHint: formatExpireDaysHint(item.endTime, t),
+        expireHintTone: getExpireHintTone(item.endTime),
         businessStatus:
           item.businessStatus === 1
             ? { t: '正常', type: 'success' }
@@ -533,10 +551,12 @@ const tableRef = ref<{ doLayout: () => void } | null>(null);
 watch(
   () => props.activeName,
   () => {
-    console.log(props.activeName);
+    pageData.sortField = 'buyTime';
+    pageData.sortOrder = 'DESCEND';
+    pageData.currentPage = 1;
     initTableData();
   },
-  { immediate: true } // 不立即执行，仅在 activeName 变化时触发
+  { immediate: true },
 );
 const handleSizeChange = (val: number) => {
   pageData.pageSize = val;
@@ -572,9 +592,14 @@ const handleSearch = () => {
   initTableData();
 };
 
-// 到期时间排序：单箭头点击切换升序/降序
+// 到期时间排序：首次点击切到 endTime 降序，再次点击切换升/降序
 const toggleExpireSort = () => {
-  pageData.sortOrder = pageData.sortOrder === 'DESCEND' ? 'ASCEND' : 'DESCEND';
+  if (pageData.sortField !== 'endTime') {
+    pageData.sortField = 'endTime';
+    pageData.sortOrder = 'DESCEND';
+  } else {
+    pageData.sortOrder = pageData.sortOrder === 'DESCEND' ? 'ASCEND' : 'DESCEND';
+  }
   pageData.currentPage = 1;
   initTableData();
 };

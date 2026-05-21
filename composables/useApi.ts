@@ -1,5 +1,4 @@
 import type { FetchOptions } from 'ofetch';
-import { appStore } from '@/store/modules/app/index';
 
 type ApiFetchResult<T = unknown> = {
   data: T | null;
@@ -10,6 +9,8 @@ type ApiFetchResult<T = unknown> = {
 
 type ApiFetchOptions = FetchOptions & {
   silentErrorMessage?: boolean;
+  /** useFetch 去重 key，同一请求周期内相同 key 只发起一次 */
+  key?: string;
 };
 
 const getServerOrigin = () => {
@@ -68,6 +69,18 @@ const isInvalidTokenResponse = (payload: any) => {
   );
 };
 
+const buildFetchKey = (url: string, options: FetchOptions) => {
+  const method = String(options.method || 'GET').toUpperCase();
+  const params = options.params != null ? JSON.stringify(options.params) : '';
+  const body =
+    options.body != null
+      ? typeof options.body === 'string'
+        ? options.body
+        : JSON.stringify(options.body)
+      : '';
+  return `api:${method}:${url}:${params}:${body}`;
+};
+
 const redirectToLoginForInvalidToken = (message?: string) => {
   if (!import.meta.client) return;
 
@@ -90,19 +103,20 @@ export const useApiFetch = async <T = unknown>(url: string, options: ApiFetchOpt
 
   const { silentErrorMessage, ...fetchOptions } = options;
 
-  // 添加默认超时配置,防止请求卡死
   const defaultOptions = {
-    timeout: 30000, // 30秒超时
-    retry: 1, // 失败重试1次
-    retryDelay: 500, // 重试延迟500ms
-    ignoreResponseError: true, // 业务或 HTTP 非 2xx 交给调用方判断，避免 SSR 直接进入 Nuxt error.vue
+    timeout: import.meta.server ? 8000 : 30000,
+    retry: import.meta.server ? 0 : 1,
+    retryDelay: 500,
+    ignoreResponseError: true,
     ...fetchOptions,
   };
 
-  // 服务端用 useFetch，客户端用 $fetch
+  const fetchKey = fetchOptions.key || buildFetchKey(url, fetchOptions);
+
   if (process.server) {
     try {
       const { data, pending, error, refresh } = await useFetch<T>(fullUrl, {
+        key: fetchKey,
         ...defaultOptions,
         onResponse: ({ response }: any) => {
           if (process.client && response._data?.code !== 200 && !silentErrorMessage) {

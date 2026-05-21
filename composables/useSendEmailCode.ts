@@ -4,8 +4,6 @@ import GetPhoneCodeDialog from '@/components/login/getPhoneCodeDialog.vue';
 import { loginStore } from '@/store/modules/login/index';
 import { captchaButtonStore } from '@/store/modules/captchaButton/index';
 
-const CaptchaButton = captchaButtonStore();
-
 const EMAIL_REG = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function useSendEmailCode(options = { countdownTime: 60 }) {
@@ -102,7 +100,7 @@ export function useSendEmailCode(options = { countdownTime: 60 }) {
     if (useSysBaseConfig('RUNXIN_SYS_DEFAULT_CAPTCHA_TYPE') === 'TENCENT') {
       return new Promise(async (resolve) => {
         try {
-          const res2 = await CaptchaButton.showCaptcha();
+          const res2 = await captchaButtonStore().showCaptcha();
           isSending.value = true;
           const { data: res } = await login.sendEmailCode({
             email,

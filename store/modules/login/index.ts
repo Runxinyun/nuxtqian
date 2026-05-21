@@ -4,7 +4,7 @@ import GetPhoneCodeDialog from '@/components/login/getPhoneCodeDialog.vue';
 import { captchaButtonStore } from '@/store/modules/captchaButton/index';
 export const loginStore = defineStore('login', () => {
   const { t } = useI18n();
-  const CaptchaButton = captchaButtonStore();
+  const getCaptchaButton = () => captchaButtonStore();
   const localePath = useLocalePath(); // 获取生成路径的方法
 
   // 退出登录
@@ -137,7 +137,7 @@ export const loginStore = defineStore('login', () => {
         },
       });
     } else if (useSysBaseConfig('RUNXIN_SYS_DEFAULT_CAPTCHA_TYPE') === 'TENCENT') {
-      CaptchaButton.showCaptcha().then(async (res2: any) => {
+      getCaptchaButton().showCaptcha().then(async (res2: any) => {
         console.log(res2, 'fffffffffffffff');
         const { encryptMessage } = useSM2Encrypt();
         const { data: res } = await useApiFetch('/auth/c/doLogin', {

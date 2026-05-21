@@ -1,9 +1,8 @@
-import { ref, h } from 'vue';
+import { ref, h, reactive } from 'vue';
 import { useI18n } from 'vue-i18n';
 import GetPhoneCodeDialog from '@/components/login/getPhoneCodeDialog.vue';
 import { loginStore } from '@/store/modules/login/index';
 import { captchaButtonStore } from '@/store/modules/captchaButton/index';
-const CaptchaButton = captchaButtonStore();
 
 export function useSendCode(options = { countdownTime: 60 }) {
   const { t } = useI18n();
@@ -121,7 +120,7 @@ export function useSendCode(options = { countdownTime: 60 }) {
       // ✅ 修改点：将整个腾讯验证码流程封装进 Promise 中并返回 validCodeReqNo
       return new Promise(async (resolve) => {
         try {
-          const res2 = await CaptchaButton.showCaptcha(); // 等待用户拖动验证码
+          const res2 = await captchaButtonStore().showCaptcha();
           isSending.value = true;
 
           const { data: res } = await login.sendPhoneCode(

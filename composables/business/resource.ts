@@ -17,7 +17,9 @@ import { onMounted, onUnmounted, reactive, ref } from 'vue'
  * loading: Ref<boolean>; 加载状态
  * }
  */
-export const useResource = (fetchH: () => Promise<{ error?: boolean; data?: any }>, maxPolls = Infinity) => {
+const MAX_CHART_POINTS = 120;
+
+export const useResource = (fetchH: () => Promise<{ error?: boolean; data?: any }>, maxPolls = MAX_CHART_POINTS) => {
   // 当前时间
   const nowTime = ref('')
   // 时间数组
@@ -78,12 +80,20 @@ export const useResource = (fetchH: () => Promise<{ error?: boolean; data?: any 
           const trafficIn = traffic.trafficIn ?? traffic.TrafficIn
           const trafficOut = traffic.trafficOut ?? traffic.TrafficOut
 
-          timeArr.value = [...timeArr.value, nowTime.value]
-          cpuArr.value = [...cpuArr.value, toSafeNumber(cpuStats)]
-          memArr.value = [...memArr.value, toSafeNumber(memoryStats)]
-          upNet.value = toSafeNumber(bytesSentPersec)
-          BytesSentPersecArr.value = [...BytesSentPersecArr.value, toSafeNumber(bytesSentPersec)]
-          BytesReceivedPersecArr.value = [...BytesReceivedPersecArr.value, toSafeNumber(bytesReceivedPersec)]
+          const appendPoint = <T,>(arr: T[], point: T) => {
+            const next = [...arr, point];
+            return next.length > MAX_CHART_POINTS ? next.slice(-MAX_CHART_POINTS) : next;
+          };
+
+          timeArr.value = appendPoint(timeArr.value, nowTime.value);
+          cpuArr.value = appendPoint(cpuArr.value, toSafeNumber(cpuStats));
+          memArr.value = appendPoint(memArr.value, toSafeNumber(memoryStats));
+          upNet.value = toSafeNumber(bytesSentPersec);
+          BytesSentPersecArr.value = appendPoint(BytesSentPersecArr.value, toSafeNumber(bytesSentPersec));
+          BytesReceivedPersecArr.value = appendPoint(
+            BytesReceivedPersecArr.value,
+            toSafeNumber(bytesReceivedPersec),
+          );
           upLine.value = toSafeNumber(trafficIn)
           downLine.value = toSafeNumber(trafficOut)
         }

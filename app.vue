@@ -245,9 +245,9 @@ const checkBackendAvailability = async () => {
   try {
     const { data, error } = await useApiFetch<ApiResponse<any[]>>('/tools/config/sysBaseList', {
       method: 'GET',
+      key: 'sysBaseList',
       timeout: 10000,
-      retry: 1,
-      retryDelay: 500,
+      retry: 0,
       silentErrorMessage: true,
     });
 
@@ -264,32 +264,41 @@ const checkBackendAvailability = async () => {
   }
 };
 
-nuxtApp.hook('page:start', () => {
-  clearLoadingTimers();
-  isFullLoading.value = true;
-  loadingFallbackTimer = setTimeout(() => {
-    isFullLoading.value = false;
-  }, 8000);
-});
+// SSR 不注册定时器，避免 Node 进程堆积 setTimeout 导致内存与事件循环阻塞
+if (import.meta.server) {
+  backendChecking.value = false;
+  isFullLoading.value = false;
+} else {
+  nuxtApp.hook('page:start', () => {
+    clearLoadingTimers();
+    isFullLoading.value = true;
+    loadingFallbackTimer = setTimeout(() => {
+      isFullLoading.value = false;
+    }, 8000);
+  });
 
-nuxtApp.hook('page:finish', () => {
-  if (loadingFallbackTimer) {
-    clearTimeout(loadingFallbackTimer);
-    loadingFallbackTimer = null;
-  }
-  // 确保加载动画至少显示 300ms，避免闪烁
-  loadingTimer = setTimeout(() => {
-    isFullLoading.value = false;
-  }, 300);
-});
+  nuxtApp.hook('page:finish', () => {
+    if (loadingFallbackTimer) {
+      clearTimeout(loadingFallbackTimer);
+      loadingFallbackTimer = null;
+    }
+    loadingTimer = setTimeout(() => {
+      isFullLoading.value = false;
+    }, 300);
+  });
 
-nuxtApp.hook('app:mounted', () => {
-  clearLoadingTimers();
-  loadingTimer = setTimeout(() => {
-    isFullLoading.value = false;
-  }, 600);
-  void checkBackendAvailability();
-});
+  nuxtApp.hook('app:mounted', () => {
+    clearLoadingTimers();
+    loadingTimer = setTimeout(() => {
+      isFullLoading.value = false;
+    }, 600);
+    void checkBackendAvailability();
+  });
+
+  onUnmounted(() => {
+    clearLoadingTimers();
+  });
+}
 
 watch(
   () => route.path,

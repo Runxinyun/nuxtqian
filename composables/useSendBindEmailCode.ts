@@ -4,7 +4,6 @@ import GetPhoneCodeDialog from '@/components/login/getPhoneCodeDialog.vue';
 import { loginStore } from '@/store/modules/login/index';
 import { captchaButtonStore } from '@/store/modules/captchaButton/index';
 
-const CaptchaButton = captchaButtonStore();
 const EMAIL_REG = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function useSendBindEmailCode(options = { countdownTime: 60 }) {
@@ -104,7 +103,7 @@ export function useSendBindEmailCode(options = { countdownTime: 60 }) {
     if (captchaType === 'TENCENT') {
       return new Promise(async (resolve) => {
         try {
-          const res2 = await CaptchaButton.showCaptcha();
+          const res2 = await captchaButtonStore().showCaptcha();
           isSending.value = true;
           const { data: res } = await login.sendBindEmailCode({
             email,

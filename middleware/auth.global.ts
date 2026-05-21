@@ -37,6 +37,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
       // 发起请求
       const { data, error } = await useApiFetch<ApiResponse>('/auth/c/getLoginUser', {
         method: 'GET',
+        key: 'loginUser',
         timeout: import.meta.server ? 5000 : 10000,
         retry: 0,
         // 🔥 将获取到的 Headers (包含 Token) 透传给后端接口
@@ -72,15 +73,15 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
   // 3. 同步系统基础配置 (可选，看你是否需要鉴权)
   // =================================================================
 
-  // 逻辑：如果配置为空，就去请求一次。
-  // 注意：这里也建议加上 headers，万一你的配置接口也需要鉴权。
-  if (sysBaseConfig.value.length === 0) {
+  // 系统配置：控制台为 CSR，在服务端跳过以减少 SSR 阻塞与重复请求
+  const skipSysConfigOnServer = import.meta.server && to.path.includes('/console');
+  if (!skipSysConfigOnServer && sysBaseConfig.value.length === 0) {
     try {
-      // 同样透传 headers，确保服务端请求畅通
       const headers = useRequestHeaders(['cookie']);
 
       const { data, error } = await useApiFetch<ApiResponse<any[]>>('/tools/config/sysBaseList', {
         method: 'GET',
+        key: 'sysBaseList',
         timeout: import.meta.server ? 5000 : 10000,
         retry: 0,
         headers: headers as any,
