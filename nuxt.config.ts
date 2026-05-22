@@ -1,4 +1,9 @@
 export default defineNuxtConfig({
+  runtimeConfig: {
+    // 可选：SSR 服务端请求后端接口地址。不配置时按当前访问域名 + /member-api/member 走反向代理。
+    apiBaseUrl: process.env.NUXT_API_BASE_URL || process.env.API_BASE_URL || '',
+  },
+
   modules: [
     '@element-plus/nuxt',
     'dayjs-nuxt',

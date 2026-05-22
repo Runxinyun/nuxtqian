@@ -13,16 +13,19 @@ type ApiFetchOptions = FetchOptions & {
   key?: string;
 };
 
-const getServerOrigin = () => {
-  const requestURL = useRequestURL();
-  if (requestURL?.origin && requestURL.host) {
-    return requestURL.origin;
-  }
+const getHeaderValue = (value: string | string[] | undefined) => {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return String(raw || '').split(',')[0].trim();
+};
 
+const stripInternalNuxtPort = (host: string) => host.replace(/:(3000|3006)$/, '');
+
+const getServerOrigin = () => {
   const headers = useRequestHeaders(['host', 'x-forwarded-host', 'x-forwarded-proto', 'origin', 'referer']);
-  const host = headers['x-forwarded-host'] || headers.host || 'localhost';
-  const forwardedProto = headers['x-forwarded-proto'];
-  const protocolFromHeader = forwardedProto ? String(forwardedProto).split(',')[0].trim() : '';
+  const forwardedHost = getHeaderValue(headers['x-forwarded-host']);
+  const requestHost = getHeaderValue(headers.host);
+  const host = stripInternalNuxtPort(forwardedHost || requestHost || 'localhost');
+  const protocolFromHeader = getHeaderValue(headers['x-forwarded-proto']);
 
   const protocolFromUrlHeader = [headers.origin, headers.referer]
     .map((value) => {
@@ -35,7 +38,20 @@ const getServerOrigin = () => {
     })
     .find(Boolean);
 
-  return `${protocolFromHeader || protocolFromUrlHeader || 'http'}://${host}`;
+  return `${protocolFromHeader || protocolFromUrlHeader || 'https'}://${host}`;
+};
+
+const normalizeBaseURL = (baseURL: string) => baseURL.replace(/\/+$/, '');
+
+const getServerApiBaseURL = () => {
+  const config = useRuntimeConfig();
+  const configuredBaseURL = String(config.apiBaseUrl || '').trim();
+  if (configuredBaseURL) {
+    return normalizeBaseURL(configuredBaseURL);
+  }
+
+  const origin = getServerOrigin();
+  return `${normalizeBaseURL(origin)}/member-api/member`;
 };
 
 // 获取 baseURL 的通用函数
@@ -48,7 +64,7 @@ const getBaseURL = () => {
     if (import.meta.client) {
       return `${window.location.origin}/member-api/member`;
     }
-    return `${getServerOrigin()}/member-api/member`;
+    return getServerApiBaseURL();
   }
 };
 
