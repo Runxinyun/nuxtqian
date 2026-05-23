@@ -604,41 +604,15 @@ const toggleExpireSort = () => {
   initTableData();
 };
 
-// 状态规则映射表
-const stateRules: any = {
-  正常: {
-    // 所有 "xxx中" 统一只有【同步】
-    创建中: ['同步'],
-    启动中: ['同步'],
-    关机中: ['同步'],
-    系统重装中: ['同步'],
-    重建中: ['同步'],
-    升级中: ['同步'],
-    锁定中: [],
-    解锁中: ['同步'],
-    删除中: ['同步'],
-    重启中: ['同步'],
-    断电中: ['同步'],
-    断网中: ['同步'],
-    断网恢复中: ['同步'],
-
-    // 非 "中" 状态，保留原来逻辑
-    已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
-    已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
-
-    锁定: [],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
-  },
-
-  过期: {
-    已关机: ['续费', '同步'],
-    // 如果以后有 "xxx中" 的过期状态，同样只给 ['同步'] 就行
-  },
+// 更多按钮只按业务状态控制，不再依赖运行状态。
+const stateRules: Record<string, string[]> = {
+  正常: ['开机', '关机', '重启', '断开电源', '同步', '续费', 'PUSH过户'],
+  过期: ['续费', '同步'],
+  删除: [],
+  未知状态: [],
 };
-function computeButtonStatus(businessStatus: string, runStatus: string) {
-  console.log(businessStatus, runStatus, '/////');
-  // 获取允许启用的按钮
-  const enabledButtons = stateRules[businessStatus]?.[runStatus] || [];
+function computeButtonStatus(businessStatus: string) {
+  const enabledButtons = stateRules[businessStatus] || [];
   console.log(enabledButtons, 'enabledButtons');
   // 遍历按钮数据，计算每个按钮的禁用状态
   return dropdownData.value.map((btn) => ({
@@ -657,14 +631,14 @@ const handleDropdownVisible = (visible: boolean, row: any) => {
     console.log('菜单打开，计算当前行权限:', row.hostname);
 
     // 计算状态并赋值给响应式变量
-    buttonStatuses.value = computeButtonStatus(row.businessStatus.t, row.serverStatus().t);
+    buttonStatuses.value = computeButtonStatus(row.businessStatus.t);
   }
 };
 
 // // 处理按钮点击事件
 const HandleClickBtn = async (value: string, row: any) => {
   console.log(row, 'buttonStatusesbuttonStatuses');
-  const enabledButtons = stateRules[row.businessStatus.t]?.[row.serverStatus().t] || [];
+  const enabledButtons = stateRules[row.businessStatus.t] || [];
   if (!enabledButtons.includes(value)) return;
 
   await myPush(

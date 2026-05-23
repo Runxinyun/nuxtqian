@@ -619,38 +619,15 @@ const toggleExpireSort = () => {
   initTableData();
 };
 
-// 状态规则映射表
-const stateRules: any = {
-  正常: {
-    创建中: [],
-    启动中: [],
-    关机中: [],
-    系统重装中: [],
-    重建中: [],
-    升级中: [],
-    锁定中: [],
-    解锁中: [],
-    删除中: [],
-    重启中: [],
-    断电中: [],
-    断网中: [],
-    断网恢复中: [],
-
-    // 非 “中” 状态，保留原来逻辑
-    已关机: ['开机', '重装系统', '重设密码', '续费', '升级'],
-    已断电: ['开机', '重装系统', '重设密码', '续费', '升级'],
-    锁定: [],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '续费', '升级', 'PUSH过户'],
-  },
-
-  过期: {
-    已关机: ['续费'],
-  },
+// 更多按钮只按业务状态控制，不再依赖运行状态。
+const stateRules: Record<string, string[]> = {
+  正常: ['开机', '关机', '重启', '断开电源', '续费', '升级', 'PUSH过户'],
+  过期: ['续费'],
+  删除: [],
+  未知状态: [],
 };
-function computeButtonStatus(businessStatus: string, runStatus: string) {
-  console.log(businessStatus, runStatus, '/////');
-  // 获取允许启用的按钮
-  const enabledButtons = stateRules[businessStatus]?.[runStatus] || [];
+function computeButtonStatus(businessStatus: string) {
+  const enabledButtons = stateRules[businessStatus] || [];
   console.log(enabledButtons, 'enabledButtons');
   // 遍历按钮数据，计算每个按钮的禁用状态
   return dropdownData.value.map((btn) => ({
@@ -666,7 +643,7 @@ const handleDropdownVisible = (visible: boolean, row: any) => {
   // visible 为 true 代表下拉菜单正在打开
   if (visible) {
     // 1. 获取计算后的状态
-    const statusData = computeButtonStatus(row.businessStatus.t, row.serverStatus().t);
+    const statusData = computeButtonStatus(row.businessStatus.t);
 
     // 2. 赋值给响应式变量
     buttonStatuses.value = statusData;
@@ -678,6 +655,8 @@ const handleDropdownVisible = (visible: boolean, row: any) => {
 // // 处理按钮点击事件
 const HandleClickBtn = async (value: string, row: any) => {
   console.log(row, 'buttonStatusesbuttonStatuses');
+  const enabledButtons = stateRules[row.businessStatus.t] || [];
+  if (!enabledButtons.includes(value)) return;
 
   await myPush(
     `/console/dedcloudServer?id=${row.id}&shareIp=${row.shareIp}&lineId=${row.lineId}&availableId=${row.availableId}`

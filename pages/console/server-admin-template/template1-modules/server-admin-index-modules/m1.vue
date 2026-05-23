@@ -358,41 +358,15 @@ const actions: any = ref([
   { label: 'PUSH过户', icon: 'mdi-transfer', type: 'default', color: '#1e40af' },
 ]);
 
-// 状态规则映射表
-const stateRules: any = {
-  正常: {
-    // 所有 “xxx中” 统一只有【同步】
-    创建中: ['同步'],
-    启动中: ['同步'],
-    关机中: ['同步'],
-    系统重装中: ['同步'],
-    重建中: ['同步'],
-    升级中: ['同步'],
-    锁定中: [],
-    解锁中: ['同步'],
-    删除中: ['同步'],
-    重启中: ['同步'],
-    断电中: ['同步'],
-    断网中: ['同步'],
-    断网恢复中: ['同步'],
-
-    // 非 “中” 状态，保留原来逻辑
-    已关机: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
-    已断电: ['开机', '重装系统', '重设密码', '同步', '续费', '升级'],
-
-    锁定: [],
-    运行中: ['开机', '关机', '重设密码', '重启', 'VNC连接', '重装系统', '断开电源', '同步', '续费', '升级', 'PUSH过户'],
-  },
-
-  过期: {
-    已关机: ['续费', '同步'],
-    // 如果以后有 “xxx中” 的过期状态，同样只给 ['同步'] 就行
-  },
+// 详情操作按钮与列表保持一致：只按业务状态控制，不再依赖运行状态。
+const stateRules: Record<string, string[]> = {
+  正常: ['开机', '关机', '重启', '断开电源', '重设密码', 'VNC连接', '重装系统', '同步', '续费', '升级', 'PUSH过户'],
+  过期: ['续费', '同步'],
+  删除: [],
+  未知状态: [],
 };
-function computeButtonStatus(businessStatus: string, runStatus: string) {
-  console.log(businessStatus, runStatus);
-  // 获取允许启用的按钮
-  const enabledButtons = stateRules[businessStatus]?.[runStatus] || [];
+function computeButtonStatus(businessStatus: string) {
+  const enabledButtons = stateRules[businessStatus] || [];
   console.log(enabledButtons);
   // 遍历按钮数据，计算每个按钮的禁用状态
   return actions.value.map((btn: any) => ({
@@ -412,12 +386,15 @@ const buttonStatuses: any = computed(() => {
     } else if (server.serverDetail.businessStatus === -2) {
       str = '删除';
     }
-    return computeButtonStatus(str, serverStatusData.value.label as any);
+    return computeButtonStatus(str);
   }
+  return actions.value.map((btn: any) => ({ ...btn, disabled: true }));
 });
 
 const handleActionClick = (action: any) => {
   if (action.disabled) return;
+  const enabledButtons = stateRules[businessStatusDisplay.value.label] || [];
+  if (!enabledButtons.includes(action.label)) return;
   server.btnClick(action.label, route.query.id, appContext);
 };
 
