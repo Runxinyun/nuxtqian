@@ -61,6 +61,7 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue';
+import defaultBanner from '@/assets/img/cloud-server-banner.png';
 import img from '@/assets/svg/001.svg';
 const { router } = useLocaleRouter();
 const props: any = defineProps({
@@ -74,7 +75,7 @@ const props: any = defineProps({
   },
   img: {
     type: String,
-    default: 'https://cache.yisu.com/www/images/cloud-server-banner.png',
+    default: defaultBanner,
   },
   btnText: {
     type: String,
@@ -84,24 +85,54 @@ const props: any = defineProps({
 
 // 静态数据，图标等保持不变
 const cloudServerIntro = ref({
-  features: [
-    { icon: 'https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Cloudflare-Dark.svg' },
-    { icon: 'https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Firebase-Dark.svg' },
-    { icon: 'https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Azure-Dark.svg' },
-  ],
   dataCenterIcon: img,
   cloudIcon: img,
 });
 </script>
 
 <style lang="scss" scoped>
-@media (max-width: 768px) {
-  .hero-section {
-    padding: 40px 0;
-  }
-}
 .hero-bg {
   background-repeat: no-repeat;
   background-size: 100% 100%;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 24px 0 22px;
+  }
+
+  .hero-content {
+    gap: 16px;
+  }
+
+  .hero-header {
+    margin-bottom: 12px;
+  }
+
+  .title-group {
+    margin-bottom: 8px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .hero-left > p {
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .primary-button {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .hero-bg {
+    background-size: cover;
+    background-position: center;
+  }
 }
 </style>
