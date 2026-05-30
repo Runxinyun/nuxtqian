@@ -3,14 +3,14 @@
     <!-- part1: 企业风四宫格，灰白+主色点缀 -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
       <div
-        class="item bg-white border border-gray-200 p-4 md:p-5 rounded-lg flex items-center gap-3 hover:border-primary-200 hover:shadow-sm transition-all duration-200 cursor-pointer"
+        class="home-feature-card item group"
         v-for="item in part1Data"
         :key="item.icon"
       >
-        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center">
-          <icon :name="item.icon" class="text-xl text-primary-600" />
+        <div class="home-feature-card__icon">
+          <icon :name="item.icon" class="text-xl text-primary-600 transition-transform duration-300 group-hover:scale-110" />
         </div>
-        <span class="text-[13px] md:text-[14px] text-gray-700 leading-snug">{{ $t(item.title) }}</span>
+        <span class="text-[13px] md:text-[14px] font-medium text-gray-700 leading-snug">{{ $t(item.title) }}</span>
       </div>
     </div>
     <!-- part2: 云服务器介绍，白底灰边+主色强调 -->
@@ -27,14 +27,14 @@
         <div
           v-for="(card, index) in homepageProductCards"
           :key="index"
-          class="part2-card bg-white border border-gray-200 rounded-lg p-5 md:p-6 text-left hover:border-primary-200 hover:shadow-sm transition-all duration-200 cursor-pointer animate-fade-in"
+          class="part2-card premium-card premium-card--product text-left cursor-pointer animate-fade-in"
         >
-          <div class="w-8 h-0.5 bg-primary-600 rounded mb-4" aria-hidden="true"></div>
+          <div class="premium-card__line" aria-hidden="true"></div>
           <div class="mb-3 flex items-center gap-2">
             <h3 class="text-base md:text-lg font-semibold text-gray-900">{{ card.title }}</h3>
             <span
               v-if="card.recommend"
-              class="inline-flex items-center rounded bg-red-100 px-2 py-0.5 text-xs font-medium text-red-600"
+              class="inline-flex items-center rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-600 ring-1 ring-red-100"
             >
               热销推荐
             </span>
@@ -75,7 +75,7 @@
         <div
           v-for="(item, index) in recommendDomains"
           :key="index"
-          class="bg-white border border-gray-200 rounded-lg p-5 flex flex-col items-center gap-3 hover:border-primary-300 hover:shadow-md transition-all duration-200 cursor-pointer"
+          class="domain-card bg-white border border-gray-100 rounded-2xl p-5 flex flex-col items-center gap-3 transition-all duration-300 cursor-pointer"
         >
           <div class="text-2xl font-bold" :style="{ color: item.color }">
             <span class="text-gray-400 text-xl mr-0.5">.</span>{{ item.suffix }}
@@ -85,7 +85,7 @@
             ¥{{ item.price }}<span class="text-xs font-normal text-gray-400">/首年</span>
           </div>
           <button
-            class="w-full py-1.5 bg-primary-600 hover:bg-primary-700 text-white text-sm rounded transition-colors"
+            class="w-full py-1.5 bg-primary-600 hover:bg-primary-700 text-white text-sm rounded-lg transition-colors shadow-sm shadow-primary-500/20"
             @click="searchDomain"
           >
             立即注册
@@ -117,9 +117,9 @@
         <div
           v-for="(item, index) in cloudMarketData"
           :key="index"
-          class="part3-card bg-white border border-gray-200 p-5 md:p-6 rounded-lg hover:border-primary-200 hover:shadow-sm transition-all duration-200 cursor-pointer animate-fade-in"
+          class="part3-card premium-card cursor-pointer animate-fade-in"
         >
-          <div class="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center mb-3">
+          <div class="premium-card__icon">
             <icon :name="item.icon" class="text-xl text-primary-600" />
           </div>
           <h3 class="text-base font-semibold text-gray-900 mb-2">{{ $t(item.title) }}</h3>
@@ -133,7 +133,7 @@
             </span>
           </p>
           <button
-            class="bg-primary-600 text-white text-sm px-4 py-2 rounded-md hover:bg-primary-700 transition-colors duration-200"
+            class="bg-primary-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-primary-700 transition-all duration-200 shadow-sm shadow-primary-500/20 hover:shadow-md hover:shadow-primary-500/25"
           >
             {{ $t('online_consultation') }}
           </button>
@@ -174,10 +174,10 @@
         <div
           v-for="(item, index) in infraData"
           :key="index"
-          class="infra-card bg-white border border-gray-200 rounded-lg pl-4 pr-5 py-4 flex items-center gap-4 hover:border-primary-200 hover:shadow-sm transition-all duration-200"
+          class="infra-card flex items-center gap-4"
         >
-          <div class="infra-card__accent bg-primary-600 rounded-r" aria-hidden="true"></div>
-          <div class="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center flex-shrink-0">
+          <div class="infra-card__accent" aria-hidden="true"></div>
+          <div class="infra-card__icon">
             <icon :name="item.icon" class="text-lg text-primary-600" />
           </div>
           <h3 class="infra-card__title text-sm font-semibold text-gray-900 leading-snug m-0">{{ $t(item.title) }}</h3>
@@ -394,6 +394,107 @@ const infraData = [
   }
 }
 
+/* 首页通用精致卡片 */
+.home-feature-card,
+.premium-card,
+.domain-card,
+.infra-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+      radial-gradient(circle at 18% 10%, rgba(37, 99, 235, 0.12), transparent 34%),
+      linear-gradient(135deg, rgba(37, 99, 235, 0.08), transparent 42%);
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(37, 99, 235, 0.24);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08), 0 8px 22px rgba(37, 99, 235, 0.08);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.home-feature-card {
+  min-height: 76px;
+  padding: 1rem 1.125rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.home-feature-card__icon,
+.premium-card__icon,
+.infra-card__icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--el-color-primary);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.04));
+  border: 1px solid rgba(37, 99, 235, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.home-feature-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+}
+
+.premium-card {
+  min-height: 100%;
+  padding: 1.35rem;
+  border-radius: 18px;
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.premium-card--product {
+  min-height: 156px;
+}
+
+.premium-card__line {
+  width: 36px;
+  height: 3px;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--el-color-primary), rgba(37, 99, 235, 0.28));
+}
+
+.premium-card__icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.875rem;
+  border-radius: 15px;
+}
+
+.domain-card {
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+}
+
 /* part5 基础设施建设：认证卡片 */
 .part5-infra {
   padding-bottom: 0.5rem;
@@ -416,7 +517,9 @@ const infraData = [
 }
 
 .infra-card {
-  position: relative;
+  min-height: 76px;
+  padding: 1rem 1.25rem 1rem 1rem;
+  border-radius: 16px;
 }
 
 .infra-card__accent {
@@ -424,12 +527,22 @@ const infraData = [
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 3px;
-  height: 56%;
+  width: 4px;
+  height: 52%;
   min-height: 20px;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(180deg, var(--el-color-primary), rgba(37, 99, 235, 0.35));
+}
+
+.infra-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
 }
 
 .infra-card__title {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
 }

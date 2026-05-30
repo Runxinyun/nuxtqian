@@ -12,31 +12,28 @@
         </div>
       </div>
 
-      <!-- Main Content with Sidebar -->
+      <!-- Main Content with Top Tabs -->
       <ClientOnly>
-        <div v-if="categoryData.length > 0" class="flex gap-6">
-          <!-- Left Sidebar - Custom Nav -->
-          <div class="w-52 flex-shrink-0">
-            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+        <div v-if="categoryData.length > 0" class="announcement-panel">
+          <div class="announcement-tabs">
+            <div class="announcement-tabs__nav">
               <div
                 v-for="item in categoryData"
                 :key="item.value"
                 @click="activeTab = item.value"
                 :class="[
-                  'px-5 py-3 text-sm cursor-pointer transition-colors border-l-3',
-                  activeTab === item.value
-                    ? 'text-primary bg-primary/5 font-medium border-primary'
-                    : 'text-gray-600 hover:text-primary hover:bg-gray-50 border-transparent',
+                  'announcement-tabs__item',
+                  activeTab === item.value ? 'announcement-tabs__item--active' : '',
                 ]"
               >
                 {{ item.label }}
               </div>
             </div>
+            <div class="announcement-tabs__count">共 {{ activeTotal }} 条</div>
           </div>
 
-          <!-- Right Content -->
-          <div class="flex-1 bg-white rounded-lg shadow-sm p-6">
-            <MyList :newsId="activeTab" :key="activeTab" />
+          <div class="announcement-content">
+            <MyList :newsId="activeTab" :category-name="activeCategoryName" :key="activeTab" @total-change="activeTotal = $event" />
           </div>
         </div>
 
@@ -50,13 +47,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { computed, ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import MyList from './list.vue';
 
 const route = useRoute();
 const categoryData: any = ref([]);
 const activeTab = ref('');
+const activeTotal = ref(0);
+const activeCategoryName = computed(() => categoryData.value.find((item: any) => item.value === activeTab.value)?.label || '');
 
 const loadCategories = async () => {
   try {
@@ -91,21 +90,87 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.border-l-3 {
-  border-left-width: 3px;
+.announcement-panel {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
 }
 
-@media (max-width: 1024px) {
-  .flex {
-    @apply flex-col;
+.announcement-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 32px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.announcement-tabs__nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.announcement-tabs__item {
+  position: relative;
+  padding: 22px 0 20px;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.announcement-tabs__item:hover,
+.announcement-tabs__item--active {
+  color: var(--el-color-primary);
+}
+
+.announcement-tabs__item--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px 999px 0 0;
+  background: var(--el-color-primary);
+}
+
+.announcement-tabs__count {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  background: #f3f7ff;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--el-color-primary);
+}
+
+.announcement-content {
+  padding: 26px 32px 34px;
+}
+
+@media (max-width: 768px) {
+  .announcement-tabs {
+    padding: 0 18px;
   }
 
-  .w-52 {
-    @apply w-full;
+  .announcement-tabs__nav {
+    gap: 22px;
   }
 
-  .bg-white.rounded-lg > div {
-    @apply inline-block;
+  .announcement-tabs__item {
+    padding: 18px 0 16px;
+    font-size: 15px;
+  }
+
+  .announcement-content {
+    padding: 20px 16px 28px;
   }
 }
 </style>

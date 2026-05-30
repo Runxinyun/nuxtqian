@@ -32,10 +32,17 @@
         <div class="safe-row">
           <Icon name="mdi:shield-check" class="safe-row-icon" />
           <div class="safe-row-content">
-            <span class="safe-row-name">{{ $t('safe.remote_login_alert') || '异地登录提醒' }} <span class="safe-row-status">{{ $t('safe.enabled') }}</span></span>
+            <span class="safe-row-name">
+              通知开启状态
+              <span class="safe-row-status" :class="{ 'safe-row-status--disabled': !isNotificationEnabled }">
+                {{ notificationStatusText }}
+              </span>
+            </span>
             <span class="safe-row-desc">{{ $t('safe.remote_login_alert_tip') || '开启后检测到异地登录会给你发送邮件和短信提醒' }}</span>
           </div>
-          <a class="safe-row-link" href="#">{{ $t('safe.disable') }}</a>
+          <a class="safe-row-link" href="#" @click.prevent="toggleNotification">
+            {{ notificationSubmitting ? '处理中...' : notificationActionText }}
+          </a>
         </div>
       </div>
     </section>
@@ -182,6 +189,7 @@ const bindPhoneVisible = ref(false);
 const bindWechatVisible = ref(false);
 const bindEmailSubmitting = ref(false);
 const bindPhoneSubmitting = ref(false);
+const notificationSubmitting = ref(false);
 const bindEmailFormRef = ref<InstanceType<typeof BindEmailDialog> | null>(null);
 const bindPhoneFormRef = ref<InstanceType<typeof BindPhoneDialog> | null>(null);
 
@@ -193,6 +201,36 @@ const isWechatBound = computed(() => {
   const value = home.userInfo?.bindWechat;
   return value === true || value === 1 || value === '1' || value === 'true';
 });
+
+const isNotificationEnabled = computed(() => Number(home.userInfo?.notificationEnabled) === 1);
+const notificationStatusText = computed(() => (isNotificationEnabled.value ? '已开启' : '已关闭'));
+const notificationActionText = computed(() => (isNotificationEnabled.value ? '关闭' : '开启'));
+
+const toggleNotification = async () => {
+  if (notificationSubmitting.value) return;
+
+  const nextEnabled = isNotificationEnabled.value ? 0 : 1;
+  notificationSubmitting.value = true;
+  try {
+    const { data: res } = await useApiFetch('/client/user/updateNotification', {
+      method: 'post',
+      params: {
+        notificationEnabled: nextEnabled,
+      },
+    });
+
+    if (res?.code === 200) {
+      window.$message?.success(nextEnabled === 1 ? '通知已开启' : '通知已关闭');
+      await home.getUserInfo();
+    } else {
+      window.$message?.error(res?.msg || '操作失败，请重试');
+    }
+  } catch (error) {
+    window.$message?.error('操作失败，请重试');
+  } finally {
+    notificationSubmitting.value = false;
+  }
+};
 
 const openBindEmailDialog = async () => {
   await home.getUserInfo();
@@ -482,6 +520,10 @@ const changePassword = () => {
   font-size: 12px;
   color: #059669;
   margin-left: 4px;
+}
+
+.safe-row-status--disabled {
+  color: #9ca3af;
 }
 
 .safe-row-link {

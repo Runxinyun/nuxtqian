@@ -171,9 +171,9 @@
           <span class="inline-flex items-center gap-0.5 cursor-pointer select-none" @click="toggleExpireSort">
             {{ $t('server_list.expiration_time') }}
             <Icon
-              v-if="pageData.sortField === 'endTime'"
-              :name="pageData.sortOrder === 'DESCEND' ? 'mdi:chevron-down' : 'mdi:chevron-up'"
-              class="text-base text-gray-500"
+              :name="pageData.sortField === 'endTime' && pageData.sortOrder === 'ASCEND' ? 'mdi:chevron-up' : 'mdi:chevron-down'"
+              class="text-base"
+              :class="pageData.sortField === 'endTime' ? 'text-gray-600' : 'text-gray-300'"
             />
           </span>
         </template>

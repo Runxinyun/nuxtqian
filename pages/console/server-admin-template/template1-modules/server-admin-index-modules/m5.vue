@@ -1,24 +1,34 @@
 <template>
-  <el-card 
+  <el-card
     class="flex-1"
     v-loading="loading"
     element-loading-text="加载快照数据中..."
     element-loading-background="rgba(255, 255, 255, 0.9)"
   >
-    <template #header> <component :is="cardTitle.render"></component> </template>
+    <template #header>
+      <div class="snapshot-header">
+        <div class="snapshot-title">
+          <Icon name="ion-disc-outline" class="snapshot-title__icon" />
+          <span>{{ $t('server_main.snapshot') }}</span>
+        </div>
+        <el-button type="primary" :loading="creating" @click="createSnapshot">
+          {{ $t('m5.create_snapshot') }}
+        </el-button>
+      </div>
+    </template>
 
-    <el-table :data="data" style="width: 100%">
-      <el-table-column prop="v0" :label="$t('m5.snapshot_id_1')" />
-      <el-table-column prop="v1" :label="$t('m5.snapshot_time_1')" />
-      <el-table-column prop="v2" :label="$t('m5.status')">
+    <el-table :data="snapshotList" style="width: 100%" empty-text="暂无快照记录">
+      <el-table-column prop="id" :label="$t('m5.snapshot_id_1')" min-width="180" show-overflow-tooltip />
+      <el-table-column prop="snapshotName" label="快照名称" min-width="180" show-overflow-tooltip />
+      <el-table-column prop="createTime" :label="$t('m5.snapshot_time_1')" min-width="180" />
+      <el-table-column :label="$t('m5.operation')" min-width="180" fixed="right">
         <template #default="{ row }">
-          <el-button link :type="statusColors[row.v2]"> {{ row.v2 }} </el-button>
-        </template>
-      </el-table-column>
-      <el-table-column prop="v3" :label="$t('m5.operation')">
-        <template #default="{ row }">
-          <el-button type="success">{{ $t('m5.restore') }}</el-button>
-          <el-button type="danger">{{ $t('m5.delete') }}</el-button>
+          <el-button type="success" :loading="operatingId === row.id" @click="restoreSnapshot(row)">
+            {{ $t('m5.restore') }}
+          </el-button>
+          <el-button type="danger" :loading="operatingId === row.id" @click="deleteSnapshot(row)">
+            {{ $t('m5.delete') }}
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -26,43 +36,135 @@
 </template>
 
 <script lang="ts" setup>
-import { resolveComponent, ref, h, reactive } from 'vue';
-import { ElButton } from 'element-plus';
-const { t } = useI18n();
-
-const loading = ref(false);
-
-// 获取全局注册的 <Icon> 组件
-const Icon = resolveComponent('Icon');
-const data: any = ref([]);
-// 可创建快照份数 1
-const cardTitle = reactive({
-  render: h('span', { class: 'flex gap-3 flex-wrap' }, [
-    h(Icon, { name: 'ion-disc-outline', fontSize: 21 }),
-    t('m5.snapshot_limit'),
-    h(
-      ElButton,
-      {
-        type: 'primary',
-        onclick: (row: any) => {
-          data.value.push({
-            v0: t('m5.snapshot_id_2'),
-            v1: t('m5.snapshot_time_2'),
-            v2: t('m5.creating'),
-          });
-        },
-      },
-      () => t('m5.create_snapshot')
-    ),
-    ,
-  ]),
-});
-
-const statusColors: any = {
-  创建中: 'primary', // 创建中 - 蓝色
-  已删除: 'danger', // 已删除 - 红色
-  正常: 'success', // 正常 - 绿色
+type SnapshotItem = {
+  id: string;
+  serverId: string;
+  snapshotName: string;
+  createTime: string;
 };
+
+const route = useRoute();
+const snapshotList = ref<SnapshotItem[]>([]);
+const loading = ref(false);
+const creating = ref(false);
+const operatingId = ref('');
+
+const serverId = computed(() => String(route.query.id || ''));
+
+const getSnapshotList = async () => {
+  if (!serverId.value) return;
+
+  loading.value = true;
+  try {
+    const { data: res } = await useApiFetch('/cloud/server/snapshot/list', {
+      method: 'post',
+      body: {
+        id: serverId.value,
+      },
+    });
+
+    if (res?.code === 200) {
+      snapshotList.value = Array.isArray(res.data) ? res.data : [];
+    } else {
+      window.$message?.error(res?.msg || '获取快照列表失败');
+    }
+  } catch (error) {
+    window.$message?.error('获取快照列表失败');
+  } finally {
+    loading.value = false;
+  }
+};
+
+const createSnapshot = async () => {
+  if (!serverId.value || creating.value) return;
+
+  creating.value = true;
+  try {
+    const { data: res } = await useApiFetch('/cloud/server/snapshot/create', {
+      method: 'post',
+      body: {
+        serverId: serverId.value,
+      },
+    });
+
+    if (res?.code === 200) {
+      window.$message?.success('创建快照成功');
+      await getSnapshotList();
+    } else {
+      window.$message?.error(res?.msg || '创建快照失败');
+    }
+  } catch (error) {
+    window.$message?.error('创建快照失败');
+  } finally {
+    creating.value = false;
+  }
+};
+
+const deleteSnapshot = async (row: SnapshotItem) => {
+  operatingId.value = row.id;
+  try {
+    const { data: res } = await useApiFetch('/cloud/server/snapshot/delete', {
+      method: 'post',
+      body: {
+        id: row.id,
+      },
+    });
+
+    if (res?.code === 200) {
+      window.$message?.success('删除快照成功');
+      await getSnapshotList();
+    } else {
+      window.$message?.error(res?.msg || '删除快照失败');
+    }
+  } catch (error) {
+    window.$message?.error('删除快照失败');
+  } finally {
+    operatingId.value = '';
+  }
+};
+
+const restoreSnapshot = async (row: SnapshotItem) => {
+  operatingId.value = row.id;
+  try {
+    const { data: res } = await useApiFetch('/cloud/server/snapshot/restore', {
+      method: 'post',
+      body: {
+        id: row.id,
+      },
+    });
+
+    if (res?.code === 200) {
+      window.$message?.success('还原快照成功');
+      await getSnapshotList();
+    } else {
+      window.$message?.error(res?.msg || '还原快照失败');
+    }
+  } catch (error) {
+    window.$message?.error('还原快照失败');
+  } finally {
+    operatingId.value = '';
+  }
+};
+
+watch(serverId, getSnapshotList, { immediate: true });
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.snapshot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.snapshot-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.snapshot-title__icon {
+  font-size: 21px;
+}
+</style>
