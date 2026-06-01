@@ -92,6 +92,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs';
 import RkMonitorLineChart from './charts/rk-monitor-line-chart.vue';
+import { serverStore } from '@/store/modules/server/index';
 
 type ApiResponse<T> = {
   code?: number;
@@ -135,6 +136,7 @@ type MonitorResult = {
 };
 
 const route = useRoute();
+const server = serverStore();
 
 const loading = ref(false);
 const monitorData = ref<MonitorResult | null>(null);
@@ -158,6 +160,20 @@ const toNumber = (value: unknown) => {
 };
 
 const toPercent = (value: unknown) => Number(toNumber(value).toFixed(2));
+const parseMemoryGb = (value: unknown) => {
+  if (typeof value === 'string') {
+    const match = value.match(/[\d.]+/);
+    return match ? toNumber(match[0]) : 0;
+  }
+  return toNumber(value);
+};
+const currentServerMemoryMb = computed(() => {
+  const memoryGb = parseMemoryGb(server.serverDetail?.ram);
+  return memoryGb > 0 ? memoryGb * 1024 : undefined;
+});
+const currentServerMemoryInterval = computed(() =>
+  currentServerMemoryMb.value ? currentServerMemoryMb.value / 4 : undefined,
+);
 
 const byteUnits = ['B', 'KB', 'MB', 'GB', 'TB'];
 const resolveByteUnit = (values: unknown[], suffix = '') => {
@@ -204,6 +220,8 @@ const stateSeries = computed(() => [
     data: stateData.value.map((item) => toNumber(item.memoryAssigned)),
     color: '#26deca',
     unit: 'MB',
+    max: currentServerMemoryMb.value,
+    interval: currentServerMemoryInterval.value,
   },
 ]);
 

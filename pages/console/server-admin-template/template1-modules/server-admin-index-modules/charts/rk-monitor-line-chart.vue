@@ -10,6 +10,8 @@ type SeriesItem = {
   data: number[];
   color: string;
   unit?: string;
+  max?: number;
+  interval?: number;
 };
 
 const props = defineProps<{
@@ -50,7 +52,8 @@ const buildYAxis = () => {
     type: 'value',
     name: normalizeAxisName(item.name),
     min: 0,
-    max: item.unit === '%' ? 100 : undefined,
+    max: item.max ?? (item.unit === '%' ? 100 : undefined),
+    interval: item.interval,
     position: index === 0 ? 'left' : 'right',
     nameTextStyle: {
       color: '#64748b',
