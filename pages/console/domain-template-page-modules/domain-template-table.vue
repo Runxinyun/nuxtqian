@@ -135,11 +135,11 @@
             <el-option label="个人" value="P" />
           </el-select>
         </el-form-item>
-        <el-form-item label="注册所有人中文" prop="templateInfo.organizeNameCn">
-          <el-input v-model="form.templateInfo.organizeNameCn" placeholder="注册所有人中文" clearable />
+        <el-form-item :label="organizeNameCnLabel" prop="templateInfo.organizeNameCn">
+          <el-input v-model="form.templateInfo.organizeNameCn" :placeholder="organizeNameCnPlaceholder" clearable />
         </el-form-item>
-        <el-form-item label="注册所有人英文" prop="templateInfo.organizeNameUk">
-          <el-input v-model="form.templateInfo.organizeNameUk" placeholder="注册所有人英文名字" clearable />
+        <el-form-item :label="organizeNameUkLabel" prop="templateInfo.organizeNameUk">
+          <el-input v-model="form.templateInfo.organizeNameUk" :placeholder="organizeNameUkPlaceholder" clearable />
         </el-form-item>
         <el-form-item label="注册联系人中文" prop="templateInfo.userNameCn">
           <el-input v-model="form.templateInfo.userNameCn" placeholder="注册联系人中文" clearable />
@@ -232,10 +232,10 @@
             <el-option label="其他 (QT)" value="QT" />
           </el-select>
         </el-form-item>
-        <el-form-item label="所有人证件号码" prop="templateInfo.organCode">
-          <el-input v-model="form.templateInfo.organCode" placeholder="注册所有人证件号码" clearable />
+        <el-form-item :label="organCodeLabel" prop="templateInfo.organCode">
+          <el-input v-model="form.templateInfo.organCode" :placeholder="organCodePlaceholder" clearable />
         </el-form-item>
-        <el-form-item label="证件扫描件" prop="templateInfo.organizeFile">
+        <el-form-item :label="organizeFileLabel" prop="templateInfo.organizeFile">
           <el-upload
             class="cert-upload"
             drag
@@ -257,7 +257,7 @@
             <img
               :src="certPreviewSrc"
               class="h-20 w-20 object-cover rounded border"
-              alt="证件扫描件"
+              :alt="organizeFileLabel"
             />
             <span class="text-xs text-gray-500">已上传</span>
           </div>
@@ -438,15 +438,44 @@ const validateFaxNumber = (_rule: any, value: string, callback: (error?: Error) 
 
 const validateRequiredUpload = (_rule: any, value: string, callback: (error?: Error) => void) => {
   const text = String(value ?? '').trim();
-  if (!text) return callback(new Error('请上传证件扫描件'));
+  if (!text) {
+    return callback(new Error(form.templateInfo.userType === 'C' ? '请上传企业营业执照' : '请上传证件扫描件'));
+  }
   callback();
 };
 
-const formRules = {
+const isEnterpriseUser = computed(() => form.templateInfo.userType === 'C');
+const organizeNameCnLabel = computed(() => (isEnterpriseUser.value ? '企业名称中文' : '注册所有人中文'));
+const organizeNameUkLabel = computed(() => (isEnterpriseUser.value ? '企业名称英文' : '注册所有人英文'));
+const organizeNameCnPlaceholder = computed(() =>
+  isEnterpriseUser.value ? '请输入企业名称中文' : '注册所有人中文',
+);
+const organizeNameUkPlaceholder = computed(() =>
+  isEnterpriseUser.value ? '请输入企业名称英文' : '注册所有人英文名字',
+);
+const organCodeLabel = computed(() => (isEnterpriseUser.value ? '企业信用代码' : '所有人证件号码'));
+const organCodePlaceholder = computed(() =>
+  isEnterpriseUser.value ? '请输入企业信用代码' : '注册所有人证件号码',
+);
+const organizeFileLabel = computed(() => (isEnterpriseUser.value ? '企业营业执照' : '证件扫描件'));
+
+const formRules = computed(() => ({
   name: [{ required: true, message: '请输入模板名称', trigger: 'blur' }],
   'templateInfo.userType': [{ required: true, message: '请选择用户类型', trigger: 'change' }],
-  'templateInfo.organizeNameCn': [{ required: true, message: '请输入注册所有人中文', trigger: 'blur' }],
-  'templateInfo.organizeNameUk': [{ required: true, message: '请输入注册所有人英文', trigger: 'blur' }],
+  'templateInfo.organizeNameCn': [
+    {
+      required: true,
+      message: isEnterpriseUser.value ? '请输入企业名称中文' : '请输入注册所有人中文',
+      trigger: 'blur',
+    },
+  ],
+  'templateInfo.organizeNameUk': [
+    {
+      required: true,
+      message: isEnterpriseUser.value ? '请输入企业名称英文' : '请输入注册所有人英文',
+      trigger: 'blur',
+    },
+  ],
   'templateInfo.userNameCn': [{ required: true, message: '请输入注册联系人中文', trigger: 'blur' }],
   'templateInfo.userSurnameUk': [{ required: true, message: '请输入联系人英文-姓', trigger: 'blur' }],
   'templateInfo.userNameUk': [{ required: true, message: '请输入联系人英文-名', trigger: 'blur' }],
@@ -462,9 +491,15 @@ const formRules = {
   'templateInfo.userFaxNumber': [{ validator: validateFaxNumber, trigger: 'blur' }],
   'templateInfo.userEmail': [{ validator: validateEmail, trigger: 'blur' }],
   'templateInfo.idType': [{ required: true, message: '请选择证件类型', trigger: 'change' }],
-  'templateInfo.organCode': [{ required: true, message: '请输入所有人证件号码', trigger: 'blur' }],
+  'templateInfo.organCode': [
+    {
+      required: true,
+      message: isEnterpriseUser.value ? '请输入企业信用代码' : '请输入所有人证件号码',
+      trigger: 'blur',
+    },
+  ],
   'templateInfo.organizeFile': [{ validator: validateRequiredUpload, trigger: 'change' }],
-};
+}));
 
 const formatTime = (v: string) => {
   if (!v) return '--';
@@ -744,7 +779,7 @@ const submitForm = async () => {
   const valid = await formRef.value?.validate?.().then(() => true).catch(() => false);
   if (!valid) return;
   if (certUploading.value) {
-    window.$message?.warning('证件扫描件上传中，请稍后再试');
+    window.$message?.warning(`${organizeFileLabel.value}上传中，请稍后再试`);
     return;
   }
   submitLoading.value = true;
