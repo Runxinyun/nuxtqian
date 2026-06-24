@@ -88,6 +88,7 @@ const siteDescription = computed(() => getSysBaseConfigValue('RUNXIN_SYS_DEFAULT
 const siteLogo = computed(() => getSysBaseConfigValue('RUNXIN_WEBSITE_ICON_URL')); // 建议是一张 512x512 或类似的 PNG
 const qqNumber = computed(() => getSysBaseConfigValue('RUNXIN_QQ_NUMBER')); // QQ 号码(逗号分隔)
 const siteKeywords = computed(() => getSysBaseConfigValue('RUNXIN_SYS_KEYWORDS'));
+const statisticsCode = computed(() => getSysBaseConfigValue('RUNXIN_STATISTICS_CODE'));
 const homeTitle = computed(() =>
   isHomePath(route.path)
     ? getSysBaseConfigValue('RUNXIN_SYS_TITLE') || getSysBaseConfigValue('RUNXIN_SYS_NAME') || 'Reckonkvm'
@@ -105,6 +106,64 @@ const faviconLink = computed(() => {
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
       ];
 });
+
+type HeadScriptEntry = Record<string, any>;
+
+const decodeHtmlEntities = (value: string) =>
+  value
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+
+const parseScriptAttrs = (attrsText: string) => {
+  const attrs: HeadScriptEntry = {};
+  const attrRegex = /([:\w-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+  let match: RegExpExecArray | null;
+
+  while ((match = attrRegex.exec(attrsText)) !== null) {
+    const name = match[1];
+    if (!name || name.toLowerCase() === 'script') continue;
+    attrs[name] = match[2] ?? match[3] ?? match[4] ?? true;
+  }
+
+  return attrs;
+};
+
+const parseStatisticsScripts = (code?: string): HeadScriptEntry[] => {
+  const rawCode = decodeHtmlEntities(String(code || '').trim());
+  if (!rawCode) return [];
+
+  const scripts: HeadScriptEntry[] = [];
+  const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  let match: RegExpExecArray | null;
+
+  while ((match = scriptRegex.exec(rawCode)) !== null) {
+    const attrs = parseScriptAttrs(match[1] || '');
+    const children = (match[2] || '').trim();
+
+    scripts.push({
+      key: `statistics-code-${scripts.length}`,
+      tagPosition: 'head',
+      ...attrs,
+      ...(children ? { children } : {}),
+    });
+  }
+
+  if (scripts.length > 0) return scripts;
+
+  return [
+    {
+      key: 'statistics-code-inline',
+      tagPosition: 'head',
+      children: rawCode,
+    },
+  ];
+};
+
+const statisticsScripts = computed(() => parseStatisticsScripts(statisticsCode.value));
+
 useHead(() => ({
   // ① 页面标题模板 —— 影响搜索结果“蓝色标题”怎么显示
   //    跟按钮没关系，只是把所有页面标题都统一成「具体页面 - 站点名」这种形式。
@@ -194,6 +253,7 @@ useHead(() => ({
         ],
       }),
     },
+    ...statisticsScripts.value,
   ],
 }));
 

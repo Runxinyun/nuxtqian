@@ -45,6 +45,17 @@
           <Icon :name="action.icon" class="text-sm" />
           <span>{{ action.label }}</span>
         </button>
+        <button
+          v-if="serverAiEnabled"
+          type="button"
+          :disabled="aiDiagnosing || !server.serverDetail"
+          @click="handleAiDiagnosis"
+          class="overview-ai-btn"
+          :class="{ 'cursor-not-allowed opacity-60': aiDiagnosing || !server.serverDetail }"
+        >
+          <Icon name="mdi:robot-outline" class="text-sm" />
+          <span>{{ aiDiagnosing ? '诊断中' : 'AI诊断' }}</span>
+        </button>
       </div>
     </div>
 
@@ -153,6 +164,109 @@
         </section>
       </div>
     </div>
+
+    <el-dialog v-model="aiDiagnosisVisible" width="860px" class="overview-ai-dialog" destroy-on-close>
+      <template #header>
+        <div class="overview-ai-dialog__header">
+          <div class="overview-ai-dialog__icon">
+            <Icon name="mdi:robot-outline" />
+          </div>
+          <div>
+            <h3>AI服务器诊断</h3>
+            <p>基于当前服务器详情生成风险分析和处理建议</p>
+          </div>
+        </div>
+      </template>
+
+      <div v-loading="aiDiagnosing" class="overview-ai-panel">
+        <template v-if="aiDiagnosisResult">
+          <div class="overview-ai-layout">
+            <div class="overview-ai-report">
+              <div class="overview-ai-summary">
+                <div class="overview-ai-summary__head">
+                  <div>
+                    <span class="overview-ai-summary__title">诊断摘要</span>
+                    <p class="overview-ai-summary__sub">当前服务器状态与配置综合评估</p>
+                  </div>
+                  <el-tag :type="aiLevelMeta.type" effect="light">{{ aiLevelMeta.label }}</el-tag>
+                </div>
+                <p class="overview-ai-summary__text">{{ aiDiagnosisResult.summary || '暂无诊断摘要' }}</p>
+                <span v-if="aiDiagnosisResult.generatedAt" class="overview-ai-time">
+                  生成时间：{{ aiDiagnosisResult.generatedAt }}
+                </span>
+              </div>
+
+              <div class="overview-ai-section">
+                <h4>异常点</h4>
+                <el-empty v-if="!aiDiagnosisResult.anomalies?.length" description="未发现明显异常" :image-size="80" />
+                <ul v-else class="overview-ai-list">
+                  <li v-for="item in aiDiagnosisResult.anomalies" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+
+              <div class="overview-ai-section">
+                <h4>处理建议</h4>
+                <el-empty v-if="!aiDiagnosisResult.suggestions?.length" description="暂无处理建议" :image-size="80" />
+                <ul v-else class="overview-ai-list">
+                  <li v-for="item in aiDiagnosisResult.suggestions" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="overview-ai-section overview-ai-chat">
+              <h4>继续追问</h4>
+              <div class="overview-ai-chat__messages">
+                <div v-if="!aiChatMessages.length" class="overview-ai-chat__empty">
+                  可以继续询问“这台服务器适合跑什么业务？”或“现在需要处理什么？”
+                </div>
+                <div
+                  v-for="(message, index) in aiChatMessages"
+                  :key="`${message.role}-${index}`"
+                  class="overview-ai-chat__message"
+                  :class="[`overview-ai-chat__message--${message.role}`, { 'overview-ai-chat__message--pending': message.pending }]"
+                >
+                  <span class="overview-ai-chat__role">{{ message.role === 'user' ? '我' : 'AI' }}</span>
+                  <div>
+                    <p>
+                      <span v-if="message.pending" class="overview-ai-chat__typing">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                      </span>
+                      <span>{{ message.content }}</span>
+                    </p>
+                    <span v-if="message.generatedAt">{{ message.generatedAt }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="overview-ai-chat__input">
+                <el-input
+                  v-model="aiChatInput"
+                  type="textarea"
+                  :rows="2"
+                  resize="none"
+                  maxlength="300"
+                  show-word-limit
+                  :disabled="aiChatLoading"
+                  placeholder="继续向 AI 提问..."
+                  @keydown.enter.exact.prevent="handleAiChat"
+                />
+                <el-button type="primary" :loading="aiChatLoading" @click="handleAiChat">发送</el-button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <el-empty v-else description="点击 AI诊断 后生成服务器分析报告" />
+      </div>
+
+      <template #footer>
+        <div class="overview-ai-dialog__footer">
+          <el-button @click="aiDiagnosisVisible = false">关闭</el-button>
+          <el-button type="primary" :loading="aiDiagnosing" @click="handleAiDiagnosis">重新诊断</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -163,6 +277,32 @@ import { serverStore } from '@/store/modules/server/index';
 import { useDateFormat } from '@vueuse/core';
 import { resolveOsClassIcon } from '@/composables/osTypeIcon';
 const { t } = useI18n();
+
+type ApiResponse<T> = {
+  code?: number;
+  msg?: string;
+  data?: T;
+};
+
+type MonitorAiDiagnosisResult = {
+  level?: 'normal' | 'warning' | 'critical' | string;
+  summary?: string;
+  anomalies?: string[];
+  suggestions?: string[];
+  generatedAt?: string;
+};
+
+type MonitorAiChatResult = {
+  answer?: string;
+  generatedAt?: string;
+};
+
+type AiChatMessage = {
+  role: 'user' | 'assistant';
+  content: string;
+  generatedAt?: string;
+  pending?: boolean;
+};
 
 function isCopyableConfigLabel(label: string) {
   return (
@@ -185,6 +325,12 @@ const osDetailIcon = computed(() =>
 );
 
 const loading = ref(false);
+const aiDiagnosing = ref(false);
+const aiDiagnosisVisible = ref(false);
+const aiDiagnosisResult = ref<MonitorAiDiagnosisResult | null>(null);
+const aiChatLoading = ref(false);
+const aiChatInput = ref('');
+const aiChatMessages = ref<AiChatMessage[]>([]);
 
 // 服务器状态
 const serverStatusData = computed(() => {
@@ -342,6 +488,18 @@ const businessStatusDisplay = computed(() => {
   if (bs === -2) return { label: '删除', colorHex: '#dc2626' };
   return { label: '未知状态', colorHex: '#6b7280' };
 });
+const serverAiApiUrl = computed(() => useSysBaseConfig('RUNXIN_MONITOR_AI_API_URL') || '/cloud/server/monitor/ai/diagnose');
+const serverAiEnabled = computed(() => useSysBaseConfig('RUNXIN_MONITOR_AI_ENABLED') === '1');
+const aiLevelMeta = computed(() => {
+  const level = aiDiagnosisResult.value?.level;
+  const metaMap: Record<string, { label: string; type: 'success' | 'warning' | 'danger' | 'info' }> = {
+    normal: { label: '正常', type: 'success' },
+    warning: { label: '警告', type: 'warning' },
+    critical: { label: '严重', type: 'danger' },
+  };
+
+  return metaMap[String(level || '').toLowerCase()] ?? { label: level || '未知', type: 'info' };
+});
 
 // 操作按钮
 const actions: any = ref([
@@ -396,6 +554,108 @@ const handleActionClick = (action: any) => {
   const enabledButtons = stateRules[businessStatusDisplay.value.label] || [];
   if (!enabledButtons.includes(action.label)) return;
   server.btnClick(action.label, route.query.id, appContext);
+};
+
+const buildSafeServerDetail = () => {
+  const detail = { ...(server.serverDetail || {}) } as Record<string, any>;
+  delete detail.systemPassword;
+  delete detail.password;
+  return detail;
+};
+const isPasswordInfo = (label: string) => label === '远程密码' || label === t('server_main.remote_password');
+
+const handleAiDiagnosis = async () => {
+  if (!server.serverDetail) {
+    window.$message?.warning('暂无可诊断的服务器详情');
+    return;
+  }
+
+  if (!serverAiApiUrl.value) {
+    window.$message?.warning('AI诊断接口未配置');
+    return;
+  }
+
+  aiDiagnosisVisible.value = true;
+  aiDiagnosisResult.value = null;
+  aiChatMessages.value = [];
+  aiChatInput.value = '';
+  aiDiagnosing.value = true;
+  try {
+    const { data: res } = await useApiFetch<ApiResponse<MonitorAiDiagnosisResult>>(serverAiApiUrl.value, {
+      method: 'POST',
+      body: {
+        source: 'serverOverview',
+        server: buildSafeServerDetail(),
+        overview: {
+          businessStatus: businessStatusDisplay.value.label,
+          serverStatus: serverStatusData.value?.label,
+          basicInfo: basicInfo.value,
+          configSpecInfo: configSpecInfo.value,
+          configRemoteInfo: configRemoteInfo.value.filter((item) => !isPasswordInfo(item.label)),
+          otherInfo: otherInfo.value,
+        },
+      },
+    });
+
+    if (res?.code === 200) {
+      aiDiagnosisResult.value = res.data ?? null;
+    } else {
+      window.$message?.error(res?.msg || 'AI诊断失败');
+    }
+  } finally {
+    aiDiagnosing.value = false;
+  }
+};
+
+const handleAiChat = async () => {
+  const question = aiChatInput.value.trim();
+  if (!question) {
+    window.$message?.warning('请输入要追问的问题');
+    return;
+  }
+
+  if (!aiDiagnosisResult.value) {
+    window.$message?.warning('请先生成诊断报告');
+    return;
+  }
+
+  aiChatMessages.value.push({ role: 'user', content: question });
+  const pendingMessage: AiChatMessage = { role: 'assistant', content: '正在分析并生成回复...', pending: true };
+  aiChatMessages.value.push(pendingMessage);
+  aiChatInput.value = '';
+  aiChatLoading.value = true;
+  try {
+    const { data: res } = await useApiFetch<ApiResponse<MonitorAiChatResult>>('/cloud/server/monitor/ai/chat', {
+      method: 'POST',
+      body: {
+        source: 'serverOverview',
+        question,
+        server: buildSafeServerDetail(),
+        diagnosis: aiDiagnosisResult.value,
+        messages: aiChatMessages.value,
+        overview: {
+          businessStatus: businessStatusDisplay.value.label,
+          serverStatus: serverStatusData.value?.label,
+          basicInfo: basicInfo.value,
+          configSpecInfo: configSpecInfo.value,
+          configRemoteInfo: configRemoteInfo.value.filter((item) => !isPasswordInfo(item.label)),
+          otherInfo: otherInfo.value,
+        },
+      },
+    });
+
+    if (res?.code === 200) {
+      pendingMessage.content = res.data?.answer || '暂无回复内容';
+      pendingMessage.generatedAt = res.data?.generatedAt;
+      pendingMessage.pending = false;
+    } else {
+      pendingMessage.content = res?.msg || 'AI回复失败，请稍后重试';
+      pendingMessage.pending = false;
+      window.$message?.error(res?.msg || 'AI回复失败');
+    }
+  } finally {
+    aiChatLoading.value = false;
+  }
 };
 
 const lockReasonText = computed(() => {
@@ -665,6 +925,235 @@ const handleAction = (action: any) => {
 
 .overview-copy-btn {
   @apply shrink-0 rounded p-1 text-gray-400 transition-colors hover:bg-primary-50 hover:text-primary-600;
+}
+
+.overview-ai-btn {
+  @apply inline-flex items-center gap-1.5 rounded-md border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-all duration-200 hover:border-emerald-400 hover:bg-emerald-100;
+}
+
+:deep(.overview-ai-dialog) {
+  @apply overflow-hidden rounded-2xl;
+}
+
+:deep(.overview-ai-dialog .el-dialog__header) {
+  @apply m-0 border-b border-slate-100 bg-gradient-to-r from-indigo-50 via-sky-50 to-emerald-50 px-5 py-4;
+}
+
+:deep(.overview-ai-dialog .el-dialog__body) {
+  @apply px-5 py-4;
+}
+
+:deep(.overview-ai-dialog .el-dialog__footer) {
+  @apply border-t border-slate-100 px-5 py-3;
+}
+
+.overview-ai-dialog__header {
+  @apply flex items-center gap-3;
+}
+
+.overview-ai-dialog__header h3 {
+  @apply m-0 text-base font-bold text-slate-900;
+}
+
+.overview-ai-dialog__header p {
+  @apply m-0 mt-1 text-xs text-slate-500;
+}
+
+.overview-ai-dialog__icon {
+  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-xl text-primary-600 shadow-sm ring-1 ring-primary-100;
+}
+
+.overview-ai-dialog__footer {
+  @apply flex justify-end gap-2;
+}
+
+.overview-ai-panel {
+  @apply min-h-[300px];
+}
+
+.overview-ai-layout {
+  @apply grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px];
+}
+
+.overview-ai-report {
+  @apply min-w-0;
+}
+
+.overview-ai-summary {
+  @apply rounded-2xl border border-primary-100 bg-gradient-to-b from-white to-primary-50/40 p-4 shadow-sm;
+}
+
+.overview-ai-summary__head {
+  @apply mb-3 flex items-start justify-between gap-3;
+}
+
+.overview-ai-summary__title {
+  @apply text-sm font-bold text-slate-900;
+}
+
+.overview-ai-summary__sub {
+  @apply m-0 mt-1 text-xs text-slate-400;
+}
+
+.overview-ai-summary__text {
+  @apply m-0 rounded-xl bg-white/80 p-3 text-[13px] leading-7 text-slate-700;
+}
+
+.overview-ai-time {
+  @apply mt-3 inline-flex rounded-full bg-white px-2.5 py-1 text-xs text-slate-400 ring-1 ring-slate-100;
+}
+
+.overview-ai-section {
+  @apply mt-5 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm;
+}
+
+.overview-ai-section h4 {
+  @apply mb-3 mt-0 flex items-center gap-2 text-sm font-bold text-slate-900;
+}
+
+.overview-ai-section h4::before {
+  @apply h-3.5 w-1 rounded-full bg-primary-500 content-[''];
+}
+
+.overview-ai-list {
+  @apply m-0 flex list-none flex-col gap-2 p-0;
+}
+
+.overview-ai-list li {
+  @apply relative rounded-xl border border-slate-100 bg-slate-50/80 py-3 pl-8 pr-3 text-[13px] leading-6 text-slate-700;
+}
+
+.overview-ai-list li::before {
+  @apply absolute left-3 top-[18px] h-2 w-2 rounded-full bg-primary-500 ring-4 ring-primary-100 content-[''];
+}
+
+.overview-ai-chat {
+  @apply sticky top-0 mt-0 flex max-h-[560px] flex-col bg-slate-50/60;
+}
+
+.overview-ai-chat__messages {
+  @apply flex min-h-[260px] flex-1 flex-col gap-2 overflow-y-auto rounded-xl border border-slate-100 bg-white p-3;
+}
+
+.overview-ai-chat__empty {
+  @apply py-4 text-center text-xs text-slate-400;
+}
+
+.overview-ai-chat__message {
+  @apply flex gap-2;
+}
+
+.overview-ai-chat__message--user {
+  @apply justify-end;
+}
+
+.overview-ai-chat__message--assistant {
+  @apply justify-start;
+}
+
+.overview-ai-chat__role {
+  @apply mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-50 text-xs font-semibold text-primary-600;
+}
+
+.overview-ai-chat__message--user .overview-ai-chat__role {
+  @apply order-2 bg-emerald-50 text-emerald-600;
+}
+
+.overview-ai-chat__message div {
+  @apply max-w-[82%] rounded-xl border border-slate-100 bg-slate-50 px-3 py-2;
+}
+
+.overview-ai-chat__message--user div {
+  @apply bg-primary-50;
+}
+
+.overview-ai-chat__message--pending div {
+  @apply bg-white;
+}
+
+.overview-ai-chat__message p {
+  @apply m-0 flex items-center gap-2 whitespace-pre-wrap text-[13px] leading-6 text-slate-700;
+}
+
+.overview-ai-chat__message span:not(.overview-ai-chat__role) {
+  @apply mt-1 inline-block text-[11px] text-slate-400;
+}
+
+.overview-ai-chat__input {
+  @apply relative mt-3 rounded-2xl border border-blue-100 bg-white py-2.5 pl-3 pr-[82px] shadow-[0_10px_26px_rgba(37,99,235,0.08)] transition-all duration-200;
+}
+
+.overview-ai-chat__input:focus-within {
+  @apply border-blue-300 shadow-[0_12px_28px_rgba(37,99,235,0.14)];
+}
+
+.overview-ai-chat__input :deep(.el-textarea__inner) {
+  min-height: 44px !important;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.overview-ai-chat__input :deep(.el-textarea__inner:focus) {
+  box-shadow: none;
+}
+
+.overview-ai-chat__input :deep(.el-input__count) {
+  right: 0;
+  bottom: -4px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.overview-ai-chat__input .el-button {
+  @apply absolute bottom-2.5 right-2.5 h-[34px] min-w-[58px] rounded-xl font-semibold;
+}
+
+@media (max-width: 900px) {
+  .overview-ai-layout {
+    @apply grid-cols-1;
+  }
+
+  .overview-ai-chat {
+    @apply static max-h-none;
+  }
+}
+
+.overview-ai-chat__typing {
+  @apply inline-flex items-center gap-1;
+}
+
+.overview-ai-chat__typing i {
+  @apply h-1.5 w-1.5 rounded-full bg-primary-400;
+  animation: overview-ai-typing 1s infinite ease-in-out;
+}
+
+.overview-ai-chat__typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.overview-ai-chat__typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes overview-ai-typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
 }
 
 /* 移除 Element Plus 按钮默认的 margin */
