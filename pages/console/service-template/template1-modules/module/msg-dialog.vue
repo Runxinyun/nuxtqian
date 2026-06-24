@@ -522,7 +522,10 @@ defineExpose({
 
 <style lang="scss" scoped>
 .workorder-card {
-  width: min(1080px, calc(100vw - 120px));
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  margin: 0 auto;
 
   :deep(.el-card__header) {
     padding: 20px;
@@ -540,6 +543,8 @@ defineExpose({
   grid-template-columns: minmax(0, 1fr) 300px;
   gap: 20px;
   align-items: stretch;
+  width: 100%;
+  min-width: 0;
 }
 
 .workorder-main {
@@ -1027,7 +1032,22 @@ defineExpose({
 
 @media (max-width: 1100px) {
   .workorder-card {
-    width: min(920px, calc(100vw - 48px));
+    max-width: 920px;
+  }
+
+  .workorder-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .workorder-sidebar {
+    position: sticky;
+    order: initial;
+  }
+}
+
+@media (max-width: 860px) {
+  .workorder-card {
+    width: 100%;
   }
 
   .workorder-layout {
@@ -1037,12 +1057,6 @@ defineExpose({
   .workorder-sidebar {
     position: static;
     order: -1;
-  }
-}
-
-@media (max-width: 768px) {
-  .workorder-card {
-    width: calc(100vw - 24px);
   }
 
   .message-bubble {

@@ -300,6 +300,11 @@ const detailClick = (row: any) => {
     message: () => h(MsgDialog, { row }),
     showCancelButton: false,
     showConfirmButton: false,
+    customClass: 'workorder-detail-message-box',
+    customStyle: {
+      width: 'min(1120px, calc(100vw - 48px))',
+      maxWidth: 'calc(100vw - 48px)',
+    },
     beforeClose: async (action, instance, done) => {
       if (action === 'confirm') {
         //  异步
@@ -453,6 +458,127 @@ const openDialog = () => {
 }
 </style>
 <style>
+.message-box-custom-class0 {
+  width: 600px !important;
+  max-width: calc(100vw - 48px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+}
+
+.message-box-custom-class0 .el-message-box__header {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #eef2f7;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.message-box-custom-class0 .el-message-box__title {
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.message-box-custom-class0 .el-message-box__headerbtn {
+  top: 18px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.message-box-custom-class0 .el-message-box__headerbtn:hover {
+  background: #f1f5f9;
+}
+
+.message-box-custom-class0 .el-message-box__content {
+  padding: 18px 24px 8px;
+  color: #334155;
+}
+
+.message-box-custom-class0 .el-message-box__container {
+  display: block;
+}
+
+.message-box-custom-class0 .el-message-box__message {
+  width: 100%;
+  padding: 0;
+}
+
+.message-box-custom-class0 .el-message-box__btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 14px 24px 22px;
+  border-top: 1px solid #eef2f7;
+  background: #ffffff;
+}
+
+.message-box-custom-class0 .el-message-box__btns .el-button {
+  min-width: 78px;
+  height: 38px;
+  margin-left: 0 !important;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+div.el-message-box.workorder-detail-message-box,
+.workorder-detail-message-box {
+  width: min(1120px, calc(100vw - 48px)) !important;
+  max-width: calc(100vw - 48px) !important;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+}
+
+.workorder-detail-message-box .el-message-box__header {
+  min-height: 60px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #eef2f7;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.workorder-detail-message-box .el-message-box__title {
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.workorder-detail-message-box .el-message-box__headerbtn {
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.workorder-detail-message-box .el-message-box__headerbtn:hover {
+  background: #f1f5f9;
+}
+
+.workorder-detail-message-box .el-message-box__content {
+  padding: 16px;
+}
+
+.workorder-detail-message-box .el-message-box__container {
+  display: block;
+}
+
+.workorder-detail-message-box .el-message-box__message {
+  width: 100%;
+  padding: 0;
+}
+
 .systemDialog0 {
   width: 600px;
 }

@@ -1,19 +1,27 @@
 <template>
-  <el-card shadow="never">
-    <el-form :model="form" :rules="rules" ref="workorderForm" label-position="top" class="workorder-form w-[500px]">
-      <div>
-        <!-- 咨询类型 -->
-        <el-form-item label="咨询类型" prop="consultType">
-          <el-select v-model="form.consultType" placeholder="请选择咨询类型" class="compact-field" :teleported="true">
-            <el-option v-for="item in form.consultTypeOption" :key="item.id" :label="item.typeName" :value="item.id" />
-          </el-select>
-        </el-form-item>
+  <div class="workorder-panel">
+    <div class="workorder-intro">
+      <div class="workorder-intro__icon">
+        <Icon name="mdi:clipboard-text-outline" />
       </div>
+      <div>
+        <h3>提交问题给技术支持</h3>
+        <p>请尽量描述问题现象、影响范围和期望处理方式，便于我们更快定位。</p>
+      </div>
+    </div>
+
+    <el-form :model="form" :rules="rules" ref="workorderForm" label-position="top" class="workorder-form">
+      <!-- 咨询类型 -->
+      <el-form-item label="咨询类型" prop="consultType" class="workorder-field">
+        <el-select v-model="form.consultType" placeholder="请选择咨询类型" class="compact-field" :teleported="true">
+          <el-option v-for="item in form.consultTypeOption" :key="item.id" :label="item.typeName" :value="item.id" />
+        </el-select>
+      </el-form-item>
 
       <!-- 产品选择 -->
       <!-- 产品选择 -->
-      <el-form-item v-if="needSelectProduct" label="产品选择" prop="product" class="flex flex-col">
-        <div class="flex items-center gap-3 w-full">
+      <el-form-item v-if="needSelectProduct" label="关联产品" prop="product" class="workorder-field">
+        <div class="workorder-product-row">
           <el-select
             v-model="form.productCategory"
             placeholder="选择产品类别"
@@ -39,12 +47,12 @@
         </div>
       </el-form-item>
       <!-- 工单标题 -->
-      <el-form-item label="工单标题" prop="title">
+      <el-form-item label="工单标题" prop="title" class="workorder-field">
         <el-input v-model="form.title" placeholder="请输入工单标题" clearable class="compact-field" />
       </el-form-item>
 
       <!-- 工单内容 -->
-      <el-form-item label="工单内容" prop="content">
+      <el-form-item label="工单内容" prop="content" class="workorder-field workorder-field--content">
         <el-input v-model="form.content" type="textarea" :rows="4" placeholder="请输入工单详细内容" resize="vertical" class="compact-textarea" />
       </el-form-item>
 
@@ -56,7 +64,7 @@
         </div>
       </el-form-item> -->
     </el-form>
-  </el-card>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -207,36 +215,160 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
-:deep(.el-form-item__content) {
-  width: 100% !important;
-}
-:deep(.el-form-item__label) {
-  width: 100% !important;
-}
-.workorder-card {
-  @apply bg-white rounded-lg shadow-md p-6 max-w-2xl mx-auto;
+.workorder-panel {
+  width: 520px;
+  max-width: calc(100vw - 96px);
+  padding: 4px 2px 0;
 }
 
-.header {
-  @apply flex items-center text-lg font-semibold text-gray-800 mb-6;
+.workorder-intro {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
 }
 
-.content {
-  @apply mt-4;
+.workorder-intro__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #2563eb;
+  font-size: 20px;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.12);
+}
+
+.workorder-intro h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.workorder-intro p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #64748b;
 }
 
 .workorder-form {
-  @apply space-y-4;
+  width: 100%;
+}
+
+.workorder-form :deep(.el-form-item) {
+  display: block;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid #edf2f7;
+  border-radius: 16px;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.workorder-form :deep(.el-form-item:hover),
+.workorder-form :deep(.el-form-item.is-error),
+.workorder-form :deep(.el-form-item:focus-within) {
+  border-color: #bfdbfe;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.workorder-form :deep(.el-form-item__label) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100% !important;
+  height: auto;
+  min-height: 22px;
+  margin: 0;
+  padding: 0 0 8px !important;
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: left;
+}
+
+.workorder-form :deep(.el-form-item__content) {
+  display: block;
+  width: 100% !important;
+  line-height: normal;
+}
+
+.compact-field {
+  width: 100%;
+}
+
+.workorder-product-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
 }
 
 :deep(.compact-field .el-input__wrapper) {
-  min-height: 36px;
-  padding-top: 0;
-  padding-bottom: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  box-shadow: 0 0 0 1px #e2e8f0;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:deep(.compact-field .el-input__wrapper:hover),
+:deep(.compact-field .el-input__wrapper.is-focus) {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #60a5fa;
+}
+
+:deep(.compact-field .el-select__wrapper) {
+  min-height: 42px;
+  border-radius: 12px;
+  background: #f8fafc;
+  box-shadow: 0 0 0 1px #e2e8f0;
+}
+
+:deep(.compact-field .el-select__wrapper:hover),
+:deep(.compact-field .el-select__wrapper.is-focused) {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #60a5fa;
 }
 
 :deep(.compact-textarea .el-textarea__inner) {
-  padding: 8px 10px;
-  line-height: 1.45;
+  min-height: 128px !important;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  box-shadow: 0 0 0 1px #e2e8f0;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:deep(.compact-textarea .el-textarea__inner:hover),
+:deep(.compact-textarea .el-textarea__inner:focus) {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #60a5fa;
+}
+
+.workorder-form :deep(.el-form-item__error) {
+  position: static;
+  padding-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .workorder-panel {
+    max-width: calc(100vw - 48px);
+  }
+
+  .workorder-product-row {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
