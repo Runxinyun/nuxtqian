@@ -27,6 +27,7 @@
     "dayjs-nuxt": "2.1.11",
     "echarts": "^5.4.3",
     "echarts-liquidfill": "^3.1.0",
+    "element-china-area-data": "^6.1.0",
     "element-plus": "^2.9.7",
     "fs-extra": "^11.3.0",
     "gsap": "^3.13.0",
