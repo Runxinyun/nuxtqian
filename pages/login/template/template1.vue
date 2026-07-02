@@ -7,7 +7,7 @@
 
   <div class="body pt-[60px] xl:pt-[67.8px] px-0">
     <div
-      class="login-page pb-12 flex relative overflow-x-hidden pt-8 bg-cover bg-center bg-no-repeat"
+      class="login-page flex-1 pb-12 flex relative overflow-x-hidden pt-8 bg-cover bg-center bg-no-repeat"
       style="background-image: url('/login-bg/bg.png'); background-position: center 100%;"
     >
       <div class="flex w-full px-4 sm:px-6 md:px-10 xl:px-16 max-w-[100vw] overflow-x-hidden items-start">

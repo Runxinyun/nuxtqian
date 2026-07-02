@@ -27,7 +27,7 @@
           <template v-if="home.userInfo?.email">
             <span class="safe-row-link-disabled">联系客服修改</span>
           </template>
-          <a v-else class="safe-row-link" href="#" @click.prevent="openBindEmailDialog">{{ $t('safe.bind_now_1') }}</a>
+          <el-button v-else class="safe-row-link table-action-btn" @click="openBindEmailDialog">{{ $t('safe.bind_now_1') }}</el-button>
         </div>
         <div class="safe-row">
           <Icon name="mdi:shield-check" class="safe-row-icon" />
@@ -40,9 +40,20 @@
             </span>
             <span class="safe-row-desc">{{ $t('safe.remote_login_alert_tip') || '开启后检测到异地登录会给你发送邮件和短信提醒' }}</span>
           </div>
-          <a class="safe-row-link" href="#" @click.prevent="toggleNotification">
+          <el-button class="safe-row-link table-action-btn" :loading="notificationSubmitting" @click="toggleNotification">
             {{ notificationSubmitting ? '处理中...' : notificationActionText }}
-          </a>
+          </el-button>
+        </div>
+        <div class="safe-row">
+          <Icon name="simple-icons:telegram" class="safe-row-icon" />
+          <div class="safe-row-content">
+            <span class="safe-row-name">Telegram通知绑定</span>
+            <span class="safe-row-desc">{{ telegramBindingDesc }}</span>
+          </div>
+          <span v-if="isTelegramBound" class="safe-row-link-disabled">已绑定</span>
+          <el-button v-else class="safe-row-link table-action-btn" :loading="telegramBindingLoading" @click="openTelegramBindDialog">
+            {{ telegramBindingLoading ? '生成中...' : '立即绑定' }}
+          </el-button>
         </div>
       </div>
     </section>
@@ -60,7 +71,7 @@
           <template v-if="home.userInfo?.phone">
             <span class="safe-row-link-disabled">联系客服修改</span>
           </template>
-          <a v-else class="safe-row-link" href="#" @click.prevent="openBindPhoneDialog">{{ $t('safe.bind_now_3') }}</a>
+          <el-button v-else class="safe-row-link table-action-btn" @click="openBindPhoneDialog">{{ $t('safe.bind_now_3') }}</el-button>
         </div>
         <div class="safe-row">
           <Icon name="mdi:lock-outline" class="safe-row-icon" />
@@ -68,7 +79,7 @@
             <span class="safe-row-name">{{ $t('safe.login_password') }}</span>
             <span class="safe-row-desc">{{ $t('safe.password_security_tip') }}</span>
           </div>
-          <a class="safe-row-link" href="#" @click.prevent="changePassword">{{ $t('safe.modify_password') || '修改密码' }}</a>
+          <el-button class="safe-row-link table-action-btn" @click="changePassword">{{ $t('safe.modify_password') || '修改密码' }}</el-button>
         </div>
         <div class="safe-row">
           <Icon name="simple-icons:wechat" class="safe-row-icon" />
@@ -77,7 +88,7 @@
             <span class="safe-row-desc">{{ isWechatBound ? '当前账号已绑定微信登录' : $t('safe.wechat_login_tip') }}</span>
           </div>
           <span v-if="isWechatBound" class="safe-row-link-disabled">已绑定</span>
-          <a v-else class="safe-row-link" href="#" @click.prevent="openWechatBindDialog">{{ $t('safe.bind_now_4') }}</a>
+          <el-button v-else class="safe-row-link table-action-btn" @click="openWechatBindDialog">{{ $t('safe.bind_now_4') }}</el-button>
         </div>
       </div>
     </section>
@@ -92,7 +103,7 @@
             <span class="safe-row-name">{{ $t('safe.personal_real_name') }}</span>
             <span class="safe-row-desc">{{ setting.isRealName === '1' ? $t('safe.verified_1') : ($t('safe.personal_not_verified') || '您尚未进行实名认证') }}</span>
           </div>
-          <a class="safe-row-link" href="#" @click.prevent="myPush('/console/verified')">{{ setting.isRealName === '1' ? $t('safe.view_1') : ($t('safe.go_authenticate') || '前往认证') }}</a>
+          <el-button class="safe-row-link table-action-btn" @click="myPush('/console/verified')">{{ setting.isRealName === '1' ? $t('safe.view_1') : ($t('safe.go_authenticate') || '前往认证') }}</el-button>
         </div>
         <div class="safe-row">
           <Icon name="mdi:office-building-outline" class="safe-row-icon" />
@@ -100,7 +111,7 @@
             <span class="safe-row-name">{{ $t('safe.enterprise_real_name') }}</span>
             <span class="safe-row-desc">{{ setting.isRealName === '2' ? $t('safe.verified_2') : ($t('safe.enterprise_not_verified') || '您尚未进行企业实名认证') }}</span>
           </div>
-          <a class="safe-row-link" href="#" @click.prevent="myPush('/console/verified')">{{ setting.isRealName === '2' ? $t('safe.view_2') : ($t('safe.go_authenticate') || '前往认证') }}</a>
+          <el-button class="safe-row-link table-action-btn" @click="myPush('/console/verified')">{{ setting.isRealName === '2' ? $t('safe.view_2') : ($t('safe.go_authenticate') || '前往认证') }}</el-button>
         </div>
       </div>
     </section>
@@ -115,7 +126,7 @@
             <span class="safe-row-name">{{ $t('safe.account_cancellation') }}</span>
             <span class="safe-row-desc">{{ $t('safe.account_cancellation_tip') }}</span>
           </div>
-          <a class="safe-row-link safe-row-link--danger" href="#">{{ $t('safe.cancel_now') }}</a>
+          <el-button class="safe-row-link safe-row-link--danger table-action-btn">{{ $t('safe.cancel_now') }}</el-button>
         </div>
       </div>
     </section>
@@ -163,12 +174,38 @@
         <LoginByWx />
       </div>
     </el-dialog>
+
+    <el-dialog
+      v-model="bindTelegramVisible"
+      title="绑定Telegram通知"
+      width="420px"
+      append-to-body
+      destroy-on-close
+      @close="resetTelegramBindDialog"
+    >
+      <div class="telegram-bind-dialog">
+        <template v-if="telegramBindUrl">
+          <p class="telegram-bind-dialog__desc">请使用 Telegram 扫描二维码，或点击下方链接完成绑定。</p>
+          <div class="telegram-bind-dialog__qrcode">
+            <Vue3NextQrcode :text="telegramBindUrl" />
+          </div>
+          <div class="telegram-bind-dialog__actions">
+            <el-button type="primary" @click="openTelegramBindUrl">打开链接</el-button>
+            <el-button type="primary" plain @click="copyTelegramBindUrl">复制链接</el-button>
+          </div>
+          <p class="telegram-bind-dialog__tip">绑定完成后，关闭弹窗并刷新用户信息即可查看绑定状态。</p>
+        </template>
+        <el-empty v-else description="绑定链接生成失败，请稍后重试" />
+      </div>
+    </el-dialog>
   </div>
 </template>
 
 
 <script setup lang="ts">
 import { computed, ref, h, nextTick } from 'vue';
+import { Vue3NextQrcode } from 'vue3-next-qrcode';
+import 'vue3-next-qrcode/es/style.css';
 import MyMessageBox from './module/message-box.vue';
 import BindEmailDialog from './module/bind-email-dialog.vue';
 import BindPhoneDialog from './module/bind-phone-dialog.vue';
@@ -187,9 +224,12 @@ const setting = safeSettingStore();
 const bindEmailVisible = ref(false);
 const bindPhoneVisible = ref(false);
 const bindWechatVisible = ref(false);
+const bindTelegramVisible = ref(false);
 const bindEmailSubmitting = ref(false);
 const bindPhoneSubmitting = ref(false);
 const notificationSubmitting = ref(false);
+const telegramBindingLoading = ref(false);
+const telegramBindUrl = ref('');
 const bindEmailFormRef = ref<InstanceType<typeof BindEmailDialog> | null>(null);
 const bindPhoneFormRef = ref<InstanceType<typeof BindPhoneDialog> | null>(null);
 
@@ -205,6 +245,13 @@ const isWechatBound = computed(() => {
 const isNotificationEnabled = computed(() => Number(home.userInfo?.notificationEnabled) === 1);
 const notificationStatusText = computed(() => (isNotificationEnabled.value ? '已开启' : '已关闭'));
 const notificationActionText = computed(() => (isNotificationEnabled.value ? '关闭' : '开启'));
+const isTelegramBound = computed(() => home.userInfo?.telegramBound === true || home.userInfo?.telegramBound === 'true');
+const telegramBindingDesc = computed(() => {
+  if (!isTelegramBound.value) return '绑定后可通过 Telegram 接收账号安全及服务通知';
+  const username = home.userInfo?.telegramUsername ? `@${home.userInfo.telegramUsername}` : '';
+  const userId = home.userInfo?.telegramUserId ? `ID: ${home.userInfo.telegramUserId}` : '';
+  return ['已绑定Telegram', username || userId].filter(Boolean).join('，');
+});
 
 const toggleNotification = async () => {
   if (notificationSubmitting.value) return;
@@ -264,6 +311,51 @@ const openWechatBindDialog = () => {
 const handleWechatBindDialogClose = () => {
   if (process.client) {
     sessionStorage.removeItem(WX_BIND_CONTEXT_KEY);
+  }
+};
+
+const openTelegramBindDialog = async () => {
+  if (telegramBindingLoading.value) return;
+  telegramBindingLoading.value = true;
+  telegramBindUrl.value = '';
+  try {
+    const { data: res } = await useApiFetch<{ code?: number; msg?: string; data?: { token?: string; bindUrl?: string } }>(
+      '/auth/c/telegram/binding/currentMemberLink',
+      {
+        method: 'POST',
+      },
+    );
+
+    if (res?.code === 200 && res.data?.bindUrl) {
+      telegramBindUrl.value = res.data.bindUrl;
+      bindTelegramVisible.value = true;
+    } else {
+      window.$message?.error(res?.msg || '生成Telegram绑定链接失败');
+    }
+  } catch (error) {
+    window.$message?.error('生成Telegram绑定链接失败');
+  } finally {
+    telegramBindingLoading.value = false;
+  }
+};
+
+const resetTelegramBindDialog = async () => {
+  telegramBindUrl.value = '';
+  await home.getUserInfo();
+};
+
+const openTelegramBindUrl = () => {
+  if (!telegramBindUrl.value) return;
+  window.open(telegramBindUrl.value, '_blank', 'noopener,noreferrer');
+};
+
+const copyTelegramBindUrl = async () => {
+  if (!telegramBindUrl.value) return;
+  try {
+    await navigator.clipboard.writeText(telegramBindUrl.value);
+    window.$message?.success('绑定链接已复制');
+  } catch (error) {
+    window.$message?.error('复制失败，请手动复制链接');
   }
 };
 
@@ -528,23 +620,28 @@ const changePassword = () => {
 
 .safe-row-link {
   flex-shrink: 0;
-  font-size: 14px;
-  color: #2563eb;
-  text-decoration: none;
-  cursor: pointer;
-  &:hover {
-    text-decoration: underline;
-  }
+  min-width: 86px;
+  justify-content: center;
 }
 
 .safe-row-link--danger {
-  color: #dc2626;
+  color: #dc2626 !important;
 }
 
 .safe-row-link-disabled {
   flex-shrink: 0;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 86px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #ececec;
+  border-radius: 6px;
+  background: #f9f9f9;
   color: #9ca3af;
+  font-size: 12px;
+  font-weight: 500;
   cursor: default;
 }
 
@@ -558,5 +655,48 @@ const changePassword = () => {
   margin: 0 0 16px;
   font-size: 13px;
   color: #6b7280;
+}
+
+.telegram-bind-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.telegram-bind-dialog__desc,
+.telegram-bind-dialog__tip {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6b7280;
+  text-align: center;
+}
+
+.telegram-bind-dialog__qrcode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.telegram-bind-dialog__qrcode :deep(.ray-qrcode) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+}
+
+.telegram-bind-dialog__qrcode :deep(.ray-qrcode img),
+.telegram-bind-dialog__qrcode :deep(.ray-qrcode canvas) {
+  display: block;
+  margin: auto;
+}
+
+.telegram-bind-dialog__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
 }
 </style>

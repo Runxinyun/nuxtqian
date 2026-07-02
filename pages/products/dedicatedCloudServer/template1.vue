@@ -1,7 +1,9 @@
 <template>
   <Header />
   <div class="body pt-[60px] xl:pt-[67.8px]">
-    <CloudIntroduce />
+    <div class="flex-1 bg-gray-50">
+      <CloudIntroduce />
+    </div>
     <Footer />
   </div>
 </template>

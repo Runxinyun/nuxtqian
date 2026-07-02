@@ -24,12 +24,71 @@
 </template>
 
 <script setup lang="ts">
+import { computed, h, watch } from 'vue';
+import { ElMessageBox } from 'element-plus';
 import ConsoleNav from '@/components/console-nav/index.vue';
 import MyHeader from '@/components/console/header.vue';
+import { homeStore } from '@/store/modules/home';
 
 // ✅ 移除重复的 getUserInfo 调用
 // middleware/auth.global.ts 中已经处理了用户信息获取
 // 避免重复请求导致性能问题
+const route = useRoute();
+const { myPush } = useLocaleRouter();
+const home = homeStore();
+
+const missingSecurityBindings = computed(() => {
+  const missing: string[] = [];
+  if (!home.userInfo?.email) missing.push('邮箱');
+  return missing;
+});
+
+const getSecurityPromptKey = () => `security-binding-guide:${home.userInfo?.id || 'anonymous'}`;
+
+const showSecurityBindingGuide = async () => {
+  if (!import.meta.client) return;
+  if (!home.userInfo?.id) return;
+  if (route.path.includes('/console/safesetting')) return;
+  if (missingSecurityBindings.value.length === 0) {
+    sessionStorage.removeItem(getSecurityPromptKey());
+    return;
+  }
+
+  const promptKey = getSecurityPromptKey();
+  if (sessionStorage.getItem(promptKey)) return;
+  sessionStorage.setItem(promptKey, '1');
+
+  try {
+    await ElMessageBox.confirm(
+      h('div', { class: 'security-binding-guide' }, [
+        h('p', { class: 'security-binding-guide__desc' }, '为了保障账号安全和及时接收服务通知，建议先绑定邮箱。'),
+        h(
+          'div',
+          { class: 'security-binding-guide__tags' },
+          missingSecurityBindings.value.map((item) => h('span', { class: 'security-binding-guide__tag' }, item)),
+        ),
+      ]),
+      '完善安全绑定',
+      {
+        confirmButtonText: '去安全设置',
+        cancelButtonText: '稍后再说',
+        type: 'warning',
+        closeOnClickModal: false,
+      },
+    );
+    await myPush('/console/safesetting');
+  } catch {
+    // 用户选择稍后再说，本次会话不再重复提醒。
+  }
+};
+
+watch(
+  () => [home.userInfo?.id, home.userInfo?.email, route.path],
+  () => {
+    showSecurityBindingGuide();
+  },
+  { immediate: true },
+);
 </script>
 
 <style scoped>
@@ -43,5 +102,30 @@ import MyHeader from '@/components/console/header.vue';
 .scrollbar {
   height: calc(100vh - 65px); /* 减去 Header 高度 (mt-16 = 4rem) */
   background-color: #f5f7fa;
+}
+
+:global(.security-binding-guide__desc) {
+  margin: 0 0 12px;
+  color: #4b5563;
+  line-height: 1.7;
+}
+
+:global(.security-binding-guide__tags) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:global(.security-binding-guide__tag) {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #e3e3e3;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #4e4e4e;
+  font-size: 13px;
+  font-weight: 500;
 }
 </style>

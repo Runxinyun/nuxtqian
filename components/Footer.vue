@@ -1,39 +1,39 @@
 <template>
-  <footer class="bg-white px-4 md:px-16 py-6 text-gray-800 animate-fade-in border-t border-gray-200">
+  <footer class="footer-shell animate-fade-in">
     <!-- 第二部分: 导航链接 - 手机端横向排列，桌面端纵向 -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8 my-8 md:my-12 mx-auto px-4">
-      <div v-for="(nav, index) in navigation" :key="index" class="space-y-3 md:space-y-4">
-        <h4 class="text-base md:text-lg font-semibold text-primary-500 border-b border-blue-300/30 pb-2 tracking-wide shrink-0">
+    <div class="footer-inner footer-nav-grid">
+      <div v-for="(nav, index) in navigation" :key="index" class="footer-nav-group">
+        <h4 class="footer-nav-title">
           {{ nav.title === useSysBaseConfig('RUNXIN_SYS_NAME') ? nav.title : $t(nav.title as any) }}
         </h4>
-        <ul class="flex flex-row flex-wrap gap-x-3 gap-y-2 md:flex-col md:space-y-3 md:space-x-0 md:gap-0">
+        <ul class="footer-nav-list">
           <NuxtLink
             v-for="(link, linkIndex) in nav.links"
             :key="linkIndex"
-            class="inline-flex items-center gap-2 md:gap-3 py-1.5 md:py-0 px-2 md:px-0 rounded md:rounded-none hover:text-blue-500 hover:scale-105 transition-all duration-300 cursor-pointer group shrink-0"
+            class="footer-nav-link group"
             :to="localePath(link.url)"
           >
-            <icon :name="link.icon" class="text-primary-500 group-hover:text-blue-300 transition-colors flex-shrink-0" />
-            <span class="text-sm whitespace-nowrap">{{ $t(link.text) }}</span>
+            <icon :name="link.icon" class="footer-nav-icon" />
+            <span>{{ $t(link.text) }}</span>
           </NuxtLink>
         </ul>
       </div>
     </div>
 
     <!-- 第三部分: 公司信息与法律 -->
-    <div class="border-t border-gray-700 pt-8 pb-6 px-4 text-gray-300">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-sm">
+    <div class="footer-inner footer-meta">
+      <div class="footer-meta-grid">
         <!-- 公司信息 -->
-        <div class="space-y-4">
-          <h5 class="text-base font-semibold text-primary-500 mb-3 text-left">公司信息</h5>
-          <div class="flex flex-col items-start gap-4">
+        <div class="footer-meta-block">
+          <h5 class="footer-meta-title">公司信息</h5>
+          <div class="footer-info-list">
             <p
               v-for="(info, index) in companyInfo"
               :key="index"
-              class="flex text-black gap-3 transition-colors hover:text-blue-500 w-full items-center md:justify-start"
+              class="footer-info-item"
             >
-              <icon :name="info.icon" class="text-primary-500 flex-shrink-0 w-5 h-5" />
-              <span class="text-center md:text-left">{{
+              <icon :name="info.icon" class="footer-info-icon" />
+              <span>{{
                 $t(info.text, {
                   RUNXIN_COMPANY_NAME: useSysBaseConfig('RUNXIN_COMPANY_NAME'),
                   RUNXIN_COMPANY_ADDRESS: useSysBaseConfig('RUNXIN_COMPANY_ADDRESS'),
@@ -44,14 +44,14 @@
           </div>
         </div>
         <!-- 法律信息 -->
-        <div class="space-y-4">
-          <h5 class="text-base font-semibold text-primary-500 mb-3 md:text-right">法律信息</h5>
-          <div class="flex flex-col items-center md:items-end gap-4">
+        <div class="footer-meta-block footer-meta-block--right">
+          <h5 class="footer-meta-title">法律信息</h5>
+          <div class="footer-legal-list">
             <p
               v-for="(text, index) in legalInfo"
               :key="index"
               @click="openUrl(text)"
-              class="transition-colors text-black hover:cursor-pointer hover:text-blue-500 md:text-right w-full"
+              class="footer-legal-item"
             >
               {{ text }}
             </p>
@@ -200,6 +200,135 @@ const openUrl = (str: string) => {
 </script>
 
 <style lang="scss" scoped>
+.footer-shell {
+  margin-top: auto;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  color: #333;
+}
+
+.footer-inner {
+  width: 100%;
+  margin: 0 auto;
+  padding-inline: clamp(32px, 5vw, 80px);
+}
+
+.footer-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.footer-nav-group {
+  min-width: 0;
+}
+
+.footer-nav-title {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eef2f7;
+  color: #0158fd;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.footer-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  color: #4e4e4e;
+  font-size: 13px;
+  line-height: 18px;
+  transition: color 0.15s ease;
+}
+
+.footer-nav-link:hover {
+  color: #0158fd;
+}
+
+.footer-nav-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #0158fd;
+}
+
+.footer-meta {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.footer-meta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1.2fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.footer-meta-block {
+  min-width: 0;
+}
+
+.footer-meta-block--right {
+  text-align: right;
+}
+
+.footer-meta-title {
+  margin: 0 0 8px;
+  color: #0158fd;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.footer-info-list,
+.footer-legal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #4e4e4e;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.footer-info-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #0158fd;
+}
+
+.footer-legal-item {
+  margin: 0;
+  color: #4e4e4e;
+  font-size: 13px;
+  line-height: 18px;
+  cursor: default;
+}
+
+.footer-legal-item:hover {
+  color: #0158fd;
+}
+
 /* 淡入动画 */
 .animate-fade-in {
   animation: fadeIn 1s ease-in-out;
@@ -214,6 +343,37 @@ const openUrl = (str: string) => {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 1024px) {
+  .footer-nav-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-meta-block--right {
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-inner {
+    padding-inline: 16px;
+  }
+
+  .footer-nav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-nav-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

@@ -27,7 +27,9 @@
   <el-config-provider :locale="locale === 'en' ? en : locale === 'zh-TW' ? tw : cn">
     <BackendUnavailableState v-if="backendUnavailable" :message="backendUnavailableMessage" />
     <NuxtLayout v-else-if="!backendChecking">
-      <NuxtPage />
+      <div class="app-page-shell">
+        <NuxtPage />
+      </div>
       <!-- 右下角固钉 -->
       <div class="hidden md:block">
         <Affix v-if="!route.path.includes('console') && !route.path.includes('/auth')" />
@@ -368,4 +370,18 @@ watch(
   { immediate: true },
 );
 </script>
+
+<style scoped>
+:global(.app-page-shell) {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+:global(.app-page-shell > .body) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+</style>
 
