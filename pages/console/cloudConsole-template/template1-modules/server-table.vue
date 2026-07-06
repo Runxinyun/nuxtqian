@@ -37,9 +37,26 @@
           size="default"
         >
           <el-option label="创建中" value="CREATING" />
+          <el-option label="启动中" value="STARTING" />
           <el-option label="运行中" value="RUNNING" />
-          <el-option label="已关机" value="STOP" />
+          <el-option label="关机中" value="STOPPING" />
+          <el-option label="关机" value="STOP" />
+          <el-option label="锁定中" value="LOCKING" />
           <el-option label="锁定" value="LOCKED" />
+          <el-option label="解锁中" value="UNLOCKING" />
+          <el-option label="解锁" value="UNLOCK" />
+          <el-option label="系统重装中" value="REINSTALLING" />
+          <el-option label="重建中" value="REBUILDING" />
+          <el-option label="升级中" value="UPGRADE" />
+          <el-option label="删除中" value="DELETING" />
+          <el-option label="重启中" value="REBOOTING" />
+          <el-option label="断电中" value="POWERING" />
+          <el-option label="断电" value="POWER" />
+          <el-option label="断网中" value="DISCONNECTING" />
+          <el-option label="断网" value="DISCONNECT" />
+          <el-option label="断网恢复中" value="CONNECTING" />
+          <el-option label="断网恢复" value="CONNECT" />
+          <el-option label="未知状态" value="UNKNOWN" />
         </el-select>
         <el-input
           v-else-if="pageData.searchType === 'serverIp'"
@@ -432,7 +449,7 @@ const initTableData = async () => {
               };
             case 'STOP':
               return {
-                t: '已关机',
+                t: '关机',
                 icon: 'mdi:power',
                 color: '#FF6347',
               };
@@ -456,7 +473,7 @@ const initTableData = async () => {
               };
             case 'UNLOCK':
               return {
-                t: '已解锁',
+                t: '解锁',
                 icon: 'mdi:lock-open-variant',
                 color: '#20c997',
               };
@@ -498,7 +515,7 @@ const initTableData = async () => {
               };
             case 'POWER':
               return {
-                t: '已断电',
+                t: '断电',
                 icon: 'mdi:flash-off',
                 color: '#343a40',
               };
@@ -510,7 +527,7 @@ const initTableData = async () => {
               };
             case 'DISCONNECT':
               return {
-                t: '已断网',
+                t: '断网',
                 icon: 'mdi:lan-disconnect',
                 color: '#e74c3c',
               };
@@ -604,20 +621,50 @@ const toggleExpireSort = () => {
   initTableData();
 };
 
-// 更多按钮只按业务状态控制，不再依赖运行状态。
-const stateRules: Record<string, string[]> = {
-  正常: ['开机', '关机', '重启', '断开电源', '同步', '续费', 'PUSH过户'],
-  过期: ['续费', '同步'],
-  删除: [],
-  未知状态: [],
+// 状态规则：业务状态 + 运行状态共同决定可用操作
+const stateRules: Record<string, Record<string, string[]>> = {
+  正常: {
+    创建中: ['同步'],
+    启动中: ['同步'],
+    运行中: ['开机', '关机', '重启', '断开电源', '同步', '续费', 'PUSH过户'],
+    关机中: ['同步'],
+    关机: ['开机', '同步', '续费'],
+    系统重装中: ['同步'],
+    重建中: ['同步'],
+    升级中: ['同步'],
+    锁定中: [],
+    锁定: [],
+    解锁中: ['同步'],
+    解锁: ['同步'],
+    删除中: ['同步'],
+    重启中: ['同步'],
+    断电中: ['同步'],
+    断电: ['开机', '同步', '续费'],
+    断网中: ['同步'],
+    断网: ['同步'],
+    断网恢复中: ['同步'],
+    断网恢复: ['同步'],
+    未知状态: [],
+  },
+  过期: {
+    关机: ['续费', '同步'],
+  },
 };
-function computeButtonStatus(businessStatus: string) {
-  const enabledButtons = stateRules[businessStatus] || [];
-  console.log(enabledButtons, 'enabledButtons');
-  // 遍历按钮数据，计算每个按钮的禁用状态
+const EXPIRED_FALLBACK = ['续费', '同步'];
+
+function getEnabledButtons(businessStatus: string, runStatus: string) {
+  const rules = stateRules[businessStatus];
+  if (!rules) return [];
+  if (rules[runStatus] !== undefined) return rules[runStatus];
+  if (businessStatus === '过期') return EXPIRED_FALLBACK;
+  return [];
+}
+
+function computeButtonStatus(businessStatus: string, runStatus: string) {
+  const enabledButtons = getEnabledButtons(businessStatus, runStatus);
   return dropdownData.value.map((btn) => ({
     ...btn,
-    disabled: !enabledButtons.includes(btn.value), // 不在启用列表则禁用
+    disabled: !enabledButtons.includes(btn.value),
   }));
 }
 
@@ -631,14 +678,14 @@ const handleDropdownVisible = (visible: boolean, row: any) => {
     console.log('菜单打开，计算当前行权限:', row.hostname);
 
     // 计算状态并赋值给响应式变量
-    buttonStatuses.value = computeButtonStatus(row.businessStatus.t);
+    buttonStatuses.value = computeButtonStatus(row.businessStatus.t, row.serverStatus().t);
   }
 };
 
 // // 处理按钮点击事件
 const HandleClickBtn = async (value: string, row: any) => {
   console.log(row, 'buttonStatusesbuttonStatuses');
-  const enabledButtons = stateRules[row.businessStatus.t] || [];
+  const enabledButtons = getEnabledButtons(row.businessStatus.t, row.serverStatus().t);
   if (!enabledButtons.includes(value)) return;
 
   await myPush(
