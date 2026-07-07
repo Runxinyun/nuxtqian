@@ -271,21 +271,31 @@ summary {
 /*
 Removes the default spacing and border for appropriate elements.
 */
-/* 对于Webkit内核浏览器 (Chrome, Safari, Edge) */
-::-webkit-scrollbar {
-  display: none;
+/* 全局只保留一个页面主滚动条 */
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
 }
 
-/* 对于Firefox */
-* {
-  scrollbar-width: none; /* 隐藏滚动条 */
-  scrollbar-color: transparent transparent; /* 隐藏滚动条的颜色 */
+html {
+  overflow-y: auto;
 }
 
-/* 对于IE和Edge */
-* {
-  -ms-overflow-style: none; /* 隐藏滚动条 */
-  overflow: -moz-scrollbars-none; /* 旧版 Firefox 也支持 */
+body {
+  overflow: hidden;
+}
+
+/* 保留浏览器主滚动条，仅隐藏页面内部容器滚动条的可视条 */
+*:not(html):not(body) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*:not(html):not(body)::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }
 blockquote,
 dl,

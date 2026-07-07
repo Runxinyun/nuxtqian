@@ -163,6 +163,6 @@ const onCarouselChange = (index: number) => {
 </style>
 <style>
 .el-carousel__container {
-  width: 100vw !important;
+  width: 100% !important;
 }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <Header />
-  <div class="body index-body">
+  <div class="index-body">
     <!-- 轮播区顶到视口顶部，固定头叠在上方，毛玻璃才能模糊到轮播背景 -->
     <div class="banner-wrap -mt-[60px] xl:-mt-[67.8px] block">
       <Banner :key="bannerKey" />
@@ -29,6 +29,8 @@ onMounted(() => {
 /* 防止负 margin 导致刷新后底部错位或“多出一块” */
 .index-body {
   min-height: 100vh;
+  height: auto;
+  overflow-y: visible;
   overflow-x: hidden;
 }
 .banner-wrap {

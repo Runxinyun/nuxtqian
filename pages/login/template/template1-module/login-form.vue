@@ -75,6 +75,16 @@
               $t('register_now')
             }}</span>
           </p>
+          <div v-if="agentLoginVisible" class="mt-3 flex justify-end">
+            <a
+              :href="agentLoginUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600 transition-colors hover:bg-blue-100 hover:text-blue-700"
+            >
+              代理商登录
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -158,6 +168,13 @@ const getTabLabel = (tab: any) => t(`tab_${tab}`);
 const getMainTabLabel = (key: string) => {
   return key === 'account' ? t('tab_account_password') : t('tab_phone_login');
 };
+
+const agentLoginUrl = computed(() => String(useSysBaseConfig('RUNXIN_SYS_AGENT_LOGIN_URL') || '').trim());
+const agentLoginVisible = computed(() => {
+  const enabled = String(useSysBaseConfig('RUNXIN_SYS_AGENT_LOGIN_ENABLE') || '').trim() === '1';
+  return enabled && !!agentLoginUrl.value;
+});
+
 </script>
 
 <style lang="scss" scoped>
