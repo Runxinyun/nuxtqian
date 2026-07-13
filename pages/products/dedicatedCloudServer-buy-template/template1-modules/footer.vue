@@ -324,7 +324,7 @@ const handlePurchase = () => {
 };
 
 // 移动端折叠控制
-const mobileInfoExpanded = ref(true);
+const mobileInfoExpanded = ref(false);
 const toggleMobileInfo = () => {
   mobileInfoExpanded.value = !mobileInfoExpanded.value;
 };

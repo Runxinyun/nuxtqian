@@ -231,7 +231,7 @@ const serverBuy = serverBuyStore();
 const { myPush } = useLocaleRouter();
 
 const configExpanded = ref(true);
-const mobileExpanded = ref(true);
+const mobileExpanded = ref(false);
 
 const serverInfo = computed(() => {
   const months = serverBuy.collectConfig.months;
