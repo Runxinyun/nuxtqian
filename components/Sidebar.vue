@@ -61,6 +61,7 @@ const mobileMenuData = computed(() => {
       cloud_server: '/products/cloud-server',
       dedicatedCloudServer: '/products/dedicatedCloudServer',
       domain_register: '/domain',
+      dns_product: '/products/dns',
     };
     menu.children.forEach((child: any) => {
       if (child?.name && child?.path) basePathMap[child.name] = child.path;
@@ -84,6 +85,12 @@ const mobileMenuData = computed(() => {
         name: 'domain_register',
         label: getConfigText('DOMAIN_PRODUCT_NAME', '域名注册'),
         path: basePathMap.domain_register,
+      },
+      {
+        enabled: isConfigEnabled('DNS_PRODUCT_SWITCH'),
+        name: 'dns_product',
+        label: getConfigText('DNS_PRODUCT_NAME', '云解析DNS'),
+        path: basePathMap.dns_product,
       },
     ]
       .filter((item) => item.enabled)
@@ -111,6 +118,7 @@ const getIcon = (name: string) => {
     dedicatedCloudServer: 'mdi:server-network',
     // 域名注册：用 DNS 图标表示域名体系，避免 mdi:domain（建筑）歧义
     domain_register: 'mdi:dns',
+    dns_product: 'mdi:web-sync',
     solutions: 'uil:lightbulb-alt',
     web_solutions: 'uil:web-grid',
     finance_solutions: 'uil:university',

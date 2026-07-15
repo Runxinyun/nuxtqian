@@ -516,6 +516,36 @@ const componentMap: Record<Pages, Record<TemplateName, AsyncComponent>> = {
       ...asyncComponentOptions,
     }),
   },
+  dnsPackageInstance: {
+    template1: defineAsyncComponent({
+      loader: () => import('@/pages/console/dns-package-instance-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+    template2: defineAsyncComponent({
+      loader: () => import('@/pages/console/dns-package-instance-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+  },
+  dnsDomain: {
+    template1: defineAsyncComponent({
+      loader: () => import('@/pages/console/dns-domain-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+    template2: defineAsyncComponent({
+      loader: () => import('@/pages/console/dns-domain-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+  },
+  dnsRecord: {
+    template1: defineAsyncComponent({
+      loader: () => import('@/pages/console/dns-record-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+    template2: defineAsyncComponent({
+      loader: () => import('@/pages/console/dns-record-template/template1.vue'),
+      ...asyncComponentOptions,
+    }),
+  },
   'dedserver-admin': {
     template1: defineAsyncComponent({
       loader: () => import('@/pages/console/dedserver-admin-template/template1.vue'),

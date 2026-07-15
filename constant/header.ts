@@ -25,6 +25,11 @@ export const menuData = [
         path: '/domain',
         description: 'domain_register_description', // 翻译键
       },
+      {
+        name: 'dns_product',
+        path: '/products/dns',
+        description: 'dns_product_description', // 翻译键
+      },
     ],
   },
   {
@@ -122,6 +127,11 @@ export const menuData = [
         name: 'links',
         path: '/about/links',
         description: 'links_description', // 翻译键
+      },
+      {
+        name: 'service_agreement',
+        path: '/about/agreement',
+        description: 'service_agreement_description', // 翻译键
       },
     ],
   },

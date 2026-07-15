@@ -80,7 +80,8 @@ export const orderDetailStore = defineStore('orderDetail', () => {
     console.log(data, '点击支付函数点击支付函数');
     const isBareMetal = data.productType === 2;
     const isDomain = data.productType === 3;
-    const renewAuto = isDomain ? false : (isBareMetal ? data.memberIndependentOrderServerConfig?.renewAuto : data.memberServerConfig?.renewAuto);
+    const isDns = data.productType === 4;
+    const renewAuto = isDomain || isDns ? false : (isBareMetal ? data.memberIndependentOrderServerConfig?.renewAuto : data.memberServerConfig?.renewAuto);
     // 允许支付
     // 第一个data是创建订单时候的传参。
     // 第二个orderObj是订单详情响应结果

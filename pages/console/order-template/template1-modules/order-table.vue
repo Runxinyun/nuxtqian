@@ -92,9 +92,9 @@
               <div class="flex items-center justify-center gap-3">
                 <div
                   class="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0"
-                  :class="row.productType === 3 ? 'bg-green-50 text-green-600 border-green-100' : 'bg-blue-50 text-blue-600 border-blue-100'"
+                  :class="getProductTypeIconClass(row.productType)"
                 >
-                  <Icon :name="row.productType === 3 ? 'mdi:domain' : 'mdi:server-network'" class="text-lg" />
+                  <Icon :name="getProductTypeIcon(row.productType)" class="text-lg" />
                 </div>
                 <span class="font-bold text-gray-800 text-sm">{{ row.productName }}</span>
               </div>
@@ -104,8 +104,10 @@
           <el-table-column prop="orderType" label="类型" min-width="120" align="center">
             <template #default="{ row }">
               <span
-                class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200"
+                class="order-type-tag"
+                :class="getOrderTypeStyle(row.orderTypeRaw).class"
               >
+                <Icon :name="getOrderTypeStyle(row.orderTypeRaw).icon" class="h-3.5 w-3.5 flex-shrink-0" />
                 {{ row.orderType }}
               </span>
             </template>
@@ -243,6 +245,45 @@ const formatAmount = (value: string | number | undefined | null) => {
   return Number.isNaN(amount) ? '0.00' : amount.toFixed(2);
 };
 
+const getProductTypeName = (productType: number, fallback?: string) => {
+  const map: Record<number, string> = {
+    1: '云服务器',
+    2: '裸金属服务器',
+    3: '域名',
+    4: '云解析DNS',
+  };
+  return map[Number(productType)] || fallback || '其他';
+};
+
+const getProductTypeIcon = (productType: number) => {
+  const map: Record<number, string> = {
+    1: 'mdi:server-network',
+    2: 'mdi:server-network',
+    3: 'mdi:domain',
+    4: 'mdi:dns-outline',
+  };
+  return map[Number(productType)] || 'mdi:cube-outline';
+};
+
+const getProductTypeIconClass = (productType: number) => {
+  const map: Record<number, string> = {
+    3: 'bg-green-50 text-green-600 border-green-100',
+    4: 'bg-sky-50 text-sky-600 border-sky-100',
+  };
+  return map[Number(productType)] || 'bg-blue-50 text-blue-600 border-blue-100';
+};
+
+const getOrderTypeStyle = (orderType: number) => {
+  const map: Record<number, { class: string; icon: string }> = {
+    1: { class: 'bg-blue-50 text-blue-700 border-blue-200', icon: 'mdi:cart-plus' },
+    2: { class: 'bg-purple-50 text-purple-700 border-purple-200', icon: 'mdi:arrow-up-circle-outline' },
+    3: { class: 'bg-emerald-50 text-emerald-700 border-emerald-200', icon: 'mdi:autorenew' },
+    4: { class: 'bg-orange-50 text-orange-700 border-orange-200', icon: 'mdi:account-group-outline' },
+    5: { class: 'bg-cyan-50 text-cyan-700 border-cyan-200', icon: 'mdi:calendar-clock' },
+  };
+  return map[Number(orderType)] || { class: 'bg-slate-50 text-slate-700 border-slate-200', icon: 'mdi:file-document-outline' };
+};
+
 // 页面数据
 const pageData = reactive({
   currentPage: 1,
@@ -340,7 +381,8 @@ const getOrderPage = async () => {
       return {
         orderNo: item.orderNo || '暂无数据',
         productType: item.productType,
-        productName: item.productType === 1 ? '云服务器' : item.productType === 2 ? '裸金属服务器' : item.productType === 3 ? '域名' : (item.productName ?? '其他'),
+        productName: getProductTypeName(item.productType, item.productName),
+        orderTypeRaw: item.orderType,
         orderType: map[item.orderType],
         upgradeItem: item.upgradeItem ? map2[item.upgradeItem] : '暂无数据',
         totalPrice: item.totalPrice || 0,
@@ -467,6 +509,20 @@ const handleSearchTypeChange = () => {
 :deep(.custom-table) {
   --el-table-border-color: #f3f4f6;
   --el-table-row-hover-bg-color: #f8fafc;
+}
+
+.order-type-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
 }
 :deep(.el-table__inner-wrapper::before) {
   background-color: transparent; /* 去除底部横线 */

@@ -2,141 +2,333 @@
   <Header />
 
   <div class="body pt-[60px] xl:pt-[67.8px]">
-    <AppBanner :title="$t('friendLinks.title')" :des="$t('introx.companyValues')" />
+    <AppBanner title="friendLinks.title" des="introx.companyValues" compact />
 
-    <!-- container -->
-    <div class="px-10 md:px-52 mb-96 gap-24">
-      <h1
-        class="text-xl mt-6 md:mt-20 mb-8 relative pl-8 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[5px] before:bg-blue-500 text-blue-500"
-      >
-        {{ $t('friendLinks.companyProfile') }}
-      </h1>
+    <main class="links-content mx-auto max-w-[1600px] space-y-6 px-4 py-8 md:px-8 md:py-14">
+      <section class="intro-card">
+        <span class="intro-icon"><Icon name="mdi:link-variant" /></span>
+        <div>
+          <span>LINK PARTNERS</span>
+          <h2>{{ $t('friendLinks.title') }}</h2>
+          <p>{{ $t('friendLinks.requirements', { sysName: siteName }) }}</p>
+        </div>
+      </section>
 
-      <p style="color: var(--el-color-info)" class="text-sm">
-        {{ $t('friendLinks.requirements', { sysName: siteName }) }}
-      </p>
+      <section class="step-card">
+        <div class="step-heading">
+          <span>01</span>
+          <div>
+            <h3>{{ $t('friendLinks.step1', { sysName: siteName }) }}</h3>
+            <p>{{ $t('friendLinks.requirements', { sysName: siteName }) }}</p>
+          </div>
+        </div>
 
-      <el-divider />
-
-      <div class="flex h-[400px] mb-48">
-        <div class="flex-1 h-full">
-          <el-steps direction="vertical" :active="3">
-            <el-step :title="$t('friendLinks.step1', { sysName: siteName })">
-              <template #description>
-                <div class="flex gap-x-28 flex-wrap">
-                  <div>
-                    <p style="color: var(--el-color-info)" class="text-sm my-3 mb-8">
-                      {{ $t('friendLinks.requirements', { sysName: siteName }) }}
-                    </p>
-                    <h1 class="my-3 text-[14px]" style="color: var(--el-color-info)">
-                      {{ $t('friendLinks.textLinkCode') }}
-                    </h1>
-                    <Codemirror
-                      class="code"
-                      v-model="code"
-                      :extensions="extensions"
-                      :style="{ maxWidth: '300px' }"
-                      :autofocus="true"
-                      :disabled="false"
-                    />
-                    <el-button class="mt-3" :type="copied ? 'success' : 'primary'" @click="copy(source)">
-                      <Icon name="mdi:check-circle" v-if="copied" />
-                      {{ copied ? $t('friendLinks.copySuccess') : $t('friendLinks.copyCode') }}
-                    </el-button>
-                  </div>
-
-                  <h1>
-                    <div class="my-3 text-[14px]" style="color: var(--el-color-info)">
-                      {{ $t('friendLinks.previewText') }}
-                    </div>
-                    <div class="my-3 text-[14px]" style="color: var(--el-color-info)">
-                      <el-link
-                        type="primary"
-                        :underline="false"
-                        target="_blank"
-                        :href="useSysBaseConfig('RUNXIN_INTERNATIONAL_SITE_URL') || homeUrl"
-                      >
-                        {{ siteName }}
-                      </el-link>
-                    </div>
-                  </h1>
+        <div class="link-examples">
+          <article class="example-card">
+            <div class="example-heading">
+              <span class="example-icon"><Icon name="mdi:code-tags" /></span>
+              <div>
+                <h4>{{ $t('friendLinks.textLinkCode') }}</h4>
+                <div class="inline-preview">
+                  <span>{{ $t('friendLinks.previewText') }}</span>
+                  <el-link
+                    type="primary"
+                    :underline="false"
+                    target="_blank"
+                    :href="homeUrl"
+                  >
+                    {{ siteName }}
+                  </el-link>
                 </div>
+              </div>
+            </div>
+            <pre class="code-preview">{{ code }}</pre>
+            <div class="example-footer">
+              <el-button :type="copied ? 'success' : 'primary'" @click="copy()">
+                <Icon :name="copied ? 'mdi:check-circle' : 'mdi:content-copy'" />
+                {{ copied ? $t('friendLinks.copySuccess') : $t('friendLinks.copyCode') }}
+              </el-button>
+            </div>
+          </article>
 
-                <el-divider />
-
-                <div class="flex gap-x-28 flex-wrap">
-                  <div>
-                    <h1 class="my-3 text-[14px]" style="color: var(--el-color-info)">
-                      {{ $t('friendLinks.logoLinkCode') }}
-                    </h1>
-                    <Codemirror
-                      v-model="logo"
-                      :style="{ maxWidth: '300px' }"
-                      :extensions="extensions"
-                      :autofocus="true"
-                      :disabled="false"
-                    />
-                    <el-button class="my-3 mb-12" :type="copied2 ? 'success' : 'primary'" @click="copy2(source2)">
-                      <Icon name="mdi:check-circle" v-if="copied2" />
-                      {{ copied2 ? $t('friendLinks.copySuccess') : $t('friendLinks.copyCode') }}
-                    </el-button>
-                  </div>
-
-                  <h1>
-                    <div class="my-3 text-[14px]" style="color: var(--el-color-info)">
-                      {{ $t('friendLinks.previewLogo') }}
-                    </div>
-                    <el-image
-                      class="flex w-[106px] h-[36px]"
-                      fit="cover"
-                      :src="useSysBaseConfig('RUNXIN_SYS_LOGO')"
-                      alt="logo"
-                    >
+          <article class="example-card">
+            <div class="example-heading">
+              <span class="example-icon"><Icon name="mdi:image-outline" /></span>
+              <div>
+                <h4>{{ $t('friendLinks.logoLinkCode') }}</h4>
+                <div class="inline-preview">
+                  <span>{{ $t('friendLinks.previewLogo') }}</span>
+                  <div class="logo-preview">
+                    <el-image fit="contain" :src="useSysBaseConfig('RUNXIN_SYS_LOGO')" alt="logo">
                       <template #error>
-                        <el-skeleton variant="image" class="flex w-[106px] h-[36px]" :rows="0" animated />
+                        <el-skeleton variant="image" class="h-10 w-28" :rows="0" animated />
                       </template>
                     </el-image>
-                  </h1>
+                  </div>
                 </div>
-              </template>
-            </el-step>
-
-            <el-step :title="$t('friendLinks.step2')">
-              <template #description>
-                <p style="color: var(--el-color-info)" class="text-sm my-3 mb-12">
-                  {{ $t('friendLinks.sendEmail') }}
-                  <span style="color: var(--el-color-primary)">
-                    {{ useSysBaseConfig('RUNXIN_EMAIL') }}
-                  </span>
-                  。
-                </p>
-              </template>
-            </el-step>
-
-            <el-step :title="`${siteName}${$t('friendLinks.reviewReply')}`">
-              <template #description>
-                <p style="color: var(--el-color-info)" class="text-sm my-3 mb-12">
-                  {{ $t('friendLinks.reviewNotice') }}
-                </p>
-              </template>
-            </el-step>
-          </el-steps>
+              </div>
+            </div>
+            <pre class="code-preview">{{ logo }}</pre>
+            <div class="example-footer">
+              <el-button :type="copied2 ? 'success' : 'primary'" @click="copy2()">
+                <Icon :name="copied2 ? 'mdi:check-circle' : 'mdi:content-copy'" />
+                {{ copied2 ? $t('friendLinks.copySuccess') : $t('friendLinks.copyCode') }}
+              </el-button>
+            </div>
+          </article>
         </div>
+      </section>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <section class="step-card compact-step">
+          <div class="step-heading">
+            <span>02</span>
+            <div>
+              <h3>{{ $t('friendLinks.step2') }}</h3>
+              <p>
+                {{ $t('friendLinks.sendEmail') }}
+                <strong>{{ useSysBaseConfig('RUNXIN_EMAIL') }}</strong>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="step-card compact-step">
+          <div class="step-heading">
+            <span>03</span>
+            <div>
+              <h3>{{ siteName }}{{ $t('friendLinks.reviewReply') }}</h3>
+              <p>{{ $t('friendLinks.reviewNotice') }}</p>
+            </div>
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
   </div>
   <!-- footer -->
   <Footer />
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.links-content {
+  color: #334155;
+}
+
+.intro-card,
+.step-card {
+  border: 1px solid #e8edf5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgb(15 23 42 / 4%);
+}
+
+.intro-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 30px;
+  background:
+    radial-gradient(circle at 95% 0, color-mix(in srgb, var(--el-color-primary) 9%, transparent), transparent 30%),
+    linear-gradient(120deg, #fbfdff, #f4f8ff);
+}
+
+.intro-icon {
+  display: inline-flex;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--el-color-primary) 11%, white);
+  color: var(--el-color-primary);
+  font-size: 28px;
+}
+
+.intro-card > div > span {
+  color: var(--el-color-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.intro-card h2 {
+  margin-top: 4px;
+  color: #172033;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.intro-card p,
+.step-heading p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.step-card {
+  padding: 26px;
+}
+
+.step-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.step-heading > span {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--el-color-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--el-color-primary) 22%, transparent);
+}
+
+.step-heading h3 {
+  color: #172033;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.step-heading strong {
+  color: var(--el-color-primary);
+  font-weight: 650;
+}
+
+.link-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.example-card {
+  min-width: 0;
+  border: 1px solid #edf1f6;
+  border-radius: 14px;
+  background: #fbfcfe;
+  padding: 20px;
+}
+
+.example-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.example-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--el-color-primary) 9%, white);
+  color: var(--el-color-primary);
+  font-size: 21px;
+}
+
+.example-heading h4 {
+  color: #263247;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.example-heading p {
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.inline-preview {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+}
+
+.inline-preview > span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.code-preview {
+  width: 100%;
+  height: 88px;
+  overflow: auto;
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+  background: #f7f9fc;
+  padding: 14px 16px;
+  color: #334155;
+  font-family: Consolas, Monaco, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre;
+  word-break: normal;
+}
+
+.example-footer {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.logo-preview {
+  display: flex;
+  width: 120px;
+  min-width: 120px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+  background: #fff;
+  padding: 6px 10px;
+}
+
+.logo-preview :deep(.el-image) {
+  max-width: 108px;
+  height: 32px;
+}
+
+.compact-step {
+  min-height: 126px;
+}
+
+@media (max-width: 768px) {
+  .intro-card,
+  .step-card {
+    padding: 20px 16px;
+  }
+
+  .link-examples {
+    grid-template-columns: 1fr;
+  }
+
+  .example-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
 
 <script lang="ts" setup>
-import { ref, h, computed, watch } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
-import { Codemirror } from 'vue-codemirror';
-import { javascript } from '@codemirror/lang-javascript';
-import { oneDark } from '@codemirror/theme-one-dark';
+import { computed, watch } from 'vue';
 import { useClipboard } from '@vueuse/core';
 
 // 系统配置：网站名称（用于文字链接预览、复制代码等，不写死）
@@ -149,21 +341,18 @@ const code = computed(() => {
 const logo = computed(() => {
   return `<a target="_blank" href="${homeUrl.value}"><img src="${useSysBaseConfig('RUNXIN_SYS_LOGO')}" alt=""></a>`;
 });
-const extensions = [javascript(), oneDark];
-
 const source = computed(() => {
   return `<a target="_blank" href="${homeUrl.value}">${siteName.value}</a>`;
 });
-let source2 = computed(() => {
+const source2 = computed(() => {
   return `<a target="_blank" href="${homeUrl.value}"><img src="${useSysBaseConfig('RUNXIN_SYS_LOGO')}" alt=""></a>`;
 });
-const { text, copy, copied, isSupported } = useClipboard({ source });
+const { copy, copied, isSupported } = useClipboard({ source });
 const {
-  text: text2,
   copy: copy2,
   copied: copied2,
   isSupported: isSupported2,
-} = useClipboard({ source: source2.value });
+} = useClipboard({ source: source2 });
 
 watch(
   () => copied.value,
@@ -190,5 +379,3 @@ watch(
   }
 );
 </script>
-
-<style lang="scss" scoped></style>

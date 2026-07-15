@@ -38,6 +38,23 @@ export const NAV_DATA = [
           },
         ],
       },
+      {
+        icon: 'mdi:dns-outline',
+        t0: 'dnsProduct',
+        path: 'dns',
+        list1: [
+          {
+            icon: 'mdi:format-list-bulleted',
+            t1: 'dnsPackageInstance',
+            path1: '/console/dns-package-instance',
+          },
+          {
+            icon: 'mdi:earth',
+            t1: 'dnsDomain',
+            path1: '/console/dns-domain',
+          },
+        ],
+      },
     ],
   },
   {

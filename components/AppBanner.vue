@@ -1,6 +1,10 @@
 <template>
-  <section class="hero-section relative overflow-hidden text-black py-16 md:py-20">
+  <section
+    class="hero-section relative overflow-hidden text-black"
+    :class="props.compact ? 'is-compact' : 'py-16 md:py-20'"
+  >
     <div
+      v-if="!props.compact"
       class="hero-bg absolute inset-0 bg-no-repeat bg-left-center w-full"
       :style="{ backgroundImage: `url('${props.img}')` }"
     >
@@ -29,7 +33,10 @@
           </button>
         </p>
       </div>
-      <div class="hero-right relative w-full max-w-md aspect-[4/3] mx-auto hidden md:block">
+      <div
+        v-if="!props.compact"
+        class="hero-right relative w-full max-w-md aspect-[4/3] mx-auto hidden md:block"
+      >
         <div class="server-illustration relative w-full max-w-xs h-80 mx-auto flex items-center justify-center">
           <div class="data-center absolute top-1/5 right-1/5">
             <img
@@ -81,6 +88,10 @@ const props: any = defineProps({
     type: String,
     default: '',
   },
+  compact: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 // 静态数据，图标等保持不变
@@ -96,9 +107,110 @@ const cloudServerIntro = ref({
   background-size: 100% 100%;
 }
 
+.hero-section.is-compact {
+  padding: 30px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--el-color-primary) 12%, white);
+  background:
+    radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--el-color-primary) 13%, transparent) 0, transparent 24%),
+    radial-gradient(circle at 92% 90%, color-mix(in srgb, var(--el-color-primary) 8%, transparent) 0, transparent 22%),
+    linear-gradient(120deg, #fbfdff 0%, #f3f7ff 58%, #eef4ff 100%);
+}
+
+.hero-section.is-compact::before {
+  position: absolute;
+  inset: 0 0 0 52%;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--el-color-primary) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--el-color-primary) 8%, transparent) 1px, transparent 1px);
+  background-size: 30px 30px;
+  content: '';
+  mask-image: linear-gradient(90deg, transparent, #000 40%, transparent);
+  pointer-events: none;
+}
+
+.hero-section.is-compact::after {
+  position: absolute;
+  top: 50%;
+  right: 11%;
+  width: 96px;
+  height: 96px;
+  border: 1px solid color-mix(in srgb, var(--el-color-primary) 22%, transparent);
+  border-radius: 28px;
+  content: '';
+  transform: translateY(-50%) rotate(45deg);
+  box-shadow:
+    28px -28px 0 -1px color-mix(in srgb, var(--el-color-primary) 6%, transparent),
+    -28px 28px 0 -1px color-mix(in srgb, var(--el-color-primary) 5%, transparent);
+  pointer-events: none;
+}
+
+.hero-section.is-compact .hero-left {
+  position: relative;
+  padding-left: 22px;
+}
+
+.hero-section.is-compact .hero-content {
+  max-width: none;
+  padding-right: 4rem;
+  padding-left: 4rem;
+}
+
+.hero-section.is-compact .hero-left::before {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--el-color-primary);
+  content: '';
+}
+
+.hero-section.is-compact .hero-header {
+  margin-bottom: 10px;
+}
+
+.hero-section.is-compact .title-group {
+  margin-bottom: 0;
+}
+
+.hero-section.is-compact .hero-title {
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.hero-section.is-compact .hero-left > p {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
 @media (max-width: 768px) {
   .hero-section {
     padding: 24px 0 22px;
+  }
+
+  .hero-section.is-compact {
+    padding: 30px 0 28px;
+  }
+
+  .hero-section.is-compact::before {
+    left: 35%;
+  }
+
+  .hero-section.is-compact::after {
+    right: -28px;
+    width: 72px;
+    height: 72px;
+    opacity: 0.65;
+  }
+
+  .hero-section.is-compact .hero-content {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .hero-section.is-compact .hero-title {
+    font-size: 24px;
   }
 
   .hero-content {

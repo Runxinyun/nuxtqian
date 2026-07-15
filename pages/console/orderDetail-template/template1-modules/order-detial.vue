@@ -2,9 +2,8 @@
   <div class="min-h-screen bg-gray-50 p-3 md:p-6" v-loading="loading" element-loading-text="加载订单详情中..." element-loading-background="rgba(249, 250, 251, 0.8)">
     <!-- 订单信息卡片 -->
     <div class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 mb-4 md:mb-6 shadow-sm">
-      <div class="flex items-center gap-3 mb-5">
-        <Icon name="mdi:file-document-outline" class="w-6 h-6 text-primary-500" />
-        <h2 class="text-lg font-semibold text-gray-800">订单信息</h2>
+      <div class="pb-4 mb-4 border-b border-gray-100">
+        <h2 class="text-base md:text-lg font-semibold text-gray-800">订单基础信息</h2>
       </div>
       <OrderTop
         :detail="detail"
@@ -15,17 +14,54 @@
       />
     </div>
 
-    <!-- 配置详情卡片（云/裸金属）或域名信息卡片（域名订单） -->
+    <!-- 配置详情卡片（云/裸金属/DNS）或域名信息卡片（域名订单） -->
     <div class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 mb-4 md:mb-6 shadow-sm">
       <div class="flex items-center gap-3 mb-5">
-        <Icon :name="detail?.productType === 3 ? 'mdi:domain' : 'mdi:server'" class="w-6 h-6 text-primary-500" />
+        <Icon :name="getConfigCardIcon(detail?.productType)" class="w-6 h-6 text-primary-500" />
         <h2 class="text-lg font-semibold text-gray-800">
-          {{ detail?.productType === 3 ? '域名信息' : detail?.productType === 2 ? '裸金属服务器配置' : $t('order_detail.cloud_server_config') }}
+          {{ getConfigCardTitle(detail?.productType) }}
         </h2>
       </div>
 
+      <!-- 云解析 DNS：dnsOrderConfig 配置 -->
+      <div v-if="detail?.productType === 4 && dnsOrderArr.length > 0" class="mb-4">
+        <el-table size="small" :data="dnsOrderArr" class="order-detail-table">
+          <el-table-column prop="packageName" label="套餐名称" min-width="150" />
+          <el-table-column prop="domainQuota" label="域名数量" min-width="90" align="center">
+            <template #default="{ row }">{{ row.domainQuota }}个</template>
+          </el-table-column>
+          <el-table-column prop="upgradeDomainQuota" label="新增配额" min-width="90" align="center">
+            <template #default="{ row }">{{ row.upgradeDomainQuota || 0 }}个</template>
+          </el-table-column>
+          <el-table-column prop="periodMonths" label="购买时长" min-width="100" align="center">
+            <template #default="{ row }">{{ formatPeriodLabel(row.periodMonths) }}</template>
+          </el-table-column>
+          <el-table-column prop="minTtl" label="最低TTL" min-width="90" align="center">
+            <template #default="{ row }">{{ row.minTtl }}秒</template>
+          </el-table-column>
+          <el-table-column prop="singleDomainPrice" label="单域名月价" min-width="120" align="right">
+            <template #default="{ row }">
+              <span class="font-mono">{{ formatPrice(row.singleDomainPrice) }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="totalPrice" label="原价" min-width="100" align="right">
+            <template #default="{ row }">
+              <span class="font-mono font-medium">{{ formatPrice(row.totalPrice) }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="payPrice" label="实付金额" min-width="110" align="right">
+            <template #default="{ row }">
+              <span class="font-mono font-semibold text-red-500">{{ formatPrice(row.payPrice) }}</span>
+              <span v-if="useSysBaseConfig('PAYMENT_AMOUNT_UNIT')" class="text-xs text-gray-400 ml-0.5">{{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') }}</span>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+
       <!-- 域名订单：domainOrderArr 表格（与云/裸金属一样由 watchEffect 填充） -->
-      <div v-if="detail?.productType === 3 && domainOrderArr.length > 0" class="mb-4">
+      <div v-else-if="detail?.productType === 3 && domainOrderArr.length > 0" class="mb-4">
         <el-table size="small" :data="domainOrderArr" class="order-detail-table">
           <el-table-column prop="domainName" label="域名全称" min-width="160" />
           <el-table-column prop="tld" label="后缀" min-width="80" />
@@ -163,6 +199,11 @@
         <Icon name="mdi:domain-off" class="w-16 h-16 mx-auto mb-3 text-gray-300" />
         <p>暂无域名明细</p>
       </div>
+      <!-- 云解析 DNS 无明细 -->
+      <div v-else-if="detail?.productType === 4" class="text-center py-12 text-gray-500">
+        <Icon name="mdi:dns-outline" class="w-16 h-16 mx-auto mb-3 text-gray-300" />
+        <p>暂无云解析 DNS 配置</p>
+      </div>
       <!-- 空状态（云/裸金属无数据） -->
       <div v-else class="text-center py-12 text-gray-500">
         <Icon name="mdi:inbox-outline" class="w-16 h-16 mx-auto mb-3 text-gray-300" />
@@ -203,9 +244,10 @@ const loading = ref(false);
 // 详情数据
 const detail = ref(null);
 
-// 模拟订单数据（用于渲染表格的行数据）：云服务器/裸金属用 orderArr，域名用 domainOrderArr
+// 模拟订单数据（用于渲染表格的行数据）：云服务器/裸金属用 orderArr，域名用 domainOrderArr，DNS 用 dnsOrderArr
 const orderArr = ref([]);
 const domainOrderArr = ref([]);
+const dnsOrderArr = ref([]);
 
 // 初始化云服务器详情
 const getServerDetail = async () => {
@@ -243,6 +285,20 @@ const productTypeMap = {
   1: '云服务器',
   2: '独立服务器',
   3: '域名',
+  4: '云解析DNS',
+};
+
+const getConfigCardIcon = (productType) => {
+  if (productType === 3) return 'mdi:domain';
+  if (productType === 4) return 'mdi:dns-outline';
+  return 'mdi:server';
+};
+
+const getConfigCardTitle = (productType) => {
+  if (productType === 3) return '域名信息';
+  if (productType === 4) return '云解析DNS配置';
+  if (productType === 2) return '裸金属服务器配置';
+  return t('order_detail.cloud_server_config');
 };
 
 // 支付状态动态值
@@ -300,6 +356,14 @@ const formatPrice = (v) => {
   return Number(v).toFixed(2);
 };
 
+const formatPeriodLabel = (months) => {
+  const value = Number(months || 0);
+  if (value === 12) return '1年';
+  if (value === 24) return '2年';
+  if (value === 36) return '3年';
+  return `${value}个月`;
+};
+
 // 计算当前的表格数据
 const tableData = computed(() => {
   if (detail.value) {
@@ -316,6 +380,9 @@ const payPrice = computed(() => {
   if (detail.value) {
     if (detail.value?.productType === 3) {
       return formatPrice(detail.value?.payPrice);
+    }
+    if (detail.value?.productType === 4) {
+      return formatPrice(detail.value?.dnsOrderConfig?.payPrice ?? detail.value?.payPrice);
     }
     if (detail.value?.productType === 2) {
       return formatPrice(detail.value?.memberIndependentOrderServerConfig?.payPrice);
@@ -392,15 +459,21 @@ const buildSpecFC = (td, isBareMetal) => {
     );
   };
 };
-// 渲染几个表格：云/裸金属填 orderArr，域名填 domainOrderArr（与另外两种同一套路）
+// 渲染几个表格：云/裸金属填 orderArr，域名填 domainOrderArr，DNS 填 dnsOrderArr
 watchEffect(async () => {
   if (detail.value) {
     if (detail.value?.productType === 3) {
       orderArr.value = [];
+      dnsOrderArr.value = [];
       const list = detail.value?.domainOrderItems;
       domainOrderArr.value = Array.isArray(list) ? list : [];
+    } else if (detail.value?.productType === 4) {
+      orderArr.value = [];
+      domainOrderArr.value = [];
+      dnsOrderArr.value = detail.value?.dnsOrderConfig ? [detail.value.dnsOrderConfig] : [];
     } else {
       domainOrderArr.value = [];
+      dnsOrderArr.value = [];
       if (detail.value?.productType === 2) {
       orderArr.value = [
         {

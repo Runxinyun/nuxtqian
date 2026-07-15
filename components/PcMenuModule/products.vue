@@ -28,6 +28,7 @@ const menuDataByConfig = computed(() => {
     cloud_server: '/products/cloud-server',
     dedicatedCloudServer: '/products/dedicatedCloudServer',
     domain_register: '/domain',
+    dns_product: '/products/dns',
   };
 
   for (const child of baseChildren) {
@@ -61,6 +62,15 @@ const menuDataByConfig = computed(() => {
       path: pathMap.domain_register,
       defaultName: '域名注册',
       defaultDesc: '提供域名查询与注册服务，帮助企业快速建立品牌入口。',
+    },
+    {
+      switchKey: 'DNS_PRODUCT_SWITCH',
+      nameKey: 'DNS_PRODUCT_NAME',
+      descKey: 'DNS_PRODUCT_DESC',
+      recommendKey: 'DNS_PRODUCT_RECOMMEND',
+      path: pathMap.dns_product,
+      defaultName: '云解析DNS',
+      defaultDesc: '稳定智能的域名解析服务，支持多线路调度、快速生效与安全防护。',
     },
   ];
 

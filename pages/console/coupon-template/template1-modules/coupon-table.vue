@@ -214,6 +214,7 @@ const getApplyProductTypesText = (value?: string) => {
     '1': '云服务器',
     '2': '独立服务器',
     '3': '域名',
+    '4': '云解析DNS',
   };
   return value
     .split(',')

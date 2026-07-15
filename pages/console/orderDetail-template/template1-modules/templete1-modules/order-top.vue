@@ -1,32 +1,26 @@
 <template>
-  <!-- 订单信息网格 -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
     <div
       v-for="(item, index) in orderInfo"
       :key="index"
-      class="flex items-center gap-3"
-      :class="[
-        item.label === t('order_detail.order_number') && props.payStatusValue === '已支付' ? 'md:col-span-2' : '',
-      ]"
+      class="flex items-center gap-3 rounded-lg border border-gray-100 bg-white px-4 py-3 transition-colors hover:border-primary-100"
+      :class="item.fullWidth ? 'lg:col-span-2' : ''"
     >
-      <!-- 图标 -->
-      <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-primary-50 flex items-center justify-center">
-        <Icon :name="item.icon" class="w-4 h-4 text-primary-500" />
-      </div>
-
-      <!-- 标签和值 -->
-      <div class="flex-1 min-w-0">
-        <div class="text-xs text-gray-500 font-medium mb-0.5">{{ item.label }}</div>
-        <div class="text-sm font-semibold truncate" :class="item.valueClass || 'text-gray-800'">
+      <span class="h-2 w-2 flex-shrink-0 rounded-full bg-primary-300"></span>
+      <div class="min-w-[88px] flex-shrink-0 text-sm text-gray-500">{{ item.label }}</div>
+      <div class="min-w-0 flex-1 text-sm">
+        <span v-if="item.isStatus" class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold" :class="item.valueClass">
           {{ item.value }}
-        </div>
+        </span>
+        <span v-else class="break-all font-medium" :class="item.valueClass || 'text-gray-800'">
+          {{ item.value }}
+        </span>
       </div>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
 const { t } = useI18n();
 
 const props = defineProps({
@@ -57,22 +51,22 @@ const payStatusStyle = computed(() => {
   // 订单状态 (0: 未支付, -1: 已取消, 1: 已支付, -2:已退款, -3:退款中)
   if (props.detail.orderStatus === 0) {
     // 未支付
-    return 'text-yellow-500';
+    return 'bg-yellow-50 text-yellow-600';
   } else if (props.detail.orderStatus === -1) {
     // 已取消
-    return 'text-gray-500';
+    return 'bg-gray-100 text-gray-600';
   } else if (props.detail.orderStatus === 1) {
     // 已支付
-    return 'text-green-500';
+    return 'bg-green-50 text-green-600';
   } else if (props.detail.orderStatus === -2) {
     // 已退款
-    return 'text-red-500';
+    return 'bg-red-50 text-red-600';
   } else if (props.detail.orderStatus === -3) {
     // 退款中
-    return 'text-orange-500';
+    return 'bg-orange-50 text-orange-600';
   } else {
     // 状态异常
-    return 'text-red-500';
+    return 'bg-red-50 text-red-600';
   }
 });
 
@@ -81,6 +75,9 @@ const formatCouponPrice = (value: string | number | undefined | null) => {
   const amount = Number(value);
   return Number.isNaN(amount) ? '0.00' : amount.toFixed(2);
 };
+
+const amountUnit = computed(() => useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '');
+
 // 订单信息动态数据
 const orderInfo = computed(() => {
   if (props.detail) {
@@ -88,75 +85,66 @@ const orderInfo = computed(() => {
       {
         label: t('order_detail.order_number'),
         value: props.detail?.orderNo,
-        icon: 'mdi:numeric',
-        iconColor: 'text-blue-500',
-      },
-      {
-        label: t('order_detail.create_time'),
-        value: useDateFormat(props.detail?.createTime, 'YYYY-MM-DD HH:mm:ss'),
-        icon: 'mdi:calendar-clock',
-        iconColor: 'text-blue-500',
+        valueClass: 'text-primary-600',
       },
       {
         label: '产品类型',
         value: props.productTypeMap[props.detail?.productType] || '未知产品',
-        icon: 'mdi:cube-outline',
-        iconColor: 'text-blue-500',
+        valueClass: 'text-primary-600',
       },
       {
         label: t('order_detail.order_type'),
-        value: props.orderTypeMap[props.detail?.orderType],
-        icon: 'mdi:tag-outline',
-        iconColor: 'text-blue-500',
+        value: props.orderTypeMap[props.detail?.orderType] || '------',
+        valueClass: 'text-primary-600',
       },
       {
         label: t('order_detail.payment_status'),
         value: props.payStatusValue,
-        icon: 'mdi:cash-check',
-        iconColor: 'text-blue-500',
         valueClass: payStatusStyle.value,
+        isStatus: true,
+      },
+      {
+        label: t('order_detail.create_time'),
+        value: useDateFormat(props.detail?.createTime, 'YYYY-MM-DD HH:mm:ss'),
+      },
+      {
+        label: t('order_detail.payment_time'),
+        value: props.detail?.payTime ? useDateFormat(props.detail?.payTime, 'YYYY-MM-DD HH:mm:ss') : '------',
       },
       ...(props.detail?.orderType === 2
         ? [
             {
               label: '升级项目',
               value: props.upgradeItemMap[props.detail?.upgradeItem] || '------',
-              icon: 'mdi:arrow-up-circle',
-              iconColor: 'text-blue-500',
+              valueClass: 'text-primary-600',
             },
           ]
         : []),
       {
-        label: '优惠券编码',
-        value: props.detail?.couponCode || '------',
-        icon: 'mdi:ticket-percent-outline',
-        iconColor: 'text-blue-500',
+        label: '优惠券抵扣金额',
+        value: `${formatCouponPrice(props.detail?.couponPrice)}${amountUnit.value ? ` ${amountUnit.value}` : ''}`,
       },
       {
-        label: '优惠券抵扣金额',
-        value: formatCouponPrice(props.detail?.couponPrice),
-        icon: 'mdi:cash-minus',
-        iconColor: 'text-blue-500',
+        label: '优惠券编码',
+        value: props.detail?.couponCode || '暂无数据',
+        valueClass: 'text-primary-600',
       },
     ];
 
     if (props.detail?.orderStatus === 0) {
-      return commonItems;
+      return [
+        commonItems[0],
+        commonItems[1],
+        commonItems[2],
+        commonItems[3],
+        commonItems[4],
+        ...commonItems.slice(6),
+      ];
     }
 
-    return [
-      commonItems[0],
-      commonItems[1],
-      commonItems[2],
-      {
-        label: t('order_detail.payment_time'),
-        value: props.detail?.payTime ? useDateFormat(props.detail?.payTime, 'YYYY-MM-DD HH:mm:ss') : '------',
-        icon: 'mdi:clock-check-outline',
-        iconColor: 'text-blue-500',
-      },
-      ...commonItems.slice(3),
-    ];
+    return commonItems;
   }
+  return [];
 });
 </script>
 

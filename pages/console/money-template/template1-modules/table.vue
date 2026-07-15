@@ -68,10 +68,15 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="businessType" :label="$t('业务类型')" min-width="120" align="center">
+          <el-table-column prop="businessType" :label="$t('业务类型')" min-width="150" align="center" show-overflow-tooltip>
             <template #default="{ row }">
-              <span class="text-sm text-gray-700 bg-gray-100 px-2 py-1 rounded text-xs">
-                {{ row.businessType }}
+              <span
+                class="business-type-tag"
+                :class="getBusinessTypeStyle(row.businessType).class"
+                :title="row.businessType || '-'"
+              >
+                <Icon :name="getBusinessTypeStyle(row.businessType).icon" class="h-3.5 w-3.5 flex-shrink-0" />
+                <span class="truncate">{{ row.businessType || '-' }}</span>
               </span>
             </template>
           </el-table-column>
@@ -135,6 +140,29 @@ const getPayTypeStyle = (type: number) => {
     8: { class: 'bg-red-50 text-red-700 border-red-200', icon: 'mdi:minus-circle', label: '管理员扣减' },
   };
   return map[type] || map[6];
+};
+
+const getBusinessTypeStyle = (value?: string) => {
+  const text = String(value || '');
+  if (text.includes('DNS') || text.includes('解析')) {
+    return { class: 'bg-sky-50 text-sky-700 border-sky-200', icon: 'mdi:dns-outline' };
+  }
+  if (text.includes('云服务器')) {
+    return { class: 'bg-blue-50 text-blue-700 border-blue-200', icon: 'mdi:server-network' };
+  }
+  if (text.includes('独立') || text.includes('裸金属')) {
+    return { class: 'bg-indigo-50 text-indigo-700 border-indigo-200', icon: 'mdi:server' };
+  }
+  if (text.includes('域名')) {
+    return { class: 'bg-green-50 text-green-700 border-green-200', icon: 'mdi:domain' };
+  }
+  if (text.includes('充值') || text.includes('增额')) {
+    return { class: 'bg-emerald-50 text-emerald-700 border-emerald-200', icon: 'mdi:plus-circle-outline' };
+  }
+  if (text.includes('扣减') || text.includes('退款')) {
+    return { class: 'bg-rose-50 text-rose-700 border-rose-200', icon: 'mdi:minus-circle-outline' };
+  }
+  return { class: 'bg-slate-50 text-slate-700 border-slate-200', icon: 'mdi:tag-outline' };
 };
 
 const initRechargeRecords = async () => {
@@ -243,6 +271,25 @@ const handleCurrentChange = (val: number) => {
 :deep(.custom-table) {
   --el-table-border-color: #f3f4f6;
   --el-table-row-hover-bg-color: #f8fafc;
+}
+
+.business-type-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 132px;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.business-type-tag span {
+  min-width: 0;
 }
 :deep(.el-table__inner-wrapper::before) {
   background-color: transparent; /* 去除表格底部横线 */

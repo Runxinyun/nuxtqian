@@ -65,6 +65,8 @@ const PRODUCT_SWITCH_BY_PATH: Record<string, string> = {
   '/console/dedcloudServer': 'INDEPENDENT_SERVER_PRODUCT_SWITCH',
   '/console/domain': 'DOMAIN_PRODUCT_SWITCH',
   '/console/domain-template-page': 'DOMAIN_PRODUCT_SWITCH',
+  '/console/dns-package-instance': 'DNS_PRODUCT_SWITCH',
+  '/console/dns-domain': 'DNS_PRODUCT_SWITCH',
 };
 
 const isConfigEnabled = (configKey?: string) => {

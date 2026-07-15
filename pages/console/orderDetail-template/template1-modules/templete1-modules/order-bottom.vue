@@ -172,13 +172,17 @@ watch(
 const totalAmount = computed(() => {
   if (props.detail) {
     if (props.detail?.productType === 3) {
-      return props.detail?.payPrice;
+      return props.detail?.payPrice ?? 0;
+    }
+    if (props.detail?.productType === 4) {
+      return props.detail?.dnsOrderConfig?.payPrice ?? props.detail?.payPrice ?? 0;
     }
     if (props.detail?.productType === 2) {
-      return props.detail?.memberIndependentOrderServerConfig.payPrice;
+      return props.detail?.memberIndependentOrderServerConfig?.payPrice ?? props.detail?.payPrice ?? 0;
     }
-    return props.detail?.memberServerConfig.payPrice;
+    return props.detail?.memberServerConfig?.payPrice ?? props.detail?.payPrice ?? 0;
   }
+  return 0;
 });
 
 </script>

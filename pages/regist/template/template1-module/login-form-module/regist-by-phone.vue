@@ -81,6 +81,22 @@
           </template>
         </el-input>
       </el-form-item>
+      <el-form-item prop="agreement" class="agreement-item mb-5">
+        <div class="agreement-row">
+          <el-checkbox v-model="formData.agreement" class="agreement-checkbox">
+            <span class="agreement-text">
+              {{ $t('agreement_prefix') }}
+              <NuxtLink
+                :to="localePath('/about/agreement')"
+                class="agreement-link"
+                @click.stop
+              >
+                《{{ siteName }}{{ $t('agreement_suffix') }}》
+              </NuxtLink>
+            </span>
+          </el-checkbox>
+        </div>
+      </el-form-item>
       <el-button
         :loading="formData.loading"
         :disabled="formData.loading"
@@ -100,6 +116,7 @@ import { useSendCode } from '@/composables/useSendCode';
 
 const { t } = useI18n();
 const route = useRoute();
+const localePath = useLocalePath();
 const { getAgentCode, clearAgentCode } = useAgentCode();
 const formRef = ref<any>(null);
 const formData = ref({
@@ -108,6 +125,7 @@ const formData = ref({
   code: '',
   password: '',
   confirmPassword: '',
+  agreement: false,
   validCodeReqNo: '',
   loading: false,
 });
@@ -115,6 +133,7 @@ const formData = ref({
 const { countdown, isSending, sendCode } = useSendCode({ countdownTime: 60 });
 const isValidPhone = computed(() => /^1[3-9]\d{9}$/.test(formData.value.phone));
 const agentCode = computed(() => getAgentCode(route.query.agentCode));
+const siteName = computed(() => useSysBaseConfig('RUNXIN_SYS_NAME') || '');
 
 const formRules = {
   username: [
@@ -145,6 +164,15 @@ const formRules = {
         else callback();
       },
       trigger: 'blur',
+    },
+  ],
+  agreement: [
+    {
+      validator: (_rule: any, value: boolean, callback: any) => {
+        if (value) callback();
+        else callback(new Error(t('agreement_required')));
+      },
+      trigger: 'change',
     },
   ],
 };
@@ -208,4 +236,45 @@ const handleSubmit = () => {
 }
 .code-wrapper { @apply w-full; .el-input { @apply mr-2; } }
 :deep(.el-input__inner) { @apply mx-2; }
+
+:deep(.agreement-item .el-form-item__content) {
+  display: block;
+  line-height: 1.5;
+}
+
+.agreement-row {
+  width: 100%;
+}
+
+:deep(.agreement-checkbox) {
+  width: 100%;
+  height: auto;
+  margin-right: 0;
+}
+
+:deep(.agreement-checkbox .el-checkbox__inner) {
+  border-radius: 4px;
+}
+
+:deep(.agreement-checkbox .el-checkbox__label) {
+  padding-left: 8px;
+  white-space: normal;
+  line-height: 20px;
+}
+
+.agreement-text {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.agreement-link {
+  color: var(--el-color-primary);
+  transition: color 0.2s ease;
+}
+
+.agreement-link:hover {
+  color: var(--el-color-primary-dark-2);
+  text-decoration: underline;
+}
 </style>
