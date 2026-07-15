@@ -278,6 +278,11 @@ interface DnsRecordRow {
 interface GeoLineOption {
   id: string;
   name: string;
+  country?: string;
+  region?: string;
+  province?: string;
+  city?: string;
+  isp?: string;
 }
 
 const route = useRoute();
@@ -348,6 +353,10 @@ const defaultLineOptions: GeoLineOption[] = [
   { id: 'mobile', name: '中国移动' },
   { id: 'overseas', name: '海外' },
 ];
+const geoFieldKeys = ['country', 'region', 'province', 'city', 'isp'] as const;
+
+type GeoFieldKey = typeof geoFieldKeys[number];
+type GeoLineApiItem = Partial<Record<GeoFieldKey | 'id' | 'name' | 'value' | 'label', string>>;
 
 const formatTime = (value: string | undefined | null) => {
   if (!value) return '--';
@@ -387,13 +396,47 @@ const geoConditionText = (row: DnsRecordRow) => {
   return parts.length ? parts.join(' / ') : '-';
 };
 
+const normalizeGeoLineOption = (item: GeoLineApiItem, index: number): GeoLineOption | null => {
+  const geoPayload = geoFieldKeys.reduce((payload, key) => {
+    const value = String(item[key] || '').trim();
+    if (value) payload[key] = value;
+    return payload;
+  }, {} as Partial<Record<GeoFieldKey, string>>);
+  const geoParts = geoFieldKeys.map((key) => geoPayload[key]).filter(Boolean);
+  const id = String(item.id || item.value || geoFieldKeys.map((key) => `${key}:${geoPayload[key] || ''}`).filter((part) => !part.endsWith(':')).join('|') || `geo-${index}`).trim();
+  const name = String(item.name || item.label || geoParts.join(' / ') || id).trim();
+
+  if (!id || !name) return null;
+  return { id, name, ...geoPayload };
+};
+
+const normalizeGeoLineOptions = (items: GeoLineApiItem[] | undefined) => (
+  items?.map((item, index) => normalizeGeoLineOption(item, index)).filter((item): item is GeoLineOption => Boolean(item)) || []
+);
+
+const resolveGeoValueFromRecord = (record: DnsRecordRow) => {
+  const recordGeoPayload = geoFieldKeys.reduce((payload, key) => {
+    const value = String(record[key] || '').trim();
+    if (value) payload[key] = value;
+    return payload;
+  }, {} as Partial<Record<GeoFieldKey, string>>);
+  const recordGeoKeys = geoFieldKeys.filter((key) => recordGeoPayload[key]);
+  const matchedOption = subLineOptions.value.find((option) => (
+    recordGeoKeys.length > 0
+    && recordGeoKeys.every((key) => option[key] === recordGeoPayload[key])
+  ));
+
+  return matchedOption?.id || record.province || record.country || record.region || record.city || record.isp || '';
+};
+
 const fetchLines = async () => {
   lineLoading.value = true;
   try {
-    const res = await $fetch<{ items?: GeoLineOption[] }>(lineApiBaseUrl, {
+    const res = await $fetch<{ items?: GeoLineApiItem[] }>(lineApiBaseUrl, {
       headers: lineApiHeaders,
     });
-    lineOptions.value = res.items?.length ? res.items : defaultLineOptions;
+    const options = normalizeGeoLineOptions(res.items);
+    lineOptions.value = options.length ? options : defaultLineOptions;
   } catch {
     lineOptions.value = defaultLineOptions;
   } finally {
@@ -408,14 +451,14 @@ const fetchSubLines = async (line: string) => {
   }
   subLineLoading.value = true;
   try {
-    const res = await $fetch<{ items?: GeoLineOption[] }>(
+    const res = await $fetch<{ items?: GeoLineApiItem[] }>(
       `${lineApiBaseUrl}/${line}`,
       {
         headers: lineApiHeaders,
         params: { page: 1, pageSize: 200 },
       },
     );
-    subLineOptions.value = res.items || [];
+    subLineOptions.value = normalizeGeoLineOptions(res.items);
   } catch {
     subLineOptions.value = [];
   } finally {
@@ -521,6 +564,16 @@ const buildGeoPayload = () => {
   const line = addDialog.form.line;
   const value = addDialog.form.geoValue;
   if (!value || line === 'default') return {};
+  const selectedOption = subLineOptions.value.find((item) => item.id === value);
+  if (selectedOption) {
+    const payload = geoFieldKeys.reduce((geoPayload, key) => {
+      const fieldValue = selectedOption[key];
+      if (fieldValue) geoPayload[key] = fieldValue;
+      return geoPayload;
+    }, {} as Partial<Record<GeoFieldKey, string>>);
+    if (line === 'overseas' && payload.country && !payload.region) payload.region = payload.country;
+    return payload;
+  }
   if (line === 'overseas') return { country: value, region: value };
   return { province: value };
 };
@@ -649,7 +702,7 @@ const openEditDialog = async (row: DnsRecordRow) => {
 
   if (addDialog.form.line !== 'default') {
     await fetchSubLines(addDialog.form.line);
-    addDialog.form.geoValue = data.province || data.country || data.region || data.city || data.isp || '';
+    addDialog.form.geoValue = resolveGeoValueFromRecord(data);
   } else {
     addDialog.form.geoValue = '';
   }
