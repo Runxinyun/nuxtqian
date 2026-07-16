@@ -19,3 +19,36 @@
   --el-color-primary-light-8: #eef4ff !important;
   --el-color-primary-light-9: #f6f9ff !important; /* 你可以用更淡一点做 hover 背景 */
 }
+
+.enterprise-tag {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.enterprise-tag--truncate {
+  max-width: 132px;
+}
+
+.enterprise-tag__icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.enterprise-tag__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

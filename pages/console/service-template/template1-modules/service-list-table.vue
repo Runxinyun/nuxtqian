@@ -352,6 +352,10 @@ const openDialog = () => {
         });
         console.log(rs);
         if (rs) {
+          if (instance.message.component.exposed.isImageUploading?.value) {
+            window.$message?.warning('图片上传中，请稍后再提交');
+            return false;
+          }
           instance.confirmButtonLoading = true;
           instance.confirmButtonText = 'Loading...';
           console.log(instance.message.component.exposed.form);
@@ -361,7 +365,7 @@ const openDialog = () => {
               typeId: instance.message.component.exposed.form.consultType,
               clientId: home.userInfo?.id,
               title: instance.message.component.exposed.form.title,
-              content: instance.message.component.exposed.form.content,
+              content: instance.message.component.exposed.getSubmitContent(),
               productName: instance.message.component.exposed.form.productCategory,
               productIp: instance.message.component.exposed.form.product,
             },

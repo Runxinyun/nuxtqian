@@ -336,16 +336,6 @@ const addDialog = reactive({
   },
 });
 
-const lineOptions = ref<GeoLineOption[]>([]);
-const subLineOptions = ref<GeoLineOption[]>([]);
-const lineLoading = ref(false);
-const subLineLoading = ref(false);
-const statusLoadingId = ref<string | null>(null);
-const showSubLineSelect = computed(() => addDialog.form.line && addDialog.form.line !== 'default');
-const lineApiBaseUrl = 'https://dnsapi.reckonkvm.com/api/v1/geo/lines';
-const lineApiHeaders = {
-  Authorization: 'Bearer dnsgo-line-query-token-123456',
-};
 const defaultLineOptions: GeoLineOption[] = [
   { id: 'default', name: '默认' },
   { id: 'telecom', name: '中国电信' },
@@ -353,6 +343,17 @@ const defaultLineOptions: GeoLineOption[] = [
   { id: 'mobile', name: '中国移动' },
   { id: 'overseas', name: '海外' },
 ];
+const lineOptions = ref<GeoLineOption[]>([...defaultLineOptions]);
+const subLineOptions = ref<GeoLineOption[]>([]);
+const lineLoading = ref(false);
+const subLineLoading = ref(false);
+const lineLoaded = ref(false);
+const statusLoadingId = ref<string | null>(null);
+const showSubLineSelect = computed(() => addDialog.form.line && addDialog.form.line !== 'default');
+const lineApiBaseUrl = 'https://dnsapi.reckonkvm.com/api/v1/geo/lines';
+const lineApiHeaders = {
+  Authorization: 'Bearer dnsgo-line-query-token-123456',
+};
 const geoFieldKeys = ['country', 'region', 'province', 'city', 'isp'] as const;
 
 type GeoFieldKey = typeof geoFieldKeys[number];
@@ -437,8 +438,10 @@ const fetchLines = async () => {
     });
     const options = normalizeGeoLineOptions(res.items);
     lineOptions.value = options.length ? options : defaultLineOptions;
+    lineLoaded.value = true;
   } catch {
     lineOptions.value = defaultLineOptions;
+    lineLoaded.value = true;
   } finally {
     lineLoading.value = false;
   }
@@ -540,7 +543,7 @@ const openAddDialog = () => {
   addDialog.mode = 'add';
   addDialog.editId = '';
   addDialog.visible = true;
-  if (lineOptions.value.length === 0) fetchLines();
+  if (!lineLoaded.value) fetchLines();
 };
 
 const resetAddDialog = () => {
@@ -680,7 +683,7 @@ const openEditDialog = async (row: DnsRecordRow) => {
   addDialog.mode = 'edit';
   addDialog.editId = row.id;
   addDialog.visible = true;
-  if (lineOptions.value.length === 0) fetchLines();
+  if (!lineLoaded.value) fetchLines();
   let data = row;
   try {
     const { data: res } = await useApiFetch<{ code: number; data?: DnsRecordRow; msg?: string }>('/dns/record/detail', {

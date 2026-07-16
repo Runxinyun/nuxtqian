@@ -162,11 +162,11 @@
               <span v-if="row.payType == null || row.payType === ''" class="text-gray-400">—</span>
               <span
                 v-else
-                class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border"
+                class="enterprise-tag"
                 :class="getPayTypeStyle(row.payType).class"
               >
-                <Icon :name="getPayTypeStyle(row.payType).icon" class="w-3.5 h-3.5 mr-1" />
-                {{ getPayTypeStyle(row.payType).label }}
+                <Icon :name="getPayTypeStyle(row.payType).icon" class="enterprise-tag__icon" />
+                <span class="enterprise-tag__text">{{ getPayTypeStyle(row.payType).label }}</span>
               </span>
             </template>
           </el-table-column>

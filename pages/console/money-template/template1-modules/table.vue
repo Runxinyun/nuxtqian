@@ -58,12 +58,12 @@
           <el-table-column prop="payType" :label="$t('支付方式')" min-width="120" align="center">
             <template #default="{ row }">
               <span
-                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border"
+                class="enterprise-tag"
                 :class="getPayTypeStyle(row.payTypeRaw).class"
                 :style="getPayTypeStyle(row.payTypeRaw).style"
               >
-                <Icon :name="getPayTypeStyle(row.payTypeRaw).icon" class="w-3.5 h-3.5 mr-1" />
-                {{ row.payType }}
+                <Icon :name="getPayTypeStyle(row.payTypeRaw).icon" class="enterprise-tag__icon" />
+                <span class="enterprise-tag__text">{{ row.payType }}</span>
               </span>
             </template>
           </el-table-column>
@@ -71,12 +71,12 @@
           <el-table-column prop="businessType" :label="$t('业务类型')" min-width="150" align="center" show-overflow-tooltip>
             <template #default="{ row }">
               <span
-                class="business-type-tag"
+                class="enterprise-tag enterprise-tag--truncate"
                 :class="getBusinessTypeStyle(row.businessType).class"
                 :title="row.businessType || '-'"
               >
-                <Icon :name="getBusinessTypeStyle(row.businessType).icon" class="h-3.5 w-3.5 flex-shrink-0" />
-                <span class="truncate">{{ row.businessType || '-' }}</span>
+                <Icon :name="getBusinessTypeStyle(row.businessType).icon" class="enterprise-tag__icon" />
+                <span class="enterprise-tag__text">{{ row.businessType || '-' }}</span>
               </span>
             </template>
           </el-table-column>
@@ -273,24 +273,6 @@ const handleCurrentChange = (val: number) => {
   --el-table-row-hover-bg-color: #f8fafc;
 }
 
-.business-type-tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  max-width: 132px;
-  border: 1px solid;
-  border-radius: 999px;
-  padding: 4px 9px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  vertical-align: middle;
-}
-
-.business-type-tag span {
-  min-width: 0;
-}
 :deep(.el-table__inner-wrapper::before) {
   background-color: transparent; /* 去除表格底部横线 */
 }

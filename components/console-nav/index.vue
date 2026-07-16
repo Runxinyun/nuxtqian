@@ -1,6 +1,6 @@
 <template>
   <el-scrollbar class="scrollbar">
-    <!-- 默认展开所有 -->
+    <!-- ?????? -->
     <el-menu
       :default-active="activePath"
       class="nav-menu"
@@ -9,43 +9,53 @@
       :default-openeds="defaultOpeneds"
     >
       <template v-for="(item, index) in navData" :key="index">
-        <!-- 一级菜单（无子菜单，直接作为菜单项） -->
+        <!-- ?????????????????? -->
         <el-menu-item v-if="!item.list" @click="navigateTo(item.path)" :index="item.path">
-          <Icon :name="item.icon" class="mr-2 text-xl" />
-          <span class="font-medium"> {{ $t(`console_index.${item.t}`) }}</span>
+          <span class="console-nav-icon-wrap console-nav-icon-wrap--top">
+            <Icon :name="item.icon" class="console-nav-icon" />
+          </span>
+          <span class="console-nav-label font-medium">{{ $t(`console_index.${item.t}`) }}</span>
         </el-menu-item>
 
-        <!-- 一级菜单（有子菜单，使用 el-sub-menu） -->
+        <!-- ???????????? el-sub-menu? -->
         <el-sub-menu v-else :index="String(index)">
           <template #title>
-            <Icon :name="item.icon" class="mr-2 text-xl" />
-            <span class="font-medium">{{ $t(`console_index.${item.t}`) }}</span>
+            <span class="console-nav-icon-wrap console-nav-icon-wrap--top">
+              <Icon :name="item.icon" class="console-nav-icon" />
+            </span>
+            <span class="console-nav-label font-medium">{{ $t(`console_index.${item.t}`) }}</span>
           </template>
 
-          <!-- 二级菜单 -->
+          <!-- ???? -->
           <template v-for="(subItem, subIndex) in item.list" :key="subIndex">
             <el-sub-menu v-if="subItem.list1 && subItem.list1.length" :index="`${index}-${subIndex}`">
               <template #title>
-                <Icon :name="subItem.icon" class="mr-2 text-lg" />
-                <span> {{ $t(`console_index.${subItem.t0}`) }}</span>
+                <span class="console-nav-icon-wrap console-nav-icon-wrap--sub">
+                  <Icon :name="subItem.icon" class="console-nav-icon" />
+                </span>
+                <span class="console-nav-label">{{ $t(`console_index.${subItem.t0}`) }}</span>
               </template>
 
-              <!-- 三级菜单 -->
+              <!-- ???? -->
               <el-menu-item
                 v-for="(childItem, childIndex) in subItem.list1"
                 :key="childIndex"
                 :index="childItem.path1"
                 @click="navigateTo(childItem.path1)"
               >
-                <Icon :name="childItem.icon" class="mr-2 text-base" />
-                <span> {{ $t(`console_index.${childItem.t1}`) }}</span>
+                <span class="console-nav-icon-wrap console-nav-icon-wrap--child">
+                  <Icon :name="childItem.icon" class="console-nav-icon" />
+                </span>
+                <span class="console-nav-label">{{ $t(`console_index.${childItem.t1}`) }}</span>
               </el-menu-item>
             </el-sub-menu>
 
-            <!-- 无三级菜单的二级菜单 -->
+            <!-- ?????????? -->
             <el-menu-item v-else :index="subItem.path" @click="navigateTo(subItem.path as string)">
-              <Icon :name="subItem.icon" class="mr-2 text-lg" />
-              <span> {{ $t(`console_index.${subItem.t0}`) }}</span>
+              <span class="console-nav-icon-wrap console-nav-icon-wrap--sub">
+                <Icon :name="subItem.icon" class="console-nav-icon" />
+              </span>
+              <span class="console-nav-label">{{ $t(`console_index.${subItem.t0}`) }}</span>
             </el-menu-item>
           </template>
         </el-sub-menu>
@@ -108,14 +118,13 @@ const navData = computed(() =>
     .filter((item) => !item.list || item.list.length > 0),
 );
 
-// 当前激活的路径
+// ???????
 const activePath = computed(() => {
-  return route.meta.active as string;
+  return (route.meta.active as string) || route.path;
 });
 const { myPush } = useLocaleRouter();
-// 导航跳转
+// ????
 const navigateTo = (path: string) => {
-  console.log(path, 'pathpathpathpath');
   if (path && path !== '14' && path !== '18') {
     myPush(path);
   }
@@ -125,7 +134,7 @@ const defaultOpeneds = computed(() => {
   const openeds: string[] = [];
   navData.value.forEach((item, index) => {
     if (item.list) {
-      openeds.push(String(index)); // 只展开一级菜单
+      openeds.push(String(index)); // ???????
     }
   });
   return openeds;
@@ -134,17 +143,94 @@ const defaultOpeneds = computed(() => {
 
 <style lang="scss" scoped>
 .scrollbar {
-  height: calc(100vh - 4rem); /* 适配 Header 高度 */
+  height: calc(100vh - 4rem); /* ?? Header ?? */
 }
 
 .nav-menu {
   border-right: none;
 }
 
-/* 基础样式保持默认，调整悬停和激活样式 */
+/* ?????????????????? */
 :deep(.el-menu-item),
 :deep(.el-sub-menu__title) {
-  border-radius: 0.5rem; /* 轻微圆角 */
+  display: flex;
+  align-items: center;
+  border-radius: 0.5rem; /* ???? */
   font-size: 13px !important;
+}
+
+:deep(.el-menu-item.is-active) {
+  background: color-mix(in srgb, var(--el-color-primary) 9%, white);
+  color: var(--el-color-primary);
+  font-weight: 650;
+}
+
+:deep(.el-sub-menu.is-active > .el-sub-menu__title) {
+  color: var(--el-color-primary);
+}
+
+.console-nav-icon-wrap {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  border: 1px solid #e5eaf2;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: currentcolor;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.console-nav-icon-wrap--top {
+  width: 23px;
+  height: 23px;
+}
+
+.console-nav-icon-wrap--sub {
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+}
+
+.console-nav-icon-wrap--child {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  margin-right: 9px;
+}
+
+.console-nav-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+:deep(.el-menu-item:hover) .console-nav-icon-wrap,
+:deep(.el-sub-menu__title:hover) .console-nav-icon-wrap {
+  border-color: #d7e2f0;
+  background: #fff;
+  color: #2563eb;
+}
+
+:deep(.el-menu-item.is-active) .console-nav-icon-wrap,
+:deep(.el-sub-menu.is-active > .el-sub-menu__title) .console-nav-icon-wrap {
+  border-color: color-mix(in srgb, var(--el-color-primary) 24%, #e5eaf2);
+  background: color-mix(in srgb, var(--el-color-primary) 8%, white);
+  color: var(--el-color-primary);
+}
+
+.console-nav-label {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>

@@ -5,11 +5,11 @@ export const NAV_DATA = [
     path: '/console',
   },
   {
-    icon: 'mdi:monitor-dashboard', // 控制台 - 精美的仪表盘图标
-    t: 'console',
+    icon: 'mdi:package-variant-closed', // 产品中心
+    t: 'productCenter',
     list: [
       {
-        icon: 'tabler:cloud', // 云服务器
+        icon: 'mdi:server-outline', // 云服务器
         t0: 'cloudServer',
         path: '/console/cloud-console',
         list1: [],

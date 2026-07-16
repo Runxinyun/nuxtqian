@@ -3,7 +3,7 @@
   <div class="body pt-[60px] xl:pt-[67.8px]">
     <AppBanner title="aboutx.companyProfile" des="introx.companyValues" compact />
 
-    <main class="about-content mx-auto max-w-[1600px] space-y-6 px-4 py-8 md:px-8 md:py-14">
+    <main class="about-content mx-auto max-w-[1200px] space-y-6 px-4 py-8 md:px-8 md:py-14">
       <section class="content-card profile-card">
         <div class="section-heading">
           <span class="heading-icon">
@@ -154,26 +154,36 @@ const homeUrl = computed(() =>
 }
 
 .content-card {
-  border: 1px solid #e8edf5;
-  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
   background: #fff;
-  padding: 28px;
-  box-shadow: 0 8px 30px rgb(15 23 42 / 4%);
+  padding: 26px 28px;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 4%);
   transition:
     border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
+    box-shadow 0.25s ease;
+}
+
+.content-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--el-color-primary), rgb(226 232 240 / 0%));
+  content: '';
 }
 
 .content-card:hover {
-  border-color: color-mix(in srgb, var(--el-color-primary) 22%, #e8edf5);
-  box-shadow: 0 14px 38px rgb(15 23 42 / 7%);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--el-color-primary) 26%, #dfe6ef);
+  box-shadow: 0 12px 30px rgb(15 23 42 / 6%);
 }
 
 .profile-card {
   background:
-    radial-gradient(circle at 95% 0, color-mix(in srgb, var(--el-color-primary) 8%, transparent), transparent 30%),
+    linear-gradient(135deg, rgb(248 250 252 / 70%), transparent 42%),
     #fff;
 }
 
@@ -193,8 +203,9 @@ const homeUrl = computed(() =>
   flex: none;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--el-color-primary) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--el-color-primary) 18%, #dfe6ef);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--el-color-primary) 6%, white);
   color: var(--el-color-primary);
   font-size: 23px;
 }
@@ -220,17 +231,18 @@ const homeUrl = computed(() =>
 }
 
 .prose-content p {
+  border: 1px solid #edf1f6;
   padding: 14px 16px;
-  border-radius: 10px;
-  background: #f8fafc;
+  border-radius: 6px;
+  background: #fbfcfe;
 }
 
 .privacy-intro {
   margin-bottom: 22px;
   padding: 14px 16px;
   border-left: 3px solid var(--el-color-primary);
-  border-radius: 0 8px 8px 0;
-  background: color-mix(in srgb, var(--el-color-primary) 4%, white);
+  border-radius: 0 6px 6px 0;
+  background: #fbfcfe;
 }
 
 .privacy-grid {
@@ -244,8 +256,8 @@ const homeUrl = computed(() =>
   min-height: 150px;
   overflow: hidden;
   border: 1px solid #edf1f6;
-  border-radius: 12px;
-  background: #fbfcfe;
+  border-radius: 8px;
+  background: #fff;
   padding: 18px;
 }
 

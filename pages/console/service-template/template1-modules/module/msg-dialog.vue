@@ -229,6 +229,8 @@ let wrapRef = ref();
 let messages: any = ref([]);
 // 上传的图片URL列表
 const uploadedImages = ref<string[]>([]);
+const MAX_IMAGE_SIZE_MB = 5;
+const MAX_IMAGE_SIZE = MAX_IMAGE_SIZE_MB * 1024 * 1024;
 // loading 状态
 const loading = ref(false);
 
@@ -480,6 +482,10 @@ const removeImage = (index: number) => {
 const handleUpload = async (options: UploadRequestOptions) => {
   if (props.row.statusOut === 1) {
     window.$message?.warning('工单已解决');
+    return;
+  }
+  if (options.file.size > MAX_IMAGE_SIZE) {
+    ElMessage.warning(`图片大小不能超过 ${MAX_IMAGE_SIZE_MB}MB`);
     return;
   }
 

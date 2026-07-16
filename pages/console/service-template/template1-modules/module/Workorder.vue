@@ -56,6 +56,35 @@
         <el-input v-model="form.content" type="textarea" :rows="4" placeholder="请输入工单详细内容" resize="vertical" class="compact-textarea" />
       </el-form-item>
 
+      <el-form-item label="问题图片" class="workorder-field">
+        <div class="workorder-upload">
+          <div v-if="form.images.length > 0" class="workorder-image-list">
+            <div v-for="(img, index) in form.images" :key="img" class="workorder-image-item">
+              <el-image :src="img" fit="cover" class="workorder-image" :preview-src-list="form.images" :initial-index="index" preview-teleported />
+              <button type="button" class="workorder-image-remove" @click="removeImage(index)" aria-label="移除图片">
+                <Icon name="mdi:close" />
+              </button>
+            </div>
+          </div>
+
+          <el-upload
+            class="workorder-upload-button"
+            action="#"
+            :http-request="handleImageUpload"
+            :show-file-list="false"
+            :disabled="uploading || form.images.length >= MAX_IMAGE_COUNT"
+            accept=".jpg,.jpeg,.png,.gif,.webp"
+            multiple
+          >
+            <el-button :loading="uploading" :disabled="form.images.length >= MAX_IMAGE_COUNT">
+              <Icon name="mdi:image-plus-outline" class="mr-1" />
+              上传图片
+            </el-button>
+          </el-upload>
+          <div class="workorder-upload-tip">支持 JPG、JPEG、PNG、GIF、WEBP，最多 {{ MAX_IMAGE_COUNT }} 张，单张不超过 {{ MAX_IMAGE_SIZE_MB }}MB</div>
+        </div>
+      </el-form-item>
+
       <!-- 提交按钮 -->
       <!-- <el-form-item>
         <div class="flex justify-end space-x-2">
@@ -69,6 +98,13 @@
 
 <script lang="ts" setup>
 import { ref, computed, reactive, watch } from 'vue';
+import type { UploadRequestOptions } from 'element-plus';
+
+const MAX_IMAGE_COUNT = 6;
+const MAX_IMAGE_SIZE_MB = 5;
+const MAX_IMAGE_SIZE = MAX_IMAGE_SIZE_MB * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+
 // 表单数据
 const form: any = reactive({
   consultType: '',
@@ -78,7 +114,10 @@ const form: any = reactive({
   title: '',
   content: '',
   products: [],
+  images: [] as string[],
 });
+const uploadingCount = ref(0);
+const uploading = computed(() => uploadingCount.value > 0);
 
 const isRelevance = computed(() => {
   if (form.consultTypeOption.length === 0) return false;
@@ -196,6 +235,56 @@ const handleCategoryChange = () => {
   getProductListByCategory(form.productCategory);
 };
 
+const removeImage = (index: number) => {
+  form.images.splice(index, 1);
+};
+
+const handleImageUpload = async (options: UploadRequestOptions) => {
+  const file = options.file;
+  if (form.images.length >= MAX_IMAGE_COUNT) {
+    window.$message?.warning(`最多上传 ${MAX_IMAGE_COUNT} 张图片`);
+    return;
+  }
+  if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+    window.$message?.warning('仅支持 JPG、JPEG、PNG、GIF、WEBP 格式图片');
+    return;
+  }
+  if (file.size > MAX_IMAGE_SIZE) {
+    window.$message?.warning(`图片大小不能超过 ${MAX_IMAGE_SIZE_MB}MB`);
+    return;
+  }
+
+  uploadingCount.value += 1;
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+    const { data: res } = await useApiFetch('/tools/file/uploadDynamicReturnUrl', {
+      method: 'post',
+      body: formData,
+    });
+    if (res?.code === 200 && res?.data) {
+      if (form.images.length >= MAX_IMAGE_COUNT) {
+        window.$message?.warning(`最多上传 ${MAX_IMAGE_COUNT} 张图片`);
+        return;
+      }
+      form.images.push(String(res.data));
+      window.$message?.success('图片上传成功');
+      return;
+    }
+    window.$message?.error(res?.msg || '图片上传失败');
+  } catch (_) {
+    window.$message?.error('图片上传失败');
+  } finally {
+    uploadingCount.value = Math.max(0, uploadingCount.value - 1);
+  }
+};
+
+const getSubmitContent = () => {
+  const text = form.content.trim();
+  const images = form.images.filter(Boolean);
+  return [text, ...images].filter(Boolean).join('|||');
+};
+
 watch(
   () => [form.consultType, form.consultTypeOption.length],
   () => {
@@ -211,6 +300,8 @@ watch(
 defineExpose({
   workorderForm,
   form,
+  getSubmitContent,
+  isImageUploading: uploading,
 });
 </script>
 
@@ -355,6 +446,59 @@ defineExpose({
 :deep(.compact-textarea .el-textarea__inner:focus) {
   background: #ffffff;
   box-shadow: 0 0 0 1px #60a5fa;
+}
+
+.workorder-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workorder-image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.workorder-image-item {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.workorder-image {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.workorder-image-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.68);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.workorder-upload-button {
+  width: fit-content;
+}
+
+.workorder-upload-tip {
+  font-size: 12px;
+  color: #94a3b8;
 }
 
 .workorder-form :deep(.el-form-item__error) {

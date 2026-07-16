@@ -4,7 +4,7 @@
   <div class="body pt-[60px] xl:pt-[67.8px]">
     <AppBanner title="friendLinks.title" des="introx.companyValues" compact />
 
-    <main class="links-content mx-auto max-w-[1600px] space-y-6 px-4 py-8 md:px-8 md:py-14">
+    <main class="links-content mx-auto max-w-[1200px] space-y-6 px-4 py-8 md:px-8 md:py-14">
       <section class="intro-card">
         <span class="intro-icon"><Icon name="mdi:link-variant" /></span>
         <div>
@@ -116,10 +116,23 @@
 
 .intro-card,
 .step-card {
-  border: 1px solid #e8edf5;
-  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 8px 30px rgb(15 23 42 / 4%);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 4%);
+}
+
+.intro-card::before,
+.step-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--el-color-primary), rgb(226 232 240 / 0%));
+  content: '';
 }
 
 .intro-card {
@@ -128,8 +141,8 @@
   gap: 18px;
   padding: 28px 30px;
   background:
-    radial-gradient(circle at 95% 0, color-mix(in srgb, var(--el-color-primary) 9%, transparent), transparent 30%),
-    linear-gradient(120deg, #fbfdff, #f4f8ff);
+    linear-gradient(90deg, color-mix(in srgb, var(--el-color-primary) 5%, white), transparent 58%),
+    #fff;
 }
 
 .intro-icon {
@@ -139,8 +152,9 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  border-radius: 15px;
-  background: color-mix(in srgb, var(--el-color-primary) 11%, white);
+  border: 1px solid color-mix(in srgb, var(--el-color-primary) 16%, #dfe6ef);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--el-color-primary) 5%, white);
   color: var(--el-color-primary);
   font-size: 28px;
 }
@@ -184,7 +198,7 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--el-color-primary);
   color: #fff;
   font-size: 12px;
@@ -212,10 +226,11 @@
 
 .example-card {
   min-width: 0;
-  border: 1px solid #edf1f6;
-  border-radius: 14px;
-  background: #fbfcfe;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  background: #fff;
   padding: 20px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
 }
 
 .example-heading {
@@ -232,8 +247,9 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--el-color-primary) 9%, white);
+  border: 1px solid color-mix(in srgb, var(--el-color-primary) 16%, #dfe6ef);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--el-color-primary) 5%, white);
   color: var(--el-color-primary);
   font-size: 21px;
 }
@@ -267,8 +283,8 @@
   height: 88px;
   overflow: auto;
   border: 1px solid #e5eaf2;
-  border-radius: 10px;
-  background: #f7f9fc;
+  border-radius: 6px;
+  background: #f8fafc;
   padding: 14px 16px;
   color: #334155;
   font-family: Consolas, Monaco, 'Courier New', monospace;
@@ -296,7 +312,7 @@
   justify-content: center;
   overflow: hidden;
   border: 1px solid #e8edf5;
-  border-radius: 9px;
+  border-radius: 6px;
   background: #fff;
   padding: 6px 10px;
 }

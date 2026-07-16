@@ -3,7 +3,7 @@
   <div class="body pt-[60px] xl:pt-[67.8px]">
     <AppBanner title="contactx.contactUs" des="introx.companyValues" compact />
 
-    <main class="contact-content mx-auto max-w-[1600px] px-4 py-8 md:px-8 md:py-14">
+    <main class="contact-content mx-auto max-w-[1200px] px-4 py-8 md:px-8 md:py-14">
       <section class="contact-panel">
         <div class="panel-heading">
           <div>
@@ -87,22 +87,23 @@ const contactData = computed(() => {
 <style lang="scss" scoped>
 .contact-panel {
   overflow: hidden;
-  border: 1px solid #e8edf5;
-  border-radius: 18px;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 10px 35px rgb(15 23 42 / 5%);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);
 }
 
 .panel-heading {
   display: flex;
-  min-height: 150px;
+  min-height: 132px;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 30px 34px;
+  border-bottom: 1px solid #edf1f6;
+  padding: 28px 32px;
   background:
-    radial-gradient(circle at 92% 10%, color-mix(in srgb, var(--el-color-primary) 13%, transparent), transparent 32%),
-    linear-gradient(120deg, #f8fbff, #f1f6ff);
+    linear-gradient(90deg, color-mix(in srgb, var(--el-color-primary) 5%, white), transparent 52%),
+    #fff;
 }
 
 .panel-heading > div > span {
@@ -133,18 +134,17 @@ const contactData = computed(() => {
   align-items: center;
   justify-content: center;
   border: 1px solid color-mix(in srgb, var(--el-color-primary) 13%, white);
-  border-radius: 22px;
-  background: rgb(255 255 255 / 72%);
+  border-radius: 10px;
+  background: #fff;
   color: var(--el-color-primary);
   font-size: 34px;
-  transform: rotate(6deg);
-  box-shadow: 0 10px 28px rgb(37 99 235 / 10%);
+  box-shadow: 0 8px 20px rgb(15 23 42 / 6%);
 }
 
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
   padding: 26px;
 }
 
@@ -155,22 +155,29 @@ const contactData = computed(() => {
   align-items: center;
   gap: 15px;
   overflow: hidden;
-  border: 1px solid #edf1f6;
-  border-radius: 14px;
-  background: #fbfcfe;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  background: #fff;
   padding: 20px;
   transition:
     border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
+    box-shadow 0.25s ease;
+}
+
+.contact-card::before {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 0;
+  width: 3px;
+  background: var(--el-color-primary);
+  content: '';
+  opacity: 0.75;
 }
 
 .contact-card:hover {
-  border-color: color-mix(in srgb, var(--el-color-primary) 25%, #edf1f6);
-  background: #fff;
-  box-shadow: 0 12px 30px rgb(15 23 42 / 7%);
-  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--el-color-primary) 28%, #dfe6ef);
+  box-shadow: 0 10px 24px rgb(15 23 42 / 7%);
 }
 
 .contact-icon {
@@ -180,8 +187,9 @@ const contactData = computed(() => {
   flex: none;
   align-items: center;
   justify-content: center;
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--el-color-primary) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--el-color-primary) 16%, #dfe6ef);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--el-color-primary) 5%, white);
   color: var(--el-color-primary);
   font-size: 24px;
 }
@@ -222,7 +230,7 @@ const contactData = computed(() => {
   position: absolute;
   right: 12px;
   bottom: 8px;
-  color: color-mix(in srgb, var(--el-color-primary) 9%, white);
+  color: color-mix(in srgb, var(--el-color-primary) 7%, white);
   font-size: 28px;
   font-weight: 700;
 }
