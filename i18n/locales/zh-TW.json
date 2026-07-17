@@ -508,6 +508,7 @@
     "domainList": "域名列表",
     "domainTemplateInfo": "模板信息",
     "dnsProduct": "雲解析DNS",
+    "dnsProductDesc": "穩定智能的域名解析服務",
     "dnsPackageInstance": "DNS套餐實例",
     "dnsDomain": "權威域名解析"
   },

@@ -10,6 +10,7 @@
         <div
           v-for="(item, index) in todoList"
           :key="index"
+          @click="item.h?.()"
           class="flex items-center justify-between px-3 py-2 rounded border border-gray-100 bg-gray-50 hover:bg-blue-50 hover:border-blue-200 cursor-pointer transition-all"
         >
           <div class="flex items-center gap-2 text-sm text-gray-600">
@@ -89,15 +90,32 @@
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
+import { homeStore } from '@/store/modules/home';
 const { t } = useI18n();
 const { myPush } = useLocaleRouter();
+const home = homeStore();
 
 const servicePhone = ref('');
 
+const toNumber = (value: unknown) => {
+  const numberValue = Number(value);
+  return Number.isFinite(numberValue) ? numberValue : 0;
+};
+
 const todoList = computed(() => [
   { n: 0, t: t('console_index.pendingRenewal'), icon: 'mdi:credit-card-refresh' },
-  { n: 0, t: t('console_index.pendingPayment'), icon: 'mdi:cart-arrow-right' },
-  { n: 0, t: t('console_index.pendingTicket'), icon: 'mdi:ticket-confirmation-outline' },
+  {
+    n: toNumber(home.userInfo?.unfinishedOrderCount),
+    t: t('console_index.pendingPayment'),
+    icon: 'mdi:cart-arrow-right',
+    h: () => myPush('/console/order?orderStatus=0'),
+  },
+  {
+    n: toNumber(home.userInfo?.unprocessedWorkOrderCount),
+    t: t('console_index.pendingTicket'),
+    icon: 'mdi:ticket-confirmation-outline',
+    h: () => myPush('/console/service?statusOut=0'),
+  },
 ]);
 </script>
 

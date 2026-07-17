@@ -5,21 +5,19 @@
         <Icon name="mdi:apps" class="text-xl text-purple-500" />
         <span>{{ $t('console_index.activatedProducts') }}</span>
       </div>
-      <div class="itembox grid grid-cols-1 md:grid-cols-3">
-        <div class="item" v-for="(item, index) in cardData" :key="index">
+      <div class="itembox grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="item" v-for="(item, index) in productCards" :key="index">
           <div
             class="li"
-            @click="item1.h"
-            :class="item1.close ? 'close' : ''"
-            v-for="(item1, index1) in item.list"
-            :key="index1"
+            @click="item.h"
+            :class="item.close ? 'close' : ''"
           >
             <div class="l1">
-              <Icon :name="item1.icon1" class="text-[32px]" />
+              <Icon :name="item.icon1" class="text-[32px]" />
             </div>
             <div class="l2">
-              <div class="l2title">{{ item1.title }}</div>
-              <div class="l2text">{{ item1.text }}</div>
+              <div class="l2title">{{ item.title }}</div>
+              <div class="l2text">{{ item.text }}</div>
             </div>
           </div>
         </div>
@@ -103,56 +101,15 @@ const rawCardData = [
   {
     list: [
       {
-        icon1: 'mdi:server-plus',
-        title: t('console_index.managedServer'),
-        text: t('console_index.managedServerDesc'),
+        icon1: 'mdi:dns-outline',
+        title: t('console_index.dnsProduct'),
+        text: t('console_index.dnsProductDesc'),
+        switchKey: 'DNS_PRODUCT_SWITCH',
         icon2: 'mdi:chevron-right',
-        close: true,
-        h: () => {},
-      },
-      {
-        icon1: 'mdi:cloud-braces',
-        title: t('console_index.virtualHost'),
-        text: t('console_index.virtualHostDesc'),
-        icon2: 'mdi:chevron-right',
-        close: true,
-        h: () => {},
-      },
-      {
-        icon1: 'mdi:certificate',
-        title: t('console_index.sslCertificate'),
-        text: t('console_index.sslCertificateDesc'),
-        icon2: 'mdi:chevron-right',
-        close: true,
-        h: () => {},
-      },
-    ],
-  },
-  {
-    list: [
-      {
-        icon1: 'mdi:database-settings',
-        title: t('console_index.cloudDatabase'),
-        text: t('console_index.cloudDatabaseDesc'),
-        icon2: 'mdi:chevron-right',
-        close: true,
-        h: () => {},
-      },
-      {
-        icon1: 'mdi:shield-check',
-        title: t('console_index.trademarkService'),
-        text: t('console_index.trademarkServiceDesc'),
-        icon2: 'mdi:chevron-right',
-        close: true,
-        h: () => {},
-      },
-      {
-        icon1: 'mdi:chat-processing',
-        title: t('console_index.smsService'),
-        text: t('console_index.smsServiceDesc'),
-        icon2: 'mdi:chevron-right',
-        close: true,
-        h: () => {},
+        close: false,
+        h: () => {
+          myPush('/console/dns-package-instance');
+        },
       },
     ],
   },
@@ -166,6 +123,8 @@ const cardData = computed(() =>
     }))
     .filter((group) => group.list.length > 0),
 );
+
+const productCards = computed(() => cardData.value.flatMap((group) => group.list));
 
 // rightData
 let newsData: any = ref([]);

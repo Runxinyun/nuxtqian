@@ -203,6 +203,7 @@ import Workorder from './module/Workorder.vue';
 import { homeStore } from '@/store/modules/home';
 
 const home = homeStore();
+const route = useRoute();
 
 const getProductIconMeta = (productName: string) => {
   if (productName === '独立服务器') {
@@ -228,7 +229,7 @@ const workorderData = reactive({
   size: 12, // 每页条数，分页查询时每页显示的条数 (与订单列表保持一致)
   keyWord: '', // 关键字 (工单id 或 标题)，用于搜索的关键字
   tableData: [],
-  statusOut: null as any, // 工单状态 0:未解决 1:已解决
+  statusOut: route.query.statusOut != null ? Number(route.query.statusOut) : null as any, // 工单状态 0:未解决 1:已解决
   total: 0,
   loading: false,
 });

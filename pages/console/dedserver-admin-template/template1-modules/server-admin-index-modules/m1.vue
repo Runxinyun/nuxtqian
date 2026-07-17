@@ -8,25 +8,6 @@
   >
     <!-- 头部：状态 + 按钮 -->
     <div class="px-5 py-4 border-b border-gray-100">
-      <!-- 状态指示器：业务状态 + 运行状态（与列表 businessStatus 一致） -->
-      <div class="flex items-center gap-2 mb-4 flex-wrap">
-        <span
-          v-if="server.serverDetail"
-          class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5"
-        >
-          <span class="text-[11px] text-gray-500">{{ $t('server_list.business_status') }}</span>
-          <span class="text-[12px] font-semibold leading-4" :style="{ color: businessStatusDisplay.colorHex }">
-            {{ businessStatusDisplay.label }}
-          </span>
-        </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5">
-          <Icon :name="serverStatusData?.icon" class="text-[16px] text-gray-500" />
-          <span class="text-[12px] font-semibold leading-4" :style="{ color: serverStatusData?.colorHex }">
-            {{ serverStatusData?.label }}
-          </span>
-        </span>
-      </div>
-
       <!-- 操作按钮 -->
       <div class="flex flex-wrap gap-2">
         <button
@@ -48,122 +29,193 @@
       </div>
     </div>
 
-    <!-- 详细信息：与云机详情同一套 12 栅格 + 双栏配置 + 样式 -->
-    <div class="overview-body px-3 py-4 sm:px-4 lg:px-4 xl:px-5">
-      <div class="grid grid-cols-1 gap-3 xl:grid-cols-12 xl:items-start xl:gap-3">
-        <!-- 基本信息 -->
-        <section class="overview-panel min-w-0 xl:col-span-4">
-          <header class="overview-panel__head">
-            <Icon name="mdi:information-outline" class="overview-panel__head-icon" />
-            <h3 class="overview-panel__title">{{ $t('server_main.basic_info') }}</h3>
-          </header>
-          <div class="overview-sheet">
-            <div v-for="(item, index) in basicInfo" :key="index" class="overview-line">
-              <div class="overview-line__inner">
-                <template v-if="item.kind === 'hostStatus'">
-                  <span class="overview-line__label">{{ item.label }}</span>
-                  <div class="overview-line__value">
-                    <span
-                      v-if="server.serverDetail?.serverStatus"
-                      class="overview-pill"
-                    >
-                      <Icon :name="serverStatusData?.icon" class="text-[14px] text-gray-500" />
-                      <span class="text-[12px] font-semibold" :style="{ color: serverStatusData?.colorHex }">
-                        {{ serverStatusData?.label }}
-                      </span>
-                    </span>
-                    <span v-else class="text-[13px] text-gray-400">暂无数据</span>
-                  </div>
-                </template>
-                <template v-else-if="item.kind === 'os'">
-                  <span class="overview-line__label">{{ item.label }}</span>
-                  <div class="overview-line__value overview-line__value--cluster">
-                    <Icon v-if="osDetailIcon" :name="osDetailIcon" class="overview-line__os-icon shrink-0 text-slate-500" />
-                    <span class="overview-line__text--os">{{ item.value }}</span>
-                  </div>
-                </template>
-                <template v-else-if="item.kind === 'zoneLine'">
-                  <span class="overview-line__label">{{ item.label }}</span>
-                  <span class="overview-line__text overview-line__text--remote">{{ item.value }}</span>
-                </template>
-                <template v-else>
-                  <span class="overview-line__label">{{ item.label }}</span>
-                  <span class="overview-line__text">{{ item.value }}</span>
-                </template>
-              </div>
+    <div class="overview-body">
+      <div class="overview-dashboard">
+        <div class="overview-status-grid">
+          <section v-for="item in statusCards" :key="item.title" class="overview-status-card">
+            <div class="overview-status-card__head">
+              <span class="overview-status-card__icon" :class="item.iconClass">
+                <Icon :name="item.icon" />
+              </span>
+              <span class="overview-status-card__title">{{ item.title }}</span>
             </div>
-          </div>
-        </section>
+            <div class="overview-status-card__value" :style="{ color: item.color }">{{ item.value }}</div>
+            <div class="overview-status-card__desc">{{ item.desc }}</div>
+          </section>
+        </div>
 
-        <!-- 配置信息：改为上下分组，避免半栏过窄导致内容折行 -->
-        <section class="overview-panel min-w-0 xl:col-span-5">
-          <header class="overview-panel__head">
-            <Icon name="mdi:cog" class="overview-panel__head-icon" />
-            <h3 class="overview-panel__title">{{ $t('server_main.config_info') }}</h3>
-          </header>
-          <div class="overview-sheet">
-            <!-- 上下分组：上「计算与存储」、下「远程连接」 -->
-            <div class="overview-config-split">
-              <div class="overview-config-split__col">
-                <div class="overview-group-head">{{ $t('server_main.spec_section') }}</div>
-                <div v-for="(item, index) in configSpecInfo" :key="'s' + index" class="overview-line">
-                  <div class="overview-line__inner">
-                    <span class="overview-line__label">{{ item.label }}</span>
-                    <span class="overview-line__text">{{ item.value }}</span>
+        <div class="overview-dashboard-grid">
+          <div class="overview-dashboard-col">
+            <section class="overview-card">
+              <header class="overview-card__head">
+                <Icon name="mdi:information-outline" />
+                <span>{{ $t('server_main.basic_info') }}</span>
+              </header>
+              <div class="overview-list">
+                <div v-for="(item, index) in basicInfo" :key="index" class="overview-row">
+                  <span class="overview-row__label">{{ item.label }}</span>
+                  <div class="overview-row__value">
+                    <template v-if="item.kind === 'os'">
+                      <Icon v-if="osDetailIcon" :name="osDetailIcon" class="text-[16px] text-slate-500" />
+                      <span>{{ item.value }}</span>
+                    </template>
+                    <span v-else>{{ item.value }}</span>
                   </div>
                 </div>
               </div>
-              <div class="overview-config-split__col">
-                <div class="overview-group-head">{{ $t('server_main.remote_section') }}</div>
-                <div v-for="(item, index) in configRemoteInfo" :key="'r' + index" class="overview-line overview-line--remote">
-                  <div class="overview-line__inner">
-                    <span class="overview-line__label">{{ item.label }}</span>
-                    <div class="overview-line__value overview-line__value--remote">
-                      <span class="overview-line__text overview-line__text--remote overview-line__mono">{{ item.value }}</span>
-                      <button
-                        v-if="isCopyableConfigLabel(item.label)"
-                        type="button"
-                        @click="copyToClipboard(item.value)"
-                        class="overview-copy-btn"
-                        title="复制"
-                      >
-                        <Icon name="mdi:content-copy" class="text-sm" />
-                      </button>
+            </section>
+
+            <section class="overview-card">
+              <header class="overview-card__head">
+                <Icon name="mdi:calendar-clock-outline" />
+                <span>{{ $t('server_main.other_info') }}</span>
+              </header>
+              <div class="overview-list">
+                <div v-for="(item, index) in otherInfo" :key="index" class="overview-row">
+                  <span class="overview-row__label">{{ item.label }}</span>
+                  <span class="overview-row__value">{{ item.value }}</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="overview-card">
+              <header class="overview-card__head">
+                <Icon name="mdi:ip-network-outline" />
+                <span>IP 信息</span>
+              </header>
+              <div v-loading="ipPreviewLoading" class="overview-ip-grid">
+                <div class="overview-ip-box">
+                  <div class="overview-ip-box__head">
+                    <span>公网 IP</span>
+                    <div class="overview-ip-box__actions">
+                      <span class="overview-ip-box__count">{{ publicIpTotal }}</span>
+                      <button v-if="publicIpTotal > 1" type="button" @click="openIpDialog('PUBLIC')">查看更多</button>
                     </div>
                   </div>
+                  <div class="overview-ip-box__value">
+                    <span>{{ publicIpPreview?.ip || server.serverDetail?.serverIp || '暂无数据' }}</span>
+                    <button
+                      v-if="publicIpPreview?.ip || server.serverDetail?.serverIp"
+                      type="button"
+                      @click="copyToClipboard(publicIpPreview?.ip || server.serverDetail?.serverIp)"
+                      class="overview-copy-btn"
+                      title="复制"
+                    >
+                      <Icon name="mdi:content-copy" class="text-sm" />
+                    </button>
+                  </div>
+                </div>
+                <div class="overview-ip-box">
+                  <div class="overview-ip-box__head">
+                    <span>内网 IP</span>
+                    <div class="overview-ip-box__actions">
+                      <span class="overview-ip-box__count">{{ privateIpTotal }}</span>
+                      <button v-if="privateIpTotal > 1" type="button" @click="openIpDialog('PRIVATE')">查看更多</button>
+                    </div>
+                  </div>
+                  <div class="overview-ip-box__value">
+                    <span>{{ privateIpPreview?.ip || '暂无数据' }}</span>
+                    <button
+                      v-if="privateIpPreview?.ip"
+                      type="button"
+                      @click="copyToClipboard(privateIpPreview.ip)"
+                      class="overview-copy-btn"
+                      title="复制"
+                    >
+                      <Icon name="mdi:content-copy" class="text-sm" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="overview-card overview-config-card">
+            <header class="overview-card__head">
+              <Icon name="mdi:cog-outline" />
+              <span>{{ $t('server_main.config_info') }}</span>
+            </header>
+            <div class="overview-config-section">
+              <div class="overview-section-title">{{ $t('server_main.spec_section') }}</div>
+              <div class="overview-list">
+                <div v-for="(item, index) in configSpecInfo" :key="'s' + index" class="overview-row">
+                  <span class="overview-row__label">{{ item.label }}</span>
+                  <span class="overview-row__value">{{ item.value }}</span>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        <!-- 其他信息 -->
-        <section class="overview-panel xl:col-span-3">
-          <header class="overview-panel__head">
-            <Icon name="mdi:file-document-outline" class="overview-panel__head-icon" />
-            <h3 class="overview-panel__title">{{ $t('server_main.other_info') }}</h3>
-          </header>
-          <div class="overview-sheet">
-            <div v-for="(item, index) in otherInfo" :key="index" class="overview-line">
-              <div class="overview-line__inner">
-                <span class="overview-line__label">{{ item.label }}</span>
-                <span class="overview-line__text">{{ item.value }}</span>
+            <div class="overview-config-section">
+              <div class="overview-section-title">{{ $t('server_main.remote_section') }}</div>
+              <div class="overview-list">
+                <div v-for="(item, index) in configRemoteInfo" :key="'r' + index" class="overview-row">
+                  <span class="overview-row__label">{{ item.label }}</span>
+                  <div class="overview-row__value overview-row__value--copy">
+                    <span>{{ item.value }}</span>
+                    <button
+                      v-if="isCopyableConfigLabel(item.label)"
+                      type="button"
+                      @click="copyToClipboard(item.value)"
+                      class="overview-copy-btn"
+                      title="复制"
+                    >
+                      <Icon name="mdi:content-copy" class="text-sm" />
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
     </div>
+
+    <el-dialog v-model="ipDialogVisible" :title="ipDialogTitle" width="760px" destroy-on-close>
+      <el-table v-loading="ipDialogLoading" :data="ipDialogData" style="width: 100%">
+        <el-table-column prop="id" label="ID" min-width="160" />
+        <el-table-column prop="ip" label="IP" min-width="150">
+          <template #default="{ row }">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-slate-700">{{ row.ip }}</span>
+              <el-tag v-if="row.isMain === 1" size="small" type="primary" effect="light">主IP</el-tag>
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="mask" label="子网掩码" min-width="140" />
+        <el-table-column prop="gateway" label="网关" min-width="140" />
+      </el-table>
+      <div class="mt-4 flex justify-end">
+        <el-pagination
+          v-model:current-page="ipDialogPager.current"
+          v-model:page-size="ipDialogPager.size"
+          :page-sizes="[6, 12, 24, 36]"
+          layout="total, sizes, prev, pager, next"
+          :total="ipDialogTotal"
+          background
+          @size-change="handleIpDialogSizeChange"
+          @current-change="handleIpDialogCurrentChange"
+        />
+      </div>
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, getCurrentInstance, watch } from 'vue';
+import { ref, computed, getCurrentInstance, watch, reactive } from 'vue';
 import { useClipboard } from '@vueuse/core';
 import { serverStore } from '@/store/modules/server/dedserver';
 import { useDateFormat } from '@vueuse/core';
 import { resolveOsClassIcon } from '@/composables/osTypeIcon';
 const { t } = useI18n();
+
+type IpType = 'PUBLIC' | 'PRIVATE';
+
+type IpRecord = {
+  id?: string | number;
+  ip?: string;
+  mask?: string;
+  gateway?: string;
+  isMain?: number;
+};
 
 function isCopyableConfigLabel(label: string) {
   return (
@@ -186,6 +238,95 @@ const osDetailIcon = computed(() =>
 );
 
 const loading = ref(false);
+const publicIpPreview = ref<IpRecord | null>(null);
+const privateIpPreview = ref<IpRecord | null>(null);
+const publicIpTotal = ref(0);
+const privateIpTotal = ref(0);
+const ipPreviewLoading = ref(false);
+const ipDialogVisible = ref(false);
+const ipDialogLoading = ref(false);
+const ipDialogType = ref<IpType>('PUBLIC');
+const ipDialogData = ref<IpRecord[]>([]);
+const ipDialogTotal = ref(0);
+const ipDialogPager = reactive({
+  current: 1,
+  size: 6,
+});
+
+const normalizeIpRecord = (item: any): IpRecord => ({
+  id: item?.id || '暂无数据',
+  ip: item?.ip || '',
+  mask: item?.mask || '暂无数据',
+  gateway: item?.gateway || '暂无数据',
+  isMain: Number(item?.isMain),
+});
+
+const fetchIpPage = async (type: IpType, current = 1, size = 1) => {
+  if (!route.query.id) return { records: [] as IpRecord[], total: 0 };
+
+  const { data: res } = await useApiFetch('/independent/ip/page', {
+    params: {
+      current,
+      size,
+      serverId: route.query.id,
+      type,
+    },
+  });
+
+  if (res?.code !== 200) return { records: [] as IpRecord[], total: 0 };
+  return {
+    records: (res.data?.records || []).map(normalizeIpRecord),
+    total: Number(res.data?.total || 0),
+  };
+};
+
+const loadIpPreviews = async () => {
+  if (!route.query.id) return;
+  ipPreviewLoading.value = true;
+  try {
+    const [publicResult, privateResult] = await Promise.all([
+      fetchIpPage('PUBLIC', 1, 1),
+      fetchIpPage('PRIVATE', 1, 1),
+    ]);
+    publicIpPreview.value = publicResult.records[0] || null;
+    publicIpTotal.value = publicResult.total;
+    privateIpPreview.value = privateResult.records[0] || null;
+    privateIpTotal.value = privateResult.total;
+  } finally {
+    ipPreviewLoading.value = false;
+  }
+};
+
+const ipDialogTitle = computed(() => (ipDialogType.value === 'PUBLIC' ? '公网 IP 列表' : '内网 IP 列表'));
+
+const loadIpDialogPage = async () => {
+  ipDialogLoading.value = true;
+  try {
+    const result = await fetchIpPage(ipDialogType.value, ipDialogPager.current, ipDialogPager.size);
+    ipDialogData.value = result.records;
+    ipDialogTotal.value = result.total;
+  } finally {
+    ipDialogLoading.value = false;
+  }
+};
+
+const openIpDialog = async (type: IpType) => {
+  ipDialogType.value = type;
+  ipDialogPager.current = 1;
+  ipDialogVisible.value = true;
+  await loadIpDialogPage();
+};
+
+const handleIpDialogSizeChange = (size: number) => {
+  ipDialogPager.size = size;
+  ipDialogPager.current = 1;
+  loadIpDialogPage();
+};
+
+const handleIpDialogCurrentChange = (current: number) => {
+  ipDialogPager.current = current;
+  loadIpDialogPage();
+};
 
 // 服务器状态
 const serverStatusData = computed(() => {
@@ -344,6 +485,41 @@ const businessStatusDisplay = computed(() => {
   return { label: '未知状态', colorHex: '#6b7280' };
 });
 
+const statusCards = computed(() => [
+  {
+    title: '实例状态',
+    value: serverStatusData.value?.label || '暂无数据',
+    desc: server.serverDetail?.serverName || '当前独立服务器',
+    icon: serverStatusData.value?.icon || 'mdi:server',
+    iconClass: 'bg-emerald-50 text-emerald-600',
+    color: serverStatusData.value?.colorHex || '#64748b',
+  },
+  {
+    title: '业务状态',
+    value: businessStatusDisplay.value.label,
+    desc: '服务交付与续费状态',
+    icon: 'mdi:check-decagram-outline',
+    iconClass: 'bg-blue-50 text-blue-600',
+    color: businessStatusDisplay.value.colorHex,
+  },
+  {
+    title: '资源配置',
+    value: `${formatDedCpuDisplay(server.serverDetail)} / ${server.serverDetail?.ramInfo || 0} G`,
+    desc: `公网带宽 ${server.serverDetail?.bandwidth || 0} M`,
+    icon: 'mdi:memory',
+    iconClass: 'bg-violet-50 text-violet-600',
+    color: '#334155',
+  },
+  {
+    title: '到期时间',
+    value: server.serverDetail?.endTime ? useDateFormat(server.serverDetail.endTime, 'YYYY-MM-DD HH:mm:ss').value : '暂无数据',
+    desc: server.serverDetail?.renewPrice ? `续费价 ${server.serverDetail.renewPrice.toFixed(2)}${useSysBaseConfig('PAYMENT_AMOUNT_UNIT') ? ' ' + useSysBaseConfig('PAYMENT_AMOUNT_UNIT') : ''}` : '暂无续费价格',
+    icon: 'mdi:calendar-clock-outline',
+    iconClass: 'bg-rose-50 text-rose-600',
+    color: '#334155',
+  },
+]);
+
 // 操作按钮
 const actions: any = ref([
   { label: '开机', icon: 'mdi:power', type: 'default', color: '#1e40af' },
@@ -460,11 +636,6 @@ const basicInfo = computed(() => {
         label: t('server_main.operating_system'),
         value: server.serverDetail?.systemName || '暂无数据',
       },
-      {
-        kind: 'hostStatus' as const,
-        label: t('server_main.host_status'),
-        value: '',
-      },
       ...(lockReasonText.value
         ? [
             {
@@ -535,8 +706,8 @@ const configRemoteInfo = computed(() => {
   const d = server.serverDetail;
   return [
     ...(route.query.shareIp === '1'
-      ? [{ label: t('server_main.remote_address'), value: d?.masterIp || d?.serverIp || '暂无数据' }]
-      : [{ label: '远程地址', value: d?.serverIp || '暂无数据' }]),
+      ? [{ label: t('server_main.remote_address'), value: publicIpPreview.value?.ip || d?.masterIp || d?.serverIp || '暂无数据' }]
+      : [{ label: '远程地址', value: publicIpPreview.value?.ip || d?.serverIp || '暂无数据' }]),
     { label: t('server_main.remote_port'), value: d?.port || '暂无数据' },
     {
       label: t('server_main.remote_username'),
@@ -602,6 +773,14 @@ watch(
   },
   { immediate: true }
 );
+
+watch(
+  () => route.query.id,
+  () => {
+    loadIpPreviews();
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped>
@@ -611,6 +790,119 @@ watch(
 
 .overview-body {
   @apply bg-slate-50/40;
+}
+
+.overview-dashboard {
+  @apply space-y-4 p-3 sm:p-4 xl:p-5;
+}
+
+.overview-status-grid {
+  @apply grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4;
+}
+
+.overview-status-card {
+  @apply rounded-xl border border-slate-100 bg-white p-4 shadow-sm;
+}
+
+.overview-status-card__head {
+  @apply mb-3 flex items-center gap-2;
+}
+
+.overview-status-card__icon {
+  @apply flex h-8 w-8 items-center justify-center rounded-lg text-lg;
+}
+
+.overview-status-card__title {
+  @apply text-xs font-semibold text-slate-500;
+}
+
+.overview-status-card__value {
+  @apply text-base font-bold text-slate-800;
+}
+
+.overview-status-card__desc {
+  @apply mt-1 text-xs text-slate-400;
+}
+
+.overview-dashboard-grid {
+  @apply grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.45fr)];
+}
+
+.overview-dashboard-col {
+  @apply flex min-w-0 flex-col gap-4;
+}
+
+.overview-card {
+  @apply min-w-0 overflow-hidden rounded-xl border border-slate-100 bg-white p-4 shadow-sm;
+}
+
+.overview-config-card {
+  @apply min-h-full;
+}
+
+.overview-card__head {
+  @apply mb-3 flex items-center gap-2 border-b border-slate-100 pb-3 text-sm font-bold text-slate-800;
+}
+
+.overview-card__head svg,
+.overview-card__head :deep(svg) {
+  @apply text-primary-500;
+}
+
+.overview-list {
+  @apply overflow-hidden rounded-lg border border-slate-100;
+}
+
+.overview-row {
+  @apply flex min-h-[42px] items-center justify-between gap-3 border-b border-slate-100 px-3 py-2 text-sm last:border-b-0 hover:bg-slate-50/70;
+}
+
+.overview-row__label {
+  @apply shrink-0 text-xs text-slate-500 sm:min-w-[7.5rem];
+}
+
+.overview-row__value {
+  @apply flex min-w-0 items-center justify-end gap-1.5 overflow-x-auto whitespace-nowrap text-right text-xs font-medium text-slate-700;
+}
+
+.overview-row__value--copy {
+  @apply font-mono;
+}
+
+.overview-config-section + .overview-config-section {
+  @apply mt-4;
+}
+
+.overview-section-title {
+  @apply mb-2 text-xs font-semibold text-slate-500;
+}
+
+.overview-ip-grid {
+  @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
+}
+
+.overview-ip-box {
+  @apply rounded-xl border border-slate-100 bg-slate-50/60 p-3;
+}
+
+.overview-ip-box__head {
+  @apply mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-slate-500;
+}
+
+.overview-ip-box__actions {
+  @apply flex items-center gap-2;
+}
+
+.overview-ip-box__count {
+  @apply inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary-50 px-1.5 text-xs font-bold text-primary-600;
+}
+
+.overview-ip-box__head button {
+  @apply rounded-md px-2 py-1 text-xs font-medium text-primary-600 hover:bg-primary-50;
+}
+
+.overview-ip-box__value {
+  @apply flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 font-mono text-xs text-slate-700 ring-1 ring-slate-100;
 }
 
 .overview-panel {

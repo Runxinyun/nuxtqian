@@ -508,6 +508,7 @@
     "domainList": "Domain List",
     "domainTemplateInfo": "Template Info",
     "dnsProduct": "Cloud DNS",
+    "dnsProductDesc": "Stable and intelligent domain DNS service",
     "dnsPackageInstance": "DNS Package Instances",
     "dnsDomain": "Authoritative DNS"
   },

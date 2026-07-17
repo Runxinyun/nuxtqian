@@ -78,7 +78,7 @@
       <div class="flex items-center gap-4 text-xs text-blue-500">
         <span class="cursor-pointer hover:underline" @click="myPush('/console/money')">账户总览</span>
         <span class="cursor-pointer hover:underline" @click="myPush('/console/order')">订单管理</span>
-        <span class="cursor-pointer hover:underline">财务明细</span>
+        <span class="cursor-pointer hover:underline" @click="myPush('/console/payment?tab=record')">充值记录</span>
         <span class="cursor-pointer hover:underline">发票申请</span>
       </div>
     </div>
@@ -99,7 +99,7 @@
       <div class="flex items-center justify-between text-xs text-gray-500">
         <span>今日消费：<span class="text-gray-700 font-medium">{{ todayConsume }} {{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '元' }}</span></span>
         <span>总消费：<span class="text-gray-700 font-medium">{{ totalConsume }} {{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '元' }}</span></span>
-        <span class="text-orange-500 cursor-pointer hover:underline">查看消费明细</span>
+        <span class="text-orange-500 cursor-pointer hover:underline" @click="myPush('/console/order')">查看消费明细</span>
       </div>
     </div>
   </div>
@@ -114,27 +114,22 @@ import { homeStore } from '@/store/modules/home';
 const home = homeStore();
 const { myPush } = useLocaleRouter();
 
-// 余额
-const balance = ref(0);
-const couponCount = ref(0);
-const points = ref(0);
-// 消费趋势
-const monthRecharge = ref(0);
-const monthConsume = ref(0);
-const todayConsume = ref(0);
-const totalConsume = ref(0);
+const toNumber = (value: unknown) => {
+  const numberValue = Number(value);
+  return Number.isFinite(numberValue) ? numberValue : 0;
+};
+
+// 余额与消费趋势：来自 /auth/c/getLoginUser 会员个人信息接口
+const balance = computed(() => toNumber(home.userInfo?.balance));
+const couponCount = computed(() => toNumber(home.userInfo?.couponCount));
+const points = computed(() => toNumber(home.userInfo?.points));
+const monthRecharge = computed(() => toNumber(home.userInfo?.currentMonthRechargeAmount));
+const monthConsume = computed(() => toNumber(home.userInfo?.currentMonthConsumeAmount));
+const todayConsume = computed(() => toNumber(home.userInfo?.todayConsumeAmount));
+const totalConsume = computed(() => toNumber(home.userInfo?.totalConsumeAmount));
 
 onMounted(async () => {
-  const { data: res } = await useApiFetch('/balance/detail');
-  if (res.code === 200) {
-    balance.value = res.data.balance ?? 0;
-    couponCount.value = res.data.couponCount ?? 0;
-    points.value = res.data.points ?? 0;
-    monthRecharge.value = res.data.monthRecharge ?? 0;
-    monthConsume.value = res.data.monthConsume ?? 0;
-    todayConsume.value = res.data.todayConsume ?? 0;
-    totalConsume.value = res.data.totalConsume ?? 0;
-  }
+  await home.getUserInfo();
 });
 
 // 认证状态徽标

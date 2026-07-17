@@ -43,7 +43,8 @@ import LivePay from './template1-modules/livePay.vue';
 import LivePayHistory from './template1-modules/livePayHistory.vue';
 const { t } = useI18n();
 const router = useRouter();
-const activeName = ref('1');
+const route = useRoute();
+const activeName = ref(route.query.tab === 'record' ? '0' : '1');
 
 const handleClick = (tab: any, event: Event) => {
   console.log(tab, event);

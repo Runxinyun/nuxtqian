@@ -239,6 +239,7 @@ import { reactive, computed } from 'vue';
 
 const { myPush } = useLocaleRouter();
 const { t } = useI18n();
+const route = useRoute();
 
 const formatAmount = (value: string | number | undefined | null) => {
   const amount = Number(value ?? 0);
@@ -288,8 +289,8 @@ const getOrderTypeStyle = (orderType: number) => {
 const pageData = reactive({
   currentPage: 1,
   pageSize: 12,
-  searchType: 'orderNo',
-  searchValue: '' as string | number,
+  searchType: route.query.orderStatus != null ? 'orderStatus' : 'orderNo',
+  searchValue: (route.query.orderStatus != null ? Number(route.query.orderStatus) : '') as string | number,
   loading: false,
   data: [] as any[],
   total: 0,
