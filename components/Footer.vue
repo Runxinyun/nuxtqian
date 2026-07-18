@@ -47,14 +47,23 @@
         <div class="footer-meta-block footer-meta-block--right">
           <h5 class="footer-meta-title">法律信息</h5>
           <div class="footer-legal-list">
-            <p
-              v-for="(text, index) in legalInfo"
+            <template
+              v-for="(item, index) in legalInfo"
               :key="index"
-              @click="openUrl(text)"
-              class="footer-legal-item"
             >
-              {{ text }}
-            </p>
+              <a
+                v-if="item.url"
+                :href="item.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-legal-item footer-legal-link"
+              >
+                {{ item.text }}
+              </a>
+              <p v-else class="footer-legal-item">
+                {{ item.text }}
+              </p>
+            </template>
           </div>
         </div>
       </div>
@@ -173,30 +182,21 @@ const companyInfo = computed(() => {
 // 法律信息
 const legalInfo = computed(() => {
   return [
-    // 1. 这是一个 Key，在这里就翻译好
-    t('legal_info_miit_filing', {
-      RUNXIN_SYS_BEIAN: useSysBaseConfig('RUNXIN_SYS_BEIAN') || '',
-    }),
-
-    // 2. 这是数据库读出来的直接文本，直接放进去，不要包 t()
-    useSysBaseConfig('RUNXIN_FOOTER_INFO'),
-
-    // 3. 这也是配置的直接文本
-    useSysBaseConfig('RUNXIN_SYS_COPYRIGHT_URL'),
-
-    // 4. 这是一个 Key，在这里翻译好
-    t('legal_info_copyright_ownership', {
-      RUNXIN_SYS_NAME: useSysBaseConfig('RUNXIN_SYS_NAME') || '',
-    }),
-  ];
+    {
+      text: t('legal_info_miit_filing', {
+        RUNXIN_SYS_BEIAN: useSysBaseConfig('RUNXIN_SYS_BEIAN') || '',
+      }),
+      url: 'https://beian.miit.gov.cn',
+    },
+    { text: useSysBaseConfig('RUNXIN_FOOTER_INFO') || '' },
+    { text: useSysBaseConfig('RUNXIN_SYS_COPYRIGHT_URL') || '' },
+    {
+      text: t('legal_info_copyright_ownership', {
+        RUNXIN_SYS_NAME: useSysBaseConfig('RUNXIN_SYS_NAME') || '',
+      }),
+    },
+  ].filter((item) => item.text);
 });
-
-// 外联跳转
-const openUrl = (str: string) => {
-  if (str === 'legal_info_miit_filing') {
-    window.open('https://beian.miit.gov.cn', '_blank');
-  }
-};
 </script>
 
 <style lang="scss" scoped>
@@ -323,6 +323,12 @@ const openUrl = (str: string) => {
   font-size: 13px;
   line-height: 18px;
   cursor: default;
+}
+
+.footer-legal-link {
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .footer-legal-item:hover {

@@ -1,7 +1,7 @@
 <template>
   <!-- SEO: Hero Banner 语义化 -->
   <section aria-label="首页主横幅轮播">
-    <el-carousel :interval="50000" indicator-position="" height="71vh" @change="onCarouselChange" style="width: 100%">
+    <el-carousel :interval="5000" autoplay indicator-position="" height="71vh" @change="onCarouselChange" style="width: 100%">
       <el-carousel-item v-for="(item, index) in imgs" :key="index">
         <div class="w-full h-full relative">
           <!-- SEO: alt + 首屏优先加载 -->

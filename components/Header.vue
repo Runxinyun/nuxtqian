@@ -153,15 +153,16 @@ const logout = () => {
 </script>
 
 <style lang="scss" scoped>
-/* 顶部导航栏：纯白底 + 细底边线，与整体白色页面协调 */
+/* 顶部导航栏：半透明白底 + 轻阴影，贴合首页首屏视觉 */
 .header {
   --header-height: 60px;
   position: fixed;
   top: 0;
   left: 0;
-  background: #ffffff;
-  border-bottom: 1px solid #e8edf3;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.86);
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(14px);
   z-index: 99;
 }
 

@@ -2,12 +2,13 @@
   <div class="flex items-center w-full h-full">
     <!-- 导航紧挨 Logo 左侧排列，消除 Logo 与导航间的大块留白 -->
     <nav class="nav-left flex items-center relative shrink-0">
-      <ul class="flex flex-wrap items-center gap-x-5 xl:gap-x-6">
+      <ul class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2">
         <li v-for="(item, index) in menuData" :key="index" class="menu-item relative group">
           <!-- 有子菜单：不跳转，仅展开下拉 -->
           <span
             v-if="item.children && item.children.length > 0"
-            class="menu-link text-[13px] xl:text-[14px] text-[#000] hover:text-blue-500 cursor-pointer"
+            class="menu-link text-[13px] xl:text-[14px] text-slate-700 hover:text-blue-600 cursor-pointer"
+            :class="{ 'is-active': isMenuActive(item) }"
             :aria-label="`${useSysBaseConfig('RUNXIN_SYS_NAME')} - ${$t(item.name)}`"
           >
             {{ $t(item.name) }}
@@ -16,7 +17,8 @@
           <NuxtLink
             v-else
             :to="localePath(item.path || '/')"
-            class="menu-link text-[13px] xl:text-[14px] text-[#000] hover:text-blue-500"
+            class="menu-link text-[13px] xl:text-[14px] text-slate-700 hover:text-blue-600"
+            :class="{ 'is-active': isMenuActive(item) }"
             :aria-label="`${useSysBaseConfig('RUNXIN_SYS_NAME')} - ${$t(item.name)}`"
           >
             {{ $t(item.name) }}
@@ -41,7 +43,7 @@
     <!-- 弹性占位：把右侧操作区顶到头部最右，避免「免费注册」右侧大块留白 -->
     <div class="flex-1 min-w-0" aria-hidden="true" />
 
-    <div class="nav-right ml-auto shrink-0 flex items-center gap-x-6 xl:gap-x-8">
+    <div class="nav-right ml-auto shrink-0 flex items-center gap-x-3 xl:gap-x-4">
       <!-- 控制台（放在右侧） -->
       <NuxtLink :to="localePath('/console')" class="nav-right-link" aria-label="控制台">
         {{ $t('console') }}
@@ -222,6 +224,32 @@ const toConsole = () => {
     myPush('/console');
   }
 };
+
+const normalizePath = (path?: string) => {
+  if (!path) return '/';
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return normalized.replace(/\/+$/, '') || '/';
+};
+
+const stripLocalePrefix = (path: string) => {
+  const normalized = normalizePath(path);
+  const localeCodes = ['zh', 'zh-TW', 'en'];
+  const matchedLocale = localeCodes.find((code) => normalized === `/${code}` || normalized.startsWith(`/${code}/`));
+  return matchedLocale ? normalizePath(normalized.replace(`/${matchedLocale}`, '') || '/') : normalized;
+};
+
+const isPathActive = (targetPath?: string) => {
+  const target = stripLocalePrefix(normalizePath(targetPath));
+  const current = stripLocalePrefix(route.path);
+  if (target === '/') return current === '/';
+  return current === target || current.startsWith(`${target}/`);
+};
+
+const isMenuActive = (item: any) => {
+  if (isPathActive(item?.path)) return true;
+  return Array.isArray(item?.children) && item.children.some((child: any) => isPathActive(child?.path));
+};
+
 // 根据当前菜单名获取子菜单的组件
 const getDom = (item: any) => {
   if (item.name === 'products') {
@@ -248,24 +276,42 @@ const getDom = (item: any) => {
 // 菜单链接样式（左侧导航）
 .menu-link {
   position: relative;
-  display: inline-block;
-  transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 
   &::after {
     content: '';
     position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 100%;
+    bottom: 4px;
+    left: 50%;
+    width: 16px;
     height: 2px;
-    background-color: #409eff;
-    transform: scaleX(0);
-    transform-origin: bottom left;
-    transition: transform 0.3s ease;
+    border-radius: 999px;
+    background-color: #2563eb;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover,
+  &.router-link-active,
+  &.is-active {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.08);
   }
 
   &:hover::after {
-    transform: scaleX(1);
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  &.router-link-active::after,
+  &.is-active::after {
+    transform: translateX(-50%) scaleX(1);
   }
 }
 
@@ -273,29 +319,25 @@ const getDom = (item: any) => {
 .nav-right-link {
   font-size: 13px;
   font-weight: 500;
-  color: #000;
+  color: #334155;
   text-decoration: none;
   position: relative;
-  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 
   &::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: #409eff;
-    transform: scaleX(0);
-    transform-origin: bottom left;
-    transition: transform 0.2s ease;
+    display: none;
   }
 
-  &:hover {
-    color: #409eff;
-  }
-  &:hover::after {
-    transform: scaleX(1);
+  &:hover,
+  &.router-link-active,
+  &.is-active {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.08);
   }
 
   // 注册作为主操作：蓝色文字，hover 时下划线
@@ -312,22 +354,27 @@ const getDom = (item: any) => {
 
 /* 免费注册：蓝底白字、圆角、阴影按钮（参考图） */
 .nav-right-register {
-  display: inline-block;
-  padding: 10px 22px;
-  font-size: 15px;
-  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 38px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 700;
   color: #fff;
-  background: #0158fd;
+  background: linear-gradient(135deg, #2563eb 0%, #0b5cff 55%, #0284c7 100%);
   border: none;
-  border-radius: 0;
+  border-radius: 999px;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(1, 88, 253, 0.35);
-  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .nav-right-register:hover {
-  background: #0146d6;
-  box-shadow: 0 6px 18px rgba(1, 88, 253, 0.4);
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.32);
   color: #fff;
 }
 

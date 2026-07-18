@@ -184,6 +184,28 @@
         </div>
       </div>
     </div>
+
+    <!-- part6: 合作伙伴 Logo 墙 -->
+    <div class="partner-ecosystem">
+      <h2 class="section-title text-center text-[18px] md:text-xl font-semibold text-gray-800 flex flex-col gap-2">
+        <span>优质的合作伙伴，<span class="text-primary-600">共建云计算生态</span></span>
+        <span class="text-[13px] font-normal text-gray-500">以优质资源与服务协同赋能，助力更多企业高效上云</span>
+      </h2>
+
+      <div class="partner-marquee mt-6 md:mt-8" aria-label="合作伙伴 Logo 自动滚动展示">
+        <div
+          v-for="(row, index) in partnerLogoRows"
+          :key="row.src"
+          class="partner-marquee__row"
+          :class="{ 'partner-marquee__row--reverse': index % 2 === 1 }"
+          :style="{ '--duration': row.duration, '--row-width': row.width }"
+        >
+          <div class="partner-marquee__track">
+            <img v-for="copy in 4" :key="copy" :src="row.src" :alt="row.alt" class="partner-marquee__img" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -238,6 +260,15 @@ const part1Data = [
     icon: 'mdi:headset', // 专业在线客服
     title: 'part1_item4_title',
   },
+];
+
+const partnerLogoRows = [
+  { src: '/partners/partner-row-1.png', alt: '合作伙伴 Logo 第一行', duration: '34s', width: '960px' },
+  { src: '/partners/partner-row-2.png', alt: '合作伙伴 Logo 第二行', duration: '38s', width: '960px' },
+  { src: '/partners/partner-row-3.png', alt: '合作伙伴 Logo 第三行', duration: '42s', width: '960px' },
+  { src: '/partners/partner-row-4.png', alt: '合作伙伴 Logo 第四行', duration: '36s', width: '860px' },
+  { src: '/partners/partner-row-5.png', alt: '合作伙伴 Logo 第五行', duration: '40s', width: '960px' },
+  { src: '/partners/partner-row-6.png', alt: '合作伙伴 Logo 第六行', duration: '44s', width: '960px' },
 ];
 
 const getConfigText = (configKey: string, defaultValue: string) => {
@@ -547,6 +578,76 @@ const infraData = [
   min-width: 0;
 }
 
+/* part6 合作伙伴 Logo 自动滚动 */
+.partner-ecosystem {
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 2rem 0 2.25rem;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(37, 99, 235, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.96));
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
+}
+
+.partner-marquee {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding: 0.25rem 0;
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+
+.partner-marquee__row {
+  overflow: hidden;
+}
+
+.partner-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: partnerScroll var(--duration, 38s) linear infinite;
+  will-change: transform;
+}
+
+.partner-marquee__row--reverse .partner-marquee__track {
+  animation-name: partnerScrollReverse;
+}
+
+.partner-marquee:hover .partner-marquee__track {
+  animation-play-state: paused;
+}
+
+.partner-marquee__img {
+  display: block;
+  width: var(--row-width);
+  max-width: none;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.92;
+  filter: saturate(0.98);
+}
+
+@keyframes partnerScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes partnerScrollReverse {
+  from {
+    transform: translateX(-25%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 /* part4 移动端轮播 */
 .part4-mobile__slide {
   position: relative;
@@ -586,5 +687,21 @@ const infraData = [
   color: #374151;
   background: #f9fafb;
   box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .partner-ecosystem {
+    border-radius: 20px;
+    padding: 1.5rem 0 1.75rem;
+  }
+
+  .partner-marquee {
+    gap: 8px;
+  }
+
+  .partner-marquee__img {
+    width: calc(var(--row-width) * 0.72);
+    height: 42px;
+  }
 }
 </style>

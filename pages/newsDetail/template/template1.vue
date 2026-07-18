@@ -47,8 +47,7 @@
           </div>
         </div>
 
-        <ClientOnly>
-          <div class="flex gap-6">
+        <div class="flex gap-6">
             <!-- Left Sidebar - Categories -->
             <div class="w-52 flex-shrink-0">
               <div class="bg-white rounded-lg shadow-sm overflow-hidden sticky top-4">
@@ -114,8 +113,7 @@
                 </div>
               </div>
             </div>
-          </div>
-        </ClientOnly>
+        </div>
       </div>
 
       <Footer />
@@ -124,7 +122,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useDateFormat } from '@vueuse/core';
 
@@ -137,6 +135,20 @@ const notices: any = ref(null);
 const categoryData: any = ref([]);
 const currentCategoryId = ref('');
 const currentCategoryName = ref('');
+const sysBaseConfig = useState<any[]>('sysBaseConfig');
+
+const getSysConfigValue = (key: string) =>
+  sysBaseConfig.value?.find((item: any) => item.configKey === key)?.configValue;
+
+const pageTitle = computed(() => {
+  const siteName = getSysConfigValue('RUNXIN_SYS_NAME') || getSysConfigValue('RUNXIN_SYS_TITLE') || '';
+  const newsTitle = String(notices.value?.title || '').trim();
+  return [siteName, '新闻公告', newsTitle].filter(Boolean).join('-');
+});
+
+useHead(() => ({
+  title: pageTitle.value,
+}));
 
 // 加载分类
 const loadCategories = async () => {
@@ -189,13 +201,17 @@ const goBack = () => {
   myPush('/services/announcements');
 };
 
-// 初始化
-onMounted(() => {
-  const newsId = route.query.id as string;
-  if (newsId) {
-    initNews(newsId);
-    loadCategories();
-  }
+// 初始化：硬刷新时也在服务端完成首屏数据，避免详情区域空白。
+const newsId = String(route.query.id || '');
+if (newsId) {
+  await initNews(newsId);
+  await loadCategories();
+}
+
+onMounted(async () => {
+  if (!newsId || notices.value) return;
+  await initNews(newsId);
+  await loadCategories();
 });
 </script>
 

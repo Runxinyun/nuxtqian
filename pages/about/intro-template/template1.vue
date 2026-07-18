@@ -27,6 +27,41 @@
             {{ $t('aboutx.companyDescription5', { companyName }) }}
           </p>
         </div>
+
+        <div v-if="certificateImages.length > 0" class="certificate-section">
+          <div class="certificate-heading">
+            <h3>资质证件</h3>
+            <p>点击证件图片可查看大图</p>
+          </div>
+          <div class="certificate-grid">
+            <article
+              v-for="(certificate, index) in certificateImages"
+              :key="certificate.key"
+              class="certificate-card"
+            >
+              <div class="certificate-card__title">
+                <Icon :name="certificate.icon" />
+                <span>{{ certificate.title }}</span>
+              </div>
+              <el-image
+                class="certificate-card__image"
+                :src="certificate.src"
+                :alt="certificate.title"
+                fit="contain"
+                :preview-src-list="certificatePreviewList"
+                :initial-index="index"
+                preview-teleported
+              >
+                <template #error>
+                  <div class="certificate-card__placeholder">
+                    <Icon name="mdi:image-broken-variant" />
+                    <span>证件图片加载失败</span>
+                  </div>
+                </template>
+              </el-image>
+            </article>
+          </div>
+        </div>
       </section>
 
       <div class="grid items-start gap-6 lg:grid-cols-2">
@@ -146,6 +181,25 @@ const companyName = computed(() => useSysBaseConfig('RUNXIN_COMPANY_NAME') || '�
 const homeUrl = computed(() =>
   (useSysBaseConfig('RUNXIN_SYS_HOME_URL') || '').replace(/^https?:\/\//, '')
 );
+
+const certificateImages = computed(() =>
+  [
+    {
+      key: 'telecom',
+      title: '电信增值业务证件',
+      icon: 'mdi:certificate-outline',
+      src: String(useSysBaseConfig('RUNXIN_SYS_TELECOM_VALUE_ADDED_BUSINESS_CERTIFICATE') || '').trim(),
+    },
+    {
+      key: 'business-license',
+      title: '公司营业执照证件',
+      icon: 'mdi:file-certificate-outline',
+      src: String(useSysBaseConfig('RUNXIN_SYS_COMPANY_BUSINESS_LICENSE_CERTIFICATE') || '').trim(),
+    },
+  ].filter((item) => item.src)
+);
+
+const certificatePreviewList = computed(() => certificateImages.value.map((item) => item.src));
 </script>
 
 <style lang="scss" scoped>
@@ -237,6 +291,95 @@ const homeUrl = computed(() =>
   background: #fbfcfe;
 }
 
+.certificate-section {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #edf1f6;
+}
+
+.certificate-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.certificate-heading h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.certificate-heading p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.certificate-card {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.certificate-card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #eef2f7;
+  background: transparent;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.certificate-card__title svg {
+  color: var(--el-color-primary);
+  font-size: 18px;
+}
+
+.certificate-card__image {
+  display: flex;
+  width: 100%;
+  height: 176px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px 16px;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.certificate-card__image :deep(.el-image__inner) {
+  max-width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+.certificate-card__placeholder {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.certificate-card__placeholder svg {
+  font-size: 28px;
+}
+
 .privacy-intro {
   margin-bottom: 22px;
   padding: 14px 16px;
@@ -297,6 +440,20 @@ const homeUrl = computed(() =>
 @media (max-width: 640px) {
   .content-card {
     padding: 20px 16px;
+  }
+
+  .certificate-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .certificate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certificate-card__image {
+    height: 160px;
   }
 
   .privacy-grid {
