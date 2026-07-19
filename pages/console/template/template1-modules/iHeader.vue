@@ -60,7 +60,7 @@
         <div>
           <p class="text-xs text-gray-400 mb-0.5">账户余额({{ useSysBaseConfig('PAYMENT_AMOUNT_UNIT') || '元' }})</p>
           <p class="text-xl font-bold text-blue-500">
-            <count-to :startVal="0" :endVal="balance" :decimals="2" :duration="3000" />
+            <count-to :key="balance" :startVal="0" :endVal="balance" :decimals="2" :duration="3000" />
           </p>
         </div>
         <div>
@@ -119,8 +119,17 @@ const toNumber = (value: unknown) => {
   return Number.isFinite(numberValue) ? numberValue : 0;
 };
 
-// 余额与消费趋势：来自 /auth/c/getLoginUser 会员个人信息接口
-const balance = computed(() => toNumber(home.userInfo?.balance));
+const balanceFromApi = ref<number | null>(null);
+
+async function fetchBalance() {
+  const { data: res } = await useApiFetch('/balance/detail');
+  if (res?.code === 200 && res?.data != null) {
+    balanceFromApi.value = toNumber(res.data.balance);
+  }
+}
+
+// 余额来自 /balance/detail，其他财务概览字段来自登录用户信息接口。
+const balance = computed(() => balanceFromApi.value ?? toNumber(home.userInfo?.balance));
 const couponCount = computed(() => toNumber(home.userInfo?.couponCount));
 const points = computed(() => toNumber(home.userInfo?.points));
 const monthRecharge = computed(() => toNumber(home.userInfo?.currentMonthRechargeAmount));
@@ -129,7 +138,7 @@ const todayConsume = computed(() => toNumber(home.userInfo?.todayConsumeAmount))
 const totalConsume = computed(() => toNumber(home.userInfo?.totalConsumeAmount));
 
 onMounted(async () => {
-  await home.getUserInfo();
+  await Promise.all([home.getUserInfo(), fetchBalance()]);
 });
 
 // 认证状态徽标
