@@ -162,15 +162,22 @@
                   <span>回复状态</span>
                 </div>
                 <div class="info-value">
-                  <el-tag
-                    size="small"
-                    :type="workorderInfo?.statusReply === 1 ? 'success' : 'danger'"
-                    effect="light"
-                    class="status-tag"
+                  <span
+                    class="enterprise-tag"
+                    :class="
+                      workorderInfo?.statusReply === 1
+                        ? 'bg-green-50 text-green-700 border-green-200'
+                        : 'bg-red-50 text-red-700 border-red-200'
+                    "
                   >
-                    <Icon :name="workorderInfo?.statusReply === 1 ? 'mdi:check-circle' : 'mdi:clock-alert'" class="mr-1" />
-                    {{ workorderInfo?.statusReply === 1 ? '已回复' : '未回复' }}
-                  </el-tag>
+                    <Icon
+                      :name="workorderInfo?.statusReply === 1 ? 'mdi:check-circle' : 'mdi:clock-alert'"
+                      class="enterprise-tag__icon"
+                    />
+                    <span class="enterprise-tag__text">
+                      {{ workorderInfo?.statusReply === 1 ? '已回复' : '未回复' }}
+                    </span>
+                  </span>
                 </div>
               </div>
             </div>

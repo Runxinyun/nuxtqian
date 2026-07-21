@@ -63,11 +63,8 @@
       <el-table-column prop="registrar" :label="$t('domain_list.registrar')" align="center" />
       <el-table-column prop="status" :label="$t('domain_list.status')" align="center">
         <template #default="{ row }">
-          <span
-            class="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold leading-5"
-            :class="statusClass(row.status)"
-          >
-            {{ statusText(row.status) }}
+          <span class="enterprise-tag" :class="statusClass(row.status)">
+            <span class="enterprise-tag__text">{{ statusText(row.status) }}</span>
           </span>
         </template>
       </el-table-column>
@@ -75,10 +72,12 @@
         <template #default="{ row }">
           <span
             v-if="row.registrationStatusLabel != null || (row.registrationStatus !== undefined && row.registrationStatus !== null)"
-            class="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold leading-5"
+            class="enterprise-tag"
             :class="registrationStatusClass(row.registrationStatus)"
           >
-            {{ row.registrationStatusLabel ?? registrationStatusDisplayText(row.registrationStatus) }}
+            <span class="enterprise-tag__text">
+              {{ row.registrationStatusLabel ?? registrationStatusDisplayText(row.registrationStatus) }}
+            </span>
           </span>
           <span v-else class="text-gray-400">--</span>
         </template>

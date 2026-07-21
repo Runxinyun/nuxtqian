@@ -102,7 +102,7 @@
       <el-table-column min-width="100px" :label="$t('server_list.business_status')" align="center">
         <template #default="{ row }">
           <span
-            class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-semibold leading-4"
+            class="enterprise-tag"
             :class="[
               row.businessStatus.type === 'success' && 'bg-success-50 text-success-700 border-success-200',
               row.businessStatus.type === 'warning' && 'bg-warning-50 text-warning-700 border-warning-200',
@@ -110,16 +110,20 @@
                 'bg-error-50 text-error-700 border-error-200',
             ]"
           >
-            {{ row.businessStatus.t }}
+            <span class="enterprise-tag__text">{{ row.businessStatus.t }}</span>
           </span>
         </template>
       </el-table-column>
 
       <el-table-column min-width="100px" :label="$t('server_list.running_status')" align="center">
         <template #default="{ row }">
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5">
-            <Icon :name="row.serverStatus().icon" class="text-[16px] text-gray-500" />
-            <span class="text-[12px] font-semibold leading-4" :style="{ color: row.serverStatus().color }">
+          <span class="enterprise-tag bg-gray-50 border-gray-200">
+            <Icon
+              :name="row.serverStatus().icon"
+              class="enterprise-tag__icon"
+              :style="{ color: row.serverStatus().color }"
+            />
+            <span class="enterprise-tag__text" :style="{ color: row.serverStatus().color }">
               {{ row.serverStatus().t }}
             </span>
           </span>

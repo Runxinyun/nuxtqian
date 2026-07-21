@@ -98,14 +98,24 @@
           <el-table-column label="状态" width="100" align="center">
             <template #default="{ row }">
               <span
-                class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium"
+                class="enterprise-tag"
                 :class="{
-                  'bg-yellow-50 text-yellow-600 border border-yellow-200': row.status === '转让中',
-                  'bg-green-50 text-green-600 border border-green-200': row.status === '成功',
-                  'bg-red-50 text-red-600 border border-red-200': row.status === '失败'
+                  'bg-yellow-50 text-yellow-700 border-yellow-200': row.status === '转让中',
+                  'bg-green-50 text-green-700 border-green-200': row.status === '成功',
+                  'bg-red-50 text-red-700 border-red-200': row.status === '失败',
                 }"
               >
-                {{ row.status }}
+                <Icon
+                  :name="
+                    row.status === '转让中'
+                      ? 'mdi:clock-outline'
+                      : row.status === '成功'
+                        ? 'mdi:check-circle'
+                        : 'mdi:close-circle-outline'
+                  "
+                  class="enterprise-tag__icon"
+                />
+                <span class="enterprise-tag__text">{{ row.status }}</span>
               </span>
             </template>
           </el-table-column>

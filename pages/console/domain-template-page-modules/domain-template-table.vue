@@ -33,20 +33,17 @@
       <el-table-column prop="status" label="状态" min-width="80" align="center">
         <template #default="{ row }">
           <span
-            class="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold leading-5"
+            class="enterprise-tag"
             :class="row.status === 1 ? 'bg-success-50 text-success-700 border-success-200' : 'bg-gray-100 text-gray-600 border-gray-200'"
           >
-            {{ row.status === 1 ? '启用' : '禁用' }}
+            <span class="enterprise-tag__text">{{ row.status === 1 ? '启用' : '禁用' }}</span>
           </span>
         </template>
       </el-table-column>
       <el-table-column prop="auditStatus" label="审核状态" min-width="100" align="center">
         <template #default="{ row }">
-          <span
-            class="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold leading-5"
-            :class="auditStatusClass(row.auditStatus)"
-          >
-            {{ auditStatusText(row.auditStatus) }}
+          <span class="enterprise-tag" :class="auditStatusClass(row.auditStatus)">
+            <span class="enterprise-tag__text">{{ auditStatusText(row.auditStatus) }}</span>
           </span>
         </template>
       </el-table-column>

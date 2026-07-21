@@ -135,39 +135,39 @@
 
           <el-table-column label="回复状态" min-width="100" align="center">
             <template #default="{ row }">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap" :class="[
-                row.statusReply === 1 ? 'bg-green-50 text-green-600' : 'bg-gray-50 text-gray-500'
-              ]">
+              <span
+                class="enterprise-tag"
+                :class="row.statusReply === 1 ? 'bg-green-50 text-green-700 border-green-200' : 'bg-gray-50 text-gray-600 border-gray-200'"
+              >
                 <Icon
                   :name="row.statusReply === 1 ? 'mdi:check-circle' : 'mdi:clock-time-eight-outline'"
-                  class="text-sm flex-shrink-0"
+                  class="enterprise-tag__icon"
                 />
-                <span>{{ row.statusReply === 1 ? '已回复' : '未回复' }}</span>
+                <span class="enterprise-tag__text">{{ row.statusReply === 1 ? '已回复' : '未回复' }}</span>
               </span>
             </template>
           </el-table-column>
 
           <el-table-column label="工单状态" min-width="100" align="center">
             <template #default="{ row }">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap" :class="[
-                row.statusOut !== 0 ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'
-              ]">
+              <span
+                class="enterprise-tag"
+                :class="row.statusOut !== 0 ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-700 border-amber-200'"
+              >
                 <Icon
                   :name="row.statusOut !== 0 ? 'mdi:check-circle-outline' : 'mdi:alert-circle-outline'"
-                  class="text-sm flex-shrink-0"
+                  class="enterprise-tag__icon"
                 />
-                <span>{{ row.statusOut !== 0 ? '已解决' : '未解决' }}</span>
+                <span class="enterprise-tag__text">{{ row.statusOut !== 0 ? '已解决' : '未解决' }}</span>
               </span>
             </template>
           </el-table-column>
 
-          <el-table-column label="操作" min-width="100">
+          <el-table-column label="操作" min-width="100" align="center">
             <template #default="{ row }">
-              <el-button type="primary" link size="small" @click.stop="detailClick(row)">
-                <div class="flex items-center gap-1 hover:underline">
-                  <Icon name="mdi:eye-outline" />
-                  查看
-                </div>
+              <el-button class="table-action-btn" @click.stop="detailClick(row)">
+                <Icon name="mdi:eye-outline" />
+                查看
               </el-button>
             </template>
           </el-table-column>

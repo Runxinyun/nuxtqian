@@ -69,15 +69,20 @@
             <el-table-column prop="status" :label="$t('livePayHistory.recharge_status')" min-width="120" align="center" fixed="right">
               <template #default="{ row }">
                 <span
-                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border"
+                  class="enterprise-tag"
                   :class="
                     row.status !== 1
                       ? 'bg-success-50 text-success-700 border-success-200'
                       : 'bg-warning-50 text-warning-700 border-warning-200'
                   "
                 >
-                  <Icon :name="row.status !== 1 ? 'mdi:check-circle' : 'mdi:check-circle'" class="w-3.5 h-3.5 mr-1.5" />
-                  {{ row.status !== 1 ? $t('livePayHistory.completed') : $t('livePayHistory.unfinished') }}
+                  <Icon
+                    :name="row.status !== 1 ? 'mdi:check-circle' : 'mdi:clock-outline'"
+                    class="enterprise-tag__icon"
+                  />
+                  <span class="enterprise-tag__text">
+                    {{ row.status !== 1 ? $t('livePayHistory.completed') : $t('livePayHistory.unfinished') }}
+                  </span>
                 </span>
               </template>
             </el-table-column>

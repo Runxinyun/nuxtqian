@@ -44,7 +44,7 @@
             {{ notificationSubmitting ? '处理中...' : notificationActionText }}
           </el-button>
         </div>
-        <div class="safe-row">
+        <div v-if="isTelegramNotificationEnabled" class="safe-row">
           <Icon name="simple-icons:telegram" class="safe-row-icon" />
           <div class="safe-row-content">
             <span class="safe-row-name">Telegram通知绑定</span>
@@ -245,6 +245,9 @@ const isWechatBound = computed(() => {
 const isNotificationEnabled = computed(() => Number(home.userInfo?.notificationEnabled) === 1);
 const notificationStatusText = computed(() => (isNotificationEnabled.value ? '已开启' : '已关闭'));
 const notificationActionText = computed(() => (isNotificationEnabled.value ? '关闭' : '开启'));
+const isTelegramNotificationEnabled = computed(
+  () => String(useSysBaseConfig('TELEGRAM_NOTIFICATION_ENABLE') ?? '').trim() === '1',
+);
 const isTelegramBound = computed(() => home.userInfo?.telegramBound === true || home.userInfo?.telegramBound === 'true');
 const telegramBindingDesc = computed(() => {
   if (!isTelegramBound.value) return '绑定后可通过 Telegram 接收账号安全及服务通知';

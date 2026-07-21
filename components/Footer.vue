@@ -189,11 +189,9 @@ const legalInfo = computed(() => {
       url: 'https://beian.miit.gov.cn',
     },
     { text: useSysBaseConfig('RUNXIN_FOOTER_INFO') || '' },
-    { text: useSysBaseConfig('RUNXIN_SYS_COPYRIGHT_URL') || '' },
     {
-      text: t('legal_info_copyright_ownership', {
-        RUNXIN_SYS_NAME: useSysBaseConfig('RUNXIN_SYS_NAME') || '',
-      }),
+      text: useSysBaseConfig('RUNXIN_SYS_COPYRIGHT') || '',
+      url: useSysBaseConfig('RUNXIN_SYS_COPYRIGHT_URL') || '',
     },
   ].filter((item) => item.text);
 });

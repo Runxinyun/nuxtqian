@@ -40,14 +40,15 @@
       <el-table-column min-width="100px" label="状态" align="center">
         <template #default="{ row }">
           <span
-            class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-semibold leading-4"
+            class="enterprise-tag"
             :class="[
               row.statusType === 'pending' && 'bg-warning-50 text-warning-700 border-warning-200',
               row.statusType === 'success' && 'bg-success-50 text-success-700 border-success-200',
               row.statusType === 'danger' && 'bg-error-50 text-error-700 border-error-200',
             ]"
           >
-            {{ row.statusText }}
+            <Icon :name="row.statusIcon" class="enterprise-tag__icon" />
+            <span class="enterprise-tag__text">{{ row.statusText }}</span>
           </span>
         </template>
       </el-table-column>
@@ -106,9 +107,9 @@ const formatAmount = (value: number | string | undefined) => {
 };
 
 const getStatusMeta = (status: number) => {
-  if (status === 1) return { text: '已退款', type: 'success' };
-  if (status === -1) return { text: '已拒绝', type: 'danger' };
-  return { text: '待处理', type: 'pending' };
+  if (status === 1) return { text: '已退款', type: 'success', icon: 'mdi:check-circle' };
+  if (status === -1) return { text: '已拒绝', type: 'danger', icon: 'mdi:close-circle-outline' };
+  return { text: '待处理', type: 'pending', icon: 'mdi:clock-outline' };
 };
 
 const initTableData = async () => {
@@ -149,6 +150,7 @@ const initTableData = async () => {
       refundAmountText: formatAmount(item.refundAmount),
       statusText: statusMeta.text,
       statusType: statusMeta.type,
+      statusIcon: statusMeta.icon,
       createTime: item.createTime || '暂无数据',
       updateTime: item.updateTime || '暂无数据',
     };

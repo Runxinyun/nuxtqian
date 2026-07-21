@@ -46,11 +46,9 @@
           <el-table-column prop="name" :label="$t('loginLog.name')" min-width="160" align="center" show-overflow-tooltip />
           <el-table-column prop="exeStatusText" :label="$t('loginLog.status')" min-width="120" align="center">
             <template #default="{ row }">
-              <span
-                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border"
-                :class="row.exeStatusStyle"
-              >
-                {{ row.exeStatusText }}
+              <span class="enterprise-tag" :class="row.exeStatusStyle">
+                <Icon :name="row.exeStatusIcon" class="enterprise-tag__icon" />
+                <span class="enterprise-tag__text">{{ row.exeStatusText }}</span>
               </span>
             </template>
           </el-table-column>
@@ -133,17 +131,20 @@ const getStatusMeta = (status: any) => {
     return {
       text: t('loginLog.success'),
       style: 'bg-green-50 text-green-700 border-green-200',
+      icon: 'mdi:check-circle',
     };
   }
   if (['FAIL', 'FAILED', 'ERROR', '0', 'FALSE'].includes(raw)) {
     return {
       text: t('loginLog.failed'),
       style: 'bg-red-50 text-red-700 border-red-200',
+      icon: 'mdi:close-circle-outline',
     };
   }
   return {
     text: status || t('loginLog.unknown'),
     style: 'bg-gray-50 text-gray-700 border-gray-200',
+    icon: 'mdi:help-circle-outline',
   };
 };
 
@@ -171,6 +172,7 @@ const initLoginLogs = async () => {
           name: item.name || '-',
           exeStatusText: statusMeta.text,
           exeStatusStyle: statusMeta.style,
+          exeStatusIcon: statusMeta.icon,
           exeMessage: item.exeMessage || '-',
           opIp: item.opIp || '-',
           opAddress: item.opAddress || '-',

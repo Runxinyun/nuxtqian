@@ -104,11 +104,11 @@
           <el-table-column prop="orderType" label="类型" min-width="120" align="center">
             <template #default="{ row }">
               <span
-                class="order-type-tag"
+                class="enterprise-tag"
                 :class="getOrderTypeStyle(row.orderTypeRaw).class"
               >
-                <Icon :name="getOrderTypeStyle(row.orderTypeRaw).icon" class="h-3.5 w-3.5 flex-shrink-0" />
-                {{ row.orderType }}
+                <Icon :name="getOrderTypeStyle(row.orderTypeRaw).icon" class="enterprise-tag__icon" />
+                <span class="enterprise-tag__text">{{ row.orderType }}</span>
               </span>
             </template>
           </el-table-column>
@@ -182,34 +182,21 @@
 
           <el-table-column prop="status" :label="$t('order.status')" min-width="100" align="center">
             <template #default="{ row }">
-              <el-button
-                :type="
-                  row.status().v === 2
-                    ? 'success'
-                    : row.status().v === 0
-                      ? 'warning'
-                      : row.status().v === 3
-                        ? 'danger'
-                        : 'info'
-                "
-                bg
-                text
-                size="small"
-                class="!px-2 !h-6 !text-xs !font-bold"
-                @click="handleView(row)"
+              <span
+                class="enterprise-tag"
+                :class="getOrderStatusStyle(row.status().v).class"
               >
-                {{ $t(row.status().str) }}
-              </el-button>
+                <Icon :name="getOrderStatusStyle(row.status().v).icon" class="enterprise-tag__icon" />
+                <span class="enterprise-tag__text">{{ $t(row.status().str) }}</span>
+              </span>
             </template>
           </el-table-column>
 
           <el-table-column :label="$t('order.operation')" min-width="100" align="center">
             <template #default="{ row }">
-              <el-button type="primary" link size="small" @click.stop="handleView(row)">
-                <div class="flex items-center gap-1 hover:underline">
-                  <Icon name="mdi:eye-outline" />
-                  {{ $t('order.view') }}
-                </div>
+              <el-button class="table-action-btn" @click.stop="handleView(row)">
+                <Icon name="mdi:eye-outline" />
+                {{ $t('order.view') }}
               </el-button>
             </template>
           </el-table-column>
@@ -333,6 +320,19 @@ const searchOptionsMap: Record<string, Array<{ label: string; value: string | nu
   ],
 };
 const currentSearchOptions = computed(() => searchOptionsMap[pageData.searchType] || []);
+
+// 订单状态：0 未支付、1 已取消、2 已支付、3 已退款、4 退款中、5 已过期
+const getOrderStatusStyle = (status: number) => {
+  const statusMap: Record<number, { class: string; icon: string }> = {
+    0: { class: 'bg-warning-50 text-warning-700 border-warning-200', icon: 'mdi:clock-outline' },
+    1: { class: 'bg-gray-50 text-gray-600 border-gray-200', icon: 'mdi:close-circle-outline' },
+    2: { class: 'bg-success-50 text-success-700 border-success-200', icon: 'mdi:check-circle' },
+    3: { class: 'bg-red-50 text-red-700 border-red-200', icon: 'mdi:cash-refund' },
+    4: { class: 'bg-orange-50 text-orange-700 border-orange-200', icon: 'mdi:progress-clock' },
+    5: { class: 'bg-slate-50 text-slate-600 border-slate-200', icon: 'mdi:timer-sand' },
+  };
+  return statusMap[status] || statusMap[5];
+};
 
 // 支付方式：1 微信、2 支付宝、3 积分、4 余额、5 USDT、6 其他、7 管理员增额、8 管理员扣减
 const getPayTypeStyle = (type: number) => {
@@ -512,19 +512,6 @@ const handleSearchTypeChange = () => {
   --el-table-row-hover-bg-color: #f8fafc;
 }
 
-.order-type-tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  border: 1px solid;
-  border-radius: 999px;
-  padding: 4px 9px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-}
 :deep(.el-table__inner-wrapper::before) {
   background-color: transparent; /* 去除底部横线 */
 }

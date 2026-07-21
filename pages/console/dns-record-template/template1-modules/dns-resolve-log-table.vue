@@ -83,8 +83,8 @@
       <el-table-column prop="recordName" label="完整解析记录" min-width="190" align="center" show-overflow-tooltip />
       <el-table-column prop="recordType" label="记录类型" min-width="90" align="center">
         <template #default="{ row }">
-          <span class="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">
-            {{ row.recordType || '--' }}
+          <span class="enterprise-tag bg-blue-50 text-blue-700 border-blue-200">
+            <span class="enterprise-tag__text">{{ row.recordType || '--' }}</span>
           </span>
         </template>
       </el-table-column>
@@ -102,15 +102,15 @@
       </el-table-column>
       <el-table-column prop="enabled" label="记录状态" min-width="90" align="center">
         <template #default="{ row }">
-          <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold leading-5" :class="enabledClass(row.enabled)">
-            {{ Number(row.enabled) === 1 ? '启用' : '暂停' }}
+          <span class="enterprise-tag" :class="enabledClass(row.enabled)">
+            <span class="enterprise-tag__text">{{ Number(row.enabled) === 1 ? '启用' : '暂停' }}</span>
           </span>
         </template>
       </el-table-column>
       <el-table-column prop="operateType" label="操作类型" min-width="100" align="center">
         <template #default="{ row }">
-          <span class="font-medium" :class="operateTypeClass(row.operateType)">
-            {{ operateTypeText(row.operateType) }}
+          <span class="enterprise-tag" :class="operateTypeClass(row.operateType)">
+            <span class="enterprise-tag__text">{{ operateTypeText(row.operateType) }}</span>
           </span>
         </template>
       </el-table-column>
@@ -260,12 +260,12 @@ const operateTypeText = (value: string) => {
 
 const operateTypeClass = (value: string) => {
   const map: Record<string, string> = {
-    ADD: 'text-success-600',
-    EDIT: 'text-primary-600',
-    STATUS: 'text-warning-600',
-    DELETE: 'text-error-600',
+    ADD: 'bg-success-50 text-success-700 border-success-200',
+    EDIT: 'bg-primary-50 text-primary-700 border-primary-200',
+    STATUS: 'bg-warning-50 text-warning-700 border-warning-200',
+    DELETE: 'bg-error-50 text-error-700 border-error-200',
   };
-  return map[value] || 'text-gray-600';
+  return map[value] || 'bg-gray-50 text-gray-700 border-gray-200';
 };
 
 const operateSourceText = (value: string) => {

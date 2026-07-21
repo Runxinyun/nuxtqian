@@ -128,11 +128,8 @@
       </el-table-column>
       <el-table-column prop="status" label="状态" min-width="90" align="center">
         <template #default="{ row }">
-          <span
-            class="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold leading-5"
-            :class="statusClass(row.status)"
-          >
-            {{ statusText(row.status) }}
+          <span class="enterprise-tag" :class="statusClass(row.status)">
+            <span class="enterprise-tag__text">{{ statusText(row.status) }}</span>
           </span>
         </template>
       </el-table-column>
@@ -285,11 +282,8 @@
         </el-table-column>
         <el-table-column prop="status" label="状态" min-width="100" align="center">
           <template #default="{ row }">
-            <span
-              class="inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold leading-5"
-              :class="domainStatusClass(row.status)"
-            >
-              {{ domainStatusText(row.status) }}
+            <span class="enterprise-tag" :class="domainStatusClass(row.status)">
+              <span class="enterprise-tag__text">{{ domainStatusText(row.status) }}</span>
             </span>
           </template>
         </el-table-column>

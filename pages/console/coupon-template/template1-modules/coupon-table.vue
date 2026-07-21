@@ -78,11 +78,8 @@
 
       <el-table-column min-width="110" label="状态" align="center">
         <template #default="{ row }">
-          <span
-            class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-semibold leading-4"
-            :class="row.statusMeta.class"
-          >
-            {{ row.statusMeta.text }}
+          <span class="enterprise-tag" :class="row.statusMeta.class">
+            <span class="enterprise-tag__text">{{ row.statusMeta.text }}</span>
           </span>
         </template>
       </el-table-column>

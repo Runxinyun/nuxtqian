@@ -84,7 +84,9 @@
       <el-table-column prop="name" label="完整域名" min-width="190" align="center" show-overflow-tooltip />
       <el-table-column prop="type" label="类型" min-width="80" align="center">
         <template #default="{ row }">
-          <span class="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">{{ row.type || '--' }}</span>
+          <span class="enterprise-tag bg-blue-50 text-blue-700 border-blue-200">
+            <span class="enterprise-tag__text">{{ row.type || '--' }}</span>
+          </span>
         </template>
       </el-table-column>
       <el-table-column prop="value" label="记录值" min-width="220" align="center" show-overflow-tooltip />
