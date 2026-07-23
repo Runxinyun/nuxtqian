@@ -50,9 +50,8 @@
             <span class="safe-row-name">Telegram通知绑定</span>
             <span class="safe-row-desc">{{ telegramBindingDesc }}</span>
           </div>
-          <span v-if="isTelegramBound" class="safe-row-link-disabled">已绑定</span>
-          <el-button v-else class="safe-row-link table-action-btn" :loading="telegramBindingLoading" @click="openTelegramBindDialog">
-            {{ telegramBindingLoading ? '生成中...' : '立即绑定' }}
+          <el-button class="safe-row-link table-action-btn" :loading="telegramBindingLoading" @click="openTelegramBindDialog">
+            {{ telegramBindingLoading ? '生成中...' : isTelegramBound ? '重新绑定' : '立即绑定' }}
           </el-button>
         </div>
       </div>

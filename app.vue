@@ -26,7 +26,7 @@
   <NuxtLoadingIndicator />
   <el-config-provider :locale="locale === 'en' ? en : locale === 'zh-TW' ? tw : cn">
     <BackendUnavailableState v-if="backendUnavailable" :message="backendUnavailableMessage" />
-    <NuxtLayout v-else-if="!backendChecking">
+    <NuxtLayout v-else>
       <div class="app-page-shell">
         <NuxtPage />
       </div>
@@ -51,7 +51,8 @@ const router = useRouter();
 const route = useRoute();
 const backendUnavailable = useState<boolean>('backendUnavailable', () => false);
 const backendUnavailableMessage = useState<string>('backendUnavailableMessage', () => '');
-const backendChecking = useState<boolean>('backendChecking', () => true);
+const backendChecking = useState<boolean>('backendChecking', () => false);
+const defaultSiteTitle = 'ReckonKvm - 云服务器管理系统_IDC业务管理系统_主机管理系统';
 const isHomePath = (path: string) => path === '/' || /^\/(en|zh-TW)\/?$/.test(path);
 const homePageLoading = useState<boolean>('homePageLoading', () => isHomePath(route.path));
 
@@ -93,7 +94,7 @@ const siteKeywords = computed(() => getSysBaseConfigValue('RUNXIN_SYS_KEYWORDS')
 const statisticsCode = computed(() => getSysBaseConfigValue('RUNXIN_STATISTICS_CODE'));
 const homeTitle = computed(() =>
   isHomePath(route.path)
-    ? getSysBaseConfigValue('RUNXIN_SYS_TITLE') || getSysBaseConfigValue('RUNXIN_SYS_NAME') || 'Reckonkvm'
+    ? getSysBaseConfigValue('RUNXIN_SYS_TITLE') || getSysBaseConfigValue('RUNXIN_SYS_NAME') || defaultSiteTitle
     : undefined,
 );
 // favicon 改为响应式：系统配置异步到达后自动覆盖默认图标
@@ -101,12 +102,8 @@ const faviconLink = computed(() => {
   const faviconUrl =
     getSysBaseConfigValue('RUNXIN_WEBSITE_ICON_URL') ?? getSysBaseConfigValue('RUNXIN_FAVICON_URL');
   return faviconUrl
-    ? [{ rel: 'icon', type: 'image/png', href: faviconUrl }]
-    : [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
-      ];
+    ? [{ rel: 'icon', href: faviconUrl }]
+    : [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }];
 });
 
 type HeadScriptEntry = Record<string, any>;
@@ -263,9 +260,7 @@ useHead(() => ({
 const nuxtApp = useNuxtApp();
 // 首屏和客户端路由切换都显示加载动画，避免接口/图片未完成时直接露出空白区域。
 const isFullLoading = ref(true);
-const shouldShowSplash = computed(
-  () => (backendChecking.value || isFullLoading.value || homePageLoading.value) && !backendUnavailable.value,
-);
+const shouldShowSplash = computed(() => (isFullLoading.value || homePageLoading.value || backendChecking.value) && !backendUnavailable.value);
 const { locale } = useI18n();
 
 let loadingTimer: ReturnType<typeof setTimeout> | null = null;
@@ -290,24 +285,25 @@ const markBackendAvailable = () => {
 
 const markBackendUnavailable = () => {
   backendUnavailable.value = true;
-  backendUnavailableMessage.value = '当前无法连接后端服务，请检查接口服务是否正常后再刷新页面。';
+  backendUnavailableMessage.value = '当前无法连接后端接口，请检查后端服务、接口地址或代理配置后刷新重试。';
   backendChecking.value = false;
 };
 
 const checkBackendAvailability = async () => {
   if (import.meta.server) return;
-
-  backendChecking.value = true;
+  if (route.path.includes('/console')) return;
 
   if (sysBaseConfig.value?.length > 0) {
     markBackendAvailable();
     return;
   }
 
+  backendChecking.value = true;
+
   try {
     const { data, error } = await useApiFetch<ApiResponse<any[]>>('/tools/config/sysBaseList', {
       method: 'GET',
-      key: 'sysBaseList',
+      key: 'sysBaseList-health-check',
       timeout: 10000,
       retry: 0,
       silentErrorMessage: true,
@@ -321,14 +317,13 @@ const checkBackendAvailability = async () => {
 
     markBackendUnavailable();
   } catch (error) {
-    console.error('❌ [App] 后端可用性检查失败:', error);
+    console.error('后端可用性检查失败:', error);
     markBackendUnavailable();
   }
 };
 
 // SSR 不注册定时器，避免 Node 进程堆积 setTimeout 导致内存与事件循环阻塞
 if (import.meta.server) {
-  backendChecking.value = false;
   isFullLoading.value = false;
 } else {
   nuxtApp.hook('page:start', () => {

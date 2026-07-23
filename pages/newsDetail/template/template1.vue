@@ -146,22 +146,33 @@ const pageTitle = computed(() => {
   return [siteName, '新闻公告', newsTitle].filter(Boolean).join('-');
 });
 
+const pageDescription = computed(() => {
+  const raw = String(notices.value?.description || notices.value?.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return raw.slice(0, 160);
+});
+
 useHead(() => ({
   title: pageTitle.value,
+  meta: [
+    ...(pageDescription.value
+      ? [{ name: 'description', content: pageDescription.value }]
+      : []),
+  ],
 }));
 
 // 加载分类
 const loadCategories = async () => {
   try {
-    const { data: res } = await useApiFetch('/news/newsTypeList');
-    
+    const { data: res } = await useApiFetch('/news/newsTypeList', {
+      key: 'news-type-list',
+    });
+
     if (res && res.code === 200 && res.data && res.data.length > 0) {
       categoryData.value = res.data.map((item: any) => ({
         label: item.name,
         value: item.id,
       }));
-      
-      // 设置当前分类名称
+
       if (currentCategoryId.value) {
         const category = categoryData.value.find((item: any) => item.value === currentCategoryId.value);
         if (category) {
@@ -176,12 +187,14 @@ const loadCategories = async () => {
 
 // 加载新闻详情
 const initNews = async (id: string) => {
-  const { data: res } = await useApiFetch(`/news/getNewsById/${id}`);
-  if (res.code === 200) {
+  if (!id) return;
+  const { data: res } = await useApiFetch(`/news/getNewsById/${id}`, {
+    key: `news-detail-${id}`,
+  });
+  if (res?.code === 200 && res.data) {
     notices.value = res.data;
     currentCategoryId.value = res.data.newsTypeId || '';
-    
-    // 如果已经加载了分类数据,设置分类名称
+
     if (categoryData.value.length > 0 && currentCategoryId.value) {
       const category = categoryData.value.find((item: any) => item.value === currentCategoryId.value);
       if (category) {

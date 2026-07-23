@@ -12,8 +12,9 @@ const sysBaseConfig = useState<any[]>('sysBaseConfig', () => []);
 const getSysBaseConfigValue = (key: string): string | undefined =>
   sysBaseConfig.value?.find((item) => item.configKey === key)?.configValue;
 
+const defaultSiteTitle = 'ReckonKvm - 云服务器管理系统_IDC业务管理系统_主机管理系统';
 const homeTitle = computed(
-  () => getSysBaseConfigValue('RUNXIN_SYS_TITLE') || getSysBaseConfigValue('RUNXIN_SYS_NAME') || 'Reckonkvm',
+  () => getSysBaseConfigValue('RUNXIN_SYS_TITLE') || getSysBaseConfigValue('RUNXIN_SYS_NAME') || defaultSiteTitle,
 );
 const homeDescription = computed(() => getSysBaseConfigValue('RUNXIN_SYS_DEFAULT_DESCRRIPTION') || '');
 const homeKeywords = computed(() => getSysBaseConfigValue('RUNXIN_SYS_KEYWORDS') || '');

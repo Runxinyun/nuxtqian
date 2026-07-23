@@ -12,42 +12,39 @@
         </div>
       </div>
 
-      <!-- Main Content with Top Tabs -->
-      <ClientOnly>
-        <div v-if="categoryData.length > 0" class="announcement-panel">
-          <div class="announcement-tabs">
-            <div class="announcement-tabs__nav">
-              <div
-                v-for="item in categoryData"
-                :key="item.value"
-                @click="activeTab = item.value"
-                :class="[
-                  'announcement-tabs__item',
-                  activeTab === item.value ? 'announcement-tabs__item--active' : '',
-                ]"
-              >
-                {{ item.label }}
-              </div>
+      <!-- Main Content with Top Tabs（去掉 ClientOnly，保证列表进 SSR） -->
+      <div v-if="categoryData.length > 0" class="announcement-panel">
+        <div class="announcement-tabs">
+          <div class="announcement-tabs__nav">
+            <div
+              v-for="item in categoryData"
+              :key="item.value"
+              @click="activeTab = item.value"
+              :class="[
+                'announcement-tabs__item',
+                activeTab === item.value ? 'announcement-tabs__item--active' : '',
+              ]"
+            >
+              {{ item.label }}
             </div>
-            <div class="announcement-tabs__count">共 {{ activeTotal }} 条</div>
           </div>
-
-          <div class="announcement-content">
-            <MyList :newsId="activeTab" :category-name="activeCategoryName" :key="activeTab" @total-change="activeTotal = $event" />
-          </div>
+          <div class="announcement-tabs__count">共 {{ activeTotal }} 条</div>
         </div>
 
-        <!-- Loading State -->
-        <div v-else class="bg-white rounded-lg shadow-sm p-12">
-          <el-empty description="加载中..." />
+        <div class="announcement-content">
+          <MyList :newsId="activeTab" :category-name="activeCategoryName" :key="activeTab" @total-change="activeTotal = $event" />
         </div>
-      </ClientOnly>
+      </div>
+
+      <div v-else class="bg-white rounded-lg shadow-sm p-12">
+        <el-empty description="暂无分类" />
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue';
+import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import MyList from './list.vue';
 
@@ -59,22 +56,20 @@ const activeCategoryName = computed(() => categoryData.value.find((item: any) =>
 
 const loadCategories = async () => {
   try {
-    const { data: res } = await useApiFetch('/news/newsTypeList');
-    
+    const { data: res } = await useApiFetch('/news/newsTypeList', {
+      key: 'news-type-list',
+    });
+
     if (res && res.code === 200 && res.data && res.data.length > 0) {
       categoryData.value = res.data.map((item: any) => ({
         label: item.name,
         value: item.id,
       }));
 
-      // 检查 URL 参数中是否有 category
       const categoryFromUrl = route.query.category as string;
-      
       if (categoryFromUrl) {
-        // 如果 URL 中有 category 参数,使用它
         activeTab.value = categoryFromUrl;
       } else {
-        // 否则使用第一个分类
         activeTab.value = res.data[0].id;
       }
     }
@@ -83,10 +78,8 @@ const loadCategories = async () => {
   }
 };
 
-// 只在客户端挂载时加载
-onMounted(() => {
-  loadCategories();
-});
+// setup 顶层 await，分类与列表进入 SSR HTML
+await loadCategories();
 </script>
 
 <style scoped>

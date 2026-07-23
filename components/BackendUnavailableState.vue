@@ -1,54 +1,37 @@
 <template>
   <div class="backend-unavailable">
-    <div class="backend-unavailable__glow backend-unavailable__glow--left" />
-    <div class="backend-unavailable__glow backend-unavailable__glow--right" />
+    <div class="backend-unavailable__glow backend-unavailable__glow--left"></div>
+    <div class="backend-unavailable__glow backend-unavailable__glow--right"></div>
     <div class="backend-unavailable__card">
       <div class="backend-unavailable__badge">
-        <Icon name="mdi:alert-circle-outline" class="backend-unavailable__badge-icon" />
+        <Icon name="mdi:cloud-alert-outline" />
         <span>服务异常</span>
       </div>
-      <div class="backend-unavailable__icon-wrap" aria-hidden="true">
-        <svg class="backend-unavailable__icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="12" y="14" width="40" height="14" rx="6" />
-          <rect x="12" y="36" width="40" height="14" rx="6" />
-          <circle cx="20" cy="21" r="2.5" fill="currentColor" />
-          <circle cx="20" cy="43" r="2.5" fill="currentColor" />
-          <path d="M27 21H44" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-          <path d="M27 43H36" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-          <path d="M47 17L17 47" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-        </svg>
+      <div class="backend-unavailable__icon">
+        <Icon name="mdi:server-network-off" />
       </div>
-      <h1 class="backend-unavailable__title">服务暂时不可用</h1>
-      <p class="backend-unavailable__desc">
-        {{ message || '当前无法连接后端服务，请检查接口服务是否启动、代理是否配置正确，然后再刷新重试。' }}
-      </p>
-      <div class="backend-unavailable__panel">
-        <div class="backend-unavailable__panel-title">你可以先检查</div>
-        <ul class="backend-unavailable__list">
-          <li>后端接口服务是否已经启动</li>
-          <li>本地代理或反向代理是否配置正确</li>
-          <li>接口基础地址是否指向正确环境</li>
+      <h1>后端服务连接失败</h1>
+      <p>{{ message || '当前无法连接后端接口，请稍后刷新重试。' }}</p>
+      <div class="backend-unavailable__tips">
+        <span>可能原因：</span>
+        <ul>
+          <li>后端服务未启动或接口地址配置错误</li>
+          <li>接口响应超时或网络异常</li>
+          <li>反向代理 / 跨域代理暂时不可用</li>
         </ul>
       </div>
-      <div class="backend-unavailable__actions">
-        <el-button type="primary" class="backend-unavailable__btn" @click="handleRetry">刷新重试</el-button>
-      </div>
+      <el-button type="primary" class="backend-unavailable__button" @click="reload">刷新重试</el-button>
     </div>
   </div>
 </template>
 
-<script setup lang="ts">
-defineProps({
-  message: {
-    type: String,
-    default: '',
-  },
-});
+<script lang="ts" setup>
+defineProps<{
+  message?: string;
+}>();
 
-const handleRetry = () => {
-  if (import.meta.client) {
-    window.location.reload();
-  }
+const reload = () => {
+  window.location.reload();
 };
 </script>
 
@@ -59,34 +42,34 @@ const handleRetry = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 32px 20px;
   overflow: hidden;
   background:
-    radial-gradient(circle at top left, rgba(96, 165, 250, 0.18), transparent 28%),
-    radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.14), transparent 26%),
-    linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+    radial-gradient(circle at 16% 12%, rgba(37, 99, 235, 0.14), transparent 28%),
+    radial-gradient(circle at 86% 84%, rgba(14, 165, 233, 0.12), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, #edf4ff 100%);
 }
 
 .backend-unavailable__glow {
   position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
+  width: 340px;
+  height: 340px;
+  border-radius: 999px;
   filter: blur(40px);
-  opacity: 0.45;
+  opacity: 0.38;
   pointer-events: none;
 }
 
 .backend-unavailable__glow--left {
   top: 8%;
-  left: -80px;
-  background: rgba(125, 211, 252, 0.55);
+  left: -110px;
+  background: #bfdbfe;
 }
 
 .backend-unavailable__glow--right {
-  right: -80px;
+  right: -120px;
   bottom: 8%;
-  background: rgba(96, 165, 250, 0.38);
+  background: #bae6fd;
 }
 
 .backend-unavailable__card {
@@ -94,13 +77,13 @@ const handleRetry = () => {
   z-index: 1;
   width: 100%;
   max-width: 560px;
-  padding: 40px 36px 32px;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.1);
-  backdrop-filter: blur(18px);
+  padding: 42px 40px 36px;
   text-align: center;
+  border: 1px solid rgba(219, 234, 254, 0.9);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(18px);
 }
 
 .backend-unavailable__badge {
@@ -108,6 +91,8 @@ const handleRetry = () => {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #dbeafe;
   border-radius: 999px;
   background: #eff6ff;
   color: #2563eb;
@@ -115,87 +100,79 @@ const handleRetry = () => {
   font-weight: 600;
 }
 
-.backend-unavailable__badge-icon {
-  font-size: 16px;
-}
-
-.backend-unavailable__icon-wrap {
+.backend-unavailable__icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 88px;
-  height: 88px;
-  margin: 20px auto 0;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+  background: linear-gradient(135deg, #eaf3ff 0%, #dbeafe 100%);
+  color: #0158fd;
+  font-size: 42px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-.backend-unavailable__icon {
-  width: 42px;
-  height: 42px;
-  color: #2563eb;
-  stroke: currentColor;
-}
-
-.backend-unavailable__title {
-  margin: 20px 0 12px;
+.backend-unavailable h1 {
+  margin: 0 0 12px;
+  color: #0f172a;
   font-size: 30px;
   font-weight: 700;
-  color: #0f172a;
+  letter-spacing: -0.02em;
 }
 
-.backend-unavailable__desc {
+.backend-unavailable p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
   color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
-.backend-unavailable__panel {
-  margin-top: 20px;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+.backend-unavailable__tips {
+  margin: 26px 0 24px;
+  padding: 18px 20px;
   text-align: left;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f8fbff 0%, #f8fafc 100%);
+  color: #475569;
+  font-size: 14px;
 }
 
-.backend-unavailable__panel-title {
+.backend-unavailable__tips span {
+  display: block;
   margin-bottom: 10px;
-  font-size: 14px;
   font-weight: 600;
   color: #0f172a;
 }
 
-.backend-unavailable__list {
+.backend-unavailable__tips ul {
   margin: 0;
   padding-left: 18px;
-  color: #64748b;
-  font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
-.backend-unavailable__actions {
-  margin-top: 24px;
-}
-
-.backend-unavailable__btn {
-  min-width: 120px;
+.backend-unavailable__button {
+  min-width: 132px;
+  height: 40px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(1, 88, 253, 0.22);
 }
 
 @media (max-width: 640px) {
-  .backend-unavailable {
-    padding: 16px;
-  }
-
   .backend-unavailable__card {
-    padding: 28px 20px 24px;
-    border-radius: 20px;
+    padding: 32px 22px 28px;
+    border-radius: 22px;
   }
 
-  .backend-unavailable__title {
+  .backend-unavailable h1 {
     font-size: 24px;
+  }
+
+  .backend-unavailable p {
+    font-size: 14px;
   }
 }
 </style>

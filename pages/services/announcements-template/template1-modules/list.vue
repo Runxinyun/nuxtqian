@@ -103,16 +103,18 @@ const handlePageChange = (page: any) => {
 };
 
 const getNewsList = async () => {
+  if (!props.newsId) return;
   loading.value = true;
   try {
     const { data: res } = await useApiFetch('/news/page', {
+      key: `news-page-${props.newsId}-${currentPage.value}-${pageSize.value}`,
       params: {
         typeId: props.newsId,
         current: currentPage.value,
         size: pageSize.value,
       },
     });
-    
+
     if (res && res.code === 200) {
       total.value = res.data.total;
       emit('total-change', total.value);
@@ -142,11 +144,10 @@ const getNewsList = async () => {
   }
 };
 
-onMounted(() => {
-  if (props.newsId) {
-    getNewsList();
-  }
-});
+// 首屏直接 await，保证公告列表进入 SSR；切换分类时再拉
+if (props.newsId) {
+  await getNewsList();
+}
 
 watch(
   () => props.newsId,
@@ -155,7 +156,7 @@ watch(
       currentPage.value = 1;
       getNewsList();
     }
-  }
+  },
 );
 
 const toNewsDetail = (id: string) => {
