@@ -1,5 +1,10 @@
 export const menuData = [
   {
+    name: 'activity',
+    path: '/activity',
+    description: 'activity_description',
+  },
+  {
     name: 'home', // 翻译键
     path: '/',
     description: 'home_description', // 翻译键

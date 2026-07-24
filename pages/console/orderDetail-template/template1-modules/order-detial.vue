@@ -98,10 +98,8 @@
         <el-table size="small" :data="[item]" class="order-detail-table" :show-header="true">
           <el-table-column prop="type" label="订单类型" min-width="90" align="center">
             <template #default="{ row }">
-              <span
-                class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200"
-              >
-                {{ row.type }}
+              <span class="enterprise-tag bg-primary-50 text-primary-700 border-primary-200">
+                <span class="enterprise-tag__text">{{ row.type }}</span>
               </span>
             </template>
           </el-table-column>

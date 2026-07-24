@@ -28,7 +28,7 @@
     <el-table ref="tableRef" size="small" v-loading="pageData.loading" :data="pageData.data" style="width: 100%">
       <el-table-column min-width="180" prop="couponName" label="优惠券名称" align="center" show-overflow-tooltip>
         <template #default="{ row }">
-          <span class="text-sm font-semibold text-gray-900">{{ row.couponName }}</span>
+          <span class="text-sm text-gray-700">{{ row.couponName }}</span>
         </template>
       </el-table-column>
 
@@ -40,7 +40,7 @@
 
       <el-table-column min-width="120" prop="couponTypeName" label="优惠券类型" align="center">
         <template #default="{ row }">
-          <span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-[12px] text-gray-600">
+          <span class="coupon-type-tag">
             {{ row.couponTypeName }}
           </span>
         </template>
@@ -55,7 +55,7 @@
       <el-table-column min-width="180" label="优惠力度" align="center">
         <template #default="{ row }">
           <div class="flex flex-col items-center gap-1">
-            <span class="text-base font-bold text-gray-900">{{ row.couponValueText }}</span>
+            <span class="text-sm text-gray-700">{{ row.couponValueText }}</span>
             <span class="text-xs text-gray-500">{{ row.thresholdAmountText }}</span>
           </div>
         </template>
@@ -64,6 +64,20 @@
       <el-table-column min-width="120" label="适用产品" align="center" show-overflow-tooltip>
         <template #default="{ row }">
           <span class="text-sm text-gray-700">{{ row.applyProductTypesText }}</span>
+        </template>
+      </el-table-column>
+
+      <el-table-column min-width="190" label="适用线路" align="center" show-overflow-tooltip>
+        <template #default="{ row }">
+          <button
+            v-if="row.hasApplyLines"
+            type="button"
+            class="enterprise-tag line-view-tag bg-primary-50 text-primary-700 border-primary-200"
+            @click="openLineDialog(row)"
+          >
+            点击查看
+          </button>
+          <span v-else class="text-sm text-gray-700">全部线路</span>
         </template>
       </el-table-column>
 
@@ -103,7 +117,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column min-width="140" label="最近使用" align="center">
+      <el-table-column min-width="180" label="最近使用" align="center" show-overflow-tooltip>
         <template #default="{ row }">
           <span class="text-sm text-gray-700">{{ row.lastUseTime }}</span>
         </template>
@@ -124,6 +138,31 @@
         @current-change="handleCurrentChange"
       />
     </div>
+
+    <el-dialog v-model="lineDialogVisible" title="适用线路" width="520px" append-to-body class="coupon-line-dialog">
+      <div class="coupon-line-dialog-body">
+        <div class="coupon-line-dialog-summary">{{ selectedLineRow?.couponName || '优惠券' }}</div>
+        <div v-if="selectedLineRow?.applyCloudLineNames" class="coupon-line-dialog-group">
+          <h3>云服务器线路</h3>
+          <div>
+            <span v-for="name in splitLineNames(selectedLineRow.applyCloudLineNames)" :key="`cloud-${selectedLineRow.id}-${name}`">
+              {{ name }}
+            </span>
+          </div>
+        </div>
+        <div v-if="selectedLineRow?.applyIndependentLineNames" class="coupon-line-dialog-group">
+          <h3>独立服务器线路</h3>
+          <div>
+            <span
+              v-for="name in splitLineNames(selectedLineRow.applyIndependentLineNames)"
+              :key="`independent-${selectedLineRow.id}-${name}`"
+            >
+              {{ name }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -133,6 +172,8 @@ import { useMediaQuery } from '@vueuse/core';
 
 const isMobile = useMediaQuery('(max-width: 767px)');
 const tableRef = ref<{ doLayout?: () => void } | null>(null);
+const lineDialogVisible = ref(false);
+const selectedLineRow = ref<any | null>(null);
 
 const pageData = reactive({
   currentPage: 1,
@@ -221,6 +262,27 @@ const getApplyProductTypesText = (value?: string) => {
     .join(' / ') || '全部产品';
 };
 
+const getApplyLineNamesText = (item: any) => {
+  const lines: string[] = [];
+  if (item.applyCloudLineNames) lines.push(`云服务器：${item.applyCloudLineNames}`);
+  if (item.applyIndependentLineNames) lines.push(`独立服务器：${item.applyIndependentLineNames}`);
+  return lines.length ? lines.join(' / ') : '全部线路';
+};
+
+const splitLineNames = (value?: string) =>
+  String(value || '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+const hasApplyLineNames = (item: any) =>
+  splitLineNames(item.applyCloudLineNames).length > 0 || splitLineNames(item.applyIndependentLineNames).length > 0;
+
+const openLineDialog = (row: any) => {
+  selectedLineRow.value = row;
+  lineDialogVisible.value = true;
+};
+
 const initTableData = async () => {
   pageData.loading = true;
 
@@ -256,6 +318,10 @@ const initTableData = async () => {
     couponValueText: getCouponTypeText(item),
     thresholdAmountText: getThresholdText(item),
     applyProductTypesText: getApplyProductTypesText(item.applyProductTypes),
+    applyLineNamesText: getApplyLineNamesText(item),
+    hasApplyLines: hasApplyLineNames(item),
+    applyCloudLineNames: item.applyCloudLineNames || '',
+    applyIndependentLineNames: item.applyIndependentLineNames || '',
     usedCount: item.usedCount ?? 0,
     remainingUseCount: item.remainingUseCount ?? 0,
     statusMeta: getStatusMeta(Number(item.status)),
@@ -297,6 +363,76 @@ initTableData();
 .coupon-table {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+.coupon-type-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.line-view-tag {
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.line-view-tag:hover {
+  color: #0b5cff;
+  background: #eef4ff;
+  border-color: #8bb6ff;
+}
+
+.coupon-line-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.coupon-line-dialog-summary {
+  padding: 10px 12px;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.coupon-line-dialog-group h3 {
+  margin-bottom: 10px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.coupon-line-dialog-group div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coupon-line-dialog-group span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  color: #334155;
+  background: #fff;
+  border: 1px solid #d7dee9;
+  border-radius: 4px;
+  font-size: 12px;
+  word-break: break-all;
 }
 
 .search-bar-select {

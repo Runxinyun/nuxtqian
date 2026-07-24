@@ -112,6 +112,7 @@ const mobileMenuData = computed(() => {
 const getIcon = (name: string) => {
   const iconMap: { [key: string]: string } = {
     home: 'uil:home',
+    activity: 'mdi:gift-outline',
     products: 'uil:cube',
     cloud_server: 'uil:server',
     // 独立服务器/裸金属：与控制台侧栏 mdi:server-network 语义一致

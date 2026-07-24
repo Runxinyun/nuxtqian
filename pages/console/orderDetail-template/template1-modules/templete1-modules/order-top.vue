@@ -9,8 +9,8 @@
       <span class="h-2 w-2 flex-shrink-0 rounded-full bg-primary-300"></span>
       <div class="min-w-[88px] flex-shrink-0 text-sm text-gray-500">{{ item.label }}</div>
       <div class="min-w-0 flex-1 text-sm">
-        <span v-if="item.isStatus" class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold" :class="item.valueClass">
-          {{ item.value }}
+        <span v-if="item.isTag" class="enterprise-tag" :class="item.valueClass">
+          <span class="enterprise-tag__text">{{ item.value }}</span>
         </span>
         <span v-else class="break-all font-medium" :class="item.valueClass || 'text-gray-800'">
           {{ item.value }}
@@ -51,22 +51,22 @@ const payStatusStyle = computed(() => {
   // 订单状态 (0: 未支付, -1: 已取消, 1: 已支付, -2:已退款, -3:退款中)
   if (props.detail.orderStatus === 0) {
     // 未支付
-    return 'bg-yellow-50 text-yellow-600';
+    return 'bg-warning-50 text-warning-700 border-warning-200';
   } else if (props.detail.orderStatus === -1) {
     // 已取消
-    return 'bg-gray-100 text-gray-600';
+    return 'bg-gray-100 text-gray-600 border-gray-200';
   } else if (props.detail.orderStatus === 1) {
     // 已支付
-    return 'bg-green-50 text-green-600';
+    return 'bg-success-50 text-success-700 border-success-200';
   } else if (props.detail.orderStatus === -2) {
     // 已退款
-    return 'bg-red-50 text-red-600';
+    return 'bg-error-50 text-error-700 border-error-200';
   } else if (props.detail.orderStatus === -3) {
     // 退款中
-    return 'bg-orange-50 text-orange-600';
+    return 'bg-warning-50 text-warning-700 border-warning-200';
   } else {
     // 状态异常
-    return 'bg-red-50 text-red-600';
+    return 'bg-error-50 text-error-700 border-error-200';
   }
 });
 
@@ -90,18 +90,20 @@ const orderInfo = computed(() => {
       {
         label: '产品类型',
         value: props.productTypeMap[props.detail?.productType] || '未知产品',
-        valueClass: 'text-primary-600',
+        valueClass: 'bg-primary-50 text-primary-700 border-primary-200',
+        isTag: true,
       },
       {
         label: t('order_detail.order_type'),
         value: props.orderTypeMap[props.detail?.orderType] || '------',
-        valueClass: 'text-primary-600',
+        valueClass: 'bg-primary-50 text-primary-700 border-primary-200',
+        isTag: true,
       },
       {
         label: t('order_detail.payment_status'),
         value: props.payStatusValue,
         valueClass: payStatusStyle.value,
-        isStatus: true,
+        isTag: true,
       },
       {
         label: t('order_detail.create_time'),

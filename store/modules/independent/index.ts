@@ -178,6 +178,30 @@ export const independentStore = defineStore('independent', () => {
   let lineDetailRequestToken = 0;
   let machineDetailRequestToken = 0;
 
+  const clearAutomationOptions = () => {
+    selectGroups.value[2].options = [];
+  };
+
+  const setAutomationOptions = (automation: unknown) => {
+    if (automation === null || automation === undefined || String(automation).trim() === '') {
+      clearAutomationOptions();
+      return;
+    }
+
+    const automationValue = Number(automation);
+    if (Number.isNaN(automationValue)) {
+      clearAutomationOptions();
+      return;
+    }
+
+    selectGroups.value[2].options = [
+      {
+        name: automationValue === 0 ? '库存自动化' : '无库存人工服务机型',
+        active: true,
+      },
+    ];
+  };
+
   // 设置激活项
   const setActive = (selectedIndex: number, groupIndex: number, key: string, item: any) => {
     if (key === 'auto') return;
@@ -196,6 +220,7 @@ export const independentStore = defineStore('independent', () => {
       machineDetailRequestToken += 1;
       // 切换地域时，清空线路、机型、配置等数据
       selectGroups.value[1].options = []; // 清空线路
+      clearAutomationOptions();
       selectGroups.value[3].options = []; // 清空机型规格
       selectGroups.value[4].flag = false; // 隐藏独立IP
       selectGroups.value[4].bandwidth = 0; // 重置IP数量
@@ -215,6 +240,7 @@ export const independentStore = defineStore('independent', () => {
       lineDetailRequestToken += 1;
       machineDetailRequestToken += 1;
       // 切换线路时，清空机型规格和配置数据
+      clearAutomationOptions();
       selectGroups.value[3].options = []; // 清空机型规格
       selectGroups.value[4].flag = false; // 隐藏独立IP
       selectGroups.value[4].bandwidth = 0; // 重置IP数量
@@ -268,6 +294,7 @@ export const independentStore = defineStore('independent', () => {
       if (res.data.length === 0) {
         // 没有线路时，清空所有后续配置
         selectGroups.value[1].options = [];
+        clearAutomationOptions();
         selectGroups.value[3].options = [];
         selectGroups.value[4].flag = false;
         selectGroups.value[4].bandwidth = 0;
@@ -279,6 +306,7 @@ export const independentStore = defineStore('independent', () => {
       } else {
         selectGroups.value[1].options = res.data.map((item: any, index: number) => {
           if (index === 0) {
+            clearAutomationOptions();
             getLineDetail(item.id);
             return { name: item.name, active: true, id: item.id };
           } else {
@@ -339,6 +367,7 @@ export const independentStore = defineStore('independent', () => {
         });
       } else {
         // 没有机型规格时，清空所有后续配置
+        clearAutomationOptions();
         selectGroups.value[3].options = [];
         selectGroups.value[4].flag = false;
         selectGroups.value[4].bandwidth = 0;
@@ -359,17 +388,7 @@ export const independentStore = defineStore('independent', () => {
     if (res.code === 200) {
       console.log(res, '根据机型规格查询机型详情WWWWWWWWWWWWWWWWWWWWWWWWWWWw');
       // 设置自动化
-      if (res.data.automation === 0) {
-        selectGroups.value[2].options = [
-          { name: '库存自动化', active: true },
-          { name: '无库存人工服务机型', active: false },
-        ];
-      } else {
-        selectGroups.value[2].options = [
-          { name: '库存自动化', active: false },
-          { name: '无库存人工服务机型', active: true },
-        ];
-      }
+      setAutomationOptions(res.data.automation);
       // 设置带宽
       selectGroups.value[6].flag = true;
       selectGroups.value[6].bandwidth = res.data.bandwidthMinSize;
