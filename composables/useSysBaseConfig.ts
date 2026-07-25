@@ -1,4 +1,5 @@
 // composables/useSysBaseConfig.ts
+import { computed, type ComputedRef } from 'vue';
 import { useState } from '#app'; // Nuxt 提供的类型支持
 
 // 定义配置项的接口
@@ -18,16 +19,27 @@ interface ConfigItem {
   extJson: Record<string, any> | null;
 }
 
-// Hook 定义，key 为 string 类型，返回 string | undefined
-export const useSysBaseConfig: any = (key: string): string | undefined => {
-  // 访问全局状态中的配置数组，指定类型为 ConfigItem[]
-  const sysBaseConfig = useState<ConfigItem[]>('sysBaseConfig');
-  // 如果配置数据未加载或不存在，返回 undefined
-  if (!sysBaseConfig.value) {
-    return undefined;
-  }
+const getConfigValue = (list: ConfigItem[] | null | undefined, key: string): string | undefined => {
+  if (!Array.isArray(list) || !key) return undefined;
+  const configItem = list.find((item) => item.configKey === key);
+  const value = configItem?.configValue;
+  if (value == null) return undefined;
+  const trimmed = String(value).trim();
+  return trimmed ? trimmed : undefined;
+};
 
-  // 查找对应的 configValue
-  const configItem = sysBaseConfig.value.find((item) => item.configKey === key);
-  return configItem ? configItem.configValue : undefined;
+/**
+ * 读取系统配置（在模板/渲染期调用时可追踪依赖）。
+ * 注意：不要在 setup 顶层赋给普通 const 后长期使用，配置晚到后不会更新；
+ * 需要响应式请用 useSysBaseConfigRef。
+ */
+export const useSysBaseConfig = (key: string): string | undefined => {
+  const sysBaseConfig = useState<ConfigItem[]>('sysBaseConfig', () => []);
+  return getConfigValue(sysBaseConfig.value, key);
+};
+
+/** 响应式读取系统配置，配置异步到达后自动更新（LOGO / 站点名等） */
+export const useSysBaseConfigRef = (key: string): ComputedRef<string | undefined> => {
+  const sysBaseConfig = useState<ConfigItem[]>('sysBaseConfig', () => []);
+  return computed(() => getConfigValue(sysBaseConfig.value, key));
 };

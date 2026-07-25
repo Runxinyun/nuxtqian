@@ -74,21 +74,25 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
   // =================================================================
 
   // 系统配置：控制台为 CSR，在服务端跳过以减少 SSR 阻塞与重复请求
+  // 完整保留后端返回的 base64（LOGO / 证书等），仅避免空数组或非数组写入把已有配置冲掉
   const skipSysConfigOnServer = import.meta.server && to.path.includes('/console');
-  if (!skipSysConfigOnServer && sysBaseConfig.value.length === 0) {
+  const hasSysBaseConfig = Array.isArray(sysBaseConfig.value) && sysBaseConfig.value.length > 0;
+  if (!skipSysConfigOnServer && !hasSysBaseConfig) {
     try {
       const headers = useRequestHeaders(['cookie']);
 
-      const { data, error } = await useApiFetch<ApiResponse<any[]>>('/tools/config/sysBaseList', {
+      const { data } = await useApiFetch<ApiResponse<any[]>>('/tools/config/sysBaseList', {
         method: 'GET',
         key: 'sysBaseList',
-        timeout: import.meta.server ? 5000 : 10000,
+        // 含证书等大体积 base64，SSR 给更宽超时；skipPayload 避免与 useState 双份进 HTML
+        timeout: import.meta.server ? 15000 : 20000,
         retry: 0,
+        skipPayload: true,
         headers: headers as any,
       });
 
-      if (data?.code === 200) {
-        sysBaseConfig.value = data.data ?? [];
+      if (data?.code === 200 && Array.isArray(data.data) && data.data.length > 0) {
+        sysBaseConfig.value = data.data;
       }
     } catch (error) {
       console.error('❌ [Middleware] 获取系统配置失败:', error);

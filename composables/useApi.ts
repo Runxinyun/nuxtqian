@@ -11,6 +11,11 @@ type ApiFetchOptions = FetchOptions & {
   silentErrorMessage?: boolean;
   /** useFetch 去重 key，同一请求周期内相同 key 只发起一次 */
   key?: string;
+  /**
+   * 服务端也走 $fetch，不把响应写入 Nuxt payload。
+   * 适合 sysBaseList 这类含大体积 base64、且结果会自行存进 useState 的接口，避免 payload 双份膨胀导致水合异常。
+   */
+  skipPayload?: boolean;
 };
 
 const getHeaderValue = (value: string | string[] | undefined) => {
@@ -58,7 +63,7 @@ const getServerApiBaseURL = () => {
 const getBaseURL = () => {
   if (process.env.NODE_ENV === 'development') {
     // 开发环境
-    return 'https://www.runxinyun.com/member-api/member';
+    return 'http://aaa.baidu.com:82/member';
   } else {
     // 生产环境：与当前请求保持同源，避免 SSR 首屏把 HTTP 请求误拼成 HTTPS。
     if (import.meta.client) {
@@ -117,7 +122,7 @@ export const useApiFetch = async <T = unknown>(url: string, options: ApiFetchOpt
     options.headers = { ...options.headers, token: token.value };
   }
 
-  const { silentErrorMessage, ...fetchOptions } = options;
+  const { silentErrorMessage, skipPayload, ...fetchOptions } = options;
 
   const defaultOptions = {
     timeout: import.meta.server ? 8000 : 30000,
@@ -129,39 +134,18 @@ export const useApiFetch = async <T = unknown>(url: string, options: ApiFetchOpt
 
   const fetchKey = fetchOptions.key || buildFetchKey(url, fetchOptions);
 
-  if (process.server) {
-    try {
-      const { data, pending, error, refresh } = await useFetch<T>(fullUrl, {
-        key: fetchKey,
-        ...defaultOptions,
-        onResponse: ({ response }: any) => {
-          if (process.client && response._data?.code !== 200 && !silentErrorMessage) {
-            window.$message?.error(response._data.msg);
-          }
-        },
-      } as any);
-      return { data: data.value as T | null, pending: pending.value, error: error.value, refresh };
-    } catch (err) {
-      console.error('服务端请求失败:', err);
-      return {
-        data: null,
-        pending: false,
-        error: err as Error,
-        refresh: () => useApiFetch(url, options),
-      };
-    }
-  } else {
+  const runRawFetch = async (): Promise<ApiFetchResult<T>> => {
     try {
       const data = await $fetch<T>(fullUrl, {
         ...defaultOptions,
         onResponse: ({ response }: any) => {
           const responseData = response._data;
-          if (responseData?.code !== 200 && isInvalidTokenResponse(responseData)) {
+          if (import.meta.client && responseData?.code !== 200 && isInvalidTokenResponse(responseData)) {
             redirectToLoginForInvalidToken(responseData?.msg);
             return;
           }
 
-          if (responseData?.code !== 200 && !silentErrorMessage) {
+          if (import.meta.client && responseData?.code !== 200 && !silentErrorMessage) {
             if (responseData?.msg !== '认证不通过') {
               window.$message?.error(responseData.msg);
             }
@@ -172,9 +156,10 @@ export const useApiFetch = async <T = unknown>(url: string, options: ApiFetchOpt
         data,
         pending: false,
         error: null,
+        refresh: () => useApiFetch(url, options),
       };
     } catch (err) {
-      console.error('客户端请求失败:', err);
+      console.error(import.meta.server ? '服务端请求失败:' : '客户端请求失败:', err);
       return {
         data: null,
         pending: false,
@@ -182,6 +167,32 @@ export const useApiFetch = async <T = unknown>(url: string, options: ApiFetchOpt
         refresh: () => useApiFetch(url, options),
       };
     }
+  };
+
+  // 客户端，或显式跳过 payload：统一 $fetch，避免大响应进 Nuxt 缓存
+  if (import.meta.client || skipPayload) {
+    return runRawFetch();
+  }
+
+  try {
+    const { data, pending, error, refresh } = await useFetch<T>(fullUrl, {
+      key: fetchKey,
+      ...defaultOptions,
+      onResponse: ({ response }: any) => {
+        if (process.client && response._data?.code !== 200 && !silentErrorMessage) {
+          window.$message?.error(response._data.msg);
+        }
+      },
+    } as any);
+    return { data: data.value as T | null, pending: pending.value, error: error.value, refresh };
+  } catch (err) {
+    console.error('服务端请求失败:', err);
+    return {
+      data: null,
+      pending: false,
+      error: err as Error,
+      refresh: () => useApiFetch(url, options),
+    };
   }
 };
 

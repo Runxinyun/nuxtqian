@@ -25,12 +25,11 @@ import { computed, ref } from 'vue';
 // 图片加载失败标记
 const imageError = ref(false);
 
-// 安全地获取系统配置的 LOGO
+// 响应式读取系统 LOGO（含后端 base64），配置晚到后自动切换
 const logoUrl = computed(() => {
   if (imageError.value) return null;
   try {
-    const url = useSysBaseConfig('RUNXIN_SYS_LOGO');
-    return url || null;
+    return useSysBaseConfig('RUNXIN_SYS_LOGO') || null;
   } catch (error) {
     console.warn('获取 LOGO 配置失败:', error);
     return null;

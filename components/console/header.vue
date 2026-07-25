@@ -4,7 +4,7 @@
       <el-image
         class="logo-image"
         fit="cover"
-        :src="useSysBaseConfig('RUNXIN_SYS_LOGO')"
+        :src="siteLogo"
         alt="logo"
       >
         <template #error>
@@ -109,7 +109,7 @@
         <el-image
           class="w-[140px] h-[48px]"
           fit="contain"
-          :src="useSysBaseConfig('RUNXIN_SYS_LOGO')"
+          :src="siteLogo"
           alt="logo"
         >
           <template #error>
@@ -138,6 +138,7 @@ const login = loginStore();
 const drawer = ref(false);
 const { locale, setLocale } = useI18n();
 const route = useRoute();
+const siteLogo = computed(() => useSysBaseConfig('RUNXIN_SYS_LOGO') || '');
 
 // 处理语言切换
 function switchLocale(newLocale: any) {

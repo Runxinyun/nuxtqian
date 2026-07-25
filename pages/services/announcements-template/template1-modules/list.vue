@@ -74,7 +74,7 @@
 import { ref } from 'vue';
 
 const { myPush } = useLocaleRouter();
-const siteLogo = useSysBaseConfig('RUNXIN_SYS_LOGO');
+const siteLogo = useSysBaseConfigRef('RUNXIN_SYS_LOGO');
 
 const props = defineProps({
   newsId: {

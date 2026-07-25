@@ -71,7 +71,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue';
+import { ref } from 'vue';
 const localePath = useLocalePath();
 const homePageLoading = useState<boolean>('homePageLoading', () => true);
 
@@ -84,6 +84,11 @@ interface SlideItem {
   buttonVisible: boolean;
 }
 
+type SlideshowApiResponse = {
+  code?: number;
+  data?: any;
+};
+
 const imgs = ref<SlideItem[]>([]);
 
 const isExternalLink = (url: string) => /^https?:\/\//i.test(url || '');
@@ -93,29 +98,55 @@ const normalizeInternalLink = (url: string) => {
   return url.startsWith('/') ? url : `/${url}`;
 };
 
+const mapSlides = (records: any[]): SlideItem[] =>
+  records
+    .filter((item: any) => !!item?.image)
+    .map((item: any) => ({
+      img: String(item.image),
+      h1: String(item.title || ''),
+      h2: String(item.description || ''),
+      h3: String(item.buttonName || '立即购买'),
+      jumpLink: String(item.jumpLink || '/products/cloud-server-buy'),
+      buttonVisible: String(item.buttonVisible ?? '1') === '1',
+    }));
+
+const resolveRecords = (payload: any): any[] => {
+  if (Array.isArray(payload)) return payload;
+  if (Array.isArray(payload?.records)) return payload.records;
+  if (Array.isArray(payload?.list)) return payload.list;
+  return [];
+};
+
 const fetchSlides = async () => {
   homePageLoading.value = true;
   try {
-    const { data: res } = await useApiFetch('/tools/config/slideshow/list');
-    const records = Array.isArray(res?.data) ? res.data : [];
-    imgs.value = records
-      .filter((item: any) => !!item?.image)
-      .map((item: any) => ({
-        img: String(item.image),
-        h1: String(item.title || ''),
-        h2: String(item.description || ''),
-        h3: String(item.buttonName || '立即购买'),
-        jumpLink: String(item.jumpLink || '/products/cloud-server-buy'),
-        buttonVisible: String(item.buttonVisible ?? '1') === '1',
-      }));
+    const { data: res, error } = await useApiFetch<SlideshowApiResponse>('/tools/config/slideshow/list', {
+      method: 'GET',
+      key: 'home-slideshow-list',
+      skipPayload: true,
+      timeout: import.meta.server ? 10000 : 15000,
+      retry: 0,
+    });
+
+    if (error || res?.code !== 200) {
+      // 失败时保留已有成功数据，避免“接口曾成功却回退成空轮播”
+      return;
+    }
+
+    const next = mapSlides(resolveRecords(res?.data));
+    // 仅在拿到有效轮播时覆盖，防止偶发空响应把画面冲掉
+    if (next.length > 0) {
+      imgs.value = next;
+    }
   } catch (_e) {
-    imgs.value = [];
+    // 同上：不主动清空已有 imgs
   } finally {
     homePageLoading.value = false;
   }
 };
 
-onMounted(fetchSlides);
+// setup 阶段拉取（含 SSR），避免只等 onMounted 时首屏已先显示空/默认态
+await fetchSlides();
 
 // 追踪当前轮播项索引
 const activeIndex = ref(0);

@@ -10,8 +10,8 @@
         >
           <img
             class="header-brand__logo w-full h-full object-cover object-left"
-            :src="useSysBaseConfig('RUNXIN_SYS_LOGO') || '/logo.png'"
-            :alt="`${useSysBaseConfig('RUNXIN_SYS_NAME')}LOGO`"
+            :src="siteLogo"
+            :alt="`${siteName}LOGO`"
           />
         </NuxtLink>
         <!-- 品牌标语图片：仅桌面端显示 -->
@@ -128,6 +128,10 @@ const login = loginStore();
 const { locale, setLocale } = useI18n();
 const localePath = useLocalePath();
 const switchLocalePath = useSwitchLocalePath();
+
+// 响应式读取：初始化接口晚到后自动替换默认 LOGO，不丢弃后端 base64
+const siteLogo = computed(() => useSysBaseConfig('RUNXIN_SYS_LOGO') || '/logo.png');
+const siteName = computed(() => useSysBaseConfig('RUNXIN_SYS_NAME') || '');
 
 // 语言数据
 const languages = [

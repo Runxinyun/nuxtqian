@@ -97,13 +97,10 @@ const homeTitle = computed(() =>
     ? getSysBaseConfigValue('RUNXIN_SYS_TITLE') || getSysBaseConfigValue('RUNXIN_SYS_NAME') || defaultSiteTitle
     : undefined,
 );
-// favicon 改为响应式：系统配置异步到达后自动覆盖默认图标
+// favicon 只读 RUNXIN_WEBSITE_ICON_URL，不回退本地 /favicon.ico
 const faviconLink = computed(() => {
-  const faviconUrl =
-    getSysBaseConfigValue('RUNXIN_WEBSITE_ICON_URL') ?? getSysBaseConfigValue('RUNXIN_FAVICON_URL');
-  return faviconUrl
-    ? [{ rel: 'icon', href: faviconUrl }]
-    : [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }];
+  const faviconUrl = getSysBaseConfigValue('RUNXIN_WEBSITE_ICON_URL');
+  return faviconUrl ? [{ rel: 'icon', href: faviconUrl }] : [];
 });
 
 type HeadScriptEntry = Record<string, any>;
@@ -293,7 +290,7 @@ const checkBackendAvailability = async () => {
   if (import.meta.server) return;
   if (route.path.includes('/console')) return;
 
-  if (sysBaseConfig.value?.length > 0) {
+  if (Array.isArray(sysBaseConfig.value) && sysBaseConfig.value.length > 0) {
     markBackendAvailable();
     return;
   }
@@ -304,13 +301,15 @@ const checkBackendAvailability = async () => {
     const { data, error } = await useApiFetch<ApiResponse<any[]>>('/tools/config/sysBaseList', {
       method: 'GET',
       key: 'sysBaseList-health-check',
-      timeout: 10000,
+      timeout: 20000,
       retry: 0,
+      skipPayload: true,
       silentErrorMessage: true,
     });
 
-    if (!error && data?.code === 200) {
-      sysBaseConfig.value = data.data ?? [];
+    // 完整写入后端数据（含欧阳侧 base64 LOGO/证书），仅在有效数组时覆盖，避免把已有配置冲成空
+    if (!error && data?.code === 200 && Array.isArray(data.data) && data.data.length > 0) {
+      sysBaseConfig.value = data.data;
       markBackendAvailable();
       return;
     }
